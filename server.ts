@@ -28,6 +28,9 @@ import { isKnownRoutePath, seoHtml } from "./src/api/seoMiddleware";
 // ATL-HOME-EXTRAS-HOOK (2026-10-18): additive homepage sections + private intake queues.
 import { injectHomeExtras } from "./src/home/homeExtras";
 import atlIntakeRoutes from "./src/home/intakeRoutes";
+// PEOPLE-MAP (2026-11-08): the money layer for the atlas. Server-rendered page +
+// same-origin proxy to the $UM-Radar people feed and its two paid intents.
+import { peopleMapJson, peopleMapPage } from "./src/pages/peopleMap";
 // ATL-V2-HOOK (2026-10-18): hubs, companies registry, sitemaps, hero/flags/logos/sprint, FX endpoint. Kill switch ATL_V2=0.
 import { v2HomeInject, v2Match, v2PageInject } from "./src/home/v2/atlV2";
 import atlV2Routes from "./src/home/v2/v2Routes";
@@ -121,6 +124,41 @@ startAisIngestion();
  * Health check endpoint
  */
 app.get("/api/health", (c) => c.json({ status: "ok" }));
+
+/**
+ * PEOPLE-MAP (2026-11-08). Assets on the map had no people; this adds the layer
+ * without touching the SPA: an SSR page, a cached JSON twin, and same-origin
+ * proxies so intel requests and offer listings settle on the x402 rail the ATL
+ * already advertises. All additive.
+ */
+app.get("/people-map", () => peopleMapPage());
+app.get("/map/people", () => peopleMapPage());
+app.get("/api/people-map.json", () => peopleMapJson());
+app.post("/api/intel/request", async (c) => {
+  const body = await c.req.text();
+  const r = await fetch("https://unicornsmap.com/api/intel/request", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: body || "{}",
+  });
+  return new Response(await r.text(), {
+    status: r.status,
+    headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" },
+  });
+});
+app.post("/api/offer", async (c) => {
+  const body = await c.req.text();
+  const r = await fetch("https://unicornsmap.com/api/offer", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: body || "{}",
+  });
+  return new Response(await r.text(), {
+    status: r.status,
+    headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" },
+  });
+});
+
 
 if (mode === "production") {
   configureProduction(app);
