@@ -1,0 +1,11 @@
+# GIS Quality Loop 2026-12-02 17:11 MSK
+- Drift/health 17:12 MSK: none. ATL / 1ab6062e, 3996 201cd6a3, 4326 397efe0f, manifest 617c90be, ports.csv 91418f13, /api/health ok. UM index-DqH8Mttq.js, people.json 901.
+- Win: ARC-FAC-326 Solar Foods Factory 02 (Selkäharju, Lappeenranta): 61.0587/28.1886 -> 61.0304/28.0435 (~8.4 km WSW).
+  - Old pin = Lappeenranta city-centre point, not the Selkäharju site.
+  - Site: City of Lappeenranta news 12.8.2025 (plot reservation): tontti 405-67-1-14, Portinkatu 9, Selkäharju, 13.5 ha; Solar Foods release 16.12.2025 (site selected); Kaakkois-Suomen ELY YVA decision KASELY/760/2025 (Selkäharju, TK-2, asemakaava K2727).
+  - Coordinate: MML INSPIRE cadastral WFS (inspire-wfs.maanmittauslaitos.fi cp:CadastralParcel) referencePoint of 40506700010014 (localId 408949868) = 28.0435 E 61.0304 N; inside parcel polygon (~13.2 ha).
+  - city -> "Portinkatu 9, Selkäharju, Lappeenranta - city plot 405-67-1-14 (Selkäharju asemakaava K2727, TK-2 industrial block)"; sources appended; last_verified 2026-12-02.
+- Gate: Zo atlas-proj/_sync_gen_1711.py (from _1634; REV0 cdc936a, REV1 4233515): PASS. 1317 feats, geom_diffs [FAC-326], props city/sources/verified, port_geom [], lanes 25/25, land 3749.0, prog fan 20/20, ship fan 101/101.
+  - Published 17:14:43 MSK; 255 copies in 51 dirs. New live: 3996 debd9ce7, 4326 f91d7bd2, manifest 3515b3de. ports.csv untouched 91418f13.
+- Commits: Dataset 4233515 (data) + a5779bb (atlas sync, 15 files, Zo /tmp/atl_ds_1608). ATL: 105 atlas copies + facilities mirrors (data/, dataset/, dist/data/) for FAC-326 and the FAC-332 row missed at 1634.
+- Next: FAC-319 Stegra (Lantmäteriet / Boden detaljplan; Stålverksfastigheten), FAC-344 (arealplaner), FAC-367 (Sysselmesteren), FAC-376/395 metadata. Tip: MML INSPIRE CP WFS works by bbox (filter queries are WAF-rejected); paikkatietoikkuna geocoder returns interpolated addresses.
