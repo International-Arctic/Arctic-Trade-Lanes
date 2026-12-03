@@ -1,0 +1,14 @@
+# GIS Quality Loop 2026-12-03 09:12 MSK
+- Drift/health 09:12 MSK: none. ATL / 1ab6062e, /api/health ok, 3996 94edf86c, 4326 c65a6b47, manifest 08e4d368 (= 2026-12-02 18:16 publish). UM index-DqH8Mttq.js, stats geoPinned 1169 / peopleOnMap 903, people.json 901.
+- Win: ARC-FAC-368 Boden Industrial Park / Bodenxt: 65.8252/21.6893 -> 65.8109214/21.8237670 (~6.35 km ESE).
+  - Old pin = Boden town-centre centroid (4-decimal), not the industrial park.
+  - Park identity: boden.se Bodenxt page - Boden Industrial Park is a 550-hectare industrial zone; H2 Green Steel / Boden letter of intent for a 500-hectare land area in Norra Svartbyn, "SIP (Svartbyn Industrial Park)"; Europe's largest hydrogen plant under construction at Boden Industrial Park.
+  - Coordinate: Umeå tingsrätt, Mark- och miljödomstolen DELDOM 2022-07-01, mål M 3358-21 (H2GS AB, now Stegra), page 1: "Koordinater (SWEREF 99TM): N: 7315562 E: 810033 (stålverk); N: 7315783 E: 811508 (vätgastillverkning)" (PDF on naturvardsverket.se). The steelworks point is already used by ARC-FAC-319, so the park pin uses the hydrogen-production point (EPSG:3006 -> 4326 via pyproj: 65.8109214/21.8237670), ~1.5 km E of FAC-319 inside the same park. Permit point, not a park centroid.
+  - city text + sources appended; last_verified 2026-12-03.
+- Gate: Zo atlas-proj/_sync_gen_1203_0912.py (from _1202_1811; PIDS/REV/tmp/docstring only; REV0 e8db59b, REV1 6bce2a8): PASS. 1317 feats, order same, geom_diffs [ARC-FAC-368], props city/sources/verified traced to 6bce2a8, port_geom [], lanes water_routed 25/25, land 3749.0, prog fan 20/20, ship fan 101/101. No HELD diffs.
+  - Published ~09:16 MSK; 255 copies in 51 dirs. New live: 3996 8211ae36, 4326 e9dd43f3, manifest a5824a74 (verified on arctictradelanes.com, FAC-368 = [21.823767, 65.810921]).
+- Commits: Dataset 6bce2a8 (data) + eff249e (atlas sync, 15 files). ATL: 105 atlas copies + facilities mirrors (data/, dataset/, dist/data/) + this note.
+  - Mirror fix: the ATL mirror FAC-368 rows had a key_benefits wording drift vs Dataset ("approved" vs "sanctioned" by Transportstyrelsen) in data/ or dataset/; all three mirrors now byte-identical to Dataset 6bce2a8 for this row.
+- Community: Arctic-Trade-Lanes open issues #65 (rounded pins, 2026-12-02), #62, #61, #60 ... current; PRs #64/#63/#16 open, untouched. No reply on #62.
+- Checked, not shipped: ARC-FAC-395 IðunnH2 Helguvík - current pin is OSM "Ný Olíubirgðastöð í Helguvík" (the new oil depot, a different entity per the row's own disambiguation). No official plot/matsáætlun coordinate found yet (only 2022 Reykjanesbær letter of intent). Candidate for next cycle (HMS staðfangaskrá / Reykjanesbær deiliskipulag Helguvík).
+- Next: FAC-395 (site plot), FAC-398 (Narvik innsyn 10/742 division), FAC-322 Kristinestad (YVA property ID + MML), FAC-001 Tornio Röyttä (YVA property ID), FAC-320 Luleå, FAC-318, #65 rounded pins (FAC-324/365 etc.).
