@@ -1,0 +1,15 @@
+# GIS Quality Loop 2026-12-03 13:44 MSK
+- Drift/health 13:44 MSK: none. ATL / 1ab6062e, /api/health ok, 3996 00ac7b2f, 4326 eb7112a0, manifest f97108cd (= 13:28 publish). UM index-DqH8Mttq.js, /api/stats.json geoPinned 1169 / peopleOnMap 903, people.json count 901.
+- Win (Issue #65 rounded pin): ARC-PROG-604 AIDEA ANWR 1002 Coastal Plain Lease Expansion (2026-06-05 BLM sale; +3 tracts).
+  - Pin 70.1200/-143.6200 (2-decimal, eastern Coastal Plain, not on the expansion tracts) -> 69.9824587/-145.3958718, ~69.4 km at bearing ~258 deg (WSW).
+  - Sources (official BLM):
+    - 2026 Coastal Plain Lease Sale Bid Recap (blm.gov/sites/default/files/docs/2026-06/2026%20Coastal%20Plain%20Lease%20Sale%20Bid%20Recap.pdf): AIDEA high bids on tract 093 (11,414 ac, $399,490), 103 (11,390 ac, $512,550), 111 (14,361 ac, $646,254). Hex Energy LLC won 082 and 112.
+    - Tract polygons: blm.gov/sites/default/files/docs/2026-02/CoastalPlain_TractsforNominations_2026.zip (NAD83 Alaska Albers). Shape_Area of 093/103/111 = 11,414/11,391/14,362 acres, matching the recap. The three tracts form one contiguous polygon (~37,167 acres; ~69.911-70.084 N, ~145.511-145.262 W).
+    - New pin = area centroid of that union (computed in Alaska Albers, pyproj -> 4326). It lies inside the union. This is a lease-area pin, not a facility.
+    - Consistent with the BLM results map (2026_CoastalPlain_LeaseSale_Tract_Results_Map.pdf) and the BLM press release of 2026-06-05 (five leases, $3,741,528).
+  - CSV city text now names the tracts. Sources appended; last_verified 2026-12-03.
+- Gate: Zo atlas-proj/_sync_gen_1203_1344.py (from _1203_1306; only PIDS/REV/tmp/docstring changed; PIDS = {ARC-PROG-604: (69.9824587, -145.3958718)}; REV0 56b80c3, REV1 05ab46a). PASS: 1317 feats, order same, geom_diffs [ARC-PROG-604] only, props city/sources/verified traced to 05ab46a, port_geom [], lanes water_routed 25/25, land_km 3749.0/3749.0, prog fan 20/20, ship water fan 101/101. ref/ne_10m_land.geojson present. No lane snapping.
+  - Published ~13:47 MSK: 255 copies in 51 dirs. New live: 3996 f3d6d622, 4326 21535617, manifest b5b3e68d. Verified on arctictradelanes.com: 1317 feats, PROG-604 at [-145.395872, 69.982459]. Home still 1ab6062e.
+- Commits: Dataset 05ab46a (data) + 6b11184 (atlas sync, 15 files), pushed. ATL: 105 atlas copies plus this note.
+- The legacy Zo site-repo entrepreneur_programs.csv was not touched (question still pending).
+- Next: SHIP-052 (no plot yet), SHIP-029 (yard unverified), RSC-003 Tiksi (plot only in tender GPZU), RSC-004/006/007 (no site published), PROG-383 (cross-border; likely no single site), FAC-354/370 (no fixed site), FAC-343 building pin.
