@@ -10,3 +10,4 @@
 - Community: no new activity. Arctic-Trade-Lanes #65 was last updated 2026-12-02 09:13 MSK (0 comments) and #62 2026-11-09. PRs #64, #63 and #16 are open and untouched. No replies posted.
 - Held: FAC-322 (Plug Power reservation expired Sep 2026). Dead ends: FAC-324, 367, 002, 310, 311, 357.
 - Next: FAC-001 (as above), FAC-320 Luleå, FAC-318 (Svalbard fibre landing), other #65 rounded pins.
+- Addendum at 11:19 MSK on FAC-001: the Tornio Trimble IMS map service (tornio.asiointi.fi/IMS) has a "Vireillä olevat asemakaavat" layer, but it is not exposed on the public TeklaOGCWeb WMS.ashx or WFS.ashx. The WMS has only base and ortho maps, and the WFS has only waste and museum layers. The next try is the IMS identify or search for plan 851, or asking the city for the plan GIS file.
