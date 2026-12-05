@@ -75,7 +75,7 @@ apiRoutes.get("/alpha/status", (c) => {
     },
     locales: { count: 22, default: "en" },
     displayCurrencies: { count: DISPLAY_CURRENCIES.length, list: DISPLAY_CURRENCIES },
-    settlement: { asset: "USDC", network: "Base", chainId: 8453, rail: "x402 v1" },
+    settlement: { asset: "USDC", network: "Base Sepolia", chainId: 84532, rail: "x402 v2 (testnet only)" },
     pricing: {
       pricePerRunUsdc: 5,
       monthlyUsd: 49,
@@ -119,7 +119,7 @@ apiRoutes.post("/alpha/route-optimize", async (c) => {
           refCode: BANKR_REF,
           method: "5 USDC via @bankrbot",
         },
-        how: `Free tier of ${FREE_TIER_PER_DAY} runs/day/IP exhausted. Retry with x402-payment: x402:${PAY_WALLET}:5`,
+        how: `Free tier of ${FREE_TIER_PER_DAY} runs/day/IP exhausted. Paid access is x402 v2: GET /api/x402/fulfill for the 402 challenge, then retry with an X-PAYMENT header that the facilitator verifies and settles.`,
         freeTier: { runsPerDayPerIp: FREE_TIER_PER_DAY, exhausted: true },
       },
       402,
@@ -151,7 +151,7 @@ apiRoutes.post("/alpha/route-optimize", async (c) => {
       payment: paid
         ? { headerPresent: true, wellFormed: true, verifiedOnchain: false }
         : { headerPresent: false, wellFormed: false, verifiedOnchain: false },
-      note: "Heuristic corridor baseline unless a DeepSeek key is configured; x402 v1 header gate, no on-chain receipt.",
+      note: "Heuristic corridor baseline unless a DeepSeek key is configured. The paid unlock is a verified x402 v2 settlement (testnets only); a bare header is not a payment.",
       ts: new Date().toISOString(),
     },
     200,
