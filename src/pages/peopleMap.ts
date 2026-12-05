@@ -412,7 +412,7 @@ footer a{color:#7fa4b8;text-decoration:none}
 <div class="bar" role="group" aria-label="Filter by who they are">${classChips}
   <button type="button" class="chip sep" id="resetBtn">Reset</button>
 </div>
-<div class="grcta"><span class="flag">🇬🇷</span><span><b>Greek maritime capital — 91 faces on this map.</b> Capital Link’s 28th Invest in Greece Forum, The Metropolitan Club, New York, 7 Dec 2026: shipowners, ship-finance banks, yards and the ministries that set tonnage policy — the owners and charterers behind the lanes ATL tracks. <a href="/radar/capital-link-invest-in-greece-forum-2026">Open the Greek shipping dossier →</a></span></div>
+<div class="grcta"><span class="flag">🇬🇷</span><span><b>Greek maritime capital — 91 faces on this map.</b> Capital Link’s 28th Invest in Greece Forum, The Metropolitan Club, New York, 7 Dec 2026: shipowners, ship-finance banks, yards and the ministries that set tonnage policy — the owners and charterers behind the lanes ATL tracks. <a href="/radar/capital-link-invest-in-greece-forum-2026">Open the Greek shipping dossier →</a> <span lang="el" style="display:block;color:#9fe8ff;margin-top:2px">Στηρίξτε την Ελλάδα 🇬🇷 — 91 πρόσωπα της ελληνικής ναυτιλίας και των επενδύσεων σε έναν χάρτη.</span></span></div>
 <main>
   <div id="map" role="region" tabindex="0" aria-label="Polar people map"></div>
   <div id="peek" aria-hidden="true"></div>
