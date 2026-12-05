@@ -18,6 +18,7 @@ import {
 } from "./src/api/perfMiddleware";
 import { startAisIngestion } from "./src/services/aisIngest";
 import { capitalLinkGreecePage, capitalLinkGreeceGeoJSON } from "./src/pages/capitalLinkGreece";
+import { proofOfTalkAbuDhabiPage, proofOfTalkAbuDhabiGeoJSON } from "./src/pages/proofOfTalkAbuDhabi";
 import {
   getGovernor,
   governorMiddleware,
@@ -137,6 +138,8 @@ app.get("/map/people", () => peopleMapPage());
 app.get("/api/people-map.json", () => peopleMapJson());
 app.get("/radar/capital-link-invest-in-greece-forum-2026", () => capitalLinkGreecePage());
 app.get("/api/capital-link-invest-in-greece-forum-2026.geojson", () => capitalLinkGreeceGeoJSON());
+app.get("/radar/proof-of-talk-abu-dhabi-2026", () => proofOfTalkAbuDhabiPage());
+app.get("/api/proof-of-talk-abu-dhabi-2026.geojson", () => proofOfTalkAbuDhabiGeoJSON());
 app.post("/api/intel/request", async (c) => {
   const body = await c.req.text();
   const r = await fetch("https://unicornsmap.com/api/intel/request", {
