@@ -6,7 +6,8 @@
     "dev": "bun run clear-cache && NODE_ENV=development bun run --hot server.ts",
     "build": "bun run clear-cache && bun scripts/build_seo.ts && vite build",
     "prod": "bun run build && NODE_ENV=production bun run server.ts",
-    "preview": "bun run vite preview"
+    "preview": "bun run vite preview",
+    "build:i18n": "node src/i18n/scripts/build-i18n.mjs"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",

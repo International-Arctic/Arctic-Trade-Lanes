@@ -139,9 +139,8 @@
     55.7522,
     37.6156
    ],
-   "tier": "UHNWI",
-   "source_url": "https://www.forbes.com/profile/alexey-chekunkov/",
-   "public_source": "Forbes profile"
+   "tier": "institution",
+   "generated_note": "2026-11-06: tier corrected to institution — government office record, no verified wealth listing; wealth labels excluded"
   },
   {
    "slug": "andrey-chibis",
@@ -217,9 +216,8 @@
     62.0355,
     129.7335
    ],
-   "tier": "HNWI",
-   "source_url": "https://www.forbes.com/profile/aisen-nikolaev/",
-   "public_source": "Forbes profile"
+   "tier": "institution",
+   "generated_note": "2026-11-06: tier corrected to institution — government office record, no verified wealth listing; wealth labels excluded"
   },
   {
    "slug": "artyom-dovlatov",
@@ -325,9 +323,10 @@
     55.7558,
     37.6173
    ],
-   "tier": "UHNWI",
+   "tier": "institution",
    "source_url": "https://www.forbes.com/profile/kirill-dmitriev/",
-   "public_source": "Forbes profile"
+   "public_source": "Forbes profile",
+   "generated_note": "2026-11-06: tier corrected to institution where no listed-profile source verified; only yacht-owner HNWI retained with BOAT source"
   },
   {
    "slug": "oleg-tinkov",

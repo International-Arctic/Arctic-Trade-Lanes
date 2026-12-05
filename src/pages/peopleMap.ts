@@ -96,6 +96,44 @@ function seedPeople(): PeopleRow[] {
 }
 
 
+/** Greek maritime capital cohort (2026-12-05): the 91 organiser-listed speakers of
+ *  Capital Link's 28th Invest in Greece Forum, New York, 7 December 2026 — the
+ *  shipowning and shipping-finance complex that charters ice-class tonnage and
+ *  finances Arctic lanes. Faces are the organiser's own headshots, served from the
+ *  $UM-Radar origin so the pin, the dossier and the event page show one face.
+ *  Seeded locally so the cohort survives an upstream feed truncation. */
+let greeceBuilt: PeopleRow[] | null = null;
+function greeceRows(): PeopleRow[] {
+  if (greeceBuilt) return greeceBuilt;
+  try {
+    const ds = JSON.parse(
+      readFileSync(new URL("../../data/capital-link-greece-2026.json", import.meta.url), "utf8"),
+    ) as { people: { slug: string; name: string; role: string; org: string; city: string; lat: number; lng: number }[] };
+    greeceBuilt = ds.people.map((x) => ({
+      slug: x.slug,
+      name: x.name,
+      role: x.role,
+      org: x.org,
+      city: x.city,
+      lat: x.lat,
+      lng: x.lng,
+      cls: "greek_maritime",
+      tier: "Greek maritime capital",
+      color: "#0d5eaf",
+      confidence: "PUBLIC",
+      img: `https://unicornsmap.com/images/people/capital-link-greece-2026/${x.slug}.jpg`,
+      dossier: `https://unicornsmap.com/person/${x.slug}`,
+      offers: 0,
+      arctic: /shipping|marine|offshore|ice|tanker|lng|port|yard|ship/i.test(`${x.role} ${x.org}`),
+      connections: [],
+    } satisfies PeopleRow));
+  } catch {
+    greeceBuilt = [];
+  }
+  return greeceBuilt;
+}
+const GREEK_CLASS = { id: "greek_maritime", label: "Greek maritime capital", color: "#0d5eaf", count: 0 };
+
 const RE_ARCTIC = /arctic|icebreaker|ice[- ]class|yacht|superyacht|shipping|marine|offshore|murman|troms|nuuk|reykjav|anchorage|yakut|longyear|kirkenes|arkhangel|norilsk|salehard|whitehorse|iqaluit|\bnome\b|oslo|helsinki|stockholm|copenhagen|greenland|svalbard|norway|finland|iceland|alaska|canada|montreal|\bca\b|russia|denmark|sweden|nordic|baltic|arctic[-\s]?ocean|northern sea route|nsr|polar/i;
 const ARCTIC_STATES = new Set(["CA", "RU", "NO", "DK", "FI", "SE", "IS", "US"]);
 function isArcticState(p: PeopleRow): boolean {
@@ -117,7 +155,7 @@ function countryCode(city: string): string {
   return m ? m[1].toUpperCase() : "";
 }
 
-export const FACE_OK = new Set(["uhnwi", "hnwi", "family_office", "investor", "founder", "gp", "lp"]);
+export const FACE_OK = new Set(["uhnwi", "hnwi", "family_office", "investor", "founder", "gp", "lp", "greek_maritime"]);
 const FACE_DIR = "/img/faces/";
 const LOCAL_FACES = new Set(["alexdolbun", "sarah-sajwani", "ibrahim-ajami", "ibrahim-al-malki", "max-mershiev", "michael-rashid", "olga-nayda", "jamil-shinawi", "mohannad-el-barachi", "khurram-pirov", "mashfique-chowdhury"]);
 const FACE_SLUG_FILE = new Map<string, string>([...LOCAL_FACES].map((s) => [s, FACE_DIR + s + ".webp"]));
@@ -146,23 +184,40 @@ async function loadPeople(): Promise<Feed> {
     // Seed-first merge keeps the owner faces + forum people on the map even when
     // the upstream feed truncates or stalls. Feed wins per-slug.
     const bySlug = new Map<string, PeopleRow>();
+    greeceRows().forEach((p) => bySlug.set(p.slug, p));
     seedPeople().forEach((p) => bySlug.set(p.slug, p));
     feedPeople.forEach((p) => {
       const seed = bySlug.get(p.slug);
       bySlug.set(p.slug, { ...seed, ...p, img: p.img || seed?.img || "", arctic: Boolean(p.arctic ?? seed?.arctic) });
     });
-    const merged = Array.from(bySlug.values());
+    // Greek cohort first so a downstream slice cannot drop it.
+    const gr = greeceRows();
+    const grSet = new Set(gr.map((p) => p.slug));
+    const merged = [...gr, ...Array.from(bySlug.values()).filter((p) => !grSet.has(p.slug))];
+    const counts: Record<string, number> = {};
+    merged.forEach((p) => { const k = String(p.cls || ""); counts[k] = (counts[k] || 0) + 1; });
+    counts.greek_maritime = gr.length;
+    const classes = [...(raw.classes || [])];
+    if (gr.length && !classes.some((c) => c.id === "greek_maritime")) classes.unshift({ ...GREEK_CLASS, count: gr.length });
     feed = {
       updated: raw.updated || new Date().toISOString().slice(0, 10),
-      counts: raw.counts || {},
-      classes: raw.classes || [],
+      counts,
+      classes,
       people: merged,
     };
   } catch {
+    const gr = greeceRows();
+    const local = [
+      ...gr,
+      ...seedPeople().map((p) => ({ ...p, arctic: isArcticState(p) })),
+    ];
+    const counts: Record<string, number> = {};
+    local.forEach((p) => { const k = String(p.cls || ""); counts[k] = (counts[k] || 0) + 1; });
     feed = memo?.feed ?? {
       updated: new Date().toISOString().slice(0, 10),
-      counts: {}, classes: [],
-      people: seedPeople().map((p) => ({ ...p, arctic: isArcticState(p) })),
+      counts,
+      classes: counts.greek_maritime ? [{ ...GREEK_CLASS, count: counts.greek_maritime }] : [],
+      people: local,
     };
   }
   memo = { at: Date.now(), feed };
@@ -213,7 +268,7 @@ export async function peopleMapPage(): Promise<Response> {
   const gatRows = gats.slice(0, 24);
   const rows = feed.people
     .filter((p) => Number.isFinite(p.lat) && Number.isFinite(p.lng))
-    .slice(0, 320)
+    .slice(0, 520)
     .map((p) => ({
       s: p.slug,
       n: p.name,
@@ -236,8 +291,22 @@ export async function peopleMapPage(): Promise<Response> {
   const counts = feed.counts || {};
   const total = rows.length;
   const arcticCount = rows.filter((p) => p.ar).length;
-  const classChips = (feed.classes || [])
-    .filter((c) => (counts[c.id] || 0) > 0)
+  const CLASS_FALLBACK: Record<string, { label: string; color: string }> = {
+    uhnwi: { label: "UHNWI", color: "#f59e0b" },
+    hnwi: { label: "HNWI", color: "#7dd3fc" },
+    family_office: { label: "Family office", color: "#a78bfa" },
+    investor: { label: "Investor", color: "#34d399" },
+    founder: { label: "Founder / operator", color: "#f97316" },
+    gp: { label: "GP / fund", color: "#22d3ee" },
+    lp: { label: "LP", color: "#e879f9" },
+    official: { label: "Official", color: "#4f8fb5" },
+    greek_maritime: { label: "Greek maritime capital", color: "#0d5eaf" },
+  };
+  const classList = (feed.classes && feed.classes.length
+    ? feed.classes
+    : Object.keys(counts).map((id) => ({ id, ...(CLASS_FALLBACK[id] || { label: id, color: "#90a4ae" }), count: counts[id] }))
+  ).filter((c) => (counts[c.id] || c.count || 0) > 0);
+  const classChips = classList
     .map(
       (c) =>
         `<button type="button" class="chip" data-cls="${esc(c.id)}" aria-pressed="false"><span class="dot" style="background:${esc(c.color)}"></span>${esc(c.label)} <span class="n">${counts[c.id] || 0}</span></button>`,
@@ -319,6 +388,10 @@ main{position:relative;flex:1;display:flex;min-height:0}
 #panel .close{display:block;background:transparent;border:0;color:#9fb6c4;font-size:16px;cursor:pointer;padding:2px 6px;line-height:1}
 #panel .panel-head{display:flex;justify-content:space-between;align-items:flex-start}
 #msg{font-size:11px;color:#7cf0c6;margin-top:8px;min-height:14px}
+.grcta{display:flex;gap:9px;align-items:flex-start;padding:8px 16px;background:linear-gradient(90deg,rgba(13,94,175,.24),rgba(7,20,29,0));border-bottom:1px solid var(--line);font-size:11.5px;color:#cfe3ee;line-height:1.45}
+.grcta b{color:#fff}
+.grcta a{color:var(--ice);text-decoration:none;font-weight:700}
+.grcta .flag{font-size:14px;line-height:1.2}
 footer{padding:6px 16px;border-top:1px solid var(--line);font-size:10px;color:#5d7b8d;display:flex;gap:12px;flex-wrap:wrap}
 footer a{color:#7fa4b8;text-decoration:none}
 @media(max-width:820px){#panel{position:absolute;right:0;top:0;bottom:0;width:86vw;max-width:none;z-index:25;box-shadow:-8px 0 30px rgba(0,0,0,.6)}}
@@ -339,6 +412,7 @@ footer a{color:#7fa4b8;text-decoration:none}
 <div class="bar" role="group" aria-label="Filter by who they are">${classChips}
   <button type="button" class="chip sep" id="resetBtn">Reset</button>
 </div>
+<div class="grcta"><span class="flag">🇬🇷</span><span><b>Greek maritime capital — 91 faces on this map.</b> Capital Link’s 28th Invest in Greece Forum, The Metropolitan Club, New York, 7 Dec 2026: shipowners, ship-finance banks, yards and the ministries that set tonnage policy — the owners and charterers behind the lanes ATL tracks. <a href="/radar/capital-link-invest-in-greece-forum-2026">Open the Greek shipping dossier →</a></span></div>
 <main>
   <div id="map" role="region" tabindex="0" aria-label="Polar people map"></div>
   <div id="peek" aria-hidden="true"></div>
