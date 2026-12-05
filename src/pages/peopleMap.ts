@@ -582,6 +582,7 @@ footer a{color:#7fa4b8;text-decoration:none}
     showGat=!showGat; this.setAttribute('aria-pressed',String(showGat)); gmarks.forEach(function(r){r.el.classList.remove('um-dim');}); apply();
   });
   if(/[?&]gat=1/.test(location.search)){showGat=true;var gb0=document.getElementById('gatBtn');if(gb0)gb0.setAttribute('aria-pressed','true');apply();}
+  (function(){var mm=location.search.match(/[?&]cls=([a-z_]+)/i);if(!mm)return;var want=mm[1].toLowerCase();document.querySelectorAll('.chip[data-cls]').forEach(function(c){var k=c.dataset.cls;if(k!==want){offCls[k]=1;c.setAttribute('aria-pressed','true');}});apply();})();
   document.getElementById('arcticBtn').addEventListener('click',function(){
     arcticOnly=!arcticOnly; this.setAttribute('aria-pressed',String(arcticOnly)); apply();
   });
