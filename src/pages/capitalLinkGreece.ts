@@ -14,10 +14,24 @@ import { joinBand } from "./join";
  * MapLibre GL JS, per the GIS mandate.
  */
 
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync, statSync } from "node:fs";
 
 const ORIGIN = "https://arctictradelanes.com";
 const PAGE_PATH = "/radar/capital-link-invest-in-greece-forum-2026";
+// Share-card asset is content-hashed; resolve the newest one at boot so a card
+// rebuild never needs a code edit. X/Twitter cannot render SVG, so this must be a
+// raster file (1200x630 JPEG, <5 MB) — favicon.svg was the old, broken value.
+const OG_CARD = (() => {
+  try {
+    const dir = new URL("../../public/og/", import.meta.url);
+    const names = readdirSync(dir)
+      .filter((f) => f.startsWith("atl-capital-link-greece") && /\.(jpg|png)$/i.test(f))
+      .map((f) => ({ f, t: statSync(new URL(f, dir)).mtimeMs }))
+      .sort((a, b) => b.t - a.t);
+    if (names.length) return names[0].f;
+  } catch {}
+  return "atl-capital-link-greece-2026-023c0736.jpg";
+})();
 
 type Person = {
   slug: string; name: string; role: string; org: string; orgSlug: string;
@@ -156,8 +170,20 @@ export function capitalLinkGreecePage(lang: "en" | "el" = "en"): Response {
 <link rel="alternate" hreflang="x-default" href="${ORIGIN}${PAGE_PATH}">
 <meta property="og:title" content="Capital Link Invest in Greece Forum 2026 — 91 speaker pins, New York, 7 December">
 <meta property="og:description" content="Greece: From Recovery to Leadership. 20 sessions, 91 organiser-listed speakers, EUR-first currency block, every name linked to its dossier.">
-<meta property="og:image" content="${ORIGIN}/favicon.svg">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ArcticTradeLanes.com">
+<meta property="og:url" content="${ORIGIN}${isEl ? "/el" + PAGE_PATH : PAGE_PATH}">
+<meta property="og:locale" content="${isEl ? "el_GR" : "en_US"}">
+<meta property="og:image" content="${ORIGIN}/og/${OG_CARD}">
+<meta property="og:image:secure_url" content="${ORIGIN}/og/${OG_CARD}">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Capital Link Invest in Greece Forum 2026 — 91 Greek maritime and capital-markets speakers, Metropolitan Club, New York, 7 December">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@alexdolbun">
+<meta name="twitter:image" content="${ORIGIN}/og/${OG_CARD}">
+<meta name="twitter:image:alt" content="91 Capital Link Invest in Greece Forum 2026 speakers mapped on ArcticTradeLanes.com">
 <link rel="stylesheet" href="/vendor/maplibre/maplibre-gl.css">
 <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
 <style>
