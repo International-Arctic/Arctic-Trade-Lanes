@@ -122,7 +122,7 @@ function greeceRows(): PeopleRow[] {
       color: "#0d5eaf",
       confidence: "PUBLIC",
       img: `https://unicornsmap.com/images/people/capital-link-greece-2026/${x.slug}.jpg`,
-      dossier: `https://unicornsmap.com/person/${x.slug}`,
+      dossier: `/p/${x.slug}`,
       offers: 0,
       arctic: /shipping|marine|offshore|ice|tanker|lng|port|yard|ship/i.test(`${x.role} ${x.org}`),
       connections: [],

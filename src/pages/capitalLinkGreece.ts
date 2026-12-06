@@ -89,7 +89,19 @@ export function capitalLinkGreeceGeoJSON(): Response {
   );
 }
 
-export function capitalLinkGreecePage(): Response {
+const EL = {
+  title: "28ο Ετήσιο Επενδυτικό Φόρουμ Capital Link για την Ελλάδα — 91 ομιλητές, Νέα Υόρκη, 7 Δεκεμβρίου | Arctic Trade Lanes",
+  desc: "Το 28ο Ετήσιο Invest in Greece Forum του Capital Link, The Metropolitan Club, Νέα Υόρκη, 7 Δεκεμβρίου 2026 — 91 ομιλητές καταχωρισμένοι από τον διοργανωτή, με χάρτη, σελίδες προσώπων και την ελληνική ναυτιλιακή οπτική.",
+  kicker: "Κεφαλαιακή συγκρότηση · Νέα Υόρκη · 2026-12-07",
+  h1: "28ο Ετήσιο Επενδυτικό Φόρουμ Capital Link για την Ελλάδα",
+  theme: "Ελλάδα: Από την Ανάκαμψη στην Ηγεσία — Νέα Εποχή Επενδύσεων, Καινοτομίας και Παγκόσμιας Συνδεσιμότητας",
+  intro: "Η ελληνική ναυτιλία ελέγχει τον μεγαλύτερο εμπορικό στόλο παγκοσμίως και το φόρουμ αυτό είναι η ετήσια συνάντηση κεφαλαίου, ναυτιλίας και κράτους. Η σελίδα απεικονίζει το φόρουμ όπως το δημοσιεύει ο διοργανωτής: 91 ονόματα, 20 συνεδριάσεις, κάθε πρόσωπο σε χάρτη με τη δική του σελίδα. Καμία δήλωση συμμετοχής, καμία συναλλαγή, κανένα AUM δεν προβάλλεται.",
+};
+
+export function capitalLinkGreecePage(lang: "en" | "el" = "en"): Response {
+  const isEl = lang === "el";
+  const TITLE = isEl ? EL.title : "Capital Link Invest in Greece Forum 2026 — 91 speakers, New York, 7 December | Arctic Trade Lanes";
+  const DESC = isEl ? EL.desc : "The 28th Capital Link Invest in Greece Forum, The Metropolitan Club, New York, 7 December 2026 — 91 organiser-listed speakers mapped, EUR-first, read through the Arctic shipping-and-capital lens: TEN Ltd., Capital Maritime, ONEX Shipyards, ATLANTIC SEE LNG TRADE.";
   const d = load();
   const e = d.event;
   const people = d.people;
@@ -121,7 +133,7 @@ export function capitalLinkGreecePage(): Response {
     .map(
       (p) =>
         `<tr data-k="${esc((p.name + " " + p.role + " " + p.org + " " + p.city).toLowerCase())}">` +
-        `<td><a href="${esc(p.dossier)}" target="_blank" rel="noopener">${esc(p.name)}</a></td>` +
+        `<td><a href="/p/${esc(p.slug)}">${esc(p.name)}</a> <a href="${esc(p.dossier)}" target="_blank" rel="noopener" title="$UM-Radar dossier" style="color:#5d7b8d">&#8599;</a></td>` +
         `<td>${esc(p.role)}</td><td>${esc(p.org)}</td><td>${esc(p.city)}</td></tr>`,
     )
     .join("");
@@ -131,13 +143,16 @@ export function capitalLinkGreecePage(): Response {
     .join("");
 
   const html = `<!DOCTYPE html>
-<html lang="en">
+<html lang="${lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Capital Link Invest in Greece Forum 2026 — 91 speakers, New York, 7 December | Arctic Trade Lanes</title>
-<meta name="description" content="The 28th Capital Link Invest in Greece Forum, The Metropolitan Club, New York, 7 December 2026 — 91 organiser-listed speakers mapped, EUR-first, read through the Arctic shipping-and-capital lens: TEN Ltd., Capital Maritime, ONEX Shipyards, ATLANTIC SEE LNG TRADE.">
-<link rel="canonical" href="${ORIGIN}${PAGE_PATH}">
+<title>${TITLE}</title>
+<meta name="description" content="${DESC}">
+<link rel="canonical" href="${ORIGIN}${isEl ? "/el" + PAGE_PATH : PAGE_PATH}">
+<link rel="alternate" hreflang="en" href="${ORIGIN}${PAGE_PATH}">
+<link rel="alternate" hreflang="el" href="${ORIGIN}/el${PAGE_PATH}">
+<link rel="alternate" hreflang="x-default" href="${ORIGIN}${PAGE_PATH}">
 <meta property="og:title" content="Capital Link Invest in Greece Forum 2026 — 91 speaker pins, New York, 7 December">
 <meta property="og:description" content="Greece: From Recovery to Leadership. 20 sessions, 91 organiser-listed speakers, EUR-first currency block, every name linked to its dossier.">
 <meta property="og:image" content="${ORIGIN}/favicon.svg">
@@ -151,7 +166,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
 header{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 16px;border-bottom:1px solid var(--line);background:#08161f;flex-wrap:wrap}
 header a.brand{font-weight:700;font-size:14px;color:var(--ice);text-decoration:none}
 header nav a{color:var(--mut);font-size:12px;text-decoration:none;margin-left:12px}
-header nav a:hover{color:#fff}
+header nav a:hover{color:#fff}header nav a.langsw{border:1px solid var(--line);border-radius:999px;padding:2px 8px;color:var(--ice);font-weight:700}
 .wrap{max-width:1180px;margin:0 auto;padding:22px 16px 40px}
 .kicker{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#6f8b9c}
 h1{font-size:clamp(22px,3.4vw,33px);line-height:1.15;margin:6px 0 8px;letter-spacing:-.01em}
@@ -193,12 +208,13 @@ footer a{color:#7fa4b8;text-decoration:none}
 <body>
 <header>
   <a class="brand" href="/">Arctic Trade Lanes</a>
-  <nav><a href="/">Map</a><a href="/people-map">People map</a><a href="/funding">Funding</a><a href="/companies">Registry</a><a href="https://unicornsmap.com/capital" rel="noopener" target="_blank">Capital registry</a></nav>
+  <nav><a href="/">Map</a><a href="/people-map">People map</a><a href="/funding">Funding</a><a href="/companies">Registry</a><a href="https://unicornsmap.com/capital" rel="noopener" target="_blank">Capital registry</a><a href="${lang === "el" ? PAGE_PATH : "/el" + PAGE_PATH}" hreflang="${lang === "el" ? "en" : "el"}" class="langsw">${lang === "el" ? "EN" : "EL"}</a></nav>
 </header>
 <div class="wrap">
-  <div class="kicker">Capital formation · New York · 2026-12-07</div>
-  <h1>28th Annual Capital Link Invest in Greece Forum</h1>
-  <div class="theme">Greece: From Recovery to Leadership — A New Era of Investment, Innovation and Global Connectivity</div>
+  <div class="kicker">${isEl ? EL.kicker : "Capital formation · New York · 2026-12-07"}</div>
+  <h1>${isEl ? EL.h1 : "28th Annual Capital Link Invest in Greece Forum"}</h1>
+  <div class="theme">${isEl ? EL.theme : "Greece: From Recovery to Leadership — A New Era of Investment, Innovation and Global Connectivity"}</div>
+  ${isEl ? '<p lang="el">' + EL.intro + '</p>' : ""}
   <div class="meta">
     <b>${esc(e.dateLabel)}</b> · ${esc(e.venue)} · ${esc(e.organizer)}<br>
     Under the auspices of the ${esc(e.auspices)} · in cooperation with ${esc(e.cooperation)}<br>
@@ -240,7 +256,7 @@ footer a{color:#7fa4b8;text-decoration:none}
           <tbody id="rows">${rows}</tbody>
         </table>
       </div>
-      <p style="margin-top:8px;font-size:11px;color:#5d7b8d">Each name opens its $UM-Radar dossier, which carries the organiser's headshot with attribution, the session listing and the source URLs.</p>
+      <p style="margin-top:8px;font-size:11px;color:#5d7b8d">Each name opens its own Arctic Trade Lanes page (portrait, role, organisation, Arctic exposure check) with a link out to the $UM-Radar dossier.</p>
     </div>
     <div>
       <div class="card">
@@ -306,11 +322,13 @@ footer a{color:#7fa4b8;text-decoration:none}
           var f = e.features && e.features[0];
           if (!f) return;
           var pr = f.properties || {};
-          var where = pr.person ? "https://unicornsmap.com/person/" + pr.person : (pr.href || "");
+          var where = pr.slug ? "/p/" + pr.slug : (pr.person ? "https://unicornsmap.com/person/" + pr.person : (pr.href || ""));
+          var um = pr.slug ? "https://unicornsmap.com/person/" + pr.slug : "";
           new maplibregl.Popup({ closeButton: true, maxWidth: "260px" })
             .setLngLat(f.geometry.coordinates)
             .setHTML('<b style="color:#fff">' + (pr.label || "") + '</b><br><span style="color:#9fb6c4;font-size:11px">' + (pr.sub || "") + '</span>' +
-              (where ? '<br><a style="color:#9fe8ff;font-size:11px" href="' + where + '">Open dossier &rarr;</a>' : ""))
+              (where ? '<br><a style="color:#9fe8ff;font-size:11px" href="' + where + '">Profile &rarr;</a>' : "") +
+              (um ? ' <a style="color:#5d7b8d;font-size:11px" href="' + um + '" target="_blank" rel="noopener">$UM dossier</a>' : ""))
             .addTo(map);
         });
         map.on("click", "clg-cl", function(e){
