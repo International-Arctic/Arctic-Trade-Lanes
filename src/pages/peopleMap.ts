@@ -134,6 +134,43 @@ function greeceRows(): PeopleRow[] {
 }
 const GREEK_CLASS = { id: "greek_maritime", label: "Greek maritime capital", color: "#0d5eaf", count: 0 };
 
+/* UAE — Proof of Talk Abu Dhabi 2026 (Louvre Abu Dhabi, 3–4 Dec 2026).
+ * The "Geoeconomics of the Digital World Order" panel: sovereign AI compute, Gulf
+ * venture capital and geoeconomic advisory. Same three faces as the $UM-Radar
+ * dossier, served from the $UM-Radar origin. Seeded locally so the cohort survives
+ * an upstream feed truncation. */
+let potBuilt: PeopleRow[] | null = null;
+function potRows(): PeopleRow[] {
+  if (potBuilt) return potBuilt;
+  try {
+    const ds = JSON.parse(
+      readFileSync(new URL("../../data/proof-of-talk-abu-dhabi-2026.json", import.meta.url), "utf8"),
+    ) as { people: { slug: string; name: string; role: string; org: string; city: string; lat: number; lng: number; face: string }[] };
+    potBuilt = ds.people.map((x) => ({
+      slug: x.slug,
+      name: x.name,
+      role: x.role,
+      org: x.org,
+      city: x.city,
+      lat: x.lat,
+      lng: x.lng,
+      cls: "uae_ai_infra",
+      tier: "UAE sovereign AI & Gulf capital",
+      color: "#d4af37",
+      confidence: "PUBLIC",
+      img: x.face,
+      dossier: `https://unicornsmap.com/person/${x.slug}`,
+      offers: 0,
+      arctic: false,
+      connections: [],
+    } satisfies PeopleRow));
+  } catch {
+    potBuilt = [];
+  }
+  return potBuilt;
+}
+const POT_CLASS = { id: "uae_ai_infra", label: "UAE sovereign AI & Gulf capital", color: "#d4af37", count: 0 };
+
 const RE_ARCTIC = /arctic|icebreaker|ice[- ]class|yacht|superyacht|shipping|marine|offshore|murman|troms|nuuk|reykjav|anchorage|yakut|longyear|kirkenes|arkhangel|norilsk|salehard|whitehorse|iqaluit|\bnome\b|oslo|helsinki|stockholm|copenhagen|greenland|svalbard|norway|finland|iceland|alaska|canada|montreal|\bca\b|russia|denmark|sweden|nordic|baltic|arctic[-\s]?ocean|northern sea route|nsr|polar/i;
 const ARCTIC_STATES = new Set(["CA", "RU", "NO", "DK", "FI", "SE", "IS", "US"]);
 function isArcticState(p: PeopleRow): boolean {
@@ -155,7 +192,7 @@ function countryCode(city: string): string {
   return m ? m[1].toUpperCase() : "";
 }
 
-export const FACE_OK = new Set(["uhnwi", "hnwi", "family_office", "investor", "founder", "gp", "lp", "greek_maritime"]);
+export const FACE_OK = new Set(["uhnwi", "hnwi", "family_office", "investor", "founder", "gp", "lp", "greek_maritime", "uae_ai_infra"]);
 const FACE_DIR = "/img/faces/";
 const LOCAL_FACES = new Set(["alexdolbun", "sarah-sajwani", "ibrahim-ajami", "ibrahim-al-malki", "max-mershiev", "michael-rashid", "olga-nayda", "jamil-shinawi", "mohannad-el-barachi", "khurram-pirov", "mashfique-chowdhury"]);
 const FACE_SLUG_FILE = new Map<string, string>([...LOCAL_FACES].map((s) => [s, FACE_DIR + s + ".webp"]));
@@ -190,15 +227,18 @@ async function loadPeople(): Promise<Feed> {
       const seed = bySlug.get(p.slug);
       bySlug.set(p.slug, { ...seed, ...p, img: p.img || seed?.img || "", arctic: Boolean(p.arctic ?? seed?.arctic) });
     });
-    // Greek cohort first so a downstream slice cannot drop it.
+    // Greek and UAE cohorts first so a downstream slice cannot drop them.
     const gr = greeceRows();
-    const grSet = new Set(gr.map((p) => p.slug));
-    const merged = [...gr, ...Array.from(bySlug.values()).filter((p) => !grSet.has(p.slug))];
+    const pot = potRows();
+    const seedSet = new Set([...gr, ...pot].map((p) => p.slug));
+    const merged = [...pot, ...gr, ...Array.from(bySlug.values()).filter((p) => !seedSet.has(p.slug))];
     const counts: Record<string, number> = {};
     merged.forEach((p) => { const k = String(p.cls || ""); counts[k] = (counts[k] || 0) + 1; });
     counts.greek_maritime = gr.length;
+    counts.uae_ai_infra = pot.length;
     const classes = [...(raw.classes || [])];
     if (gr.length && !classes.some((c) => c.id === "greek_maritime")) classes.unshift({ ...GREEK_CLASS, count: gr.length });
+    if (pot.length && !classes.some((c) => c.id === "uae_ai_infra")) classes.unshift({ ...POT_CLASS, count: pot.length });
     feed = {
       updated: raw.updated || new Date().toISOString().slice(0, 10),
       counts,
@@ -208,6 +248,7 @@ async function loadPeople(): Promise<Feed> {
   } catch {
     const gr = greeceRows();
     const local = [
+      ...potRows(),
       ...gr,
       ...seedPeople().map((p) => ({ ...p, arctic: isArcticState(p) })),
     ];
@@ -216,7 +257,10 @@ async function loadPeople(): Promise<Feed> {
     feed = memo?.feed ?? {
       updated: new Date().toISOString().slice(0, 10),
       counts,
-      classes: counts.greek_maritime ? [{ ...GREEK_CLASS, count: counts.greek_maritime }] : [],
+      classes: [
+        ...(counts.uae_ai_infra ? [{ ...POT_CLASS, count: counts.uae_ai_infra }] : []),
+        ...(counts.greek_maritime ? [{ ...GREEK_CLASS, count: counts.greek_maritime }] : []),
+      ],
       people: local,
     };
   }
@@ -301,6 +345,7 @@ export async function peopleMapPage(): Promise<Response> {
     lp: { label: "LP", color: "#e879f9" },
     official: { label: "Official", color: "#4f8fb5" },
     greek_maritime: { label: "Greek maritime capital", color: "#0d5eaf" },
+    uae_ai_infra: { label: "UAE sovereign AI & Gulf capital", color: "#d4af37" },
   };
   const classList = (feed.classes && feed.classes.length
     ? feed.classes

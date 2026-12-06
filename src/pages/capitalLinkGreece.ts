@@ -215,6 +215,17 @@ footer a{color:#7fa4b8;text-decoration:none}
 
   <div id="map"></div>
   <div class="mapnote">Pins: the Metropolitan Club (venue, OSM way 265345825) and the New York Yacht Club (award dinner), plus every roster name at its organisation's city. City-level placement, offset for legibility — not a home address. Basemap © OpenStreetMap contributors, tiles by OpenFreeMap.</div>
+  <div class="card" id="arctic-proven" style="margin-bottom:18px">
+    <h3>Arctic-proven capital in this roster</h3>
+    <p>Two Greek-controlled fleets are documented in the open record as operating in Arctic conditions; they carry the deal-flow interest on this page. The other 89 listed organisations show no public Arctic operation in the sources checked and are not presented as Arctic exposure.</p>
+    <ul>
+      <li><b>TEN Ltd. — Tsakos Energy Navigation (NYSE: TNP)</b>. Nikolas P. Tsakos, founder and CEO, is on the roster. TEN's own fleet table certifies <b>ICE 1A</b> tonnage — ARCTIC and ANTARCTIC (both 2007), ALPES and ASPEN (both 2019) — and the Viken acquisition added two more 1A ice-class Aframax tankers built 2018-2019. Sources: <a href="https://www.tenn.gr/fleet" target="_blank" rel="noopener">tenn.gr/fleet</a> · <a href="https://www.marketbeat.com/earnings/reports/2026-11-19-tenneco-inc-stock" target="_blank" rel="noopener">Q3 2026 call</a>.</li>
+      <li><b>Dynagas</b> (Prokopiou group, Athens) — five Arc7 icebreaking and four Arc4 LNG carriers working Yamal LNG, with Northern Sea Route transits recorded since 2022. <b>Not on the 2026 Capital Link roster</b>; carried here because it is the one Greek-controlled fleet with year-round Arctic LNG capability, and the counterparty any Arctic LNG charter conversation in Athens runs into. Sources: <a href="https://gcaptain.com/eus-next-russia-sanctions-package-adrift-following-greek-veto-to-protect-arctic-lng-shipping-interests" target="_blank" rel="noopener">gCaptain</a> · <a href="https://www.urgewald.org/en/media/dynagas-linked-vessels-delivered-russian-arctic-lng-worth-eu235-billion-eu-greece-secured" target="_blank" rel="noopener">Urgewald 2026</a> · <a href="https://www.vesselfinder.com/news/4097-Dynagas-to-take-over-five-new-Yamal-LNG-carriers" target="_blank" rel="noopener">VesselFinder</a>.</li>
+    </ul>
+    <p style="font-size:11px;color:#5d7b8d">Checked 2026-12-06 against the pages cited. Ice class and vessel employment are quoted from the owner, the filer and the press; no charter rate, cargo volume or revenue is asserted on this page.</p>
+    <div class="cta"><a class="pri" href="https://unicornsmap.com/radar/capital-link-invest-in-greece-forum-2026">Full 91-name dossier on $UM-Radar &#8599;</a><a href="/people-map?cls=greek_maritime">Map the Greek maritime cohort &#8599;</a></div>
+  </div>
+
 
   <div class="grid2">
     <div>
