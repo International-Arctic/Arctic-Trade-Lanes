@@ -1,3 +1,4 @@
+import { joinBand } from "./join";
 /**
  * /people-map (2026-11-08) — HNWI / UHNWI / family-office / LP / GP people layer
  * for ArcticTradeLanes.com.
@@ -463,6 +464,7 @@ footer a{color:#7fa4b8;text-decoration:none}
   <div id="peek" aria-hidden="true"></div>
   <aside id="panel" aria-live="polite"></aside>
 </main>
+${joinBand("en")}
 <footer>
   <span>People: <a href="https://unicornsmap.com/people" rel="noopener" target="_blank">$UM-Radar</a> &middot; basemap OpenFreeMap / OpenStreetMap &middot; pins are public-record placements, confidence-labelled</span>
   <span>Payments: x402 &middot; USDC on Base &middot; $ATL holders get priority</span><span>Capital registry: <a href="https://unicornsmap.com/capital" rel="noopener" target="_blank">funds, companies, public bodies</a></span>

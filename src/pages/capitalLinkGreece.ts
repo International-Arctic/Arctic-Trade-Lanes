@@ -1,3 +1,4 @@
+import { joinBand } from "./join";
 /**
  * /radar/capital-link-invest-in-greece-forum-2026 (2026-12-05)
  *
@@ -288,6 +289,7 @@ footer a{color:#7fa4b8;text-decoration:none}
     </div>
   </div>
 </div>
+${joinBand(lang)}
 <footer>
   Arctic Trade Lanes · <a href="/">map</a> · <a href="/people-map">people</a> · <a href="https://unicornsmap.com/radar/capital-link-invest-in-greece-forum-2026" rel="noopener" target="_blank">$UM-Radar dossier</a> · Public OSINT only, not investment advice.
 </footer>
