@@ -391,7 +391,8 @@ export async function peopleMapPage(): Promise<Response> {
 body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#061019;color:var(--ink);height:100vh;display:flex;flex-direction:column;overflow:hidden}
 header{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 16px;border-bottom:1px solid var(--line);background:#08161f;flex-wrap:wrap}
 header a.brand{font-weight:700;font-size:14px;color:var(--ice);text-decoration:none;letter-spacing:.01em}
-header nav a{color:var(--mut);font-size:12px;text-decoration:none;margin-left:12px}
+header nav a{color:var(--mut);font-size:12px;text-decoration:none;margin-left:12px}@media(max-width:640px){header nav a{min-height:44px;display:inline-flex;align-items:center}}
+@media(max-width:640px){header nav a{padding:10px 0;display:inline-flex;align-items:center;min-height:44px;font-size:12.5px}.bar .meta{display:none}}
 header nav a:hover{color:#fff}
 .bar{display:flex;align-items:center;gap:8px;padding:8px 16px;border-bottom:1px solid var(--line);overflow-x:auto;background:#07141d}
 .chip{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:0 11px;border-radius:999px;border:1px solid #23445c;background:#0c2231;color:#cfe3ee;font-size:11px;font-weight:600;cursor:pointer;white-space:nowrap}
