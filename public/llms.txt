@@ -32,3 +32,6 @@
 ## Open source
 - https://github.com/International-Arctic/Arctic-Trade-Lanes
 - https://github.com/International-Arctic/ArcticTradeLanes-Dataset
+- Contribute: https://github.com/International-Arctic/Arctic-Trade-Lanes/issues/new/choose
+- Discussions: https://github.com/International-Arctic/Arctic-Trade-Lanes/discussions
+- Research access / data licence: partners@arctictradelanes.com

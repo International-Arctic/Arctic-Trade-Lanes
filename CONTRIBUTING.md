@@ -10,6 +10,29 @@ Thanks for helping build open Arctic GIS that ships commercially without politic
 - Zo remains the production control plane; PRs here should improve docs, samples, schemas, and client-side filters first.
 - Live product: [arctictradelanes.com](https://arctictradelanes.com) · Collaborate: [/collaborate](https://arctictradelanes.com/collaborate)
 
+## Byte and latency budget
+
+- No new runtime dependency and no paid basemap (Mapbox, Google, MapTiler, Stadia, Carto). OpenFreeMap + MapLibre only.
+- Static-first: a page is HTML plus inline CSS. Prefer one data row or one static file over a new route.
+- If you touch a page, measure before and after: `curl -s -o /dev/null -w '%{time_starttransfer}s %{size_download}B\n' URL`.
+
+## Paid paths (how the service pays for itself)
+
+The open layers stay free. The paid rails fund the servers:
+
+| Rail | Price | Where |
+|---|---|---|
+| Route intelligence run | 5 USDC on Base via x402 | `/api/x402/fulfill` |
+| Corridor dossier sponsorship (30 days) | 149 USDC | `/collaborate` |
+| Enterprise corridor feed | 49 USD / month | `/pricing` |
+| Dataset licence / SLA | custom | `partners@arctictradelanes.com` |
+
+Contributors are never charged. If your correction or source tip is accepted into a published row, ask on the issue about credit toward paid runs.
+
+## Institutions and universities
+
+Research and teaching access is free on request (`partners@arctictradelanes.com`). Agencies and enterprises can license bulk exports, custom CRS and archival snapshots.
+
 ## Good first contributions
 
 1. Client-side bad-geo filter (see `docs/CLIENT-GEO-FILTER.md`)
@@ -21,4 +44,4 @@ Open an Issue with label ideas if unsure. Be concrete and source-linked.
 
 ## Community
 
-We welcome OSS engineers interested in **Arctic mapping, NSR / Polar Silk Road logistics GIS, polar projections, and open maritime data**. Please use GitHub Issues/Discussions on this org — keep discourse technical and politically neutral.
+We welcome OSS engineers interested in **Arctic mapping, NSR / Polar Silk Road logistics GIS, polar projections, and open maritime data**. Use [GitHub Discussions](https://github.com/International-Arctic/Arctic-Trade-Lanes/discussions) for questions and [Issues](https://github.com/International-Arctic/Arctic-Trade-Lanes/issues/new/choose) for data corrections, source tips, bugs and partnership requests. Keep discourse technical and politically neutral.

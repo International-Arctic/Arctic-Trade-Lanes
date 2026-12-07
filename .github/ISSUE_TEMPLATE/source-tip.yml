@@ -1,0 +1,41 @@
+name: Source tip
+description: A new Arctic project, port, lane, funding programme or dataset worth mapping.
+title: "[source] "
+labels: ["arctic"]
+body:
+  - type: input
+    id: what
+    attributes:
+      label: What should be mapped
+      placeholder: e.g. a new NSR terminal, a 2027 funding call, a public ship registry
+    validations:
+      required: true
+  - type: dropdown
+    id: layer
+    attributes:
+      label: Layer
+      options: [ports, lanes, shipyards, programmes, industry, rail, tankers, icebreakers, airports, rescue, people/orgs, other]
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it matters
+      description: Commercial, institutional or research relevance. One short paragraph.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Primary source URL
+    validations:
+      required: true
+  - type: input
+    id: source2
+    attributes:
+      label: Second source URL
+  - type: input
+    id: region
+    attributes:
+      label: Region / country
+      placeholder: e.g. Norway, Svalbard, Murmansk, Nunavut

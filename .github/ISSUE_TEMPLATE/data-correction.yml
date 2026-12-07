@@ -1,0 +1,48 @@
+name: Data correction
+description: A mapped Arctic record (port, lane, shipyard, programme, person) is wrong, stale or duplicated.
+title: "[data] "
+labels: ["data"]
+body:
+  - type: input
+    id: record
+    attributes:
+      label: Record or page
+      description: Page URL, GeoJSON id, or the name as shown on the map.
+      placeholder: https://arctictradelanes.com/people-map?person=...
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What is wrong
+      description: Current value, and why it is wrong.
+    validations:
+      required: true
+  - type: textarea
+    id: correct
+    attributes:
+      label: Correct value
+      description: The value you propose, with the exact field name if you know it.
+    validations:
+      required: true
+  - type: input
+    id: source1
+    attributes:
+      label: Primary source
+      description: Official or institutional URL that shows the correct value.
+    validations:
+      required: true
+  - type: input
+    id: source2
+    attributes:
+      label: Second source
+      description: Independent URL confirming it (a second source is required for published rows).
+  - type: dropdown
+    id: confidence
+    attributes:
+      label: Confidence
+      options:
+        - Confirmed by official record
+        - Two independent sources
+        - Single source, plausible
+        - Unsure, needs review
