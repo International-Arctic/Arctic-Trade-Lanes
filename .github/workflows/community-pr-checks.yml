@@ -1,0 +1,62 @@
+# Community PR checks: JSON syntax, secret patterns, accidental huge files.
+# Read-only, no secrets, no third-party actions. Runs on data/docs PRs only.
+name: community-pr-checks
+on:
+  pull_request:
+    paths:
+      - "**/*.json"
+      - "**/*.geojson"
+      - "data/**"
+      - "public/data/**"
+      - "docs/**"
+      - "**/*.md"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Collect changed files
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            base="origin/${{ github.base_ref }}"
+            git fetch --no-tags --depth=1 origin "${{ github.base_ref }}"
+            git diff --name-only "$base...HEAD" | grep -v '^dist/' > changed.txt || true
+          else
+            : > changed.txt
+          fi
+          echo "Changed files:"; cat changed.txt
+      - name: JSON syntax
+        run: |
+          fail=0
+          while IFS= read -r f; do
+            case "$f" in
+              *.json|*.geojson)
+                [ -f "$f" ] || continue
+                if ! jq empty "$f" >/dev/null 2>&1; then echo "::error file=$f::invalid JSON"; fail=1; fi ;;
+            esac
+          done < changed.txt
+          exit $fail
+      - name: Secret patterns
+        run: |
+          fail=0
+          pat='BEGIN (RSA|EC|OPENSSH|PGP) PRIVATE KEY|ghp_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9_]{20,}|sk-[A-Za-z0-9]{20,}|xox[baprs]-[A-Za-z0-9-]{10,}|AIza[0-9A-Za-z_-]{35}|AKIA[0-9A-Z]{16}'
+          while IFS= read -r f; do
+            [ -f "$f" ] || continue
+            if grep -nEI "$pat" "$f"; then echo "::error file=$f::possible secret"; fail=1; fi
+          done < changed.txt
+          exit $fail
+      - name: Size guard (single file over 25 MB)
+        run: |
+          fail=0
+          while IFS= read -r f; do
+            [ -f "$f" ] || continue
+            b=$(stat -c%s "$f")
+            if [ "$b" -gt 26214400 ]; then echo "::error file=$f::file is $b bytes; split or compress it"; fail=1; fi
+          done < changed.txt
+          exit $fail
