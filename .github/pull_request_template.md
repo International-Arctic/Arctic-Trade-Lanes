@@ -20,7 +20,7 @@
 
 - [ ] No API keys, tokens, wallet secrets or private personal data
 - [ ] Additive change; existing pages, routes and pins untouched
-- [ ] `bun x vite build` passes locally (dist/ regenerated)
+- [ ] Every touched TS/JS file passes `bun build --no-bundle <file>` (or `bunx tsc --noEmit --skipLibCheck <file>`)
 - [ ] Homepage still returns 200 after deploy
 
 ## Screenshots
