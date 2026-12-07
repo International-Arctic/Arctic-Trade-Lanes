@@ -1487,7 +1487,7 @@ ${hreflang(lang)}
     <div class="cta"><b>${esc(c.list)}</b><a href="/people-map">/people-map &rarr;</a></div>
     <div class="cta"><b>${esc(c.sponsor)}</b><a href="/collaborate">/collaborate &rarr;</a></div>
     <div class="cta"><b>${esc(c.partner)}</b><a href="mailto:partners@unicornsmap.com?subject=ArcticTradeLanes%20partnership">partners@unicornsmap.com &rarr;</a></div>
-    <div class="cta"><b>${esc(c.ossHead)}</b><a href="https://github.com/International-Arctic" rel="noopener">github.com/International-Arctic &rarr;</a><p style="font-size:11.5px;color:#8aa3b2;margin-top:6px">${esc(c.ossSub)}</p></div>
+    <div class="cta"><b>${esc(c.ossHead)}</b><a href="https://github.com/International-Arctic" rel="noopener">github.com/International-Arctic &rarr;</a><p style="font-size:11.5px;color:#8aa3b2;margin-top:6px">${esc(c.ossSub)}</p><p style="font-size:11.5px;margin-top:4px"><a href="https://github.com/International-Arctic/Arctic-Trade-Lanes/issues/new/choose" rel="noopener">Issues</a> · <a href="https://github.com/International-Arctic/Arctic-Trade-Lanes/discussions" rel="noopener">Discussions</a></p></div>
   </div>
 
   <p class="proof"><b>${esc(c.proof)}</b> · 112 people pinned · 91 Greek maritime principals · 27 lanes · 155 ports · 69 shipyards · 713 funding programmes · Base USDC via x402 · GeoJSON on EPSG:3996. Sources: public filings, port authorities, programme pages — cited per record on every dossier.</p>
