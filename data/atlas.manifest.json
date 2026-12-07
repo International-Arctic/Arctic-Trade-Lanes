@@ -1,6 +1,6 @@
 {
   "atlas": "ArcticTradeLanes GIS OSINT Atlas",
-  "generated": "2026-12-04T09:11:09.229505+00:00",
+  "generated": "2026-12-07T06:18:12.833709+00:00",
   "crs_primary": 3996,
   "crs_supported": [
     3996,
@@ -12,9 +12,9 @@
     "ports": 155,
     "cities": 103,
     "shipyards": 69,
-    "programs": 713,
+    "programs": 714,
     "airports": 10,
-    "industry": 109,
+    "industry": 111,
     "rail": 14,
     "lanes": 27,
     "tankers": 51,
@@ -133,6 +133,20 @@
       "notes": "Business Finland Arctic growth programmes; EU Arctic policy hub; Rovaniemi EU Arctic Information Centre",
       "confidence": "95",
       "sources": "prh.fi businessfinland.fi europa.eu"
+    },
+    "AE": {
+      "iso2": "AE",
+      "country": "United Arab Emirates",
+      "currency": "UAE dirham",
+      "currency_code": "AED",
+      "official_languages": "Arabic (official); English (business)",
+      "arctic_territory": "None - non-Arctic state. Svalbard Treaty contracting party from April 2026 (Federal Decree No. 125 of 2025): research access on Svalbard on the same basis as other parties, Norwegian sovereignty unchanged. Antarctic Treaty party from 11 Dec 2024.",
+      "arctic_council_status": "Observer participation approved by the UAE government under Federal Decree No. 164 of 2024; reported by analysts as observer / ad hoc observer (no voting rights).",
+      "business_registry_url": "https://www.moec.gov.ae",
+      "trade_agreements": "WTO; GCC customs union; bilateral CEPA agreements (India, Indonesia, Turkiye)",
+      "notes": "Gulf re-export and transit hub. Two rails into the Arctic: DP World (commercial - Rosatom NSR container JVs) and the Emirates Polar Programme (diplomatic - Svalbard, Antarctic, Arctic Council). AED pegged to USD at 3.6725.",
+      "confidence": "90",
+      "sources": "mofa.gov.ae UAE Mission Oslo (Svalbard Treaty accession, Federal Decree 125/2025) + polar.gov.ae OFFICIAL (EPP steering committee, partnerships) + arabianbusiness.com / gulfnews.com (Arctic Council observer under Federal Decree 164/2024) + en.wikipedia.org Antarctic Treaty System (UAE accession 11 Dec 2024)"
     }
   },
   "unresolved_lane_waypoints": [],
