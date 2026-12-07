@@ -9,6 +9,7 @@
  * neutral data file home-extras.data.json. No per-page prose. Kill switch: ATL_HOME_EXTRAS=0.
  */
 import { readFileSync } from "node:fs";
+import { joinBand } from "../pages/join";
 
 type Dict = Record<string, string>;
 type Tri = { en: string; ru?: string; zh?: string };
@@ -428,6 +429,7 @@ ${contribute}
 <div class="x-wrap">${adSlot("atl-ad-home-inc-4")}${netUnit("atl-net-home-1")}</div>
 ${support}
 <div class="x-wrap">${adSlot("atl-ad-home-inc-5")}${netUnit("atl-net-home-2")}</div>
+<div class="x-wrap">${joinBand(L)}</div>
 ${langs}
 <script type="application/ld+json" id="atlx-ld">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>
 <script>${js}</script>

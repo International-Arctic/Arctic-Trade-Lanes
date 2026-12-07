@@ -12,7 +12,10 @@
  * people-map gathering layer.
  */
 
-export const JOIN_LOCALES = ["en", "el", "ru", "zh", "nb", "fi", "ja", "ko", "fr"] as const;
+export const JOIN_LOCALES = [
+  "en", "ru", "zh", "ja", "ko", "el", "de", "nl", "fr", "es", "it",
+  "pt", "tr", "ar", "hi", "vi", "id", "da", "fi", "sv", "nb", "is",
+] as const;
 type Lc = (typeof JOIN_LOCALES)[number];
 
 const SITE = "https://arctictradelanes.com";
@@ -40,6 +43,8 @@ type Copy = {
   navJoin: string;
   navCollab: string;
   navPricing: string;
+  ossHead: string;
+  ossSub: string;
 };
 
 const EN: Copy = {
@@ -94,6 +99,9 @@ const EN: Copy = {
   navJoin: "Join",
   navCollab: "Collaborate",
   navPricing: "Pricing",
+  ossHead: "Open source, open layers",
+  ossSub:
+    "The atlas, this site's code and the dataset are public on GitHub under the International-Arctic organisation. Open an issue with a corridor record and its source, or star the repos to follow the layers.",
 };
 
 const COPY: Record<Exclude<Lc, "en">, Copy> = {
@@ -528,6 +536,697 @@ const COPY: Record<Exclude<Lc, "en">, Copy> = {
     navCollab: "Collaborer",
     navPricing: "Tarifs",
   },
+  de: {
+    ...EN,
+    title: "Treten Sie dem Netzwerk für arktische Handelsinformationen bei",
+    lede:
+      "ArcticTradeLanes.com kartiert den Nordseeweg, die Nordwestpassage und die Polare Seidenstraße als offene, quellenbelegte, maschinenzahlbare Informationen – und setzt die Menschen, die dieses Kapital bewegen, auf dieselbe Karte. Reeder, Charterer, Werften, Versicherer, Makler, Häfen und die dahinterstehenden Family Offices lesen dieselben Layer.",
+    uspHead: "Warum Betreiber, Reeder und Investoren das nutzen",
+    usp: [
+      {
+        h: "Menschen, nicht nur Polygone",
+        p:
+          "112 auf der Karte verzeichnete Personen und 91 griechische maritime Entscheider mit Rolle, Organisation und Stadt, jeweils verknüpft mit einem Dossier, das seine Quellen nennt. Allein die griechische Kohorte ist die Sprecherliste des Capital Link Invest in Greece 2026 – Eigner eisklassiger Tonnage, Werften, Banken und das Ministerium, das sie finanziert.",
+      },
+      {
+        h: "Eisklassiges Kapital, belegt",
+        p:
+          "Arktisch nachgewiesene Tonnage wird benannt, nicht angedeutet: Eisklasse-1A-Tanker von Tsakos Energy Navigation, Arc7/Arc4-LNG-Schiffe von Dynagas. Jede Zeile trägt die Unternehmensquelle, aus der sie stammt.",
+      },
+      {
+        h: "Korridor-Layer, auf die Sie verweisen können",
+        p:
+          "27 Routen, 155 Häfen, 103 Städte, 69 Werften, 51 Tanker, 55 Eisbrecher und 713 Förderprogramme in einem Polaratlas auf EPSG:3996, veröffentlicht als GeoJSON. Jeder Datensatz hat eine öffentliche Quelle.",
+      },
+      {
+        h: "Maschinenzahlbar, kein Vertriebsanruf",
+        p:
+          "Korridorinformationen werden in USDC über x402 auf Base abgerechnet. Ein Agent kauft eine Routenabfrage für 5 USDC – ohne Konto und ohne Ausschreibung.",
+      },
+      {
+        h: "Eine Karte für Finanz und Fracht",
+        p:
+          "Family Offices bewerten den Korridor, Betreiber fahren ihn. Derselbe Graph trägt Häfen, Programme, Tonnage und die Menschen dahinter.",
+      },
+      {
+        h: "Aktualisiert wie ein Feed, nicht wie eine Broschüre",
+        p:
+          "Die Layer werden in einem überwachten Zyklus erneuert, und die Tageskarte trägt das Datum. Ändert sich eine Route, ein Programm oder eine Person, ändert sich die Karte.",
+      },
+    ],
+    geoHead: "Wo die Nachfrage ist – wählen Sie Ihren Korridor",
+    geoSub:
+      "Für jeden Markt unten gibt es eine Edition in der jeweiligen Sprache. Öffnen Sie den Layer und treten Sie aus dem Land bei, in dem Sie tätig sind – kein Limit, keine Warteliste.",
+    ctaHead: "Drei Wege hinein, alle offen bepreist",
+    ctaSub: "Kaufen Sie eine einzelne Abfrage, listen Sie, was Sie betreiben, oder sponsern Sie ein Korridor-Dossier. Enterprise- und Datensatzlizenzen laufen über dieselbe Stelle.",
+    intel: "Routeninformation – 5 USDC via x402",
+    list: "Unternehmen oder Anlage listen – über die Personen-Karte",
+    sponsor: "Korridor-Dossier sponsern – 149 USDC / 30 Tage",
+    partner: "Partnerschaft, Datensatzlizenz, Enterprise-Feed",
+    proof: "Live-Layer, geprüft am 2026-12-07",
+    navAtlas: "Atlas",
+    navPeople: "Personen-Karte",
+    navJoin: "Beitreten",
+    navCollab: "Zusammenarbeit",
+    navPricing: "Preise",
+    ossHead: "Open Source, offene Layer",
+    ossSub:
+      "Der Atlas, der Code dieser Seite und der Datensatz sind öffentlich auf GitHub in der Organisation International-Arctic. Öffnen Sie ein Issue mit einem Korridor-Datensatz und seiner Quelle, oder sternen Sie die Repos.",
+  },
+  nl: {
+    ...EN,
+    title: "Sluit je aan bij het netwerk voor Arctische handelsinformatie",
+    lede:
+      "ArcticTradeLanes.com brengt de Noordoostzeeroute, de Noordwestpassage en de Polaire Zijderoute in kaart als open, gedocumenteerde, machinaal betaalbare informatie – en zet de mensen die dat kapitaal verplaatsen op dezelfde kaart. Reders, bevrachters, werven, verzekeraars, makelaars, havens en de family offices daarachter lezen dezelfde lagen.",
+    uspHead: "Waarom operators, reders en investeerders dit gebruiken",
+    usp: [
+      {
+        h: "Mensen, niet alleen polygonen",
+        p:
+          "112 mensen op de kaart en 91 Griekse maritieme bestuurders met rol, organisatie en stad, elk gekoppeld aan een dossier dat zijn bronnen noemt. Alleen al het Griekse cohort is de sprekerslijst van Capital Link Invest in Greece 2026 – eigenaren van ijs-klasse tonnage, werven, banken en het ministerie dat hen financiert.",
+      },
+      {
+        h: "IJsklasse kapitaal, gedocumenteerd",
+        p:
+          "Arctisch bewezen tonnage wordt genoemd, niet gesuggereerd: ijs-klasse 1A tankers van Tsakos Energy Navigation, Arc7/Arc4 LNG-schepen van Dynagas. Elke rij draagt de bedrijfsbron waaruit hij komt.",
+      },
+      {
+        h: "Corridorlagen waar je naar kunt verwijzen",
+        p:
+          "27 routes, 155 havens, 103 steden, 69 werven, 51 tankers, 55 ijsbrekers en 713 financieringsprogramma's op een polaire atlas in EPSG:3996, gepubliceerd als GeoJSON. Elk record heeft een openbare bron.",
+      },
+      {
+        h: "Machinaal betaalbaar, geen verkoopgesprek",
+        p:
+          "Corridorinformatie wordt afgerekend in USDC via x402 op Base. Een agent koopt een route-opzoeking voor 5 USDC zonder account of aanbesteding.",
+      },
+      {
+        h: "Eén kaart voor financiering en vracht",
+        p:
+          "Family offices prijzen de route; operators varen hem. Dezelfde graaf draagt havens, programma's, tonnage en de mensen daarachter.",
+      },
+      {
+        h: "Bijgewerkt als een feed, niet als een brochure",
+        p:
+          "Lagen verversen in een bewaakte cyclus en de dagkaart draagt de datum. Verandert een route, programma of persoon, dan verandert de kaart.",
+      },
+    ],
+    geoHead: "Waar de vraag zit – kies je corridor",
+    geoSub:
+      "Voor elke markt hieronder is een editie in de eigen taal live. Open de laag en sluit je aan vanuit het land waar je opereert – geen limiet, geen wachtlijst.",
+    ctaHead: "Drie manieren om binnen te komen, alle prijzen open",
+    ctaSub: "Koop één opzoeking, list wat je exploiteert, of sponsor een corridordossier. Enterprise- en datasetlicenties lopen via dezelfde balie.",
+    intel: "Route-informatie – 5 USDC via x402",
+    list: "List je bedrijf of asset – vanaf de mensenkaart",
+    sponsor: "Sponsor een corridordossier – 149 USDC / 30 dagen",
+    partner: "Partnerschap, datasetlicentie, enterprise-feed",
+    proof: "Live lagen, gecontroleerd 2026-12-07",
+    navAtlas: "Atlas",
+    navPeople: "Mensenkaart",
+    navJoin: "Meedoen",
+    navCollab: "Samenwerken",
+    navPricing: "Prijzen",
+    ossHead: "Open source, open lagen",
+    ossSub:
+      "De atlas, de code van deze site en de dataset zijn openbaar op GitHub onder de International-Arctic-organisatie. Open een issue met een corridorrecord en zijn bron, of star de repo's.",
+  },
+  es: {
+    ...EN,
+    title: "Únete a la red de inteligencia comercial del Ártico",
+    lede:
+      "ArcticTradeLanes.com cartografía la Ruta del Mar del Norte, el Paso del Noroeste y la Ruta de la Seda Polar como inteligencia abierta, trazable y pagable por máquina, y pone en el mismo mapa a las personas que mueven ese capital. Armadores, fletadores, astilleros, aseguradoras, corredores, puertos y las family offices detrás de ellos leen las mismas capas.",
+    uspHead: "Por qué lo usan operadores, armadores e inversores",
+    usp: [
+      {
+        h: "Personas, no solo polígonos",
+        p:
+          "112 personas fijadas en el mapa y 91 directivos marítimos griegos con cargo, organización y ciudad, cada uno enlazado a un dosier que cita sus fuentes. La cohorte griega es la lista de ponentes de Capital Link Invest in Greece 2026: propietarios de tonelaje de clase hielo, astilleros, bancos y el ministerio que los financia.",
+      },
+      {
+        h: "Capital de clase hielo, con fuente",
+        p:
+          "El tonelaje probado en el Ártico se nombra, no se insinúa: petroleros clase hielo 1A de Tsakos Energy Navigation, buques LNG Arc7/Arc4 de Dynagas. Cada fila lleva la fuente corporativa de la que procede.",
+      },
+      {
+        h: "Capas de corredor citables",
+        p:
+          "27 rutas, 155 puertos, 103 ciudades, 69 astilleros, 51 petroleros, 55 rompehielos y 713 programas de financiación en un atlas polar EPSG:3996, publicado como GeoJSON. Cada registro tiene una fuente pública.",
+      },
+      {
+        h: "Pago por máquina, sin llamada comercial",
+        p:
+          "La inteligencia de corredor liquida en USDC vía x402 en Base. Un agente compra una consulta de ruta por 5 USDC sin cuenta ni licitación.",
+      },
+      {
+        h: "Un mapa para finanzas y flete",
+        p:
+          "Las family offices fijan el precio del corredor; los operadores lo navegan. El mismo grafo lleva puertos, programas, tonelaje y las personas detrás.",
+      },
+      {
+        h: "Actualizado como un feed, no como un folleto",
+        p:
+          "Las capas se refrescan en un ciclo monitorizado y la tarjeta diaria lleva la fecha. Si cambia una ruta, un programa o una persona, cambia el mapa.",
+      },
+    ],
+    geoHead: "Dónde está la demanda: elige tu corredor",
+    geoSub:
+      "Hay ediciones en lengua propia para cada mercado de abajo. Abre la capa y únete desde el país donde operas: sin cupo y sin lista de espera.",
+    ctaHead: "Tres formas de entrar, todas con precio abierto",
+    ctaSub: "Compra una consulta, publica lo que operas o patrocina un dosier de corredor. Las licencias corporativas y de datos pasan por el mismo escritorio.",
+    intel: "Inteligencia de ruta: 5 USDC vía x402",
+    list: "Publica tu empresa o activo: desde el mapa de personas",
+    sponsor: "Patrocina un dosier de corredor: 149 USDC / 30 días",
+    partner: "Alianza, licencia de datos, feed corporativo",
+    proof: "Capas en vivo, verificadas 2026-12-07",
+    navAtlas: "Atlas",
+    navPeople: "Mapa de personas",
+    navJoin: "Únete",
+    navCollab: "Colabora",
+    navPricing: "Precios",
+    ossHead: "Código abierto, capas abiertas",
+    ossSub:
+      "El atlas, el código de este sitio y el conjunto de datos son públicos en GitHub bajo la organización International-Arctic. Abre un issue con un registro de corredor y su fuente, o marca los repos con estrella.",
+  },
+  it: {
+    ...EN,
+    title: "Entra nella rete di intelligence commerciale artica",
+    lede:
+      "ArcticTradeLanes.com mappa la Rotta del Mare del Nord, il Passaggio a Nord-Ovest e la Via della Seta Polare come intelligence aperta, documentata e pagabile dalle macchine — e mette sulla stessa mappa le persone che muovono quel capitale. Armatori, noleggiatori, cantieri, assicuratori, broker, porti e i family office dietro di loro leggono gli stessi livelli.",
+    uspHead: "Perché operatori, armatori e investitori lo usano",
+    usp: [
+      {
+        h: "Persone, non solo poligoni",
+        p:
+          "112 persone sulla mappa e 91 dirigenti marittimi greci con ruolo, organizzazione e città, ognuno collegato a un dossier che cita le sue fonti. La coorte greca è la lista relatori di Capital Link Invest in Greece 2026: proprietari di tonnellaggio ice-class, cantieri, banche e il ministero che li finanzia.",
+      },
+      {
+        h: "Capitale ice-class, documentato",
+        p:
+          "Il tonnellaggio provato nell'Artico è nominato, non implicato: petroliere ice-class 1A di Tsakos Energy Navigation, navi LNG Arc7/Arc4 di Dynagas. Ogni riga porta la fonte aziendale da cui proviene.",
+      },
+      {
+        h: "Livelli di corridoio citabili",
+        p:
+          "27 rotte, 155 porti, 103 città, 69 cantieri, 51 petroliere, 55 rompighiaccio e 713 programmi di finanziamento su un atlante polare EPSG:3996, pubblicati come GeoJSON. Ogni record ha una fonte pubblica.",
+      },
+      {
+        h: "Pagabile dalla macchina, senza chiamate commerciali",
+        p:
+          "L'intelligence di corridoio si regola in USDC via x402 su Base. Un agente acquista una ricerca di rotta per 5 USDC senza account né gara.",
+      },
+      {
+        h: "Una mappa per finanza e merci",
+        p:
+          "I family office prezzano il corridoio; gli operatori lo navigano. Lo stesso grafo porta porti, programmi, tonnellaggio e le persone dietro.",
+      },
+      {
+        h: "Aggiornato come un feed, non come un depliant",
+        p:
+          "I livelli si aggiornano in un ciclo monitorato e la scheda giornaliera porta la data. Se cambia una rotta, un programma o una persona, cambia la mappa.",
+      },
+    ],
+    geoHead: "Dove è la domanda: scegli il tuo corridoio",
+    geoSub:
+      "Per ogni mercato qui sotto esiste un'edizione in lingua. Apri il livello e unisciti dal paese in cui operi: nessun limite, nessuna lista d'attesa.",
+    ctaHead: "Tre modi per entrare, tutti a prezzo aperto",
+    ctaSub: "Acquista una singola ricerca, pubblica ciò che gestisci o sponsorizza un dossier di corridoio. Licenze enterprise e dataset passano dallo stesso desk.",
+    intel: "Intelligence di rotta: 5 USDC via x402",
+    list: "Pubblica la tua azienda o asset: dalla mappa persone",
+    sponsor: "Sponsorizza un dossier di corridoio: 149 USDC / 30 giorni",
+    partner: "Partnership, licenza dataset, feed enterprise",
+    proof: "Livelli live, verificati 2026-12-07",
+    navAtlas: "Atlante",
+    navPeople: "Mappa persone",
+    navJoin: "Partecipa",
+    navCollab: "Collabora",
+    navPricing: "Prezzi",
+    ossHead: "Open source, livelli aperti",
+    ossSub:
+      "L'atlante, il codice di questo sito e il dataset sono pubblici su GitHub nell'organizzazione International-Arctic. Apri una issue con un record di corridoio e la sua fonte, o metti una stella ai repo.",
+  },
+  pt: {
+    ...EN,
+    title: "Entre na rede de inteligência comercial do Ártico",
+    lede:
+      "O ArcticTradeLanes.com mapeia a Rota do Mar do Norte, a Passagem do Noroeste e a Rota da Seda Polar como inteligência aberta, com fontes e pagável por máquina — e coloca as pessoas que movem esse capital no mesmo mapa. Armadores, afretadores, estaleiros, seguradoras, corretores, portos e os family offices por trás deles leem as mesmas camadas.",
+    uspHead: "Por que operadores, armadores e investidores usam isto",
+    usp: [
+      {
+        h: "Pessoas, não apenas polígonos",
+        p:
+          "112 pessoas fixadas no mapa e 91 líderes marítimos gregos com função, organização e cidade, cada um ligado a um dossiê que nomeia as suas fontes. A coorte grega é a própria lista de oradores do Capital Link Invest in Greece 2026 — proprietários de tonelagem de classe gelo, estaleiros, bancos e o ministério que os financia.",
+      },
+      {
+        h: "Capital de classe gelo, documentado",
+        p:
+          "A tonelagem comprovada no Ártico é nomeada, não implícita: navios-tanque classe gelo 1A da Tsakos Energy Navigation, metaneiros Arc7/Arc4 da Dynagas. Cada linha traz o documento da empresa de onde veio, para que um afretador verifique antes de um contrato e um fundo antes de uma posição.",
+      },
+      {
+        h: "Camadas de corredor citáveis",
+        p:
+          "27 rotas, 155 portos, 103 cidades, 69 estaleiros, 51 navios-tanque, 55 quebra-gelos e 713 programas de financiamento num atlas polar EPSG:3996, publicados em GeoJSON. Cada registo tem fonte pública; nada classificado.",
+      },
+      {
+        h: "Pagável por máquina, sem chamada de vendas",
+        p:
+          "A inteligência de corredor liquida em USDC via x402 na Base. Um agente compra uma consulta de rota por 5 USDC sem conta, sem concurso e sem telefonema.",
+      },
+      {
+        h: "Um mapa para finanças e frete",
+        p:
+          "Os family offices avaliam a rota; os operadores percorrem-na. O mesmo grafo transporta portos, programas, tonelagem e as pessoas por trás: um memorando de diligência e um plano de viagem leem o mesmo substrato.",
+      },
+      {
+        h: "Atualizado como um feed, não como um folheto",
+        p:
+          "As camadas renovam-se num ciclo monitorizado e o cartão diário leva a data. Se uma rota, um programa ou uma pessoa muda, o mapa muda.",
+      },
+    ],
+    geoHead: "Onde está a procura — escolha o seu corredor",
+    geoSub:
+      "Existem edições em língua nativa para cada mercado abaixo. Abra a camada e junte-se a partir do país onde opera — sem limite e sem lista de espera.",
+    ctaHead: "Três formas de entrar, todas com preço à vista",
+    ctaSub: "Compre uma consulta, liste o que opera ou patrocine um dossiê de corredor. Licenças empresariais e de conjunto de dados passam pela mesma mesa.",
+    intel: "Inteligência de rota — 5 USDC via x402",
+    list: "Liste a sua empresa ou ativo — a partir do mapa de pessoas",
+    sponsor: "Patrocine um dossiê de corredor — 149 USDC / 30 dias",
+    partner: "Parceria, licença de dados, feed empresarial",
+    proof: "Camadas ao vivo, verificadas em 2026-12-07",
+    navAtlas: "Atlas",
+    navPeople: "Mapa de pessoas",
+    navJoin: "Aderir",
+    navCollab: "Colaborar",
+    navPricing: "Preços",
+    ossHead: "Código aberto, camadas abertas",
+    ossSub:
+      "O atlas, o código deste site e o conjunto de dados são públicos no GitHub, na organização International-Arctic. Abra uma issue com um registo de corredor e a sua fonte, ou dê uma estrela aos repositórios.",
+  },
+  tr: {
+    ...EN,
+    title: "Arktik ticaret istihbarat ağına katılın",
+    lede:
+      "ArcticTradeLanes.com; Kuzey Deniz Rotası, Kuzeybatı Geçidi ve Kutup İpek Yolu'nu açık, kaynaklı ve makineyle ödenebilir istihbarat olarak haritalar ve bu sermayeyi hareket ettiren insanları aynı haritaya koyar. Armatörler, kiracılar, tersaneler, sigortacılar, brokerler, limanlar ve arkalarındaki aile ofisleri aynı katmanları okur.",
+    uspHead: "Operatörler, armatörler ve yatırımcılar bunu neden kullanıyor",
+    usp: [
+      {
+        h: "Poligonlar değil, insanlar",
+        p:
+          "Haritada 112 kişi ve rolü, kurumu ve şehriyle 91 Yunan denizcilik yöneticisi; her biri kaynaklarını adlandıran bir dosyaya bağlı. Yunan grubu, Capital Link Invest in Greece 2026 konuşmacı listesidir — buz sınıfı tonaj sahipleri, tersaneler, bankalar ve onları finanse eden bakanlık.",
+      },
+      {
+        h: "Buz sınıfı sermaye, kaynaklı",
+        p:
+          "Arktik'te kanıtlanmış tonaj açıkça adlandırılır: Tsakos Energy Navigation'ın 1A buz sınıfı tankerleri, Dynagas'ın Arc7/Arc4 LNG gemileri. Her satır geldiği kurumsal belgeyi taşır; kiracı bir anlaşmadan, fon bir pozisyondan önce kontrol edebilir.",
+      },
+      {
+        h: "Atıf yapılabilir koridor katmanları",
+        p:
+          "EPSG:3996 kutup atlasında 27 rota, 155 liman, 103 şehir, 69 tersane, 51 tanker, 55 buz kırıcı ve 713 finansman programı; GeoJSON olarak yayımlandı. Her kaydın kamuya açık kaynağı var; sınıflandırılmış hiçbir şey yok.",
+      },
+      {
+        h: "Makineyle ödeme, satış görüşmesi yok",
+        p:
+          "Koridor istihbaratı Base üzerinde x402 ile USDC olarak kapanır. Bir ajan, hesap, ihale süreci veya telefon görüşmesi olmadan 5 USDC'ye rota sorgusu satın alabilir.",
+      },
+      {
+        h: "Finans ve navlun için tek harita",
+        p:
+          "Aile ofisleri rotayı fiyatlar, operatörler onu işletir. Aynı grafik limanları, programları, tonajı ve arkalarındaki insanları taşır; bir durum tespiti notu ile bir sefer planı aynı zeminden okur.",
+      },
+      {
+        h: "Broşür gibi değil, akış gibi güncellenir",
+        p:
+          "Katmanlar izlenen bir döngüde yenilenir ve günlük paylaşım kartı tarihi taşır. Bir rota, program veya kişi değişirse harita değişir.",
+      },
+    ],
+    geoHead: "Talep nerede — koridorunuzu seçin",
+    geoSub: "Aşağıdaki her pazar için ana dil sürümleri mevcut. Katmanı açın ve faaliyet gösterdiğiniz ülkeden katılın — kota yok, bekleme listesi yok.",
+    ctaHead: "Üç giriş yolu, hepsi açık fiyatlı",
+    ctaSub: "Tek sorgu satın alın, işlettiğinizi listeleyin veya bir koridor dosyasına sponsor olun. Kurumsal ve veri seti lisansları aynı masadan geçer.",
+    intel: "Rota istihbaratı — x402 ile 5 USDC",
+    list: "Şirketinizi veya varlığınızı listeleyin — insan haritasından",
+    sponsor: "Koridor dosyasına sponsor olun — 149 USDC / 30 gün",
+    partner: "Ortaklık, veri seti lisansı, kurumsal akış",
+    proof: "Canlı katmanlar, 2026-12-07 itibarıyla doğrulandı",
+    navAtlas: "Atlas",
+    navPeople: "İnsan haritası",
+    navJoin: "Katıl",
+    navCollab: "İşbirliği",
+    navPricing: "Fiyatlar",
+    ossHead: "Açık kaynak, açık katmanlar",
+    ossSub:
+      "Atlas, bu sitenin kodu ve veri seti GitHub'da International-Arctic organizasyonunda herkese açıktır. Kaynağıyla birlikte bir koridor kaydı için issue açın veya depolara yıldız verin.",
+  },
+  ar: {
+    ...EN,
+    title: "انضم إلى شبكة استخبارات التجارة القطبية",
+    lede:
+      "يرسم ArcticTradeLanes.com طريق البحر الشمالي والممر الشمالي الغربي وطريق الحرير القطبي كمعلومات مفتوحة وموثقة المصادر وقابلة للدفع الآلي، ويضع الأشخاص الذين يحركون هذا الرأسمال على الخريطة نفسها. مالكو السفن والمستأجرون وأحواض البناء والمؤمّنون والوسطاء والموانئ والمكاتب العائلية وراءهم يقرؤون الطبقات ذاتها.",
+    uspHead: "لماذا يستخدمه المشغلون ومالكو السفن والمستثمرون",
+    usp: [
+      {
+        h: "أشخاص، لا مضلعات فقط",
+        p:
+          "112 شخصًا مثبتين على الخريطة و91 قائدًا بحريًا يونانيًا مع الدور والمؤسسة والمدينة، كل منهم مرتبط بملف يسمّي مصادره. المجموعة اليونانية هي قائمة متحدثي Capital Link Invest in Greece 2026: مالكو حمولة من فئة الجليد، وأحواض بناء، وبنوك، والوزارة التي تمولها.",
+      },
+      {
+        h: "رأسمال فئة الجليد، موثق",
+        p:
+          "الحمولة المثبتة في القطب الشمالي تُسمى صراحة: ناقلات Tsakos Energy Navigation من فئة الجليد 1A، وناقلات Dynagas للغاز المسال Arc7/Arc4. كل سطر يحمل المستند المؤسسي الذي جاء منه، فيتحقق المستأجر قبل العقد والصندوق قبل المركز.",
+      },
+      {
+        h: "طبقات ممرات قابلة للاستشهاد",
+        p:
+          "27 ممرًا و155 ميناءً و103 مدن و69 حوضًا و51 ناقلة و55 كاسحة جليد و713 برنامج تمويل في أطلس قطبي EPSG:3996، منشورة بصيغة GeoJSON. لكل سجل مصدر عام؛ لا شيء مصنّف.",
+      },
+      {
+        h: "الدفع الآلي، دون مكالمة بيع",
+        p:
+          "تسوّى معلومات الممرات بالدولار الأمريكي المستقر USDC عبر x402 على Base. يستطيع الوكيل شراء استعلام مسار بـ 5 USDC دون حساب أو مناقصة أو مكالمة هاتفية.",
+      },
+      {
+        h: "خريطة واحدة للتمويل والشحن",
+        p:
+          "تسعّر المكاتب العائلية الممر، ويشغّله المشغلون. الرسم البياني نفسه يحمل الموانئ والبرامج والحمولة والأشخاص وراءها؛ مذكرة العناية الواجبة وخطة الرحلة يقرآن من الأرضية ذاتها.",
+      },
+      {
+        h: "تحديث كتدفق، لا ككتيب",
+        p:
+          "تتجدد الطبقات في دورة مراقبة، وبطاقة المشاركة اليومية تحمل التاريخ. إذا تغير ممر أو برنامج أو شخص، تغيرت الخريطة.",
+      },
+    ],
+    geoHead: "أين الطلب — اختر ممرك",
+    geoSub: "توجد إصدارات باللغة الأم لكل سوق أدناه. افتح الطبقة ثم انضم من البلد الذي تعمل فيه — بلا سقف وبلا قائمة انتظار.",
+    ctaHead: "ثلاث طرق للدخول، الأسعار معلنة",
+    ctaSub: "اشترِ استعلامًا واحدًا، أو أدرج ما تشغّله، أو ارعَ ملف ممر. التراخيص المؤسسية وتراخيص البيانات تمر بالمكتب نفسه.",
+    intel: "معلومات المسار — 5 USDC عبر x402",
+    list: "أدرج شركتك أو أصلك — من خريطة الأشخاص",
+    sponsor: "ارعَ ملف ممر — 149 USDC / 30 يومًا",
+    partner: "شراكة، ترخيص بيانات، تدفق مؤسسي",
+    proof: "طبقات حية، تحقق 2026-12-07",
+    navAtlas: "الأطلس",
+    navPeople: "خريطة الأشخاص",
+    navJoin: "انضم",
+    navCollab: "تعاون",
+    navPricing: "الأسعار",
+    ossHead: "مفتوح المصدر، طبقات مفتوحة",
+    ossSub:
+      "الأطلس وشيفرة هذا الموقع ومجموعة البيانات متاحة علنًا على GitHub في منظمة International-Arctic. افتح قضية بسجل ممر ومصدره، أو ضع نجمة على المستودعات.",
+  },
+  hi: {
+    ...EN,
+    title: "आर्कटिक व्यापार सूचना नेटवर्क से जुड़ें",
+    lede:
+      "ArcticTradeLanes.com उत्तरी समुद्री मार्ग, उत्तर-पश्चिमी मार्ग और ध्रुवीय रेशम मार्ग को खुले, स्रोत-सहित, मशीन-भुगतान योग्य सूचना के रूप में मानचित्रित करता है - और उस पूंजी को चलाने वाले लोगों को उसी नक्शे पर रखता है। मालिक, चार्टरर, जहाज़शाला, बीमाकर्ता, ब्रोकर, बंदरगाह और उनके पीछे की फैमिली ऑफिस एक ही परतें पढ़ते हैं।",
+    uspHead: "ऑपरेटर, मालिक और निवेशक इसे क्यों उपयोग करते हैं",
+    usp: [
+      {
+        h: "सिर्फ़ बहुभुज नहीं, लोग",
+        p: "नक्शे पर 112 व्यक्ति और 91 यूनानी समुद्री प्रमुख, भूमिका, संगठन और शहर के साथ - हर एक ऐसी फ़ाइल से जुड़ा जिसमें उसके स्रोत लिखे हैं। यूनानी समूह Capital Link Invest in Greece 2026 के वक्ता हैं: हिम-वर्ग टनभार के मालिक, जहाज़शाला, बैंक और उन्हें वित्त देने वाला मंत्रालय।",
+      },
+      {
+        h: "हिम-वर्ग पूंजी, स्रोत सहित",
+        p: "आर्कटिक में सिद्ध टनभार नाम से आता है: Tsakos Energy Navigation के 1A हिम-वर्ग टैंकर, Dynagas के Arc7/Arc4 LNG जहाज़। हर पंक्ति के साथ वह कंपनी दस्तावेज़ है जहाँ से वह आई।",
+      },
+      {
+        h: "उद्धरण योग्य कॉरिडोर परतें",
+        p: "EPSG:3996 ध्रुवीय एटलस पर 27 लेन, 155 बंदरगाह, 103 शहर, 69 जहाज़शाला, 51 टैंकर, 55 हिमतोड़क और 713 वित्तपोषण कार्यक्रम - GeoJSON के रूप में प्रकाशित। हर रिकॉर्ड का सार्वजनिक स्रोत है।",
+      },
+      {
+        h: "मशीन से भुगतान, कोई फ़ोन कॉल नहीं",
+        p: "कॉरिडोर सूचना Base पर x402 के ज़रिए USDC में निपटती है। एक एजेंट बिना खाते या मानवीय स्वीकृति के 5 USDC में मार्ग खोज खरीद सकता है।",
+      },
+      {
+        h: "वित्त और मालढुलाई के लिए एक नक्शा",
+        p: "फैमिली ऑफिस लेन का मूल्य तय करते हैं; ऑपरेटर उसे चलाते हैं। एक ही ग्राफ़ बंदरगाह, कार्यक्रम, टनभार और उनके पीछे के लोगों को ढोता है।",
+      },
+      {
+        h: "ब्रोशर नहीं, फ़ीड की तरह अपडेट",
+        p: "परतें निगरानी चक्र में ताज़ा होती हैं और दैनिक शेयर कार्ड पर तारीख होती है। लेन, कार्यक्रम या व्यक्ति बदला तो नक्शा बदलता है।",
+      },
+    ],
+    geoHead: "मांग कहाँ है - अपना कॉरिडोर चुनें",
+    geoSub: "नीचे हर बाज़ार के लिए स्थानीय-भाषा संस्करण उपलब्ध हैं। परत खोलें और जिस देश से आप काम करते हैं वहीं से जुड़ें - कोई सीमा नहीं, कोई प्रतीक्षा सूची नहीं।",
+    ctaHead: "जुड़ने के तीन रास्ते, सभी मूल्य खुले",
+    ctaSub: "एक खोज खरीदें, जो आप चलाते हैं उसे सूचीबद्ध करें या कॉरिडोर फ़ाइल को प्रायोजित करें। एंटरप्राइज़ लाइसेंस उसी डेस्क से।",
+    intel: "मार्ग सूचना - x402 से 5 USDC",
+    list: "अपनी कंपनी या परिसंपत्ति सूचीबद्ध करें - people map से",
+    sponsor: "कॉरिडोर फ़ाइल प्रायोजित करें - 149 USDC / 30 दिन",
+    partner: "साझेदारी, डेटासेट लाइसेंस, एंटरप्राइज़ फ़ीड",
+    proof: "जीवंत परतें, 2026-12-07 को जाँची गईं",
+    navAtlas: "एटलस",
+    navPeople: "लोगों का नक्शा",
+    navJoin: "जुड़ें",
+    navCollab: "सहयोग",
+    navPricing: "मूल्य",
+    ossHead: "खुला स्रोत, खुली परतें",
+    ossSub: "एटलस, इस साइट का कोड और डेटासेट GitHub पर International-Arctic संगठन में सार्वजनिक हैं। कॉरिडोर रिकॉर्ड और उसके स्रोत के साथ issue खोलें, या repo को star करें।",
+  },
+  vi: {
+    ...EN,
+    title: "Tham gia mạng lưới thông tin thương mại Bắc Cực",
+    lede:
+      "ArcticTradeLanes.com lập bản đồ Tuyến biển phía Bắc, Hành lang Tây Bắc và Con đường Tơ lụa vùng Cực như thông tin mở, có nguồn dẫn, thanh toán bằng máy - và đặt những người vận hành dòng vốn đó lên cùng một bản đồ. Chủ tàu, người thuê tàu, nhà máy đóng tàu, bảo hiểm, môi giới, cảng và các family office phía sau họ đều đọc chung các lớp dữ liệu này.",
+    uspHead: "Vì sao nhà vận hành, chủ tàu và nhà đầu tư dùng nó",
+    usp: [
+      {
+        h: "Con người, không chỉ đa giác",
+        p: "112 người trên bản đồ và 91 lãnh đạo hàng hải Hy Lạp với vai trò, tổ chức và thành phố, mỗi người liên kết tới hồ sơ ghi rõ nguồn. Nhóm Hy Lạp chính là danh sách diễn giả Capital Link Invest in Greece 2026 - chủ tàu hạng băng, nhà máy đóng tàu, ngân hàng và bộ cấp vốn cho họ.",
+      },
+      {
+        h: "Vốn hạng băng, có nguồn",
+        p: "Tonnage đã chứng minh ở Bắc Cực được nêu tên: tàu chở dầu hạng băng 1A của Tsakos Energy Navigation, tàu LNG Arc7/Arc4 của Dynagas. Mỗi dòng đều mang tài liệu công ty gốc để kiểm tra trước khi chốt.",
+      },
+      {
+        h: "Các lớp hành lang có thể trích dẫn",
+        p: "27 tuyến, 155 cảng, 103 thành phố, 69 nhà máy đóng tàu, 51 tàu chở dầu, 55 tàu phá băng và 713 chương trình tài trợ trên bản đồ cực EPSG:3996, công bố dưới dạng GeoJSON. Mỗi bản ghi có nguồn công khai.",
+      },
+      {
+        h: "Thanh toán bằng máy, không gọi điện",
+        p: "Thông tin hành lang thanh toán bằng USDC qua x402 trên Base. Một agent có thể mua một lần tra tuyến với 5 USDC mà không cần tài khoản hay phê duyệt của người.",
+      },
+      {
+        h: "Một bản đồ cho tài chính và vận tải",
+        p: "Family office định giá tuyến; nhà vận hành chạy tuyến. Cùng một đồ thị mang cảng, chương trình, tonnage và những người đứng sau.",
+      },
+      {
+        h: "Cập nhật như feed, không như brochure",
+        p: "Các lớp được làm mới theo chu kỳ giám sát và thẻ chia sẻ hằng ngày mang ngày tháng. Tuyến, chương trình hay một người thay đổi thì bản đồ thay đổi.",
+      },
+    ],
+    geoHead: "Nhu cầu ở đâu - chọn hành lang của bạn",
+    geoSub: "Bên dưới có bản ngôn ngữ bản địa cho từng thị trường. Mở lớp dữ liệu rồi tham gia từ quốc gia bạn hoạt động - không giới hạn, không danh sách chờ.",
+    ctaHead: "Ba cách tham gia, giá công khai",
+    ctaSub: "Mua một lần tra cứu, niêm yết thứ bạn vận hành hoặc tài trợ hồ sơ hành lang. Giấy phép doanh nghiệp qua cùng một bàn.",
+    intel: "Thông tin tuyến - 5 USDC qua x402",
+    list: "Niêm yết công ty hoặc tài sản - từ bản đồ con người",
+    sponsor: "Tài trợ hồ sơ hành lang - 149 USDC / 30 ngày",
+    partner: "Đối tác, giấy phép dữ liệu, feed doanh nghiệp",
+    proof: "Các lớp trực tiếp, kiểm tra 2026-12-07",
+    navAtlas: "Tập bản đồ",
+    navPeople: "Bản đồ con người",
+    navJoin: "Tham gia",
+    navCollab: "Hợp tác",
+    navPricing: "Giá",
+    ossHead: "Mã nguồn mở, lớp mở",
+    ossSub: "Tập bản đồ, mã của trang này và bộ dữ liệu đều công khai trên GitHub tại tổ chức International-Arctic. Mở issue kèm bản ghi hành lang và nguồn của nó, hoặc gắn sao cho repo.",
+  },
+  id: {
+    ...EN,
+    title: "Bergabung dengan jaringan intelijen perdagangan Arktik",
+    lede:
+      "ArcticTradeLanes.com memetakan Rute Laut Utara, Jalur Barat Laut dan Jalur Sutra Kutub sebagai intelijen terbuka, bersumber, dan dapat dibayar mesin - lalu menempatkan orang-orang yang menggerakkan modal itu pada peta yang sama. Pemilik, penyewa kapal, galangan, asuransi, broker, pelabuhan dan family office di belakang mereka membaca lapisan yang sama.",
+    uspHead: "Mengapa operator, pemilik dan investor memakainya",
+    usp: [
+      {
+        h: "Orang, bukan hanya poligon",
+        p: "112 orang di peta dan 91 tokoh maritim Yunani dengan peran, organisasi dan kota, masing-masing tertaut ke berkas yang menyebut sumbernya. Kelompok Yunani adalah daftar pembicara Capital Link Invest in Greece 2026 - pemilik tonase kelas es, galangan, bank dan kementerian yang membiayainya.",
+      },
+      {
+        h: "Modal kelas es, bersumber",
+        p: "Tonase teruji Arktik disebut namanya: tanker kelas es 1A Tsakos Energy Navigation, kapal LNG Arc7/Arc4 Dynagas. Setiap baris membawa dokumen perusahaan asalnya, bisa dicek sebelum kontrak.",
+      },
+      {
+        h: "Lapisan koridor yang bisa dikutip",
+        p: "27 jalur, 155 pelabuhan, 103 kota, 69 galangan, 51 tanker, 55 kapal pemecah es dan 713 program pendanaan pada atlas kutub EPSG:3996, diterbitkan sebagai GeoJSON. Setiap catatan punya sumber publik.",
+      },
+      {
+        h: "Dibayar mesin, tanpa telepon",
+        p: "Intelijen koridor diselesaikan dalam USDC lewat x402 di Base. Agen bisa membeli satu pencarian rute seharga 5 USDC tanpa akun atau persetujuan manusia.",
+      },
+      {
+        h: "Satu peta untuk keuangan dan kargo",
+        p: "Family office menilai jalurnya; operator menjalankannya. Graf yang sama memuat pelabuhan, program, tonase dan orang-orang di belakangnya.",
+      },
+      {
+        h: "Diperbarui seperti feed, bukan brosur",
+        p: "Lapisan diperbarui dalam siklus terpantau dan kartu harian membawa tanggal. Jika jalur, program atau tokoh berubah, peta berubah.",
+      },
+    ],
+    geoHead: "Di mana permintaan - pilih koridor Anda",
+    geoSub: "Edisi bahasa lokal tersedia untuk tiap pasar di bawah. Buka lapisannya lalu bergabung dari negara tempat Anda beroperasi - tanpa batas, tanpa daftar tunggu.",
+    ctaHead: "Tiga cara masuk, semua harga terbuka",
+    ctaSub: "Beli satu pencarian, daftarkan yang Anda kelola, atau sponsori berkas koridor. Lisensi perusahaan lewat meja yang sama.",
+    intel: "Intelijen rute - 5 USDC via x402",
+    list: "Daftarkan perusahaan atau aset Anda - dari peta orang",
+    sponsor: "Sponsori berkas koridor - 149 USDC / 30 hari",
+    partner: "Kemitraan, lisensi dataset, feed perusahaan",
+    proof: "Lapisan langsung, dicek 2026-12-07",
+    navAtlas: "Atlas",
+    navPeople: "Peta orang",
+    navJoin: "Bergabung",
+    navCollab: "Kolaborasi",
+    navPricing: "Harga",
+    ossHead: "Sumber terbuka, lapisan terbuka",
+    ossSub: "Atlas, kode situs ini dan datasetnya publik di GitHub pada organisasi International-Arctic. Buka issue dengan catatan koridor dan sumbernya, atau beri bintang pada repo.",
+  },
+  da: {
+    ...EN,
+    title: "Bliv en del af netværket for arktisk handelsinformation",
+    lede:
+      "ArcticTradeLanes.com kortlægger Nordøstpassagen, Nordvestpassagen og den Polare Silkevej som åben, kildedokumenteret og maskinbetalbar information - og sætter menneskerne, der flytter den kapital, på samme kort. Redere, befraktere, værfter, forsikrere, mæglere, havne og familie­kontorerne bag dem læser de samme lag.",
+    uspHead: "Derfor bruger operatører, redere og investorer dette",
+    usp: [
+      {
+        h: "Mennesker, ikke kun polygoner",
+        p: "112 personer på kortet og 91 græske maritime nøglepersoner med rolle, organisation og by, hver knyttet til en dossier, der navngiver sine kilder. Den græske gruppe er talerlisten til Capital Link Invest in Greece 2026 - ejere af isklasse-tonnage, værfter, banker og det ministerium, der finansierer dem.",
+      },
+      {
+        h: "Isklasse-kapital, dokumenteret",
+        p: "Arktisk dokumenteret tonnage nævnes ved navn: Tsakos Energy Navigations isklasse 1A-tankskibe, Dynagas Arc7/Arc4 LNG-skibe. Hver række bærer det selskabsdokument, den kom fra.",
+      },
+      {
+        h: "Korridorlag, du kan henvise til",
+        p: "27 ruter, 155 havne, 103 byer, 69 værfter, 51 tankskibe, 55 isbrydere og 713 finansieringsprogrammer på et EPSG:3996-polaratlas, udgivet som GeoJSON. Hver post har en offentlig kilde.",
+      },
+      {
+        h: "Maskinbetaling, ingen telefonsamtale",
+        p: "Korridorinformation afregnes i USDC via x402 på Base. En agent kan købe ét ruteopslag for 5 USDC uden konto, udbud eller menneskelig godkendelse.",
+      },
+      {
+        h: "Ét kort til finans og fragt",
+        p: "Familiekontorer prissætter ruten; operatørerne sejler den. Samme graf bærer havne, programmer, tonnage og menneskerne bag.",
+      },
+      {
+        h: "Opdateret som et feed, ikke en brochure",
+        p: "Lagene opdateres i en overvåget cyklus, og det daglige kort bærer datoen. Ændres en rute, et program eller en person, ændres kortet.",
+      },
+    ],
+    geoHead: "Hvor efterspørgslen er - vælg din korridor",
+    geoSub: "Der findes lokale sprogudgaver for hvert marked nedenfor. Åbn laget, og tilmeld dig fra det land, du opererer i - intet loft, ingen venteliste.",
+    ctaHead: "Tre måder at komme ind, alle priser åbne",
+    ctaSub: "Køb ét opslag, list hvad du driver, eller sponsorér en korridordossier. Erhvervslicenser går gennem samme skrivebord.",
+    intel: "Ruteinformation - 5 USDC via x402",
+    list: "List dit selskab eller aktiv - fra people map",
+    sponsor: "Sponsorér en korridordossier - 149 USDC / 30 dage",
+    partner: "Partnerskab, datalicens, erhvervsfeed",
+    proof: "Levende lag, kontrolleret 2026-12-07",
+    navAtlas: "Atlas",
+    navPeople: "People map",
+    navJoin: "Deltag",
+    navCollab: "Samarbejde",
+    navPricing: "Priser",
+    ossHead: "Åben kildekode, åbne lag",
+    ossSub: "Atlasset, denne sides kode og datasættet er offentlige på GitHub i organisationen International-Arctic. Åbn en issue med en korridorpost og dens kilde, eller giv repoerne en stjerne.",
+  },
+  sv: {
+    ...EN,
+    title: "Gå med i nätverket för arktisk handelsunderrättelse",
+    lede:
+      "ArcticTradeLanes.com kartlägger Nordostpassagen, Nordvästpassagen och den Polära sidenvägen som öppen, källbelagd och maskinbetalbar underrättelse - och sätter människorna som flyttar kapitalet på samma karta. Redare, befraktare, varv, försäkrare, mäklare, hamnar och familjekontoren bakom dem läser samma lager.",
+    uspHead: "Därför använder operatörer, redare och investerare detta",
+    usp: [
+      {
+        h: "Människor, inte bara polygoner",
+        p: "112 personer på kartan och 91 grekiska sjöfartsprofiler med roll, organisation och stad, var och en länkad till en dossier som namnger sina källor. Den grekiska gruppen är talarlistan för Capital Link Invest in Greece 2026 - ägare av isklassat tonnage, varv, banker och ministeriet som finansierar dem.",
+      },
+      {
+        h: "Isklassat kapital, belagt",
+        p: "Arktiskt bevisat tonnage namnges: Tsakos Energy Navigations isklass 1A-tankers, Dynagas Arc7/Arc4 LNG-fartyg. Varje rad bär bolagsdokumentet den kom från.",
+      },
+      {
+        h: "Korridorlager du kan hänvisa till",
+        p: "27 rutter, 155 hamnar, 103 städer, 69 varv, 51 tankfartyg, 55 isbrytare och 713 finansieringsprogram på en EPSG:3996-polaratlas, publicerad som GeoJSON. Varje post har en offentlig källa.",
+      },
+      {
+        h: "Maskinbetalning, inget säljsamtal",
+        p: "Korridorunderrättelse görs upp i USDC via x402 på Base. En agent kan köpa en rutslagning för 5 USDC utan konto eller mänskligt godkännande.",
+      },
+      {
+        h: "En karta för finans och frakt",
+        p: "Familjekontor prissätter rutten; operatörerna seglar den. Samma graf bär hamnar, program, tonnage och människorna bakom.",
+      },
+      {
+        h: "Uppdaterad som ett flöde, inte en broschyr",
+        p: "Lagren uppdateras i en övervakad cykel och dagens delningskort bär datum. Ändras en rutt, ett program eller en person ändras kartan.",
+      },
+    ],
+    geoHead: "Där efterfrågan finns - välj din korridor",
+    geoSub: "Lokala språkutgåvor finns för varje marknad nedan. Öppna lagret och gå med från det land du verkar i - inget tak, ingen väntelista.",
+    ctaHead: "Tre vägar in, alla priser öppna",
+    ctaSub: "Köp en enskild slagning, lista det du driver eller sponsra en korridordossier. Företagslicenser går via samma desk.",
+    intel: "Rutinformation - 5 USDC via x402",
+    list: "Lista ditt bolag eller tillgång - från people map",
+    sponsor: "Sponsra en korridordossier - 149 USDC / 30 dagar",
+    partner: "Partnerskap, datasetlicens, företagsflöde",
+    proof: "Levande lager, kontrollerade 2026-12-07",
+    navAtlas: "Atlas",
+    navPeople: "People map",
+    navJoin: "Delta",
+    navCollab: "Samarbete",
+    navPricing: "Priser",
+    ossHead: "Öppen källkod, öppna lager",
+    ossSub: "Atlasen, den här sidans kod och datasetet är offentliga på GitHub i organisationen International-Arctic. Öppna en issue med en korridorpost och dess källa, eller stjärnmärk reporna.",
+  },
+  is: {
+    ...EN,
+    title: "Gakktu til liðs við upplýsinganet norðurslóðaviðskipta",
+    lede:
+      "ArcticTradeLanes.com kortleggur Norðurleiðina, Norðvesturleiðina og Pólsku silki leiðina sem opnar, heimildarstudda upplýsingar sem hægt er að greiða með vél - og setur fólkið sem hreyfir þetta fjármagn á sama kort. Skipaeigendur, leigutakar, skipasmiðjur, vátryggjendur, miðlarar, hafnir og fjölskylduskrifstofurnar að baki þeim lesa sömu lög.",
+    uspHead: "Hvers vegna rekstraraðilar, skipaeigendur og fjárfestar nota þetta",
+    usp: [
+      {
+        h: "Fólk, ekki bara marghyrningar",
+        p: "112 manns á kortinu og 91 grískir sjávarútvegshöfuðingjar með hlutverk, stofnun og borg, hver tengdur skjali sem nefnir heimildir sínar. Gríski hópurinn er fyrirlesaralisti Capital Link Invest in Greece 2026 - eigendur ísflokksskipa, skipasmiðja, banka og ráðuneytisins sem fjármagnar þá.",
+      },
+      {
+        h: "Ísflokks fjármagn, með heimildum",
+        p: "Sannað barngeta á norðurslóðum er nefnd: ísflokkur 1A tankar Tsakos Energy Navigation, Arc7/Arc4 LNG-skip Dynagas. Hver röð ber fyrirtækjaskjalið sem hún kom úr.",
+      },
+      {
+        h: "Korridorlög sem þú getur vitnað í",
+        p: "27 leiðir, 155 hafnir, 103 borgir, 69 skipasmiðjur, 51 tankskip, 55 ísbrjótar og 713 styrktaráætlanir á EPSG:3996 pólkorti, birt sem GeoJSON. Hver færsla hefur opinbera heimild.",
+      },
+      {
+        h: "Vélagreiðsla, ekkert símhringing",
+        p: "Korridorupplýsingar eru gerðar upp í USDC í gegnum x402 á Base. Umboðsmaður getur keypt eina leiðaruppflettingu fyrir 5 USDC án reiknings eða mannlegrar samþykktar.",
+      },
+      {
+        h: "Eitt kort fyrir fjármál og frakt",
+        p: "Fjölskylduskrifstofur verðleggja leiðina; rekstraraðilar sigla hana. Sama net ber hafnir, áætlanir, skip og fólkið að baki.",
+      },
+      {
+        h: "Uppfært eins og straumur, ekki kynningarbæklingur",
+        p: "Lögin uppfærast í vöktuðum hring og dagkortið ber dagsetninguna. Ef leið, áætlun eða manneskja breytist breytist kortið.",
+      },
+    ],
+    geoHead: "Hvar eftirspurnin er - veldu korridora þinn",
+    geoSub: "Staðbundnar tungumálaútgáfur eru til fyrir hvern markað hér að neðan. Opnaðu lagið og gakktu til liðs frá því landi sem þú starfar í - ekkert hámark, enginn biðlisti.",
+    ctaHead: "Þrjár leiðir inn, öll verð opin",
+    ctaSub: "Keyptu eina uppflettingu, skráðu það sem þú rekur eða styrktu korridorskjal. Fyrirtækjaleyfi fara um sama borð.",
+    intel: "Leiðarupplýsingar - 5 USDC í gegnum x402",
+    list: "Skráðu fyrirtækið þitt eða eign - frá people map",
+    sponsor: "Styrktu korridorskjal - 149 USDC / 30 dagar",
+    partner: "Samstarf, gagnasettleyfi, fyrirtækjastraumur",
+    proof: "Lifandi lög, yfirfarin 2026-12-07",
+    navAtlas: "Kortasafn",
+    navPeople: "Kort yfir fólk",
+    navJoin: "Taka þátt",
+    navCollab: "Samvinna",
+    navPricing: "Verð",
+    ossHead: "Opinn hugbúnaður, opin lög",
+    ossSub: "Kortasafnið, kóði þessarar síðu og gagnasettið eru opin á GitHub í stofnuninni International-Arctic. Opnaðu issue með korridorfærslu og heimild hennar, eða merktu repo-in með stjörnu.",
+  },
 };
 
 type Country = {
@@ -643,6 +1342,13 @@ const COUNTRIES: Country[] = [
   },
 ];
 
+const OG_LOCALE: Record<Lc, string> = {
+  en: "en_US", ru: "ru_RU", zh: "zh_CN", ja: "ja_JP", ko: "ko_KR", el: "el_GR",
+  de: "de_DE", nl: "nl_NL", fr: "fr_FR", es: "es_ES", it: "it_IT", pt: "pt_PT",
+  tr: "tr_TR", ar: "ar", hi: "hi_IN", vi: "vi_VN", id: "id_ID", da: "da_DK",
+  fi: "fi_FI", sv: "sv_SE", nb: "nb_NO", is: "is_IS",
+};
+
 function hreflang(lang: Lc): string {
   const rows = JOIN_LOCALES.map((l) => {
     const href = l === "en" ? `${SITE}/join` : `${SITE}/${l}/join`;
@@ -689,7 +1395,7 @@ footer{margin-top:2rem;padding:1.2rem 1.5rem;border-top:1px solid var(--line);fo
 
 export function joinPage(lang: Lc = "en"): Response {
   const c: Copy = lang === "en" ? EN : COPY[lang as Exclude<Lc, "en">];
-  const dir = "ltr";
+  const dir = lang === "ar" ? "rtl" : "ltr";
   const langSwitch = JOIN_LOCALES.map((l) => {
     const href = l === "en" ? "/join" : `/${l}/join`;
     return `<a href="${href}" hreflang="${l}"${l === lang ? ' aria-current="page"' : ""}>${l.toUpperCase()}</a>`;
@@ -747,7 +1453,7 @@ ${hreflang(lang)}
 <meta property="og:title" content="${esc(c.title)}" />
 <meta property="og:description" content="${esc(c.lede.slice(0, 300))}" />
 <meta property="og:url" content="${esc(lang === "en" ? `${SITE}/join` : `${SITE}/${lang}/join`)}" />
-<meta property="og:locale" content="${lang === "en" ? "en_US" : lang === "el" ? "el_GR" : lang === "ru" ? "ru_RU" : lang === "zh" ? "zh_CN" : lang === "ja" ? "ja_JP" : lang === "ko" ? "ko_KR" : lang === "nb" ? "nb_NO" : lang === "fi" ? "fi_FI" : "fr_FR"}" />
+<meta property="og:locale" content="${OG_LOCALE[lang]}" />
 <meta name="twitter:card" content="summary_large_image" />
 <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
 <style>${CSS}</style>
@@ -781,12 +1487,14 @@ ${hreflang(lang)}
     <div class="cta"><b>${esc(c.list)}</b><a href="/people-map">/people-map &rarr;</a></div>
     <div class="cta"><b>${esc(c.sponsor)}</b><a href="/collaborate">/collaborate &rarr;</a></div>
     <div class="cta"><b>${esc(c.partner)}</b><a href="mailto:partners@unicornsmap.com?subject=ArcticTradeLanes%20partnership">partners@unicornsmap.com &rarr;</a></div>
+    <div class="cta"><b>${esc(c.ossHead)}</b><a href="https://github.com/International-Arctic" rel="noopener">github.com/International-Arctic &rarr;</a><p style="font-size:11.5px;color:#8aa3b2;margin-top:6px">${esc(c.ossSub)}</p></div>
   </div>
 
   <p class="proof"><b>${esc(c.proof)}</b> · 112 people pinned · 91 Greek maritime principals · 27 lanes · 155 ports · 69 shipyards · 713 funding programmes · Base USDC via x402 · GeoJSON on EPSG:3996. Sources: public filings, port authorities, programme pages — cited per record on every dossier.</p>
 </main>
 <footer>
   <span>ArcticTradeLanes.com — open Arctic corridor intelligence</span>
+  <a href="https://github.com/International-Arctic">International-Arctic</a>
   <a href="https://github.com/International-Arctic/Arctic-Trade-Lanes">GitHub</a>
   <a href="/atlas.geojson">GeoJSON</a>
   <a href="/pricing">x402 / USDC</a>
@@ -806,7 +1514,7 @@ export function joinSitemap(): Response {
     const alts = JOIN_LOCALES.map(
       (a) => `<xhtml:link rel="alternate" hreflang="${a}" href="${a === "en" ? `${SITE}/join` : `${SITE}/${a}/join`}"/>`,
     ).join("");
-    return `<url><loc>${loc}</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>0.9</priority>${alts}</url>`;
+    return `<url><loc>${loc}</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.9</priority>${alts}</url>`;
   }).join("");
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${rows}</urlset>`;
@@ -820,38 +1528,48 @@ export function joinSitemap(): Response {
  * people map) so every deep entry point carries the same three commercial calls
  * without duplicating the full /join page.
  */
-export function joinBand(lang: "en" | "el" = "en"): string {
-  const L =
-    lang === "el"
-      ? {
-          head: "Μπείτε στο δίκτυο αρκτικής εμπορικής πληροφόρησης",
-          sub:
-            "91 ελληνικά ναυτιλιακά ονόματα χαρτογραφημένα, 27 διάδρομοι, 155 λιμάνια — από δημόσια αρχεία. Πληρωμή σε USDC με x402.",
-          join: "Συμμετοχή",
-          people: "Χάρτης προσώπων",
-          price: "Τιμοκατάλογος",
-          joinHref: "/el/join",
-        }
-      : {
-          head: "Join the Arctic trade intelligence network",
-          sub:
-            "91 Greek maritime names mapped, 27 corridors, 155 ports — all from public records. Settlement in USDC over x402.",
-          join: "Join",
-          people: "People map",
-          price: "Price list",
-          joinHref: "/join",
-        };
+const BAND_L10N: Record<string, { head: string; sub: string; join: string; people: string; price: string }> = {
+  en: { head: "Join the Arctic trade intelligence network", sub: "91 Greek maritime names mapped, 27 corridors, 155 ports — all from public records. Settlement in USDC over x402.", join: "Join", people: "People map", price: "Price list" },
+  ru: { head: "Войдите в сеть арктической торговой аналитики", sub: "91 греческое имя в судоходстве, 27 маршрутов, 155 портов — всё из открытых источников. Расчёты в USDC через x402.", join: "Участие", people: "Карта людей", price: "Цены" },
+  zh: { head: "加入北极贸易情报网络", sub: "91 位希腊航运人物、27 条航线、155 个港口——全部来自公开记录。通过 x402 以 USDC 结算。", join: "加入", people: "人物地图", price: "价格" },
+  ja: { head: "北極貿易インテリジェンス・ネットワークに参加", sub: "ギリシャ海運の91名、27航路、155港――すべて公開記録から。x402経由でUSDC決済。", join: "参加", people: "人物マップ", price: "料金" },
+  ko: { head: "북극 무역 인텔리전스 네트워크에 참여하세요", sub: "그리스 해운 인물 91명, 27개 항로, 155개 항구 — 모두 공개 기록에서. x402를 통해 USDC로 정산.", join: "참여", people: "인물 지도", price: "가격" },
+  el: { head: "Μπείτε στο δίκτυο αρκτικής εμπορικής πληροφόρησης", sub: "91 ελληνικά ναυτιλιακά ονόματα χαρτογραφημένα, 27 διάδρομοι, 155 λιμάνια — από δημόσια αρχεία. Πληρωμή σε USDC με x402.", join: "Συμμετοχή", people: "Χάρτης προσώπων", price: "Τιμοκατάλογος" },
+  de: { head: "Dem arktischen Handelsinformationsnetz beitreten", sub: "91 griechische Maritime-Namen kartiert, 27 Korridore, 155 Häfen – alle aus öffentlichen Quellen. Abrechnung in USDC über x402.", join: "Beitreten", people: "Personenkarte", price: "Preisliste" },
+  nl: { head: "Sluit u aan bij het Arctische handelsinformatienetwerk", sub: "91 Griekse maritieme namen in kaart, 27 corridors, 155 havens — alles uit openbare bronnen. Afwikkeling in USDC via x402.", join: "Deelnemen", people: "Personenkaart", price: "Prijslijst" },
+  fr: { head: "Rejoignez le réseau d'intelligence commerciale arctique", sub: "91 noms maritimes grecs cartographiés, 27 corridors, 155 ports — tous issus de sources publiques. Règlement en USDC via x402.", join: "Rejoindre", people: "Carte des personnes", price: "Tarifs" },
+  es: { head: "Únete a la red de inteligencia comercial ártica", sub: "91 nombres marítimos griegos mapeados, 27 corredores, 155 puertos: todo de registros públicos. Liquidación en USDC vía x402.", join: "Unirse", people: "Mapa de personas", price: "Precios" },
+  it: { head: "Entra nella rete di intelligence commerciale artica", sub: "91 nomi marittimi greci mappati, 27 corridoi, 155 porti — tutti da fonti pubbliche. Regolamento in USDC via x402.", join: "Partecipa", people: "Mappa persone", price: "Listino" },
+  pt: { head: "Junte-se à rede de inteligência comercial ártica", sub: "91 nomes marítimos gregos mapeados, 27 corredores, 155 portos — todos de registos públicos. Liquidação em USDC via x402.", join: "Aderir", people: "Mapa de pessoas", price: "Preçário" },
+  tr: { head: "Arktik ticaret istihbarat ağına katılın", sub: "91 Yunan denizcilik ismi haritalandı, 27 koridor, 155 liman — tümü kamu kayıtlarından. x402 ile USDC mutabakatı.", join: "Katıl", people: "Kişi haritası", price: "Fiyat listesi" },
+  ar: { head: "انضم إلى شبكة استخبارات التجارة القطبية الشمالية", sub: "91 اسمًا بحريًا يونانيًا على الخريطة، 27 ممرًا، 155 ميناءً — كلها من سجلات عامة. التسوية بالـ USDC عبر x402.", join: "انضم", people: "خريطة الأشخاص", price: "قائمة الأسعار" },
+  hi: { head: "आर्कटिक व्यापार इंटेलिजेंस नेटवर्क से जुड़ें", sub: "91 यूनानी समुद्री नाम मैप किए गए, 27 कॉरिडोर, 155 बंदरगाह — सभी सार्वजनिक रिकॉर्ड से। x402 के ज़रिए USDC में भुगतान।", join: "जुड़ें", people: "व्यक्ति मानचित्र", price: "मूल्य सूची" },
+  vi: { head: "Tham gia mạng lưới thông tin thương mại Bắc Cực", sub: "91 tên hàng hải Hy Lạp trên bản đồ, 27 hành lang, 155 cảng — tất cả từ hồ sơ công khai. Thanh toán bằng USDC qua x402.", join: "Tham gia", people: "Bản đồ nhân sự", price: "Bảng giá" },
+  id: { head: "Bergabung dengan jaringan intelijen perdagangan Arktik", sub: "91 nama maritim Yunani dipetakan, 27 koridor, 155 pelabuhan — semua dari catatan publik. Penyelesaian dalam USDC via x402.", join: "Gabung", people: "Peta orang", price: "Daftar harga" },
+  da: { head: "Tilmeld dig netværket for arktisk handelsetterretning", sub: "91 græske maritime navne kortlagt, 27 korridorer, 155 havne — alt fra offentlige kilder. Afregning i USDC via x402.", join: "Tilmeld", people: "Personkort", price: "Prisliste" },
+  fi: { head: "Liity arktisen kaupankäynnin tietoverkkoon", sub: "91 kreikkalaista merenkulkunimeä kartalla, 27 reittiä, 155 satamaa — kaikki julkisista lähteistä. Maksut USDC:nä x402:n kautta.", join: "Liity", people: "Henkilökartta", price: "Hinnasto" },
+  sv: { head: "Gå med i nätverket för arktisk handelsefterretning", sub: "91 grekiska maritima namn kartlagda, 27 korridorer, 155 hamnar – allt från offentliga källor. Avräkning i USDC via x402.", join: "Gå med", people: "Personkarta", price: "Prislista" },
+  nb: { head: "Bli med i nettverket for arktisk handelsetterretning", sub: "91 greske maritime navn kartlagt, 27 korridorer, 155 havner — alt fra offentlige kilder. Oppgjør i USDC via x402.", join: "Bli med", people: "Personkart", price: "Prisliste" },
+  is: { head: "Gakktu til liðs við net norðurslóðaviðskiptaupplýsinga", sub: "91 grískt sjávarútvegsnafn á kortinu, 27 leiðir, 155 hafnir — allt úr opinberum heimildum. Uppgjör í USDC gegnum x402.", join: "Taka þátt", people: "Kort yfir fólk", price: "Verðskrá" },
+};
+
+export function joinBand(lang: string = "en"): string {
+  const known = lang in BAND_L10N;
+  const L = BAND_L10N[lang] ?? BAND_L10N.en;
+  const joinHref = !known || lang === "en" ? "/join" : `/${lang}/join`;
+  const peopleHref = lang === "el" || lang === "en" ? "/people-map?cls=greek_maritime" : "/people-map";
+  const dir = lang === "ar" ? "rtl" : "ltr";
   const b =
     "display:inline-block;padding:9px 15px;border-radius:9px;font-size:12.5px;font-weight:600;text-decoration:none;margin:0 8px 8px 0;";
   return [
-    '<section style="border:1px solid #23445c;background:linear-gradient(135deg,#0c2231,#0a1a24);border-radius:14px;padding:18px 18px 12px;margin:26px 0;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between">',
+    `<section dir="${dir}" style="border:1px solid #23445c;background:linear-gradient(135deg,#0c2231,#0a1a24);border-radius:14px;padding:18px 18px 12px;margin:26px 0;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between">`,
     '<div style="flex:1;min-width:260px">',
     `<h2 style="margin:0 0 6px;font-size:16px;color:#e6f6ff">${esc(L.head)}</h2>`,
     `<p style="margin:0;font-size:12.5px;color:#9fb6c4">${esc(L.sub)}</p>`,
     "</div>",
-    '<div>',
-    `<a href="${esc(L.joinHref)}" style="${b}background:#9fe8ff;color:#071018">${esc(L.join)} &rarr;</a>`,
-    `<a href="/people-map?cls=greek_maritime" style="${b}border:1px solid #2a566f;color:#dbe9f2">${esc(L.people)} &rarr;</a>`,
+    "<div>",
+    `<a href="${esc(joinHref)}" style="${b}background:#9fe8ff;color:#071018">${esc(L.join)} &rarr;</a>`,
+    `<a href="${esc(peopleHref)}" style="${b}border:1px solid #2a566f;color:#dbe9f2">${esc(L.people)} &rarr;</a>`,
     `<a href="/pricing" style="${b}border:1px solid #2a566f;color:#dbe9f2">${esc(L.price)} &rarr;</a>`,
     "</div>",
     "</section>",

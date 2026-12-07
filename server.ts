@@ -34,7 +34,7 @@ import atlIntakeRoutes from "./src/home/intakeRoutes";
 // PEOPLE-MAP (2026-11-08): the money layer for the atlas. Server-rendered page +
 // same-origin proxy to the $UM-Radar people feed and its two paid intents.
 import { peopleMapJson, peopleMapPage } from "./src/pages/peopleMap";
-import { joinPage, joinSitemap } from "./src/pages/join";
+import { joinPage, joinSitemap, JOIN_LOCALES } from "./src/pages/join";
 // ATL-V2-HOOK (2026-10-18): hubs, companies registry, sitemaps, hero/flags/logos/sprint, FX endpoint. Kill switch ATL_V2=0.
 import { v2HomeInject, v2Match, v2PageInject } from "./src/home/v2/atlV2";
 import atlV2Routes from "./src/home/v2/v2Routes";
@@ -144,11 +144,11 @@ app.get("/p/:slug", (c) => greecePersonPage(c.req.param("slug")));
 app.get("/sitemap-greece-people.xml", () => greecePeopleSitemap());
 app.get("/sitemap-join.xml", () => joinSitemap());
 app.get("/api/capital-link-invest-in-greece-forum-2026.geojson", () => capitalLinkGreeceGeoJSON());
-// JOIN-20261206: commercial entry point, nine native-language editions.
+// JOIN-20261207: commercial entry point, one edition per supported language (22).
 app.get("/join", () => joinPage());
 app.get("/:lc/join", (c) => {
   const lc = String(c.req.param("lc") || "").toLowerCase();
-  const ok = ["el", "ru", "zh", "nb", "no", "fi", "ja", "ko", "fr"];
+  const ok = [...JOIN_LOCALES, "no"];
   return ok.includes(lc) ? joinPage((lc === "no" ? "nb" : lc) as any) : c.notFound();
 });
 app.get("/radar/proof-of-talk-abu-dhabi-2026", () => proofOfTalkAbuDhabiPage());
