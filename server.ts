@@ -113,6 +113,22 @@ app.get("/.well-known/agent-card.json", (c) => c.json(agentCardDocument()));
 app.get("/.well-known/agent.json", (c) => c.json(agentCardDocument()));
 
 /**
+ * Web Bot Auth (RFC 9421) public key directory + our bot identity card.
+ * Public JWKS only; the Ed25519 private key stays in Zo Secrets.
+ */
+const WBA_DIRECTORY = {
+  keys: [{
+    kty: "OKP", crv: "Ed25519",
+    x: "iQHEhWaYvn7hmpn80X1HJlPR_i4alGUoDS-4a1dIZyg",
+    kid: "um-atl-bot-2026-12", use: "sig", alg: "Ed25519",
+  }],
+};
+app.get("/.well-known/http-message-signatures-directory", (c) => c.json(WBA_DIRECTORY, 200, {
+  "Cache-Control": "public, max-age=3600",
+  "Access-Control-Allow-Origin": "*",
+}));
+
+/**
  * Mount API routes
  */
 /**
@@ -124,6 +140,10 @@ app.route("/", atlV2Routes);
 app.route("/api", apiRoutes);
 
 startAisIngestion();
+
+/** PEOPLE-MAP WARM-UP (2026-12-07): render once at boot so the first visitor
+ *  does not pay the upstream feed fetch (cold TTFB was 5.4 s, warm 0.2 s). */
+setTimeout(() => { peopleMapPage().catch(() => {}); }, 800);
 
 /**
  * Health check endpoint

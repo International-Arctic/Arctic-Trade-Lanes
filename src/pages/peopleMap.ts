@@ -307,7 +307,18 @@ export async function peopleMapJson(): Promise<Response> {
   });
 }
 
+let pageMemo: { at: number; html: string } | null = null;
+const PAGE_MEMO_MS = 5 * 60 * 1000;
+const PAGE_HEADERS = {
+  "content-type": "text/html; charset=utf-8",
+  "cache-control": "public, max-age=300, stale-while-revalidate=3600",
+  "x-atl-page": "people-map",
+};
+
 export async function peopleMapPage(): Promise<Response> {
+  if (pageMemo && Date.now() - pageMemo.at < PAGE_MEMO_MS) {
+    return new Response(pageMemo.html, { headers: PAGE_HEADERS });
+  }
   const feed = await loadPeople();
   const gats = (await loadGatherings()).filter((g) => Number.isFinite(g.a) && Number.isFinite(g.g));
   const gatRows = gats.slice(0, 24);
@@ -653,11 +664,6 @@ ${joinBand("en")}
 </body>
 </html>`;
 
-  return new Response(html, {
-    headers: {
-      "content-type": "text/html; charset=utf-8",
-      "cache-control": "public, max-age=300, stale-while-revalidate=3600",
-      "x-atl-page": "people-map",
-    },
-  });
+  pageMemo = { at: Date.now(), html };
+  return new Response(html, { headers: PAGE_HEADERS });
 }
