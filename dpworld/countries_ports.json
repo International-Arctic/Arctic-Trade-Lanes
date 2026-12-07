@@ -1,0 +1,242 @@
+[
+ {
+  "country": "Australia",
+  "iso2": "AU",
+  "region": "Asia Pacific"
+ },
+ {
+  "country": "China",
+  "iso2": "CN",
+  "region": "Asia Pacific"
+ },
+ {
+  "country": "Hong Kong",
+  "iso2": "HK",
+  "region": "Asia Pacific"
+ },
+ {
+  "country": "Indonesia",
+  "iso2": "ID",
+  "region": "Asia Pacific"
+ },
+ {
+  "country": "Malaysia",
+  "iso2": "MY",
+  "region": "Asia Pacific"
+ },
+ {
+  "country": "New Zealand",
+  "iso2": "NZ",
+  "region": "Asia Pacific"
+ },
+ {
+  "country": "Philippines",
+  "iso2": "PH",
+  "region": "Asia Pacific"
+ },
+ {
+  "country": "Singapore",
+  "iso2": "SG",
+  "region": "Asia Pacific"
+ },
+ {
+  "country": "South Korea",
+  "iso2": "KR",
+  "region": "Asia Pacific"
+ },
+ {
+  "country": "Thailand",
+  "iso2": "TH",
+  "region": "Asia Pacific"
+ },
+ {
+  "country": "Vietnam",
+  "iso2": "VN",
+  "region": "Asia Pacific"
+ },
+ {
+  "country": "Austria",
+  "iso2": "AT",
+  "region": "Europe"
+ },
+ {
+  "country": "Belgium",
+  "iso2": "BE",
+  "region": "Europe"
+ },
+ {
+  "country": "Cyprus",
+  "iso2": "CY",
+  "region": "Europe"
+ },
+ {
+  "country": "Czechia",
+  "iso2": "CZ",
+  "region": "Europe"
+ },
+ {
+  "country": "Germany",
+  "iso2": "DE",
+  "region": "Europe"
+ },
+ {
+  "country": "Hungary",
+  "iso2": "HU",
+  "region": "Europe"
+ },
+ {
+  "country": "Italy",
+  "iso2": "IT",
+  "region": "Europe"
+ },
+ {
+  "country": "Netherlands",
+  "iso2": "NL",
+  "region": "Europe"
+ },
+ {
+  "country": "Poland",
+  "iso2": "PL",
+  "region": "Europe"
+ },
+ {
+  "country": "Romania",
+  "iso2": "RO",
+  "region": "Europe"
+ },
+ {
+  "country": "Serbia",
+  "iso2": "RS",
+  "region": "Europe"
+ },
+ {
+  "country": "Spain",
+  "iso2": "ES",
+  "region": "Europe"
+ },
+ {
+  "country": "Turkiye",
+  "iso2": "TR",
+  "region": "Europe"
+ },
+ {
+  "country": "Ukraine",
+  "iso2": "UA",
+  "region": "Europe"
+ },
+ {
+  "country": "United Kingdom",
+  "iso2": "GB",
+  "region": "Europe"
+ },
+ {
+  "country": "Algeria",
+  "iso2": "DZ",
+  "region": "India Middle East and Africa"
+ },
+ {
+  "country": "Angola",
+  "iso2": "AO",
+  "region": "India Middle East and Africa"
+ },
+ {
+  "country": "Egypt",
+  "iso2": "EG",
+  "region": "India Middle East and Africa"
+ },
+ {
+  "country": "India",
+  "iso2": "IN",
+  "region": "India Middle East and Africa"
+ },
+ {
+  "country": "Mozambique",
+  "iso2": "MZ",
+  "region": "India Middle East and Africa"
+ },
+ {
+  "country": "Pakistan",
+  "iso2": "PK",
+  "region": "India Middle East and Africa"
+ },
+ {
+  "country": "Rwanda",
+  "iso2": "RW",
+  "region": "India Middle East and Africa"
+ },
+ {
+  "country": "Saudi Arabia",
+  "iso2": "SA",
+  "region": "India Middle East and Africa"
+ },
+ {
+  "country": "Senegal",
+  "iso2": "SN",
+  "region": "India Middle East and Africa"
+ },
+ {
+  "country": "Somaliland",
+  "iso2": "SO",
+  "region": "India Middle East and Africa"
+ },
+ {
+  "country": "United Arab Emirates",
+  "iso2": "AE",
+  "region": "India Middle East and Africa"
+ },
+ {
+  "country": "Argentina",
+  "iso2": "AR",
+  "region": "Latin America"
+ },
+ {
+  "country": "Brazil",
+  "iso2": "BR",
+  "region": "Latin America"
+ },
+ {
+  "country": "Chile",
+  "iso2": "CL",
+  "region": "Latin America"
+ },
+ {
+  "country": "Colombia",
+  "iso2": "CO",
+  "region": "Latin America"
+ },
+ {
+  "country": "Dominicana",
+  "iso2": "DO",
+  "region": "Latin America"
+ },
+ {
+  "country": "Ecuador",
+  "iso2": "EC",
+  "region": "Latin America"
+ },
+ {
+  "country": "Mexico",
+  "iso2": "MX",
+  "region": "Latin America"
+ },
+ {
+  "country": "Panama",
+  "iso2": "PA",
+  "region": "Latin America"
+ },
+ {
+  "country": "Suriname",
+  "iso2": "SR",
+  "region": "Latin America"
+ },
+ {
+  "country": "Canada",
+  "iso2": "CA",
+  "region": "North America"
+ },
+ {
+  "country": "USA",
+  "iso2": "US",
+  "region": "North America"
+ }
+]

@@ -35,6 +35,7 @@ import atlIntakeRoutes from "./src/home/intakeRoutes";
 // same-origin proxy to the $UM-Radar people feed and its two paid intents.
 import { peopleMapJson, peopleMapPage } from "./src/pages/peopleMap";
 import { joinPage, joinSitemap, JOIN_LOCALES } from "./src/pages/join";
+import { dpWorldPage } from "./src/pages/dpWorld";
 // ATL-V2-HOOK (2026-10-18): hubs, companies registry, sitemaps, hero/flags/logos/sprint, FX endpoint. Kill switch ATL_V2=0.
 import { v2HomeInject, v2Match, v2PageInject } from "./src/home/v2/atlV2";
 import atlV2Routes from "./src/home/v2/v2Routes";
@@ -136,6 +137,8 @@ app.get("/api/health", (c) => c.json({ status: "ok" }));
  * already advertises. All additive.
  */
 app.get("/people-map", () => peopleMapPage());
+// DP-WORLD-20261207: DP World global port network layer (public/dpworld/* data).
+app.get("/dp-world", (c) => c.html(dpWorldPage()));
 app.get("/map/people", () => peopleMapPage());
 app.get("/api/people-map.json", () => peopleMapJson());
 app.get("/radar/capital-link-invest-in-greece-forum-2026", () => capitalLinkGreecePage());
@@ -151,6 +154,7 @@ app.get("/:lc/join", (c) => {
   const ok = [...JOIN_LOCALES, "no"];
   return ok.includes(lc) ? joinPage((lc === "no" ? "nb" : lc) as any) : c.notFound();
 });
+// DP-WORLD-20261207: DP World global network layer over public/dpworld/ (data served from the public vault).
 app.get("/radar/proof-of-talk-abu-dhabi-2026", () => proofOfTalkAbuDhabiPage());
 app.get("/api/proof-of-talk-abu-dhabi-2026.geojson", () => proofOfTalkAbuDhabiGeoJSON());
 app.post("/api/intel/request", async (c) => {

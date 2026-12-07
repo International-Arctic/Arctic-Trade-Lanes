@@ -37,3 +37,6 @@ logs/
 /pages/advertise.html
 /pages/*/funding.html
 /pages/*/advertise.html
+
+# Python caches (dpworld builders)
+__pycache__/

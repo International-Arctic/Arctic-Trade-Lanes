@@ -1,0 +1,1877 @@
+{
+ "type": "FeatureCollection",
+ "name": "DP World GIS OSINT - Ports, Terminals & Logistics Parks",
+ "generated": "2026-12-07T06:35:48Z",
+ "sources": [
+  "https://www.dpworld.com/en/ports-terminals",
+  "https://map.dpworld.com (logistics-parks-data, rail-corridors)",
+  "OpenStreetMap Nominatim geocoding"
+ ],
+ "crs": "EPSG:4326",
+ "features": [
+  {
+   "type": "Feature",
+   "id": "DPW-AE-001",
+   "properties": {
+    "layer": "dpworld",
+    "name": "DP World Jebel Ali Port",
+    "country": "United Arab Emirates",
+    "iso2": "AE",
+    "city": "Dubai",
+    "terminal_type": "marine",
+    "operator": "DP World",
+    "geocode_source": "OpenStreetMap Nominatim",
+    "geocode_match": "\u0645\u064a\u0646\u0627\u0621 \u062c\u0628\u0644 \u0639\u0644\u064a, \u062f\u0628\u064a, \u0627\u0644\u0625\u0645\u0627\u0631\u0627\u062a \u0627\u0644\u0639\u0631\u0628\u064a\u0629 \u0627\u0644\u0645\u062a\u062d\u062f\u0629",
+    "geocode_precision": "terminal",
+    "confidence": "medium"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     55.059888,
+     24.980458
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "DPW-AE-002",
+   "properties": {
+    "layer": "dpworld",
+    "name": "Mina Rashid (Port Rashid)",
+    "country": "United Arab Emirates",
+    "iso2": "AE",
+    "city": "Dubai",
+    "terminal_type": "marine",
+    "operator": "DP World",
+    "geocode_source": "OpenStreetMap Nominatim",
+    "geocode_match": "\u0645\u0631\u0633\u0649 \u0645\u064a\u0646\u0627\u0621 \u0631\u0627\u0634\u062f, \u0634\u0627\u0631\u0639 \u0627\u0644\u0634\u064a\u062e \u0631\u0627\u0634\u062f, \u0628\u0631 \u062f\u0628\u064a, \u0645\u062f\u064a\u0646\u0629 \u062f\u0628\u064a \u0627\u0644\u0645\u0644\u0627\u062d\u064a\u0629, \u0627\u0644\u0645\u064a\u0646\u0627\u0621, \u062f\u0628\u064a, \u0627\u0644\u0625\u0645\u0627\u0631\u0627\u062a \u0627\u0644\u0639\u0631\u0628\u064a\u0629 \u0627\u0644\u0645\u062a\u062d\u062f\u0629",
+    "geocode_precision": "terminal",
+    "confidence": "medium"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     55.275607,
+     25.260006
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "DPW-AE-003",
+   "properties": {
+    "layer": "dpworld",
+    "name": "Al Hamriya Port",
+    "country": "United Arab Emirates",
+    "iso2": "AE",
+    "city": "Dubai",
+    "terminal_type": "marine",
+    "operator": "DP World",
+    "geocode_source": "OpenStreetMap Nominatim",
+    "geocode_match": "\u0645\u064a\u0646\u0627\u0621 \u0627\u0644\u062d\u0645\u0631\u064a\u0629, \u062f\u0628\u064a, \u0627\u0644\u0625\u0645\u0627\u0631\u0627\u062a \u0627\u0644\u0639\u0631\u0628\u064a\u0629 \u0627\u0644\u0645\u062a\u062d\u062f\u0629",
+    "geocode_precision": "terminal",
+    "confidence": "medium"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     55.334959,
+     25.299532
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "DPW-GB-004",
+   "properties": {
+    "layer": "dpworld",
+    "name": "DP World London Gateway",
+    "country": "United Kingdom",
+    "iso2": "GB",
+    "city": "Stanford-le-Hope",
+    "terminal_type": "marine",
+    "operator": "DP World",
+    "geocode_source": "OpenStreetMap Nominatim",
+    "geocode_match": "London Gateway Substation, Stanford-le-Hope, Thurrock, Essex, England, United Kingdom",
+    "geocode_precision": "terminal",
+    "confidence": "medium"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     0.455201,
+     51.507951
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "DPW-GB-005",
+   "properties": {
+    "layer": "dpworld",
+    "name": "DP World Southampton",
+    "country": "United Kingdom",
+    "iso2": "GB",
+    "city": "Southampton",
+    "terminal_type": "marine",
+    "operator": "DP World",
+    "geocode_source": "OpenStreetMap Nominatim",
+    "geocode_match": "St. Mary's Stadium, Britannia Road, Belvidere, Northam, Southampton, England, SO14 5FP, United Kingdom",
+    "geocode_precision": "terminal",
+    "confidence": "medium"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -1.390877,
+     50.905862
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "DPW-BE-006",
+   "properties": {
+    "layer": "dpworld",
+    "name": "Antwerp Gateway",
+    "country": "Belgium",
+    "iso2": "BE",
+    "city": "Antwerp",
+    "terminal_type": "marine",
+    "operator": "DP World",
+    "geocode_source": "OpenStreetMap Nominatim",
+    "geocode_match": "Antwerp Port Pharmacy, 8-9, Sint-Jansplein, Amandus, Amandus-Atheneum, Antwerpen-Noord, Antwerpen, Vlaanderen, 2060, Belgi\u00eb / Belgique / Bel",
+    "geocode_precision": "port-area",
+    "confidence": "low"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.418439,
+     51.225879
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "DPW-BE-007",
+   "properties": {
+    "layer": "dpworld",
+    "name": "DP World Zeebrugge",
+    "country": "Belgium",
+    "iso2": "BE",
+    "city": "Zeebrugge",
+    "terminal_type": "marine",
+    "operator": "DP World",
+    "geocode_source": "OpenStreetMap Nominatim",
+    "geocode_match": "Zeebrugge (Kustlaan) afsluiter (L.V.S.), Zeebrugge, Lissewege, Brugge, West-Vlaanderen, Vlaanderen, Belgi\u00eb / Belgique / Belgien",
+    "geocode_precision": "terminal",
+    "confidence": "medium"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     3.175264,
+     51.325358
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "DPW-NL-008",
+   "properties": {
+    "layer": "dpworld",
+    "name": "DP World Rotterdam",
+    "country": "Netherlands",
+    "iso2": "NL",
+    "city": "Rotterdam",
+    "terminal_type": "marine",
+    "operator": "DP World",
+    "geocode_source": "OpenStreetMap Nominatim",
+    "geocode_match": "Rotterdam, Zuid-Holland, Nederland",
+    "geocode_precision": "terminal",
+    "confidence": "medium"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.47775,
+     51.924442
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "DPW-DE-009",
+   "properties": {
+    "layer": "dpworld",
+    "name": "DP World Duisburg",
+    "country": "Germany",
+    "iso2": "DE",
+    "city": "Duisburg",
+    "terminal_type": "inland",
+    "operator": "DP World",
+    "geocode_source": "OpenStreetMap Nominatim",
+    "geocode_match": "Deutsche Oper am Rhein /Kulturbetriebe Stadt Duisburg, Opernplatz, Altstadt, Duisburg-Mitte, Duisburg, Nordrhein-Westfalen, 47051, Deutschla",
+    "geocode_precision": "terminal",
+    "confidence": "medium"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     6.770646,
+     51.434587
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "DPW-DE-010",
+   "properties": {
+    "layer": "dpworld",
+    "name": "DP World Mannheim",
+    "country": "Germany",
+    "iso2": "DE",
+    "city": "Mannheim",
+    "terminal_type": "inland",
+    "operator": "DP World",
+    "geocode_source": "OpenStreetMap Nominatim",
+    "geocode_match": "Universit\u00e4t Mannheim, Carl-Theodor-Platz, L2, Innenstadt, Innenstadt/Jungbusch, Mannheim, Baden-W\u00fcrttemberg, 68161, Deutschland",
+    "geocode_precision": "terminal",
+    "confidence": "medium"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.464575,
+     49.483244
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "DPW-DE-011",
+   "properties": {
+    "layer": "dpworld",
+    "name": "DP World Germersheim",
+    "country": "Germany",
+    "iso2": "DE",
+    "city": "Germersheim",
+    "terminal_type": "inland",
+    "operator": "DP World",
+    "geocode_source": "OpenStreetMap Nominatim",
+    "geocode_match": "Germersheim, Am Alten Bahnhof, Germersheim, Landkreis Germersheim, Rheinland-Pfalz, 76726, Deutschland",
+    "geocode_precision": "terminal",
+    "confidence": "medium"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.364689,
+     49.225896
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "DPW-DE-012",
+   "properties": {
+    "layer": "dpworld",
+    "name": "DP World Nuremberg",
+    "country": "Germany",
+    "iso2": "DE",
+    "city": "Nuremberg",
+    "terminal_type": "inland",
+    "operator": "DP World",
+    "geocode_source": "OpenStreetMap Nominatim",
+    "geocode_match": "Albrecht-D\u00fcrer-Airport N\u00fcrnberg, Loeschweg, Mooshof, Nord\u00f6stliche Au\u00dfenstadt, N\u00fcrnberg, Bayern, 90411, Deutschland",
+    "geocode_precision": "terminal",
+    "confidence": "medium"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.078106,
+     49.498269
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "DPW-DE-013",
+   "properties": {
+    "layer": "dpworld",
+    "name": "DP World Stuttgart",
+    "country": "Germany",
+    "iso2": "DE",
+    "city": "Stuttgart",
+    "terminal_type": "inland",
+    "operator": "DP World",
+    "geocode_source": "OpenStreetMap Nominatim",
+    "geocode_match": "Universit\u00e4t Stuttgart, Burgstra\u00dfe, Kaltental, Stuttgart-S\u00fcd, Stuttgart, Baden-W\u00fcrttemberg, 70569, Deutschland",
+    "geocode_precision": "terminal",
+    "confidence": "medium"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     9.103267,
+     48.745383
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "DPW-ES-014",
+   "properties": {
+    "layer": "dpworld",
+    "name": "DP World Tarragona",
+    "country": "Spain",
+    "iso2": "ES",
+    "city": "Tarragona",
+    "terminal_type": "marine",
+    "operator": "DP World",
+    "geocode_source": "OpenStreetMap Nominatim",
+    "geocode_match": "Tarragona, Tarragon\u00e8s, Tarragona, Catalunya, Espa\u00f1a",
+    "geocode_precision": "terminal",
+    "confidence": "medium"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     1.254606,
+     41.117236
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "DPW-RO-015",
+   "properties": {
+    "layer": "dpworld",
+    "name": "DP World Constanta",
+    "country": "Romania",
+    "iso2": "RO",
+    "city": "Constanta",
+    "terminal_type": "marine",
+    "operator": "DP World",
+    "geocode_source": "OpenStreetMap Nominatim",
+    "geocode_match": "Constan\u021ba, Zona Metropolitan\u0103 Constan\u021ba, Constan\u021ba, Rom\u00e2nia",
+    "geocode_precision": "terminal",
+    "confidence": "medium"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.65076,
+     44.176716
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "DPW-TR-016",
+   "properties": {
+    "layer": "dpworld",
+    "name": "DP World Yarimca",
+    "country": "Turkiye",
+    "iso2": "TR",
+    "city": "Yarimca",
+    "terminal_type": "marine",
+    "operator": "DP World",
+    "geocode_source": "OpenStreetMap Nominatim",
+    "geocode_match": "Yar\u0131mca, \u0130stanbul - Kocaeli Yolu, Atalar Mahallesi, K\u00f6rfez, Kocaeli, Marmara B\u00f6lgesi, 41780, T\u00fcrkiye",
+    "geocode_precision": "terminal",
+    "confidence": "medium"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.729526,
+     40.772489
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "DPW-CA-017",
+   "properties": {
+    "layer": "dpworld",
+    "name": "DP World Vancouver Centerm",
+    "country": "Canada",
+    "iso2": "CA",
+    "city": "Vancouver",
+    "terminal_type": "marine",
+    "operator": "DP World",
+    "geocode_source": "OpenStreetMap Nominatim",
+    "geocode_match": "Vancouver Life Church, 11565, 142 Street, Port Mann, Whalley, Surrey, Metro Vancouver Regional District, British Columbia, V3K 6V2, Canada",
+    "geocode_precision": "port-area",
+    "confidence": "low"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -122.827804,
+     49.213253
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "DPW-CA-018",
+   "properties": {
+    "layer": "dpworld",
+    "name": "DP World Prince Rupert Fairview",
+    "country": "Canada",
+    "iso2": "CA",
+    "city": "Prince Rupert",
+    "terminal_type": "marine",
+    "operator": "DP World",
+    "geocode_source": "OpenStreetMap Nominatim",
+    "geocode_match": "Fairview Cemetery, Prince Rupert, North Coast Regional District, British Columbia, Canada",
+    "geocode_precision": "terminal",
+    "confidence": "medium"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -130.348716,
+     54.291361
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "DPW-CA-019",
+   "properties": {
+    "layer": "dpworld",
+    "name": "DP World Nanaimo Duke Point",
+    "country": "Canada",
+    "iso2": "CA",
+    "city": "Nanaimo",
+    "terminal_type": "marine",
+    "operator": "DP World",
+    "geocode_source": "OpenStreetMap Nominatim",
+    "geocode_match": "Nanaimo (Duke Point), 400, Duke Point Highway, Duke Point, Nanaimo, Regional District of Nanaimo, British Columbia, V9X 1J2, Canada",
+    "geocode_precision": "terminal",
+    "confidence": "medium"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -123.890973,
+     49.162516
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "DPW-CA-020",
+   "properties": {
+    "layer": "dpworld",
+    "name": "DP World Fraser Surrey",
+    "country": "Canada",
+    "iso2": "CA",
+    "city": "Surrey",
+    "terminal_type": "marine",
+    "operator": "DP World",
+    "geocode_source": "OpenStreetMap Nominatim",
+    "geocode_match": "Simon Fraser University Burnaby Campus, 8888, University Drive, City Centre, Burnaby, Metro Vancouver Regional District, British Columbia, V",
+    "geocode_precision": "terminal",
+    "confidence": "medium"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -122.917803,
+     49.27671
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "DPW-US-021",
+   "properties": {
+    "layer": "dpworld",
+    "name": "DP World South Carolina Gateway",
+    "country": "USA",
+    "iso2": "US",
+    "city": "Charleston",
+    "terminal_type": "marine",
+    "operator": "DP World",
+    "geocode_source": "OpenStreetMap Nominatim",
+    "geocode_match": "Port of Charleston, Charleston County, South Carolina, United States",
+    "geocode_precision": "port-area",
+    "confidence": "low"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -79.882915,
+     32.835766
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "DPW-DO-022",
+   "properties": {
+    "layer": "dpworld",
+    "name": "DP World Caucedo",
+    "country": "Dominican Republic",
+    "iso2": "DO",
+    "city": "Boca Chica",
+    "terminal_type": "marine",
+    "operator": "DP World",
+    "geocode_source": "OpenStreetMap Nominatim",
+    "geocode_match": "Punta Caucedo, Boca Chica, Santo Domingo, 03002, Rep\u00fablica Dominicana",
+    "geocode_precision": "terminal",
+    "confidence": "medium"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.634486,
+     18.401559
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "DPW-PE-023",
+   "properties": {
+    "layer": "dpworld",
+    "name": "DP World Callao",
+    "country": "Peru",
+    "iso2": "PE",
+    "city": "Callao",
+    "terminal_type": "marine",
+    "operator": "DP World",
+    "geocode_source": "OpenStreetMap Nominatim",
+    "geocode_match": "Callao, Lima Metropolitana, Callao, Per\u00fa",
+    "geocode_precision": "terminal",
+    "confidence": "medium"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -77.129389,
+     -11.948925
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "DPW-CL-024",
+   "properties": {
+    "layer": "dpworld",
+    "name": "DP World San Antonio",
+    "country": "Chile",
+    "iso2": "CL",
+    "city": "San Antonio",
+    "terminal_type": "marine",
+    "operator": "DP World",
+    "geocode_source": "OpenStreetMap Nominatim",
+    "geocode_match": "San Antonio, Avenida Barros Luco, El Puertecito, Barrancas, San Antonio, Provincia de San Antonio, Regi\u00f3n de Valpara\u00edso, Chile",
+    "geocode_precision": "terminal",
+    "confidence": "medium"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.613711,
+     -33.581265
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "DPW-BR-025",
+   "properties": {
+    "layer": "dpworld",
+    "name": "DP World Santos",
+    "country": "Brazil",
+    "iso2": "BR",
+    "city": "Santos",
+    "terminal_type": "marine",
+    "operator": "DP World",
+    "geocode_source": "OpenStreetMap Nominatim",
+    "geocode_match": "Santos, S\u00e3o Paulo, Regi\u00e3o Sudeste, Brasil",
+    "geocode_precision": "terminal",
+    "confidence": "medium"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -46.316632,
+     -23.960945
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "DPW-BR-026",
+   "properties": {
+    "layer": "dpworld",
+    "name": "DP World Embraport",
+    "country": "Brazil",
+    "iso2": "BR",
+    "city": "Santos",
+    "terminal_type": "marine",
+    "operator": "DP World",
+    "geocode_source": "OpenStreetMap Nominatim",
+    "geocode_match": "Santos, S\u00e3o Paulo, Regi\u00e3o Sudeste, Brasil",
+    "geocode_precision": "city-centroid",
+    "confidence": "low"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -46.316632,
+     -23.960945
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "DPW-EC-027",
+   "properties": {
+    "layer": "dpworld",
+    "name": "DP World Posorja",
+    "country": "Ecuador",
+    "iso2": "EC",
+    "city": "Posorja",
+    "terminal_type": "marine",
+    "operator": "DP World",
+    "geocode_source": "OpenStreetMap Nominatim",
+    "geocode_match": "Posorja, Muelle Portuario - INVESTCAPITAL, Posorja, Guayaquil, Guayas, 091001, Ecuador",
+    "geocode_precision": "terminal",
+    "confidence": "medium"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -80.248357,
+     -2.709238
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "DPW-EC-028",
+   "properties": {
+    "layer": "dpworld",
+    "name": "DP World Duran",
+    "country": "Ecuador",
+    "iso2": "EC",
+    "city": "Duran",
+    "terminal_type": "inland",
+    "operator": "DP World",
+    "geocode_source": "OpenStreetMap Nominatim",
+    "geocode_match": "Dur\u00e1n, Duran, Dur\u00e1n, Guayas, 092410, Ecuador",
+    "geocode_precision": "terminal",
+    "confidence": "medium"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -79.834065,
+     -2.168855
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "DPW-SR-029",
+   "properties": {
+    "layer": "dpworld",
+    "name": "DP World Paramaribo",
+    "country": "Suriname",
+    "iso2": "SR",
+    "city": "Paramaribo",
+    "terminal_type": "marine",
+    "operator": "DP World",
+    "geocode_source": "OpenStreetMap Nominatim",
+    "geocode_match": "Centrum, Paramaribo, Suriname",
+    "geocode_precision": "terminal",
+    "confidence": "medium"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -55.166281,
+     5.824176
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "DPW-IN-030",
+   "properties": {
+    "layer": "dpworld",
+    "name": "DP World Chennai",
+    "country": "India",
+    "iso2": "IN",
+    "city": "Chennai",
+    "terminal_type": "marine",
+    "operator": "DP World",
+    "geocode_source": "OpenStreetMap Nominatim",
+    "geocode_match": "Chennai, Chennai Metropolitan Area, Chennai District, Tamil Nadu, India",
+    "geocode_precision": "terminal",
+    "confidence": "medium"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.280798,
+     13.080091
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "DPW-IN-031",
+   "properties": {
+    "layer": "dpworld",
+    "name": "DP World Cochin",
+    "country": "India",
+    "iso2": "IN",
+    "city": "Kochi",
+    "terminal_type": "marine",
+    "operator": "DP World",
+    "geocode_source": "OpenStreetMap Nominatim",
+    "geocode_match": "Kochi, Ernakulam, Kerala, 682001, India",
+    "geocode_precision": "terminal",
+    "confidence": "medium"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     76.244438,
+     9.967903
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "DPW-IN-032",
+   "properties": {
+    "layer": "dpworld",
+    "name": "DP World Kulpi",
+    "country": "India",
+    "iso2": "IN",
+    "city": "Kulpi",
+    "terminal_type": "marine",
+    "operator": "DP World",
+    "geocode_source": "OpenStreetMap Nominatim",
+    "geocode_match": "Kulpi, South 24 Parganas, West Bengal, 743351, India",
+    "geocode_precision": "terminal",
+    "confidence": "medium"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     88.2447,
+     22.07284
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "DPW-IN-033",
+   "properties": {
+    "layer": "dpworld",
+    "name": "DP World Mundra",
+    "country": "India",
+    "iso2": "IN",
+    "city": "Mundra",
+    "terminal_type": "marine",
+    "operator": "DP World",
+    "geocode_source": "OpenStreetMap Nominatim",
+    "geocode_match": "\u0aae\u0ac1\u0aa8\u0acd\u0aa6\u0acd\u0ab0\u0abe, Mundra Taluka, Kutch, Gujarat, 370421, India",
+    "geocode_precision": "terminal",
+    "confidence": "medium"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     69.724948,
+     22.839315
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "DPW-IN-034",
+   "properties": {
+    "layer": "dpworld",
+    "name": "DP World Nhava Sheva",
+    "country": "India",
+    "iso2": "IN",
+    "city": "Navi Mumbai",
+    "terminal_type": "marine",
+    "operator": "DP World",
+    "geocode_source": "OpenStreetMap Nominatim",
+    "geocode_match": "Navi Mumbai, Thane Subdistrict, Thane, Maharashtra, India",
+    "geocode_precision": "city-centroid",
+    "confidence": "low"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     73.019854,
+     19.030826
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "DPW-IN-035",
+   "properties": {
+    "layer": "dpworld",
+    "name": "DP World Visakha",
+    "country": "India",
+    "iso2": "IN",
+    "city": "Visakhapatnam",
+    "terminal_type": "marine",
+    "operator": "DP World",
+    "geocode_source": "OpenStreetMap Nominatim",
+    "geocode_match": "Visakha Institute of Medical Sciences, Visalakshinagar Main Road, Dayal Nagar Colony, Jodugullapalem, Visakhapatnam, Visakhapatnam Urban Man",
+    "geocode_precision": "terminal",
+    "confidence": "medium"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     83.328248,
+     17.760005
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "DPW-PK-036",
+   "properties": {
+    "layer": "dpworld",
+    "name": "DP World Karachi Qasim",
+    "country": "Pakistan",
+    "iso2": "PK",
+    "city": "Karachi",
+    "terminal_type": "marine",
+    "operator": "DP World",
+    "geocode_source": "OpenStreetMap Nominatim",
+    "geocode_match": "Pakistan Steel Bulk Water Supply, \u0628\u0646 \u0642\u0627\u0633\u0645 \u0679\u0627\u0624\u0646, \u0636\u0644\u0639 \u0645\u0644\u06cc\u0631, \u06a9\u0631\u0627\u0686\u06cc \u0688\u0648\u06cc\u0698\u0646, \u0633\u0646\u062f\u06be, \u067e\u0627\u06a9\u0633\u062a\u0627\u0646",
+    "geocode_precision": "terminal",
+    "confidence": "medium"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     67.363657,
+     24.863465
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "DPW-CN-037",
+   "properties": {
+    "layer": "dpworld",
+    "name": "DP World Qingdao",
+    "country": "China",
+    "iso2": "CN",
+    "city": "Qingdao",
+    "terminal_type": "marine",
+    "operator": "DP World",
+    "geocode_source": "OpenStreetMap Nominatim",
+    "geocode_match": "\u9752\u5c9b\u7ad9, 2, \u6cf0\u5b89\u8def, \u6cf0\u5b89\u8def\u793e\u533a, \u4e2d\u5c71\u8def\u8857\u9053, \u5e02\u5357\u533a, \u9752\u5c9b\u5e02, \u5c71\u4e1c\u7701, 266001, \u4e2d\u56fd",
+    "geocode_precision": "terminal",
+    "confidence": "medium"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.306737,
+     36.064087
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "DPW-CN-038",
+   "properties": {
+    "layer": "dpworld",
+    "name": "DP World Tianjin",
+    "country": "China",
+    "iso2": "CN",
+    "city": "Tianjin",
+    "terminal_type": "marine",
+    "operator": "DP World",
+    "geocode_source": "OpenStreetMap Nominatim",
+    "geocode_match": "\u5929\u6d25\u5e02, \u6cb3\u897f\u533a, \u5929\u6d25\u5e02, 300061, \u4e2d\u56fd",
+    "geocode_precision": "terminal",
+    "confidence": "medium"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     117.195747,
+     39.084406
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "DPW-CN-039",
+   "properties": {
+    "layer": "dpworld",
+    "name": "DP World Yantai",
+    "country": "China",
+    "iso2": "CN",
+    "city": "Yantai",
+    "terminal_type": "marine",
+    "operator": "DP World",
+    "geocode_source": "OpenStreetMap Nominatim",
+    "geocode_match": "\u70df\u53f0, \u70df\u53f0\u706b\u8f66\u7ad9\u5317\u5e7f\u573a, \u6bd3\u749c\u9876\u8857\u9053, \u829d\u7f58\u533a, \u70df\u53f0\u5e02, \u5c71\u4e1c\u7701, 264000, \u4e2d\u56fd",
+    "geocode_precision": "terminal",
+    "confidence": "medium"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     121.377477,
+     37.547566
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "DPW-HK-040",
+   "properties": {
+    "layer": "dpworld",
+    "name": "DP World Hong Kong",
+    "country": "Hong Kong SAR, China",
+    "iso2": "HK",
+    "city": "Hong Kong",
+    "terminal_type": "marine",
+    "operator": "DP World",
+    "geocode_source": "OpenStreetMap Nominatim",
+    "geocode_match": "\u9999\u6e2f Hong Kong, \u4e2d\u56fd",
+    "geocode_precision": "terminal",
+    "confidence": "medium"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.158283,
+     22.281833
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "DPW-KR-041",
+   "properties": {
+    "layer": "dpworld",
+    "name": "DP World Pusan",
+    "country": "South Korea",
+    "iso2": "KR",
+    "city": "Busan",
+    "terminal_type": "marine",
+    "operator": "DP World",
+    "geocode_source": "OpenStreetMap Nominatim",
+    "geocode_match": "\ubd80\uc0b0\ub300\ud559\uad50, \uae08\uac15\ub85c335\ubc88\uae38, \uc7a5\uc8041\ub3d9, \uae08\uc815\uad6c, \ubd80\uc0b0\uad11\uc5ed\uc2dc, 46282, \ub300\ud55c\ubbfc\uad6d",
+    "geocode_precision": "terminal",
+    "confidence": "medium"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     129.078407,
+     35.23435
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "DPW-TH-042",
+   "properties": {
+    "layer": "dpworld",
+    "name": "DP World Laem Chabang",
+    "country": "Thailand",
+    "iso2": "TH",
+    "city": "Laem Chabang",
+    "terminal_type": "marine",
+    "operator": "DP World",
+    "geocode_source": "OpenStreetMap Nominatim",
+    "geocode_match": "Laem Chabang, SRTO, \u0e17\u0e48\u0e32\u0e40\u0e23\u0e37\u0e2d\u0e41\u0e2b\u0e25\u0e21\u0e09\u0e1a\u0e31\u0e07, \u0e15\u0e33\u0e1a\u0e25\u0e17\u0e38\u0e48\u0e07\u0e2a\u0e38\u0e02\u0e25\u0e32, \u0e40\u0e17\u0e28\u0e1a\u0e32\u0e25\u0e19\u0e04\u0e23\u0e41\u0e2b\u0e25\u0e21\u0e09\u0e1a\u0e31\u0e07, \u0e2d\u0e33\u0e40\u0e20\u0e2d\u0e28\u0e23\u0e35\u0e23\u0e32\u0e0a\u0e32, \u0e08\u0e31\u0e07\u0e2b\u0e27\u0e31\u0e14\u0e0a\u0e25\u0e1a\u0e38\u0e23\u0e35, 20230, \u0e1b\u0e23\u0e30\u0e40\u0e17\u0e28\u0e44\u0e17\u0e22",
+    "geocode_precision": "terminal",
+    "confidence": "medium"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     100.899258,
+     13.06114
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "DPW-VN-043",
+   "properties": {
+    "layer": "dpworld",
+    "name": "DP World Saigon",
+    "country": "Vietnam",
+    "iso2": "VN",
+    "city": "Ho Chi Minh City",
+    "terminal_type": "marine",
+    "operator": "DP World",
+    "geocode_source": "OpenStreetMap Nominatim",
+    "geocode_match": "Ph\u01b0\u1eddng S\u00e0i G\u00f2n, Th\u00e0nh ph\u1ed1 H\u1ed3 Ch\u00ed Minh, 71016, Vi\u1ec7t Nam",
+    "geocode_precision": "terminal",
+    "confidence": "medium"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     106.699928,
+     10.779197
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "DPW-ID-044",
+   "properties": {
+    "layer": "dpworld",
+    "name": "DP World Surabaya",
+    "country": "Indonesia",
+    "iso2": "ID",
+    "city": "Surabaya",
+    "terminal_type": "marine",
+    "operator": "DP World",
+    "geocode_source": "OpenStreetMap Nominatim",
+    "geocode_match": "Surabaya, Jalan Kedung Tarukan Wetan, RW 03, Mojo, Gubeng, Surabaya, Jawa Timur, 60132, Indonesia",
+    "geocode_precision": "terminal",
+    "confidence": "medium"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     112.764081,
+     -7.263098
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "DPW-PH-045",
+   "properties": {
+    "layer": "dpworld",
+    "name": "DP World Batangas",
+    "country": "Philippines",
+    "iso2": "PH",
+    "city": "Batangas",
+    "terminal_type": "marine",
+    "operator": "DP World",
+    "geocode_source": "OpenStreetMap Nominatim",
+    "geocode_match": "Batangas City, Batangas, Calabarzon, 4200, Philippines",
+    "geocode_precision": "terminal",
+    "confidence": "medium"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     121.059075,
+     13.755259
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "DPW-PH-046",
+   "properties": {
+    "layer": "dpworld",
+    "name": "DP World Manila",
+    "country": "Philippines",
+    "iso2": "PH",
+    "city": "Manila",
+    "terminal_type": "marine",
+    "operator": "DP World",
+    "geocode_source": "OpenStreetMap Nominatim",
+    "geocode_match": "Manila, Capital District, Metro Manila, Philippines",
+    "geocode_precision": "terminal",
+    "confidence": "medium"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.980362,
+     14.590449
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "DPW-SA-047",
+   "properties": {
+    "layer": "dpworld",
+    "name": "DP World Jeddah",
+    "country": "Saudi Arabia",
+    "iso2": "SA",
+    "city": "Jeddah",
+    "terminal_type": "marine",
+    "operator": "DP World",
+    "geocode_source": "OpenStreetMap Nominatim",
+    "geocode_match": "\u062c\u062f\u0629, \u0645\u062d\u0627\u0641\u0638\u0629 \u062c\u062f\u0629, \u0645\u0646\u0637\u0642\u0629 \u0645\u0643\u0629 \u0627\u0644\u0645\u0643\u0631\u0645\u0629, 23124, \u0627\u0644\u0633\u0639\u0648\u062f\u064a\u0629",
+    "geocode_precision": "terminal",
+    "confidence": "medium"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     39.174236,
+     21.550443
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "DPW-EG-048",
+   "properties": {
+    "layer": "dpworld",
+    "name": "DP World Sokhna",
+    "country": "Egypt",
+    "iso2": "EG",
+    "city": "Ain Sokhna",
+    "terminal_type": "marine",
+    "operator": "DP World",
+    "geocode_source": "OpenStreetMap Nominatim",
+    "geocode_match": "\u0645\u062d\u0637\u0629 \u0643\u0647\u0631\u0628\u0627\u0621 \u0627\u0644\u0639\u064a\u0646 \u0627\u0644\u0633\u062e\u0646\u0629 \u0627\u0644\u0628\u062e\u0627\u0631\u064a\u0629, Ain Sokhna, \u0627\u0644\u0633\u0648\u064a\u0633, \u0645\u0635\u0631",
+    "geocode_precision": "terminal",
+    "confidence": "medium"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     32.352456,
+     29.621505
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "DPW-SO-049",
+   "properties": {
+    "layer": "dpworld",
+    "name": "DP World Berbera",
+    "country": "Somaliland",
+    "iso2": "SO",
+    "city": "Berbera",
+    "terminal_type": "marine",
+    "operator": "DP World",
+    "geocode_source": "OpenStreetMap Nominatim",
+    "geocode_match": "Berbera \u0628\u0631\u0628\u0631\u0629, Saaxil \u0633\u0627\u062d\u0644, Soomaaliland \u0623\u0631\u0636 \u0627\u0644\u0635\u0648\u0645\u0627\u0644, Soomaaliya \u0627\u0644\u0635\u0648\u0645\u0627\u0644",
+    "geocode_precision": "terminal",
+    "confidence": "medium"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     45.013401,
+     10.438621
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "DPW-DJ-050",
+   "properties": {
+    "layer": "dpworld",
+    "name": "DP World Djibouti Doraleh",
+    "country": "Djibouti",
+    "iso2": "DJ",
+    "city": "Djibouti",
+    "terminal_type": "marine",
+    "operator": "DP World",
+    "geocode_source": "OpenStreetMap Nominatim",
+    "geocode_match": "Port de Djibouti \u0645\u064a\u0646\u0627\u0621 \u062c\u064a\u0628\u0648\u062a\u064a, Le Plateau du Marabout \u0627\u0644\u0647\u0636\u0628\u0629 \u0627\u0644\u0645\u0631\u0627\u0628\u0637, Djibouti \u062c\u064a\u0628\u0648\u062a\u064a",
+    "geocode_precision": "port-area",
+    "confidence": "low"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     43.135454,
+     11.607006
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "DPW-MZ-051",
+   "properties": {
+    "layer": "dpworld",
+    "name": "DP World Maputo",
+    "country": "Mozambique",
+    "iso2": "MZ",
+    "city": "Maputo",
+    "terminal_type": "marine",
+    "operator": "DP World",
+    "geocode_source": "OpenStreetMap Nominatim",
+    "geocode_match": "Ba\u00eda de Maputo, Matutu\u00edne, Maputo, Zona Sul, Mo\u00e7ambique",
+    "geocode_precision": "terminal",
+    "confidence": "medium"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     32.794451,
+     -26.079197
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "DPW-SN-052",
+   "properties": {
+    "layer": "dpworld",
+    "name": "DP World Dakar",
+    "country": "Senegal",
+    "iso2": "SN",
+    "city": "Dakar",
+    "terminal_type": "marine",
+    "operator": "DP World",
+    "geocode_source": "OpenStreetMap Nominatim",
+    "geocode_match": "Dakar, R\u00e9gion de Dakar, S\u00e9n\u00e9gal",
+    "geocode_precision": "terminal",
+    "confidence": "medium"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -17.447938,
+     14.693425
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "DPW-TZ-053",
+   "properties": {
+    "layer": "dpworld",
+    "name": "DP World Dar Es Salaam",
+    "country": "Tanzania",
+    "iso2": "TZ",
+    "city": "Dar es Salaam",
+    "terminal_type": "marine",
+    "operator": "DP World",
+    "geocode_source": "OpenStreetMap Nominatim",
+    "geocode_match": "Dar es Salaam, Nyerere Road, Sandali, Temeke MC, Dar es Salaam, Coastal Zone, 38656, Tanzania",
+    "geocode_precision": "terminal",
+    "confidence": "medium"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     39.245033,
+     -6.846408
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "DPW-ZA-054",
+   "properties": {
+    "layer": "dpworld",
+    "name": "DP World Cape Town",
+    "country": "South Africa",
+    "iso2": "ZA",
+    "city": "Cape Town",
+    "terminal_type": "marine",
+    "operator": "DP World",
+    "geocode_source": "OpenStreetMap Nominatim",
+    "geocode_match": "Cape Town Station, 1, Adderley Street, Foreshore, Cape Town Ward 115, Cape Town, City of Cape Town, Western Cape, 8000, South Africa",
+    "geocode_precision": "terminal",
+    "confidence": "medium"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     18.426352,
+     -33.922422
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "DPW-ZA-055",
+   "properties": {
+    "layer": "dpworld",
+    "name": "DP World Durban",
+    "country": "South Africa",
+    "iso2": "ZA",
+    "city": "Durban",
+    "terminal_type": "marine",
+    "operator": "DP World",
+    "geocode_source": "OpenStreetMap Nominatim",
+    "geocode_match": "Durban, Jelf Taylor Crescent, Stamford Hill, Durban, eThekwini Metropolitan Municipality, KwaZulu-Natal, 4074, South Africa",
+    "geocode_precision": "terminal",
+    "confidence": "medium"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     31.023011,
+     -29.844844
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "DPW-ZA-056",
+   "properties": {
+    "layer": "dpworld",
+    "name": "DP World Port Elizabeth",
+    "country": "South Africa",
+    "iso2": "ZA",
+    "city": "Port Elizabeth",
+    "terminal_type": "marine",
+    "operator": "DP World",
+    "geocode_source": "OpenStreetMap Nominatim",
+    "geocode_match": "Gqeberha, Victoria Quay Street, Central, Nelson Mandela Bay Ward 5, Gqeberha, Nelson Mandela Bay Metropolitan Municipality, Eastern Cape, 60",
+    "geocode_precision": "terminal",
+    "confidence": "medium"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.624296,
+     -33.960102
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "DPW-ZA-057",
+   "properties": {
+    "layer": "dpworld",
+    "name": "DP World Richards Bay",
+    "country": "South Africa",
+    "iso2": "ZA",
+    "city": "Richards Bay",
+    "terminal_type": "marine",
+    "operator": "DP World",
+    "geocode_source": "OpenStreetMap Nominatim",
+    "geocode_match": "Richards Bay, uMhlathuze Ward 2, Richards Bay, uMhlathuze Local Municipality, King Cetswayo District Municipality, KwaZulu-Natal, South Afri",
+    "geocode_precision": "terminal",
+    "confidence": "medium"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     32.058333,
+     -28.801111
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "DPW-DZ-058",
+   "properties": {
+    "layer": "dpworld",
+    "name": "DP World Djen Djen",
+    "country": "Algeria",
+    "iso2": "DZ",
+    "city": "Djen Djen",
+    "terminal_type": "marine",
+    "operator": "DP World",
+    "geocode_source": "OpenStreetMap Nominatim",
+    "geocode_match": "Port de Djendjen, Taher \u2d5f\u2d5f\u2d30\u2d40\u2d49\u2d54 \u0627\u0644\u0637\u0627\u0647\u064a\u0631, \u062f\u0627\u0626\u0631\u0629 \u0627\u0644\u0637\u0627\u0647\u064a\u0631 \u2d30\u2d37\u2d37\u2d30\u2d62\u2d54\u2d5c \u2d4f \u2d5f\u2d5f\u2d30\u2d40\u2d49\u2d54, \u062c\u064a\u062c\u0644 \u2d4a\u2d49\u2d4a\u2d4d, \u2d4d\u2d63\u2d63\u2d30\u2d62\u2d3b\u2d54 \u0627\u0644\u062c\u0632\u0627\u0626\u0631",
+    "geocode_precision": "port-area",
+    "confidence": "low"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.890794,
+     36.823902
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "DPW-BE-059",
+   "properties": {
+    "layer": "dpworld",
+    "name": "DP World Liege",
+    "country": "Belgium",
+    "iso2": "BE",
+    "city": "Liege",
+    "terminal_type": "inland",
+    "operator": "DP World",
+    "geocode_source": "OpenStreetMap Nominatim",
+    "geocode_match": "Li\u00e8ge, Wallonie, 4000, Belgi\u00eb / Belgique / Belgien",
+    "geocode_precision": "terminal",
+    "confidence": "medium"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.573611,
+     50.645094
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "DPW-FR-060",
+   "properties": {
+    "layer": "dpworld",
+    "name": "DP World Paris",
+    "country": "France",
+    "iso2": "FR",
+    "city": "Paris",
+    "terminal_type": "inland",
+    "operator": "DP World",
+    "geocode_source": "OpenStreetMap Nominatim",
+    "geocode_match": "Paris, \u00cele-de-France, France m\u00e9tropolitaine, France",
+    "geocode_precision": "terminal",
+    "confidence": "medium"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.320041,
+     48.85889
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "DPW-FR-061",
+   "properties": {
+    "layer": "dpworld",
+    "name": "DP World Marseille",
+    "country": "France",
+    "iso2": "FR",
+    "city": "Marseille",
+    "terminal_type": "marine",
+    "operator": "DP World",
+    "geocode_source": "OpenStreetMap Nominatim",
+    "geocode_match": "Marseille, Bouches-du-Rh\u00f4ne, Provence-Alpes-C\u00f4te d'Azur, France m\u00e9tropolitaine, France",
+    "geocode_precision": "terminal",
+    "confidence": "medium"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     5.377789,
+     43.296399
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "DPW-FR-062",
+   "properties": {
+    "layer": "dpworld",
+    "name": "DP World Le Havre",
+    "country": "France",
+    "iso2": "FR",
+    "city": "Le Havre",
+    "terminal_type": "marine",
+    "operator": "DP World",
+    "geocode_source": "OpenStreetMap Nominatim",
+    "geocode_match": "Le Havre, Seine-Maritime, Normandie, France m\u00e9tropolitaine, France",
+    "geocode_precision": "terminal",
+    "confidence": "medium"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     0.107973,
+     49.493898
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "DPW-RS-063",
+   "properties": {
+    "layer": "dpworld",
+    "name": "DP World Novi Sad",
+    "country": "Serbia",
+    "iso2": "RS",
+    "city": "Novi Sad",
+    "terminal_type": "inland",
+    "operator": "DP World",
+    "geocode_source": "OpenStreetMap Nominatim",
+    "geocode_match": "\u041d\u043e\u0432\u0438 \u0421\u0430\u0434, 4, \u0411\u0443\u043b\u0435\u0432\u0430\u0440 \u0408\u0430\u0448\u0435 \u0422\u043e\u043c\u0438\u045b\u0430, \u0411\u0430\u043d\u0430\u0442\u0438\u045b, \u041c\u0417 \u041e\u043c\u0430\u043b\u0434\u0438\u043d\u0441\u043a\u0438 \u043f\u043e\u043a\u0440\u0435\u0442, \u041d\u043e\u0432\u0438 \u0421\u0430\u0434, \u0413\u0440\u0430\u0434 \u041d\u043e\u0432\u0438 \u0421\u0430\u0434, \u0408\u0443\u0436\u043d\u043e\u0431\u0430\u0447\u043a\u0438 \u0443\u043f\u0440\u0430\u0432\u043d\u0438 \u043e\u043a\u0440\u0443\u0433, \u0412\u043e\u0458\u0432\u043e\u0434\u0438\u043d\u0430, 21000, \u0421\u0440\u0431\u0438\u0458\u0430",
+    "geocode_precision": "terminal",
+    "confidence": "medium"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     19.829306,
+     45.26553
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "DPW-HU-064",
+   "properties": {
+    "layer": "dpworld",
+    "name": "DP World Budapest",
+    "country": "Hungary",
+    "iso2": "HU",
+    "city": "Budapest",
+    "terminal_type": "inland",
+    "operator": "DP World",
+    "geocode_source": "OpenStreetMap Nominatim",
+    "geocode_match": "Budapest, Magyarorsz\u00e1g",
+    "geocode_precision": "terminal",
+    "confidence": "medium"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     19.040238,
+     47.497879
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "DPW-CZ-065",
+   "properties": {
+    "layer": "dpworld",
+    "name": "DP World Prague",
+    "country": "Czechia",
+    "iso2": "CZ",
+    "city": "Prague",
+    "terminal_type": "inland",
+    "operator": "DP World",
+    "geocode_source": "OpenStreetMap Nominatim",
+    "geocode_match": "Pra\u017esk\u00fd hrad, B\u00fd\u010d\u00ed schodi\u0161t\u011b, Mal\u00e1 Strana, obvod Praha 1, Praha, 119 00, \u010cesko",
+    "geocode_precision": "terminal",
+    "confidence": "medium"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.400522,
+     50.090811
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "DPW-SE-066",
+   "properties": {
+    "layer": "dpworld",
+    "name": "DP World Gothenburg",
+    "country": "Sweden",
+    "iso2": "SE",
+    "city": "Gothenburg",
+    "terminal_type": "marine",
+    "operator": "DP World",
+    "geocode_source": "OpenStreetMap Nominatim",
+    "geocode_match": "G\u00f6teborgs konstmuseum, Skyttegatan, Lorensberg, Centrum, G\u00f6teborg, G\u00f6teborgs Stad, V\u00e4stra G\u00f6talands l\u00e4n, 405 30, Sverige",
+    "geocode_precision": "terminal",
+    "confidence": "medium"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.980743,
+     57.696561
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "DPW-PARK-067",
+   "properties": {
+    "layer": "dpworld",
+    "name": "Yiwu Dubai Straight Through Warehouse",
+    "country": "China",
+    "iso2": "CN",
+    "city": "Yiwu",
+    "terminal_type": "logistics-park",
+    "operator": "DP World",
+    "status": "Operational",
+    "intermodal": {
+     "barge": false,
+     "rail": false,
+     "truck": true
+    },
+    "geocode_source": "OpenStreetMap Nominatim",
+    "confidence": "medium"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.070273,
+     29.308923
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "DPW-PARK-068",
+   "properties": {
+    "layer": "dpworld",
+    "name": "Caucedo Logistics Centre",
+    "country": "Dominican Republic",
+    "iso2": "DO",
+    "city": "Caucedo",
+    "terminal_type": "logistics-park",
+    "operator": "DP World",
+    "status": "Operational",
+    "intermodal": {
+     "barge": false,
+     "rail": false,
+     "truck": true
+    },
+    "geocode_source": "OpenStreetMap Nominatim",
+    "confidence": "medium"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -69.634486,
+     18.401559
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "DPW-PARK-069",
+   "properties": {
+    "layer": "dpworld",
+    "name": "Posorja Logistics Park",
+    "country": "Ecuador",
+    "iso2": "EC",
+    "city": "Posorja",
+    "terminal_type": "logistics-park",
+    "operator": "DP World",
+    "status": "Under Construction",
+    "intermodal": {
+     "barge": "Planned",
+     "rail": false,
+     "truck": true
+    },
+    "geocode_source": "OpenStreetMap Nominatim",
+    "confidence": "medium"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -80.248357,
+     -2.709238
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "DPW-PARK-070",
+   "properties": {
+    "layer": "dpworld",
+    "name": "Chennai Free Trade Zome",
+    "country": "India",
+    "iso2": "IN",
+    "city": "Chennai",
+    "terminal_type": "logistics-park",
+    "operator": "DP World",
+    "status": "Under Construction",
+    "intermodal": {
+     "barge": false,
+     "rail": false,
+     "truck": true
+    },
+    "geocode_source": "OpenStreetMap Nominatim",
+    "confidence": "medium"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.280798,
+     13.080091
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "DPW-PARK-071",
+   "properties": {
+    "layer": "dpworld",
+    "name": "JNPT Free Trade Zome",
+    "country": "India",
+    "iso2": "IN",
+    "city": "Mumbai",
+    "terminal_type": "logistics-park",
+    "operator": "DP World",
+    "status": "Under Construction",
+    "intermodal": {
+     "barge": false,
+     "rail": false,
+     "truck": true
+    },
+    "geocode_source": "OpenStreetMap Nominatim",
+    "confidence": "medium"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     72.861326,
+     19.059267
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "DPW-PARK-072",
+   "properties": {
+    "layer": "dpworld",
+    "name": "Kigali Logistics Platform",
+    "country": "Rwanda",
+    "iso2": "RW",
+    "city": "Kigali",
+    "terminal_type": "logistics-park",
+    "operator": "DP World",
+    "status": "Operational",
+    "intermodal": {
+     "barge": false,
+     "rail": false,
+     "truck": true
+    },
+    "geocode_source": "OpenStreetMap Nominatim",
+    "confidence": "medium"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     30.056058,
+     -1.950282
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "DPW-PARK-073",
+   "properties": {
+    "layer": "dpworld",
+    "name": "Dakar Economic Zone",
+    "country": "Senegal",
+    "iso2": "SN",
+    "city": "Dakar",
+    "terminal_type": "logistics-park",
+    "operator": "DP World",
+    "status": "Under Construction",
+    "intermodal": {
+     "barge": false,
+     "rail": false,
+     "truck": true
+    },
+    "geocode_source": "OpenStreetMap Nominatim",
+    "confidence": "medium"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -17.447938,
+     14.693425
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "DPW-PARK-074",
+   "properties": {
+    "layer": "dpworld",
+    "name": "Jebel Ali Free Zone",
+    "country": "UAE",
+    "iso2": "AE",
+    "city": "Dubai",
+    "terminal_type": "logistics-park",
+    "operator": "DP World",
+    "status": "Operational",
+    "intermodal": {
+     "barge": false,
+     "rail": false,
+     "truck": true
+    },
+    "geocode_source": "OpenStreetMap Nominatim",
+    "confidence": "medium"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     55.188562,
+     25.074282
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "DPW-PARK-075",
+   "properties": {
+    "layer": "dpworld",
+    "name": "London Gateway Logistics Park",
+    "country": "United Kingdom",
+    "iso2": "GB",
+    "city": "UK",
+    "terminal_type": "logistics-park",
+    "operator": "DP World",
+    "status": "Operational",
+    "intermodal": {
+     "barge": false,
+     "rail": true,
+     "truck": true
+    },
+    "geocode_source": "OpenStreetMap Nominatim",
+    "confidence": "medium"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -0.283824,
+     52.590013
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "DPW-PARK-076",
+   "properties": {
+    "layer": "dpworld",
+    "name": "JAFZA Magna Park",
+    "country": "USA",
+    "iso2": "US",
+    "city": "South Carolina",
+    "terminal_type": "logistics-park",
+    "operator": "DP World",
+    "status": "Under Construction",
+    "intermodal": {
+     "barge": false,
+     "rail": true,
+     "truck": true
+    },
+    "geocode_source": "OpenStreetMap Nominatim",
+    "confidence": "medium"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -80.910337,
+     35.060084
+    ]
+   }
+  }
+ ]
+}
