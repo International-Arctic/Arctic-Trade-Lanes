@@ -316,9 +316,23 @@ const PAGE_HEADERS = {
 };
 
 export async function peopleMapPage(): Promise<Response> {
-  if (pageMemo && Date.now() - pageMemo.at < PAGE_MEMO_MS) {
+  if (pageMemo) {
+    // SWR: serve the last render instantly; refresh in the background once it
+    // is older than PAGE_MEMO_MS. Four cluster workers each keep their own memo,
+    // so a blocking TTL would make one in four requests pay the 3-5 s feed fetch.
+    if (Date.now() - pageMemo.at >= PAGE_MEMO_MS) {
+      void buildPeopleMapHtml()
+        .then((html) => { pageMemo = { at: Date.now(), html }; })
+        .catch(() => {});
+    }
     return new Response(pageMemo.html, { headers: PAGE_HEADERS });
   }
+  const html = await buildPeopleMapHtml();
+  pageMemo = { at: Date.now(), html };
+  return new Response(html, { headers: PAGE_HEADERS });
+}
+
+async function buildPeopleMapHtml(): Promise<string> {
   const feed = await loadPeople();
   const gats = (await loadGatherings()).filter((g) => Number.isFinite(g.a) && Number.isFinite(g.g));
   const gatRows = gats.slice(0, 24);
@@ -664,6 +678,5 @@ ${joinBand("en")}
 </body>
 </html>`;
 
-  pageMemo = { at: Date.now(), html };
-  return new Response(html, { headers: PAGE_HEADERS });
+  return html;
 }
