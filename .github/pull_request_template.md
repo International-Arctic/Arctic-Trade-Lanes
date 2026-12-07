@@ -20,7 +20,7 @@
 
 - [ ] No API keys, tokens, wallet secrets or private personal data
 - [ ] Additive change; existing pages, routes and pins untouched
-- [ ] `bun run build` passes locally
+- [ ] `bun x vite build` passes locally (dist/ regenerated)
 - [ ] Homepage still returns 200 after deploy
 
 ## Screenshots
