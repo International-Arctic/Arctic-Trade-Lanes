@@ -17,8 +17,8 @@
     border-radius: 999px; color: #9fb0c6; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
   h1 { font-size: clamp(26px, 5vw, 36px); line-height: 1.15; margin: 16px 0 8px; }
   p { color: #b9c7d8; margin: 10px 0; }
-  ul { padding-left: 20px; color: #b9c7d8; }
-  li { margin: 6px 0; }
+  .pay { border: 1px solid #1f2d44; border-left: 3px solid #22d3ee; border-radius: 10px;
+    padding: 10px 14px; background: #0f1a2c; color: #d7e3f1; }
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 20px; }
   a.tile { display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; min-height: 44px; border: 1px solid #1f2d44;
     border-radius: 12px; background: #0f1a2c; color: #e5edf7; text-decoration: none; }
@@ -29,26 +29,73 @@
   button { min-height: 44px; padding: 0 18px; border: 0; border-radius: 10px; background: #22d3ee; color: #061019;
     font: inherit; font-weight: 700; cursor: pointer; }
   small { display: block; margin-top: 22px; color: #6f8b9c; font-size: 12px; }
+  html[dir="rtl"] .pay { border-left: 1px solid #1f2d44; border-right: 3px solid #22d3ee; }
 </style>
 </head>
 <body>
 <main>
-  <span class="badge">Arctic Trade Lanes · offline</span>
-  <h1>No network — the last fetched Arctic layers still work.</h1>
-  <p>This app keeps the pages you already opened and the static layers on your device. Live feeds, x402 payments and fresh atlas data need a connection.</p>
-  <ul>
-    <li>Previously visited pages open from the local cache.</li>
-    <li>Map tiles you have seen are cached by the map layer.</li>
-    <li>New payments and API calls are never served from cache.</li>
-  </ul>
+  <span class="badge" id="badge" data-k="badge">Arctic Trade Lanes · offline</span>
+  <h1 id="h1" data-k="h1">No network — the Arctic layers you already loaded still work.</h1>
+  <p id="lede" data-k="lede">Previously opened pages and map tiles stay on your device. Live feeds, payments and fresh atlas data need a connection.</p>
+  <p class="pay" id="pay" data-k="pay">x402 payments need a live connection. Nothing is charged offline.</p>
   <div class="grid">
-    <a class="tile" href="/"><b>Home</b><span>Arctic Trade Lanes</span></a>
-    <a class="tile" href="/people-map"><b>People map</b><span>Sources per person</span></a>
-    <a class="tile" href="/arctic-economic-atlas"><b>Economic atlas</b><span>Corridors and programs</span></a>
-    <a class="tile" href="/pricing"><b>Pricing · x402</b><span>Machine-payable data</span></a>
+    <a class="tile" href="/"><b data-k="home">Home</b><span>Arctic Trade Lanes</span></a>
+    <a class="tile" href="/people-map"><b data-k="people">People map</b><span data-k="peopleSub">Sources per person</span></a>
+    <a class="tile" href="/arctic-economic-atlas"><b data-k="atlas">Economic atlas</b><span data-k="atlasSub">Corridors and programs</span></a>
+    <a class="tile" href="/pricing"><b data-k="pricing">Pricing · x402</b><span data-k="pricingSub">Machine-payable data</span></a>
   </div>
-  <div class="row"><button type="button" onclick="location.reload()">Retry</button></div>
-  <small>arctictradelanes.com · cached shell, served by your device</small>
+  <div class="row"><button type="button" id="retry" data-k="retry" onclick="location.reload()">Retry</button></div>
+  <small id="foot">arctictradelanes.com · cached shell, served by your device</small>
 </main>
+<script>
+(function () {
+  var L10N = {
+    en: {},
+    ru: { h1: "Нет сети — уже загруженные арктические слои продолжают работать.", lede: "Ранее открытые страницы и тайлы карты остаются на устройстве. Живые ленты, платежи и свежие данные атласа требуют подключения.", pay: "Платежи x402 требуют подключения. Офлайн ничего не списывается.", retry: "Повторить", home: "Главная", people: "Карта людей", peopleSub: "Источники по каждому человеку", atlas: "Экономический атлас", atlasSub: "Коридоры и программы", pricing: "Тарифы · x402", pricingSub: "Данные с машинной оплатой" },
+    zh: { h1: "无网络——已加载的北极图层仍可使用。", lede: "此前打开的页面和地图瓦片保存在你的设备上。实时数据、支付和最新图集数据需要联网。", pay: "x402 支付需要联网。离线不会扣款。", retry: "重试", home: "首页", people: "人物地图", peopleSub: "每个人附来源", atlas: "经济图集", atlasSub: "走廊与项目", pricing: "价格 · x402", pricingSub: "机器可支付数据" },
+    ja: { h1: "オフラインです — 読み込み済みの北極レイヤーは引き続き使えます。", lede: "開いたページと地図タイルは端末に残ります。ライブデータ、支払い、最新のアトラスには接続が必要です。", pay: "x402 の支払いには接続が必要です。オフラインでは一切請求されません。", retry: "再試行", home: "ホーム", people: "人物マップ", peopleSub: "人物ごとの出典", atlas: "経済アトラス", atlasSub: "回廊とプログラム", pricing: "料金 · x402", pricingSub: "機械支払い対応データ" },
+    ko: { h1: "네트워크 없음 — 이미 불러온 북극 레이어는 계속 작동합니다.", lede: "열었던 페이지와 지도 타일은 기기에 남아 있습니다. 실시간 피드, 결제, 최신 아틀라스 데이터는 연결이 필요합니다.", pay: "x402 결제는 연결이 필요합니다. 오프라인에서는 청구되지 않습니다.", retry: "다시 시도", home: "홈", people: "인물 지도", peopleSub: "인물별 출처", atlas: "경제 아틀라스", atlasSub: "회랑과 프로그램", pricing: "가격 · x402", pricingSub: "기계 결제 데이터" },
+    el: { h1: "Χωρίς δίκτυο — τα επίπεδα Αρκτικής που φορτώσατε λειτουργούν ακόμη.", lede: "Οι σελίδες και τα πλακίδια χάρτη που ανοίξατε μένουν στη συσκευή σας. Ζωντανά δεδομένα, πληρωμές και νέα δεδομένα άτλαντα χρειάζονται σύνδεση.", pay: "Οι πληρωμές x402 απαιτούν σύνδεση. Εκτός σύνδεσης δεν χρεώνεται τίποτα.", retry: "Δοκιμή ξανά", home: "Αρχική", people: "Χάρτης προσώπων", peopleSub: "Πηγές ανά πρόσωπο", atlas: "Οικονομικός άτλας", atlasSub: "Διάδρομοι και προγράμματα", pricing: "Τιμές · x402", pricingSub: "Δεδομένα με πληρωμή μηχανής" },
+    de: { h1: "Kein Netzwerk — die geladenen Arktis-Ebenen funktionieren weiter.", lede: "Zuvor geöffnete Seiten und Kartenkacheln bleiben auf deinem Gerät. Live-Daten, Zahlungen und neue Atlasdaten brauchen eine Verbindung.", pay: "x402-Zahlungen brauchen eine aktive Verbindung. Offline wird nichts berechnet.", retry: "Erneut versuchen", home: "Startseite", people: "Personenkarte", peopleSub: "Quellen je Person", atlas: "Wirtschaftsatlas", atlasSub: "Korridore und Programme", pricing: "Preise · x402", pricingSub: "Maschinell bezahlbare Daten" },
+    nl: { h1: "Geen netwerk — de geladen Arctische lagen blijven werken.", lede: "Eerder geopende pagina's en kaarttegels blijven op je apparaat. Live feeds, betalingen en nieuwe atlasgegevens vereisen een verbinding.", pay: "x402-betalingen vereisen een verbinding. Offline wordt niets afgeschreven.", retry: "Opnieuw", home: "Start", people: "Personenkaart", peopleSub: "Bronnen per persoon", atlas: "Economische atlas", atlasSub: "Corridors en programma's", pricing: "Prijzen · x402", pricingSub: "Machinaal betaalbare data" },
+    fr: { h1: "Pas de réseau — les couches arctiques déjà chargées fonctionnent encore.", lede: "Les pages et tuiles de carte déjà ouvertes restent sur votre appareil. Flux en direct, paiements et nouvelles données de l'atlas nécessitent une connexion.", pay: "Les paiements x402 nécessitent une connexion. Rien n'est débité hors ligne.", retry: "Réessayer", home: "Accueil", people: "Carte des personnes", peopleSub: "Sources par personne", atlas: "Atlas économique", atlasSub: "Corridors et programmes", pricing: "Tarifs · x402", pricingSub: "Données payables par machine" },
+    es: { h1: "Sin red — las capas árticas ya cargadas siguen funcionando.", lede: "Las páginas y teselas de mapa ya abiertas permanecen en tu dispositivo. Los datos en vivo, los pagos y el atlas actualizado necesitan conexión.", pay: "Los pagos x402 necesitan conexión. Sin conexión no se cobra nada.", retry: "Reintentar", home: "Inicio", people: "Mapa de personas", peopleSub: "Fuentes por persona", atlas: "Atlas económico", atlasSub: "Corredores y programas", pricing: "Precios · x402", pricingSub: "Datos pagables por máquina" },
+    it: { h1: "Nessuna rete — i livelli artici già caricati funzionano ancora.", lede: "Le pagine e le tessere mappa già aperte restano sul dispositivo. Feed live, pagamenti e dati aggiornati dell'atlante richiedono una connessione.", pay: "I pagamenti x402 richiedono una connessione. Offline non viene addebitato nulla.", retry: "Riprova", home: "Home", people: "Mappa persone", peopleSub: "Fonti per persona", atlas: "Atlante economico", atlasSub: "Corridoi e programmi", pricing: "Prezzi · x402", pricingSub: "Dati pagabili da macchina" },
+    pt: { h1: "Sem rede — as camadas árticas já carregadas continuam a funcionar.", lede: "As páginas e os mosaicos de mapa já abertos ficam no seu dispositivo. Dados ao vivo, pagamentos e dados atualizados do atlas precisam de ligação.", pay: "Os pagamentos x402 precisam de ligação. Offline nada é cobrado.", retry: "Tentar de novo", home: "Início", people: "Mapa de pessoas", peopleSub: "Fontes por pessoa", atlas: "Atlas económico", atlasSub: "Corredores e programas", pricing: "Preços · x402", pricingSub: "Dados pagáveis por máquina" },
+    tr: { h1: "Ağ yok — yüklenmiş Arktik katmanları çalışmaya devam eder.", lede: "Daha önce açtığınız sayfalar ve harita döşemeleri cihazınızda kalır. Canlı akışlar, ödemeler ve güncel atlas verileri bağlantı gerektirir.", pay: "x402 ödemeleri bağlantı gerektirir. Çevrimdışıyken hiçbir ücret alınmaz.", retry: "Yeniden dene", home: "Ana sayfa", people: "Kişi haritası", peopleSub: "Kişi başına kaynak", atlas: "Ekonomik atlas", atlasSub: "Koridorlar ve programlar", pricing: "Fiyatlar · x402", pricingSub: "Makineyle ödenebilir veri" },
+    ar: { h1: "لا شبكة — طبقات القطب الشمالي التي حمّلتها ما زالت تعمل.", lede: "تبقى الصفحات وبلاطات الخريطة التي فتحتها على جهازك. التغذية الحية والمدفوعات وبيانات الأطلس الجديدة تحتاج إلى اتصال.", pay: "مدفوعات x402 تحتاج إلى اتصال. لا يتم خصم أي مبلغ دون اتصال.", retry: "إعادة المحاولة", home: "الرئيسية", people: "خريطة الأشخاص", peopleSub: "المصادر لكل شخص", atlas: "الأطلس الاقتصادي", atlasSub: "الممرات والبرامج", pricing: "الأسعار · x402", pricingSub: "بيانات قابلة للدفع آليًا" },
+    hi: { h1: "कोई नेटवर्क नहीं — पहले लोड की गई आर्कटिक परतें अब भी काम करती हैं।", lede: "पहले खोले गए पेज और मैप टाइल्स आपके डिवाइस पर रहते हैं। लाइव फ़ीड, भुगतान और नया एटलस डेटा कनेक्शन चाहते हैं।", pay: "x402 भुगतान के लिए कनेक्शन ज़रूरी है। ऑफ़लाइन कोई शुल्क नहीं लिया जाता।", retry: "फिर कोशिश करें", home: "होम", people: "लोगों का नक्शा", peopleSub: "हर व्यक्ति के स्रोत", atlas: "आर्थिक एटलस", atlasSub: "कॉरिडोर और कार्यक्रम", pricing: "मूल्य · x402", pricingSub: "मशीन से भुगतान योग्य डेटा" },
+    vi: { h1: "Không có mạng — các lớp Bắc Cực đã tải vẫn hoạt động.", lede: "Trang và ô bản đồ đã mở vẫn nằm trên thiết bị. Dữ liệu trực tiếp, thanh toán và dữ liệu atlas mới cần kết nối.", pay: "Thanh toán x402 cần kết nối. Ngoại tuyến không bị trừ tiền.", retry: "Thử lại", home: "Trang chủ", people: "Bản đồ con người", peopleSub: "Nguồn cho từng người", atlas: "Atlas kinh tế", atlasSub: "Hành lang và chương trình", pricing: "Giá · x402", pricingSub: "Dữ liệu máy trả tiền được" },
+    id: { h1: "Tidak ada jaringan — lapisan Arktik yang sudah dimuat tetap berfungsi.", lede: "Halaman dan ubin peta yang sudah dibuka tetap di perangkat. Umpan langsung, pembayaran, dan data atlas baru butuh koneksi.", pay: "Pembayaran x402 butuh koneksi. Saat offline tidak ada yang ditagih.", retry: "Coba lagi", home: "Beranda", people: "Peta orang", peopleSub: "Sumber per orang", atlas: "Atlas ekonomi", atlasSub: "Koridor dan program", pricing: "Harga · x402", pricingSub: "Data yang bisa dibayar mesin" },
+    da: { h1: "Intet netværk — de indlæste arktiske lag virker stadig.", lede: "Sider og kortfliser, du allerede har åbnet, bliver på enheden. Live feeds, betalinger og nye atlasdata kræver en forbindelse.", pay: "x402-betalinger kræver forbindelse. Offline opkræves intet.", retry: "Prøv igen", home: "Hjem", people: "Personkort", peopleSub: "Kilder pr. person", atlas: "Økonomisk atlas", atlasSub: "Korridorer og programmer", pricing: "Priser · x402", pricingSub: "Maskinbetalbare data" },
+    fi: { h1: "Ei verkkoa — ladatut arktiset tasot toimivat edelleen.", lede: "Aiemmin avatut sivut ja karttatiilet säilyvät laitteellasi. Live-syötteet, maksut ja uudet atlas-tiedot vaativat yhteyden.", pay: "x402-maksut vaativat yhteyden. Offline-tilassa mitään ei veloiteta.", retry: "Yritä uudelleen", home: "Etusivu", people: "Ihmiskartta", peopleSub: "Lähteet henkilöittäin", atlas: "Talousatlas", atlasSub: "Käytävät ja ohjelmat", pricing: "Hinnat · x402", pricingSub: "Koneen maksettavat tiedot" },
+    sv: { h1: "Inget nätverk — de laddade arktiska lagren fungerar fortfarande.", lede: "Sidor och kartrutor du redan öppnat stannar på enheten. Liveflöden, betalningar och nya atlasdata kräver anslutning.", pay: "x402-betalningar kräver anslutning. Offline debiteras inget.", retry: "Försök igen", home: "Hem", people: "Personkarta", peopleSub: "Källor per person", atlas: "Ekonomisk atlas", atlasSub: "Korridorer och program", pricing: "Priser · x402", pricingSub: "Maskinbetalbara data" },
+    nb: { h1: "Ingen nettverkstilkobling — de arktiske lagene du har lastet virker fortsatt.", lede: "Sider og kartfliser du allerede har åpnet, blir på enheten. Direktestrømmer, betalinger og nye atlasdata krever tilkobling.", pay: "x402-betalinger krever tilkobling. Ingenting belastes offline.", retry: "Prøv igjen", home: "Hjem", people: "Personkart", peopleSub: "Kilder per person", atlas: "Økonomisk atlas", atlasSub: "Korridorer og programmer", pricing: "Priser · x402", pricingSub: "Maskinbetalbare data" },
+    is: { h1: "Ekkert net — norðurslóðalögin sem þú hefur hlaðið virka áfram.", lede: "Síður og kortflísar sem þú opnaðir eru á tækinu. Beinar straumar, greiðslur og ný atlasgögn þurfa tengingu.", pay: "x402-greiðslur þurfa tengingu. Ekkert er rukkað án nettengingar.", retry: "Reyna aftur", home: "Heim", people: "Fólkskort", peopleSub: "Heimildir fyrir hvern einstakling", atlas: "Efnahagsatlas", atlasSub: "Göng og áætlanir", pricing: "Verð · x402", pricingSub: "Gögn með vélagreiðslum" }
+  };
+  var SUPPORTED = Object.keys(L10N);
+  function pick() {
+    var langs = navigator.languages || [navigator.language || "en"];
+    for (var i = 0; i < langs.length; i++) {
+      var tag = String(langs[i] || "").toLowerCase();
+      var base = tag.split("-")[0];
+      if (base === "no") base = "nb";
+      if (L10N[base]) return base;
+    }
+    return "en";
+  }
+  var lang = pick();
+  var dict = L10N[lang] || {};
+  document.documentElement.lang = lang;
+  if (lang === "ar") document.documentElement.dir = "rtl";
+  var nodes = document.querySelectorAll("[data-k]");
+  for (var j = 0; j < nodes.length; j++) {
+    var key = nodes[j].getAttribute("data-k");
+    if (dict[key]) nodes[j].textContent = dict[key];
+  }
+  var offlineTitle = { en: "Offline", ru: "Офлайн", zh: "离线", ja: "オフライン", ko: "오프라인", el: "Εκτός σύνδεσης", de: "Offline", nl: "Offline", fr: "Hors ligne", es: "Sin conexión", it: "Offline", pt: "Offline", tr: "Çevrimdışı", ar: "دون اتصال", hi: "ऑफ़लाइन", vi: "Ngoại tuyến", id: "Offline", da: "Offline", fi: "Offline", sv: "Offline", nb: "Offline", is: "Offline" };
+  document.title = (offlineTitle[lang] || "Offline") + " — Arctic Trade Lanes";
+})();
+</script>
 </body>
 </html>

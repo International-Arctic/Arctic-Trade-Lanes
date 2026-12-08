@@ -69,6 +69,9 @@ const COMPRESSIBLE = new Set([
 
 const HASHED_ASSET = /assets\/[A-Za-z0-9_/.-]*-[A-Za-z0-9_]{8,}\.[a-z0-9]+$/i;
 const SYNC_EXT = new Set([".geojson", ".json", ".csv", ".xml", ".txt", ".md"]);
+// Edge shell files must revalidate: a cached service worker pins old code on
+// every client for the whole max-age window (observed: /sw.js HIT at 4h).
+const EDGE_REVALIDATE = new Set(["sw.js", "atl-edge.js", "dpworld-sw.js", "offline.html", "manifest.webmanifest"]);
 
 export function mimeFor(path: string): string {
   return MIME[extname(path).toLowerCase()] ?? "application/octet-stream";
@@ -79,6 +82,7 @@ function isCompressible(path: string): boolean {
 }
 
 function cacheControlFor(rel: string): string {
+  if (EDGE_REVALIDATE.has(rel.split("/").pop() || "")) return "no-cache";
   const ext = extname(rel).toLowerCase();
   if (HASHED_ASSET.test(rel)) return "public, max-age=31536000, immutable";
   if (SYNC_EXT.has(ext)) return "public, max-age=300, stale-while-revalidate=3600";

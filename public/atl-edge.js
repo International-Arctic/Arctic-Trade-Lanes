@@ -9,7 +9,7 @@
 
   if ("serviceWorker" in navigator && secure) {
     addEventListener("load", function () {
-      navigator.serviceWorker.register("/sw.js", { scope: "/" }).catch(function () {});
+      navigator.serviceWorker.register("/sw.js?v=2", { scope: "/", updateViaCache: "none" }).catch(function () {});
     });
   }
 
@@ -23,6 +23,10 @@
 
   function show() {
     if (chip || !deferred) return;
+    if (!navigator.onLine) return;
+    try {
+      if (matchMedia("(display-mode: standalone)").matches || navigator.standalone) return;
+    } catch (_) {}
     try {
       if (localStorage.getItem(DISMISS)) return;
     } catch (_) {}
@@ -72,6 +76,7 @@
     document.body.appendChild(chip);
   }
 
+  addEventListener("online", show);
   addEventListener("beforeinstallprompt", function (e) {
     e.preventDefault();
     deferred = e;

@@ -6,7 +6,7 @@
    - static assets are cache-first with a background refresh, bounded to 120
      entries / 30 days so the cache cannot grow without limit.
    The /dp-world tile cache stays in its own scoped worker (/dpworld-sw.js). */
-const VERSION = "atl-edge-v1";
+const VERSION = "atl-edge-v2";
 const PAGES = `${VERSION}-pages`;
 const ASSETS = `${VERSION}-assets`;
 const OFFLINE = "/offline.html";
@@ -52,14 +52,34 @@ function eligible(req) {
   return url;
 }
 
+function isMoney(pathname) {
+  return /^\/(?:api|v1)\//.test(pathname) || pathname.includes("/x402/");
+}
+
 self.addEventListener("fetch", (e) => {
-  const url = eligible(e.request);
-  if (!url) return;
-  if (e.request.mode === "navigate") e.respondWith(navigate(e.request));
-  else if (ASSET_RE.test(url.pathname)) e.respondWith(asset(e.request));
+  let url;
+  try {
+    url = new URL(e.request.url);
+  } catch (_) {
+    return;
+  }
+  if (e.request.method !== "GET" || url.origin !== self.location.origin) return;
+  if (e.request.mode === "navigate") {
+    e.respondWith(navigate(e.request, isMoney(url.pathname)));
+  } else if (eligible(e.request) && ASSET_RE.test(url.pathname)) {
+    e.respondWith(asset(e.request));
+  }
 });
 
-async function navigate(req) {
+async function navigate(req, money) {
+  if (money) {
+    try {
+      return await fetch(req);
+    } catch (_) {
+      const off = await caches.match(OFFLINE, { ignoreSearch: true });
+      return off || Response.error();
+    }
+  }
   const cache = await caches.open(PAGES);
   try {
     const fresh = await fetch(req);

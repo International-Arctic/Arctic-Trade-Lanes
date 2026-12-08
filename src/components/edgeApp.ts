@@ -16,9 +16,14 @@ export const EDGE_HEAD = [
   '<meta name="apple-mobile-web-app-capable" content="yes">',
   '<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">',
   '<meta name="apple-mobile-web-app-title" content="Arctic Trade Lanes">',
+  '<link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>',
+  '<link rel="dns-prefetch" href="https://tiles.openfreemap.org">',
+  '<link rel="dns-prefetch" href="https://unicornsmap.com">',
 ].join("\n");
 
-export const EDGE_BOOT = '<script src="/atl-edge.js" defer></script>';
+// ?v=2 busts a long-lived edge copy of the boot script; bump together with the
+// "/sw.js?v=N" registration in public/atl-edge.js when the worker changes.
+export const EDGE_BOOT = '<script src="/atl-edge.js?v=2" defer></script>';
 
 export function edgeHead(html: string): string {
   if (/rel=["']manifest["']/.test(html)) return html;
