@@ -262,7 +262,12 @@
     "ct_st_unknown": "No submission matches this reference.",
     "ct_pay_h": "Commercial layers (reference prices)",
     "ct_pay_note": "Settlement is always USDC on Base. Local amounts use ECB reference rates and are not a charge.",
-    "ct_status": "Submission status"
+    "ct_status": "Submission status",
+    "ct_off_draft": "Draft saved on this device.",
+    "ct_off_queued": "No connection. Saved on this device; it will be sent when you are back online.",
+    "ct_off_sent": "Saved contribution sent.",
+    "ct_off_pending": "Waiting to send: {n}. It stays on this device until then.",
+    "ct_off_clear": "Delete saved draft"
   },
   "ru": {
     "nav_label": "Разделы главной страницы",
@@ -492,7 +497,12 @@
     "ct_st_unknown": "Заявка с таким идентификатором не найдена.",
     "ct_pay_h": "Коммерческие уровни (справочные цены)",
     "ct_pay_note": "Расчёты всегда в USDC в сети Base. Местные суммы пересчитаны по справочному курсу ЕЦБ и не являются списанием.",
-    "ct_status": "Статус заявки"
+    "ct_status": "Статус заявки",
+    "ct_off_draft": "Черновик сохранён на этом устройстве.",
+    "ct_off_queued": "Нет соединения. Сохранено на этом устройстве; отправится, когда связь вернётся.",
+    "ct_off_sent": "Сохранённая заявка отправлена.",
+    "ct_off_pending": "Ожидает отправки: {n}. Хранится на этом устройстве.",
+    "ct_off_clear": "Удалить сохранённый черновик"
   },
   "zh": {
     "nav_label": "首页栏目",
@@ -722,7 +732,12 @@
     "ct_st_unknown": "没有与此编号对应的提交。",
     "ct_pay_h": "商业服务层级（参考价格）",
     "ct_pay_note": "结算始终为 Base 上的 USDC。本地金额按欧洲央行参考汇率换算，并非实际扣款。",
-    "ct_status": "提交状态"
+    "ct_status": "提交状态",
+    "ct_off_draft": "草稿已保存在此设备。",
+    "ct_off_queued": "无网络连接。已保存在此设备，恢复联网后会自动发送。",
+    "ct_off_sent": "已发送保存的投稿。",
+    "ct_off_pending": "待发送：{n}。在此之前保存在此设备。",
+    "ct_off_clear": "删除已保存的草稿"
   },
   "nb": {
     "nav_label": "Seksjoner på forsiden",
@@ -952,7 +967,12 @@
     "ct_st_unknown": "Ingen innsending samsvarer med denne referansen.",
     "ct_pay_h": "Kommersielle nivåer (referansepriser)",
     "ct_pay_note": "Oppgjør skjer alltid i USDC på Base. Lokale beløp bruker ECB-referansekurs og er ikke en belastning.",
-    "ct_status": "Status for innsendingen"
+    "ct_status": "Status for innsendingen",
+    "ct_off_draft": "Utkast lagret på denne enheten.",
+    "ct_off_queued": "Ingen tilkobling. Lagret på denne enheten; sendes når du er pålogget igjen.",
+    "ct_off_sent": "Lagret bidrag sendt.",
+    "ct_off_pending": "Venter på sending: {n}. Blir på denne enheten til da.",
+    "ct_off_clear": "Slett lagret utkast"
   },
   "da": {
     "nav_label": "Sektioner på forsiden",
@@ -1182,7 +1202,12 @@
     "ct_st_unknown": "Ingen indsendelse matcher denne reference.",
     "ct_pay_h": "Kommercielle niveauer (referencepriser)",
     "ct_pay_note": "Afregning sker altid i USDC på Base. Lokale beløb bruger ECB-referencekurser og er ikke en opkrævning.",
-    "ct_status": "Status for indsendelsen"
+    "ct_status": "Status for indsendelsen",
+    "ct_off_draft": "Kladde gemt på denne enhed.",
+    "ct_off_queued": "Ingen forbindelse. Gemt på denne enhed; sendes når du er online igen.",
+    "ct_off_sent": "Gemt bidrag sendt.",
+    "ct_off_pending": "Venter på afsendelse: {n}. Bliver på denne enhed indtil da.",
+    "ct_off_clear": "Slet gemt kladde"
   },
   "de": {
     "nav_label": "Bereiche der Startseite",
@@ -1412,7 +1437,12 @@
     "ct_st_unknown": "Keine Einsendung zu dieser Referenz gefunden.",
     "ct_pay_h": "Kommerzielle Ebenen (Referenzpreise)",
     "ct_pay_note": "Die Abrechnung erfolgt immer in USDC auf Base. Lokale Beträge nutzen EZB-Referenzkurse und sind keine Abbuchung.",
-    "ct_status": "Status der Einsendung"
+    "ct_status": "Status der Einsendung",
+    "ct_off_draft": "Entwurf auf diesem Gerät gespeichert.",
+    "ct_off_queued": "Keine Verbindung. Auf diesem Gerät gespeichert; wird gesendet, sobald Sie wieder online sind.",
+    "ct_off_sent": "Gespeicherter Beitrag gesendet.",
+    "ct_off_pending": "Warten auf Versand: {n}. Bleibt bis dahin auf diesem Gerät.",
+    "ct_off_clear": "Gespeicherten Entwurf löschen"
   },
   "fr": {
     "nav_label": "Sections de la page d’accueil",
@@ -1642,7 +1672,12 @@
     "ct_st_unknown": "Aucune soumission ne correspond à cette référence.",
     "ct_pay_h": "Niveaux commerciaux (prix indicatifs)",
     "ct_pay_note": "Le règlement se fait toujours en USDC sur Base. Les montants locaux utilisent les taux de référence de la BCE et ne constituent pas un débit.",
-    "ct_status": "Statut de la soumission"
+    "ct_status": "Statut de la soumission",
+    "ct_off_draft": "Brouillon enregistré sur cet appareil.",
+    "ct_off_queued": "Pas de connexion. Enregistré sur cet appareil ; il sera envoyé dès votre retour en ligne.",
+    "ct_off_sent": "Contribution enregistrée envoyée.",
+    "ct_off_pending": "En attente d'envoi : {n}. Reste sur cet appareil jusque-là.",
+    "ct_off_clear": "Supprimer le brouillon enregistré"
   },
   "es": {
     "nav_label": "Secciones de la portada",
@@ -1872,7 +1907,12 @@
     "ct_st_unknown": "Ningún envío coincide con esta referencia.",
     "ct_pay_h": "Niveles comerciales (precios de referencia)",
     "ct_pay_note": "La liquidación es siempre en USDC en Base. Los importes locales usan las tasas de referencia del BCE y no son un cargo.",
-    "ct_status": "Estado del envío"
+    "ct_status": "Estado del envío",
+    "ct_off_draft": "Borrador guardado en este dispositivo.",
+    "ct_off_queued": "Sin conexión. Guardado en este dispositivo; se enviará cuando vuelvas a estar en línea.",
+    "ct_off_sent": "Contribución guardada enviada.",
+    "ct_off_pending": "Pendiente de envío: {n}. Permanece en este dispositivo.",
+    "ct_off_clear": "Eliminar borrador guardado"
   },
   "it": {
     "nav_label": "Sezioni della home page",
@@ -2102,7 +2142,12 @@
     "ct_st_unknown": "Nessun invio corrisponde a questo riferimento.",
     "ct_pay_h": "Livelli commerciali (prezzi di riferimento)",
     "ct_pay_note": "Il regolamento è sempre in USDC su Base. Gli importi locali usano i tassi di riferimento della BCE e non sono un addebito.",
-    "ct_status": "Stato dell'invio"
+    "ct_status": "Stato dell'invio",
+    "ct_off_draft": "Bozza salvata su questo dispositivo.",
+    "ct_off_queued": "Nessuna connessione. Salvato su questo dispositivo; verrà inviato quando torni online.",
+    "ct_off_sent": "Contributo salvato inviato.",
+    "ct_off_pending": "In attesa di invio: {n}. Resta su questo dispositivo.",
+    "ct_off_clear": "Elimina bozza salvata"
   },
   "pt": {
     "nav_label": "Secções da página inicial",
@@ -2332,7 +2377,12 @@
     "ct_st_unknown": "Nenhum envio corresponde a esta referência.",
     "ct_pay_h": "Níveis comerciais (preços de referência)",
     "ct_pay_note": "A liquidação é sempre em USDC na Base. Os valores locais usam as taxas de referência do BCE e não são uma cobrança.",
-    "ct_status": "Estado do envio"
+    "ct_status": "Estado do envio",
+    "ct_off_draft": "Rascunho guardado neste dispositivo.",
+    "ct_off_queued": "Sem ligação. Guardado neste dispositivo; será enviado quando voltar a estar online.",
+    "ct_off_sent": "Contributo guardado enviado.",
+    "ct_off_pending": "A aguardar envio: {n}. Fica neste dispositivo até lá.",
+    "ct_off_clear": "Eliminar rascunho guardado"
   },
   "nl": {
     "nav_label": "Onderdelen van de startpagina",
@@ -2562,7 +2612,12 @@
     "ct_st_unknown": "Geen inzending gevonden voor deze referentie.",
     "ct_pay_h": "Commerciële lagen (referentieprijzen)",
     "ct_pay_note": "Afwikkeling gebeurt altijd in USDC op Base. Lokale bedragen gebruiken ECB-referentekoersen en zijn geen afschrijving.",
-    "ct_status": "Status van de inzending"
+    "ct_status": "Status van de inzending",
+    "ct_off_draft": "Concept op dit apparaat opgeslagen.",
+    "ct_off_queued": "Geen verbinding. Op dit apparaat opgeslagen; wordt verzonden zodra je weer online bent.",
+    "ct_off_sent": "Opgeslagen bijdrage verzonden.",
+    "ct_off_pending": "Wacht op verzending: {n}. Blijft tot dan op dit apparaat.",
+    "ct_off_clear": "Opgeslagen concept verwijderen"
   },
   "sv": {
     "nav_label": "Avsnitt på startsidan",
@@ -2792,7 +2847,12 @@
     "ct_st_unknown": "Ingen inskickning matchar denna referens.",
     "ct_pay_h": "Kommersiella nivåer (referenspriser)",
     "ct_pay_note": "Avräkning sker alltid i USDC på Base. Lokala belopp använder ECB:s referensräntor och är inte en debitering.",
-    "ct_status": "Status för inskickningen"
+    "ct_status": "Status för inskickningen",
+    "ct_off_draft": "Utkast sparat på den här enheten.",
+    "ct_off_queued": "Ingen anslutning. Sparat på den här enheten; skickas när du är online igen.",
+    "ct_off_sent": "Sparat bidrag skickat.",
+    "ct_off_pending": "Väntar på att skickas: {n}. Stannar på den här enheten tills dess.",
+    "ct_off_clear": "Ta bort sparat utkast"
   },
   "fi": {
     "nav_label": "Etusivun osiot",
@@ -3022,7 +3082,12 @@
     "ct_st_unknown": "Mikään lähetys ei vastaa tätä viitettä.",
     "ct_pay_h": "Kaupalliset tasot (viitehinnat)",
     "ct_pay_note": "Maksu tapahtuu aina USDC:nä Basessa. Paikalliset summat on muunnettu EKP:n viitekurssilla, eikä kyse ole veloituksesta.",
-    "ct_status": "Lähetyksen tila"
+    "ct_status": "Lähetyksen tila",
+    "ct_off_draft": "Luonnos tallennettu tälle laitteelle.",
+    "ct_off_queued": "Ei yhteyttä. Tallennettu tälle laitteelle; lähetetään, kun olet taas verkossa.",
+    "ct_off_sent": "Tallennettu osallistuminen lähetetty.",
+    "ct_off_pending": "Odottaa lähetystä: {n}. Pysyy tällä laitteella siihen asti.",
+    "ct_off_clear": "Poista tallennettu luonnos"
   },
   "is": {
     "nav_label": "Hlutar forsíðu",
@@ -3252,7 +3317,12 @@
     "ct_st_unknown": "Engin innsending passar við þessa tilvísun.",
     "ct_pay_h": "Viðskiptalög (viðmiðunarverð)",
     "ct_pay_note": "Uppgjör fer alltaf fram í USDC á Base. Staðbundnar upphæðir nota viðmiðunargengi ECB og eru ekki gjald.",
-    "ct_status": "Staða innsendingar"
+    "ct_status": "Staða innsendingar",
+    "ct_off_draft": "Drög vistað á þessu tæki.",
+    "ct_off_queued": "Engin tenging. Vistað á þessu tæki; verður sent þegar þú ert aftur á netinu.",
+    "ct_off_sent": "Vistað framlag sent.",
+    "ct_off_pending": "Bíður sendingar: {n}. Verður á þessu tæki þangað til.",
+    "ct_off_clear": "Eyða vistuðu drögi"
   },
   "el": {
     "nav_label": "Ενότητες αρχικής σελίδας",
@@ -3482,7 +3552,12 @@
     "ct_st_unknown": "Καμία υποβολή δεν αντιστοιχεί σε αυτόν τον κωδικό.",
     "ct_pay_h": "Εμπορικά επίπεδα (τιμές αναφοράς)",
     "ct_pay_note": "Ο διακανονισμός γίνεται πάντα σε USDC στο Base. Τα τοπικά ποσά μετατρέπονται με την τιμή αναφοράς της ΕΚΤ και δεν αποτελούν χρέωση.",
-    "ct_status": "Κατάσταση υποβολής"
+    "ct_status": "Κατάσταση υποβολής",
+    "ct_off_draft": "Το πρόχειρο αποθηκεύτηκε σε αυτή τη συσκευή.",
+    "ct_off_queued": "Χωρίς σύνδεση. Αποθηκεύτηκε σε αυτή τη συσκευή και θα σταλεί όταν επανέλθει η σύνδεση.",
+    "ct_off_sent": "Η αποθηκευμένη υποβολή στάλθηκε.",
+    "ct_off_pending": "Αναμονή αποστολής: {n}. Παραμένει σε αυτή τη συσκευή.",
+    "ct_off_clear": "Διαγραφή αποθηκευμένου πρόχειρου"
   },
   "tr": {
     "nav_label": "Ana sayfa bölümleri",
@@ -3712,7 +3787,12 @@
     "ct_st_unknown": "Bu referansa uyan bir gönderim yok.",
     "ct_pay_h": "Ticari katmanlar (referans fiyatlar)",
     "ct_pay_note": "Ödeme her zaman Base üzerinde USDC ile yapılır. Yerel tutarlar ECB referans kurlarıyla çevrilir ve bir tahsilat değildir.",
-    "ct_status": "Gönderim durumu"
+    "ct_status": "Gönderim durumu",
+    "ct_off_draft": "Taslak bu cihazda kaydedildi.",
+    "ct_off_queued": "Bağlantı yok. Bu cihazda kaydedildi; çevrimiçi olunca gönderilecek.",
+    "ct_off_sent": "Kaydedilen katkı gönderildi.",
+    "ct_off_pending": "Gönderim bekliyor: {n}. O zamana kadar bu cihazda kalır.",
+    "ct_off_clear": "Kaydedilen taslağı sil"
   },
   "ar": {
     "nav_label": "أقسام الصفحة الرئيسية",
@@ -3942,7 +4022,12 @@
     "ct_st_unknown": "لا يوجد إرسال يطابق هذا المرجع.",
     "ct_pay_h": "الطبقات التجارية (أسعار مرجعية)",
     "ct_pay_note": "التسوية دائمًا بعملة USDC على Base. المبالغ المحلية محوّلة بسعر مرجعي من البنك المركزي الأوروبي وليست خصمًا.",
-    "ct_status": "حالة الإرسال"
+    "ct_status": "حالة الإرسال",
+    "ct_off_draft": "تم حفظ المسودة على هذا الجهاز.",
+    "ct_off_queued": "لا يوجد اتصال. تم الحفظ على هذا الجهاز وسيُرسل عند عودة الاتصال.",
+    "ct_off_sent": "تم إرسال المساهمة المحفوظة.",
+    "ct_off_pending": "بانتظار الإرسال: {n}. يبقى على هذا الجهاز حتى ذلك الحين.",
+    "ct_off_clear": "حذف المسودة المحفوظة"
   },
   "ja": {
     "nav_label": "トップページのセクション",
@@ -4172,7 +4257,12 @@
     "ct_st_unknown": "この参照番号に一致する提出はありません。",
     "ct_pay_h": "商用レイヤー（参考価格）",
     "ct_pay_note": "決済は常に Base 上の USDC です。現地通貨額は ECB 参考レートによる換算で、請求ではありません。",
-    "ct_status": "投稿のステータス"
+    "ct_status": "投稿のステータス",
+    "ct_off_draft": "下書きをこの端末に保存しました。",
+    "ct_off_queued": "接続がありません。この端末に保存し、オンラインに戻ったら送信します。",
+    "ct_off_sent": "保存した投稿を送信しました。",
+    "ct_off_pending": "送信待ち：{n}。それまではこの端末に保存されます。",
+    "ct_off_clear": "保存した下書きを削除"
   },
   "ko": {
     "nav_label": "홈페이지 섹션",
@@ -4402,7 +4492,12 @@
     "ct_st_unknown": "이 참조 번호와 일치하는 제출이 없습니다.",
     "ct_pay_h": "상업 레이어(참고 가격)",
     "ct_pay_note": "결제는 항상 Base의 USDC로 이루어집니다. 현지 통화 금액은 ECB 참고 환율로 환산한 값이며 청구가 아닙니다.",
-    "ct_status": "제출 상태"
+    "ct_status": "제출 상태",
+    "ct_off_draft": "초안이 이 기기에 저장되었습니다.",
+    "ct_off_queued": "연결이 없습니다. 이 기기에 저장했으며, 다시 온라인이 되면 전송됩니다.",
+    "ct_off_sent": "저장된 기여가 전송되었습니다.",
+    "ct_off_pending": "전송 대기: {n}. 그때까지 이 기기에 보관됩니다.",
+    "ct_off_clear": "저장된 초안 삭제"
   },
   "hi": {
     "nav_label": "मुखपृष्ठ के खंड",
@@ -4632,7 +4727,12 @@
     "ct_st_unknown": "इस संदर्भ से मेल खाता कोई सबमिशन नहीं।",
     "ct_pay_h": "व्यावसायिक स्तर (संदर्भ मूल्य)",
     "ct_pay_note": "भुगतान हमेशा Base पर USDC में होता है। स्थानीय राशियाँ ECB संदर्भ दरों से परिवर्���ित हैं, वसूली नहीं।",
-    "ct_status": "सबमिशन की स्थिति"
+    "ct_status": "सबमिशन की स्थिति",
+    "ct_off_draft": "ड्राफ़्ट इस डिवाइस पर सहेजा गया।",
+    "ct_off_queued": "कनेक्शन नहीं है। इस डिवाइस पर सहेजा गया; ऑनलाइन होने पर भेज दिया जाएगा।",
+    "ct_off_sent": "सहेजा गया योगदान भेज दिया गया।",
+    "ct_off_pending": "भेजने की प्रतीक्षा: {n}. तब तक इस डिवाइस पर रहेगा।",
+    "ct_off_clear": "सहेजा ड्राफ़्ट हटाएँ"
   },
   "vi": {
     "nav_label": "Các mục trang chủ",
@@ -4862,7 +4962,12 @@
     "ct_st_unknown": "Không có bài gửi nào khớp với mã tham chiếu này.",
     "ct_pay_h": "Các gói thương mại (giá tham khảo)",
     "ct_pay_note": "Thanh toán luôn bằng USDC trên Base. Số tiền địa phương quy đổi theo tỷ giá tham khảo ECB, không phải khoản trừ tiền.",
-    "ct_status": "Trạng thái gửi"
+    "ct_status": "Trạng thái gửi",
+    "ct_off_draft": "Đã lưu bản nháp trên thiết bị này.",
+    "ct_off_queued": "Không có kết nối. Đã lưu trên thiết bị này; sẽ gửi khi bạn trực tuyến lại.",
+    "ct_off_sent": "Đã gửi đóng góp đã lưu.",
+    "ct_off_pending": "Đang chờ gửi: {n}. Vẫn lưu trên thiết bị này.",
+    "ct_off_clear": "Xóa bản nháp đã lưu"
   },
   "id": {
     "nav_label": "Bagian beranda",
@@ -5092,6 +5197,11 @@
     "ct_st_unknown": "Tidak ada kiriman yang cocok dengan referensi ini.",
     "ct_pay_h": "Lapisan komersial (harga referensi)",
     "ct_pay_note": "Penyelesaian selalu dalam USDC di Base. Jumlah lokal dikonversi dengan kurs referensi ECB dan bukan penagihan.",
-    "ct_status": "Status kiriman"
+    "ct_status": "Status kiriman",
+    "ct_off_draft": "Draf disimpan di perangkat ini.",
+    "ct_off_queued": "Tidak ada koneksi. Disimpan di perangkat ini; akan dikirim saat Anda kembali online.",
+    "ct_off_sent": "Kontribusi tersimpan telah dikirim.",
+    "ct_off_pending": "Menunggu kirim: {n}. Tetap di perangkat ini sampai saat itu.",
+    "ct_off_clear": "Hapus draf tersimpan"
   }
 }

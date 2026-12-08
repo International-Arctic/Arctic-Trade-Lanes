@@ -49,6 +49,7 @@ function exportPublic() {
       ...(r.location ? { location: String(r.location).slice(0, 160) } : {}),
       ...(r.date ? { date: String(r.date).slice(0, 10) } : {}),
       lang: String(r.lang || "en").slice(0, 5),
+      ...(r.credit ? { credit: String(r.credit).slice(0, 80) } : {}),
       submittedAt: r.ts || undefined,
       approvedAt: mod[r.id].at,
     }))

@@ -1,8 +1,9 @@
-/* Edge bootstrap (2026-12-08): registers the offline worker and, where the
-   browser allows it, offers a one-tap install. No tracking, no network calls
-   beyond the worker file itself. The install chip is dismissible and remembered
-   in localStorage; it never covers the map controls (bottom-left, above the
-   safe area). */
+/* Edge bootstrap (2026-12-08): registers the offline worker, where the browser
+   allows it offers a one-tap install, and replays a contribution queued while
+   offline. No tracking; the only network calls are the worker file and a
+   same-origin POST of a submission the visitor already filled in. The install
+   chip is dismissible and remembered in localStorage; it never covers the map
+   controls (bottom-left, above the safe area). */
 (function () {
   var DISMISS = "atl-install-dismissed";
   var secure = location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1";
@@ -75,6 +76,42 @@
     chip.appendChild(no);
     document.body.appendChild(chip);
   }
+
+  /* Offline contributions (2026-12-08): /contribute queues a submission in
+     localStorage when the network is down; replay it from any ATL page. One item
+     at a time, same-origin only. The intake dedupes a resend by content
+     fingerprint, so racing the /contribute page cannot create two rows. */
+  var QUEUE = "atlx-contribute-queue";
+  function flushQueue() {
+    if (!navigator.onLine || typeof fetch !== "function") return;
+    var q;
+    try {
+      q = JSON.parse(localStorage.getItem(QUEUE) || "[]");
+    } catch (_) {
+      q = [];
+    }
+    if (!q.length) return;
+    var item = q[0];
+    fetch("/api/contributions", {
+      method: "POST",
+      headers: { "content-type": "application/json", "accept": "application/json" },
+      body: JSON.stringify(item && item.o ? item.o : item),
+    })
+      .then(function (r) {
+        if (!r.ok && r.status !== 400 && r.status !== 422 && r.status !== 429) return;
+        q.shift();
+        try {
+          localStorage.setItem(QUEUE, JSON.stringify(q));
+        } catch (_) {}
+        try {
+          dispatchEvent(new CustomEvent("atlx-queue", { detail: { sent: r.ok ? 1 : 0, left: q.length } }));
+        } catch (_) {}
+        if (q.length) flushQueue();
+      })
+      .catch(function () {});
+  }
+  addEventListener("online", flushQueue);
+  flushQueue();
 
   addEventListener("online", show);
   addEventListener("beforeinstallprompt", function (e) {

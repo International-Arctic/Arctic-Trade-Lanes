@@ -76,7 +76,29 @@ const vault = getVault(VAULT_ROOTS);
 const renderCache = getRenderCache();
 
 /**
- * Load governor, registered FIRST so it is the outermost gate.
+ * SECURITY HEADERS (2026-12-08): one place, every response, including vault hits,
+ * fact pages and 304 revalidations.
+ *
+ * Deliberately conservative: no `default-src` CSP, because every page ships inline
+ * boot scripts and MapLibre spawns blob workers -- a strict policy would break a
+ * working page. Only directives that cannot break anything are set, plus the
+ * headers browsers honour without an origin redesign. Permissions-Policy switches
+ * off hardware APIs no ATL page uses -- the x402 path is HTTP headers, not the
+ * Payment Request API, so payment stays available for wallet flows.
+ */
+app.use("*", async (c, next) => {
+  await next();
+  c.header("X-Content-Type-Options", "nosniff");
+  c.header("Referrer-Policy", "strict-origin-when-cross-origin");
+  c.header("X-Frame-Options", "SAMEORIGIN");
+  c.header("Permissions-Policy", "camera=(), microphone=(), geolocation=(), usb=(), serial=(), hid=(), midi=()");
+  c.header("Strict-Transport-Security", "max-age=31536000");
+  c.header("Content-Security-Policy", "object-src 'none'; frame-ancestors 'self'; base-uri 'self'");
+});
+
+/**
+ * Load governor, registered after the header layer so even a shed response
+ * carries the security headers.
  *
  * It is a single integer compare on the hot path. Warm responses (vault hits and
  * cached renders) pass straight through it; only cold work is ever deferred or
@@ -130,6 +152,26 @@ app.get("/.well-known/http-message-signatures-directory", (c) => c.json(WBA_DIRE
 }));
 
 /**
+ * RFC 9116 security contact (2026-12-08): a machine-readable disclosure path that
+ * matches the addresses already routed (cto@ is published on /funding). Expires is
+ * under a year out on purpose, so a stale file is obvious to any reader.
+ */
+app.get("/.well-known/security.txt", (c) =>
+  c.text(
+    [
+      "Contact: mailto:cto@arctictradelanes.com",
+      "Contact: https://arctictradelanes.com/collaborate",
+      "Expires: 2027-06-08T00:00:00.000Z",
+      "Preferred-Languages: en, ru",
+      "Canonical: https://arctictradelanes.com/.well-known/security.txt",
+      "Policy: https://arctictradelanes.com/collaborate",
+    ].join("\n") + "\n",
+    200,
+    { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=86400" },
+  ),
+);
+
+/**
  * Mount API routes
  */
 /**
@@ -176,10 +218,10 @@ app.get("/:lc/join", (c) => {
   return ok.includes(lc) ? joinPage((lc === "no" ? "nb" : lc) as any) : c.notFound();
 });
 // CONTRIBUTE-20261208: stable UGC entry point -- reference id, status lookup, no-JS form.
-app.get("/contribute", (c) => contributePage("en", { id: c.req.query("id"), ref: c.req.query("ref"), type: c.req.query("type") }));
+app.get("/contribute", (c) => contributePage("en", { id: c.req.query("id"), ref: c.req.query("ref"), type: c.req.query("type"), name: c.req.query("name"), details: c.req.query("details"), url: c.req.query("url") }));
 app.get("/:lc/contribute", (c) => {
   const lc = String(c.req.param("lc") || "").toLowerCase();
-  return HOME_LOCALES.includes(lc as never) ? contributePage(lc, { id: c.req.query("id"), ref: c.req.query("ref"), type: c.req.query("type") }) : c.notFound();
+  return HOME_LOCALES.includes(lc as never) ? contributePage(lc, { id: c.req.query("id"), ref: c.req.query("ref"), type: c.req.query("type"), name: c.req.query("name"), details: c.req.query("details"), url: c.req.query("url") }) : c.notFound();
 });
 app.get("/sitemap-contribute.xml", () => contributeSitemap());
 // DP-WORLD-20261207: DP World global network layer over public/dpworld/ (data served from the public vault).

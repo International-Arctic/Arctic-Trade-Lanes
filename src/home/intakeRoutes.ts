@@ -22,7 +22,7 @@ const LOCALES = new Set(["en", "ru", "zh", "ja", "ko", "el", "de", "nl", "fr", "
 /** Published field notes (2026-12-08). Moderated by scripts/moderate-intake.mjs into a
  * public JSON file; the homepage and /api/field-notes.json read the same source with a
  * 60 s memo, so an approval shows up without a restart. */
-export type FieldNote = { id: string; type: string; name: string; details: string; url?: string; location?: string; date?: string; lang?: string; submittedAt?: string; approvedAt?: string; title?: string };
+export type FieldNote = { id: string; type: string; name: string; details: string; url?: string; location?: string; date?: string; lang?: string; submittedAt?: string; approvedAt?: string; title?: string; credit?: string };
 export type FieldNotesDoc = { updated: string | null; count: number; notes: FieldNote[] };
 const NOTES_FILE = process.env.ATL_FIELD_NOTES_FILE || new URL("../../public/data/field-notes.json", import.meta.url);
 const EMPTY_NOTES: FieldNotesDoc = { updated: null, count: 0, notes: [] };

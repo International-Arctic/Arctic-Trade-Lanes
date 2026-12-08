@@ -38,7 +38,7 @@ function fieldNotesBlock(s: Dict): string {
   const items = notes.slice(0, 6).map((n) => {
     const href = n.url ? ` href="${esc(n.url)}" rel="noopener" target="_blank"` : "";
     const where = [n.location, n.date].filter(Boolean).map((v) => esc(v as string)).join(" · ");
-    return `<div class="x-card"><p class="x-small" style="margin:0 0 4px"><span class="x-tag">${esc(s[NOTE_TYPE_KEY[n.type] || ""] || n.type)}</span></p><h3><a${href}>${esc(n.name)}</a></h3><p lang="${esc(n.lang || "en")}" dir="auto">${esc(cut(n.details, 280))}</p>${where ? `<p class="x-small">${where}</p>` : ""}</div>`;
+    return `<div class="x-card"><p class="x-small" style="margin:0 0 4px"><span class="x-tag">${esc(s[NOTE_TYPE_KEY[n.type] || ""] || n.type)}</span></p><h3><a${href}>${esc(n.name)}</a></h3><p lang="${esc(n.lang || "en")}" dir="auto">${esc(cut(n.details, 280))}</p>${n.credit ? `<p class="x-small" style="margin:2px 0 0">-- ${esc(n.credit)}</p>` : ""}${where ? `<p class="x-small">${where}</p>` : ""}</div>`;
   }).join("");
   return `<div style="margin-bottom:18px"><h3 class="x-sub">${esc(s.fn_h)}${notes.length ? ` (${notes.length})` : ""}</h3>${items ? `<div class="x-grid">${items}</div>` : `<p class="x-small">${esc(s.fn_empty)}</p>`}<p class="x-small">${esc(s.fn_mod)} <a href="/api/field-notes.json">field-notes.json</a></p></div>`;
 }

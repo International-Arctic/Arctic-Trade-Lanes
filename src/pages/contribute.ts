@@ -75,6 +75,7 @@ dl.rows dd{font-weight:600;word-break:break-all}
 .langs a{color:var(--mut);text-decoration:none}
 .langs a[aria-current]{color:var(--ink);font-weight:700}
 .foot{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);color:var(--mut);font-size:.8rem;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+.linkbtn{background:none;border:0;color:var(--acc);padding:0;font:inherit;font-size:.8rem;cursor:pointer;text-decoration:underline}
 `;
 
 function statusLabel(s: Record<string, string>, status: string): string {
@@ -87,7 +88,7 @@ function statusClass(status: string): string {
   return status === "approved" || status === "rejected" || status === "pending" ? status : "unknown";
 }
 
-export function contributePage(lang: string = "en", opts: { id?: string; ref?: string; type?: string } = {}): Response {
+export function contributePage(lang: string = "en", opts: { id?: string; ref?: string; type?: string; name?: string; details?: string; url?: string } = {}): Response {
   const l: Lc = (LOCALES.includes(lang) ? lang : "en") as Lc;
   const s = dict(l);
   const p = pre(l);
@@ -96,6 +97,11 @@ export function contributePage(lang: string = "en", opts: { id?: string; ref?: s
   const id = String(opts.id || "").trim();
   const ref = String(opts.ref || "").trim().slice(0, 40);
   const wantType = TYPES.includes(String(opts.type) as (typeof TYPES)[number]) ? String(opts.type) : "";
+  /* Web Share Target (manifest share_target, GET): another app on the device can
+   * share a title/text/url straight into this form. Bounded like the inputs. */
+  const preName = String(opts.name || "").trim().slice(0, 160);
+  const preDetails = String(opts.details || "").trim().slice(0, 2000);
+  const preUrl = /^https?:\/\//i.test(String(opts.url || "").trim()) ? String(opts.url).trim().slice(0, 500) : "";
   const st = id ? contributionStatus(id) : null;
   const stKey = st ? st.status : id ? "unknown" : "";
   const typeOptions = TYPES.map((t) => `<option value="${t}"${t === (wantType || "correction") ? " selected" : ""}>${esc(s[TYPE_KEY[t]])}</option>`).join("");
@@ -137,8 +143,16 @@ ${alternates}
 <meta property="og:site_name" content="ArcticTradeLanes.com" />
 <meta property="og:title" content="${esc(s.con_h)}" />
 <meta property="og:description" content="${esc(s.con_lede.slice(0, 300))}" />
-<meta property="og:url" content="${l === "en" ? `${SITE}/contribute` : `${SITE}/${l}/contribute`}" />
+<meta property="og:url" content="${l === "en" ? `${SITE}/contribute` : `${SITE}/${l}/contribute`}" /><meta property="og:image" content="${SITE}/og/atl-contribute-2026.jpg" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="ArcticTradeLanes.com -- contribute field notes, get a reference id, check its status." />
+<meta name="twitter:image" content="${SITE}/og/atl-contribute-2026.jpg" />
+<meta name="twitter:image:alt" content="ArcticTradeLanes.com -- contribute field notes, get a reference id, check its status." />
 <meta name="twitter:card" content="summary" />
+<link rel="alternate" type="application/json" href="/api/field-notes.json" title="Published field notes" />
+${id ? `<link rel="alternate" type="application/json" href="/api/contributions/status?id=${esc(encodeURIComponent(id))}" title="Submission status" />` : ""}
 <script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, "\\u003c")}</script>
 <style>${CSS}</style>
 ${EDGE_HEAD}</head><body>
@@ -160,17 +174,17 @@ ${statusBlock}
 <section class="card" id="c-form">
 <h2>${esc(s.con_h)}</h2>
 ${ref ? `<p class="ref"><span>${esc(s.ct_ref)}:</span> <code dir="ltr">${esc(ref)}</code></p>` : ""}
-<form method="post" action="/api/contributions" data-atl-c="${esc(href)}" data-ok="${esc(s.msg_ok)}" data-err="${esc(s.msg_err)}" data-rate="${esc(s.msg_rate)}" novalidate>
+<form method="post" action="/api/contributions" data-atl-c="${esc(href)}" data-ok="${esc(s.msg_ok)}" data-err="${esc(s.msg_err)}" data-rate="${esc(s.msg_rate)}" data-off-draft="${esc(s.ct_off_draft)}" data-off-queued="${esc(s.ct_off_queued)}" data-off-sent="${esc(s.ct_off_sent)}" data-off-pending="${esc(s.ct_off_pending)}" data-off-clear="${esc(s.ct_off_clear)}" novalidate>
 <input type="hidden" name="lang" value="${l}">
 <input type="hidden" name="next" value="contribute">
 ${ref ? `<input type="hidden" name="ref" value="${esc(ref)}">` : ""}
 <div class="row">
 <label>${esc(s.f_type)}<select name="type">${typeOptions}</select></label>
-<label>${esc(s.f_name)}<input type="text" name="name" maxlength="160" required></label>
+<label>${esc(s.f_name)}<input type="text" name="name" maxlength="160" value="${esc(preName)}" required></label>
 </div>
-<label>${esc(s.f_details)}<textarea name="details" maxlength="2000" required></textarea></label>
+<label>${esc(s.f_details)}<textarea name="details" maxlength="2000" required>${esc(preDetails)}</textarea></label>
 <div class="row">
-<label>${esc(s.f_url)}<input type="url" name="url" maxlength="500" dir="ltr" placeholder="https://"></label>
+<label>${esc(s.f_url)}<input type="url" name="url" maxlength="500" dir="ltr" placeholder="https://" value="${esc(preUrl)}"></label>
 <label>${esc(s.f_loc)}<input type="text" name="location" maxlength="160"></label>
 </div>
 <div class="row">
@@ -183,6 +197,8 @@ ${ref ? `<input type="hidden" name="ref" value="${esc(ref)}">` : ""}
 <label class="check"><input type="checkbox" name="consent" value="1" required><span>${esc(s.f_consent_con)}</span></label>
 <button type="submit">${esc(s.f_submit_con)}</button>
 <p class="msg" role="status" aria-live="polite"></p>
+<p class="small" id="c-offline" aria-live="polite"></p>
+<button type="button" class="linkbtn" id="c-clear" hidden>${esc(s.ct_off_clear)}</button>
 <p class="small">${esc(s.privacy)}</p>
 </form>
 </section>
@@ -197,26 +213,55 @@ ${payBand}
 </div>
 <script>(function(){
   var F=document.querySelector('form[data-atl-c]');if(!F)return;
+  var DK='atlx-contribute-draft',QK='atlx-contribute-queue';
+  var m=F.querySelector('.msg'),b=F.querySelector('button'),offEl=document.getElementById('c-offline'),clr=document.getElementById('c-clear');
+  var T={draft:F.getAttribute('data-off-draft'),queued:F.getAttribute('data-off-queued'),sent:F.getAttribute('data-off-sent'),pending:F.getAttribute('data-off-pending')};
+  function fields(){var o={};new FormData(F).forEach(function(v,k){o[k]=v});return o}
+  function queue(){try{return JSON.parse(localStorage.getItem(QK)||'[]')}catch(e){return []}}
+  function setQueue(q){try{localStorage.setItem(QK,JSON.stringify(q))}catch(e){}}
+  function off(t){if(offEl)offEl.textContent=t||''}
+  function showClear(on){if(clr)clr.hidden=!on}
+  function saveDraft(){try{
+    var o=fields();delete o.consent;delete o.website;
+    var any=false;for(var k in o){if(k!=='lang'&&k!=='next'&&k!=='type'&&k!=='public'&&o[k]){any=true;break}}
+    if(!any){localStorage.removeItem(DK);return}
+    localStorage.setItem(DK,JSON.stringify(o));
+  }catch(e){}}
+  function clearDraft(){try{localStorage.removeItem(DK)}catch(e){}}
+  function restore(){
+    var o;try{o=JSON.parse(localStorage.getItem(DK)||'null')}catch(e){o=null}
+    if(!o)return false;
+    for(var k in o){var el=F.elements[k];if(!el||el.type==='checkbox'||el.type==='hidden'||el.tagName==='BUTTON')continue;if(el.value)continue;if(typeof o[k]==='string')el.value=o[k]}
+    return true;
+  }
+  function enqueue(o){var q=queue();q.push({o:o,t:Date.now()});while(q.length>5)q.shift();setQueue(q)}
+  var t=null;
+  F.addEventListener('input',function(){clearTimeout(t);t=setTimeout(function(){saveDraft();off(T.draft);showClear(true)},600)});
+  if(restore()){off(T.draft);showClear(true)}
+  var qn=queue().length;if(qn)off(T.pending.replace('{n}',qn));
+  addEventListener('atlx-queue',function(e){var d=(e&&e.detail)||{};if(d.sent)off(T.sent);else if(d.left)off(T.pending.replace('{n}',d.left))});
+  if(clr)clr.addEventListener('click',function(){clearDraft();off('');showClear(false)});
   F.addEventListener('submit',function(e){
     if(!window.fetch)return;e.preventDefault();
-    var o={};new FormData(F).forEach(function(v,k){o[k]=v});
-    var m=F.querySelector('.msg'),b=F.querySelector('button');m.textContent='…';b.disabled=true;
+    var o=fields();b.disabled=true;m.textContent='…';
+    if(!navigator.onLine){enqueue(o);clearDraft();showClear(false);off(T.queued);m.textContent='';b.disabled=false;return}
     fetch(F.action,{method:'POST',headers:{'content-type':'application/json','accept':'application/json'},body:JSON.stringify(o)})
       .then(function(r){return r.json().catch(function(){return {}}).then(function(j){return {s:r.status,j:j}})})
       .then(function(x){
-        if(x.s===200&&x.j&&x.j.id){location.href=F.getAttribute('data-atl-c')+'?id='+encodeURIComponent(x.j.id);return;}
+        if(x.s===200&&x.j&&x.j.id){clearDraft();location.href=F.getAttribute('data-atl-c')+'?id='+encodeURIComponent(x.j.id);return;}
+        if(x.s>=500){enqueue(o);clearDraft();showClear(false);off(T.queued);m.textContent='';return;}
         m.textContent=x.s===429?F.getAttribute('data-rate'):F.getAttribute('data-err');
       })
-      .catch(function(){m.textContent=F.getAttribute('data-err')})
+      .catch(function(){enqueue(o);clearDraft();showClear(false);off(T.queued);m.textContent=''})
       .then(function(){b.disabled=false});
   });
   var pay=document.getElementById('c-pay');if(!pay)return;
-  var L=pay.getAttribute('data-lang')||'en',HINT=${JSON.stringify(DEF_CUR)},slots=pay.querySelectorAll('[data-usd]');
-  var cur='USD';try{cur=(new URLSearchParams(location.search).get('cur')||localStorage.getItem('atlx-cur')||HINT[L]||'USD').toUpperCase();localStorage.setItem('atlx-cur',cur)}catch(e){cur=HINT[L]||'USD'}
+  var LG=pay.getAttribute('data-lang')||'en',HINT=${JSON.stringify(DEF_CUR)},slots=pay.querySelectorAll('[data-usd]');
+  var cur='USD';try{cur=(new URLSearchParams(location.search).get('cur')||localStorage.getItem('atlx-cur')||HINT[LG]||'USD').toUpperCase();localStorage.setItem('atlx-cur',cur)}catch(e){cur=HINT[LG]||'USD'}
   fetch('/api/atl-fx').then(function(r){return r.ok?r.json():null}).then(function(fx){
     if(!fx||!fx.rates||!fx.rates.USD||!fx.rates[cur])return;
     for(var i=0;i<slots.length;i++){var el=slots[i],usd=+el.getAttribute('data-usd');if(!usd)continue;var v=usd*fx.rates[cur]/fx.rates.USD;
-      try{el.textContent='≈ '+new Intl.NumberFormat(L,{style:'currency',currency:cur,maximumFractionDigits:0}).format(v)}catch(e){el.textContent='≈ '+Math.round(v)+' '+cur}}
+      try{el.textContent='≈ '+new Intl.NumberFormat(LG,{style:'currency',currency:cur,maximumFractionDigits:0}).format(v)}catch(e){el.textContent='≈ '+Math.round(v)+' '+cur}}
   }).catch(function(){});
 })();</script>
 ${EDGE_BOOT}</body></html>`;
