@@ -1,4 +1,5 @@
 import { existsSync, readFileSync } from "node:fs";
+import { edgeBoot, edgeHead } from "../components/edgeApp";
 
 /**
  * ATL SEO shell middleware (restored 2026-10-14).
@@ -362,7 +363,8 @@ function inject(html: string, ctx: HeadContext): string {
   if (RTL.has(contentLang) && !/<html[^>]*\bdir=/i.test(out)) {
     out = out.replace(/<html([^>]*)>/i, `<html$1 dir="rtl">`);
   }
-  return out;
+  /** Edge-first shell: installable identity + offline worker, once per document. */
+  return edgeBoot(edgeHead(out));
 }
 
 export function seoHtml(path: string, shellHtml: string): string {

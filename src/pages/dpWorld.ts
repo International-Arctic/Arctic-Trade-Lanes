@@ -12,7 +12,7 @@
  * No coordinate is invented: terminals come from OSM geocoding, rail from DP World's
  * own map data, and route geometry is deliberately omitted (locode topology only).
  */
-import { readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";import { EDGE_BOOT, EDGE_HEAD } from "../components/edgeApp";
 
 const ORIGIN = "https://www.arctictradelanes.com";
 
@@ -225,7 +225,7 @@ footer{border-top:1px solid var(--line);padding:16px 18px;color:var(--mute);font
 .maplibregl-popup-content b{color:#f0a24a}
 .maplibregl-popup-tip{border-top-color:#0d1728!important;border-bottom-color:#0d1728!important}
 </style>
-</head>
+${EDGE_HEAD}</head>
 <body>
 <header>
   <a class="brand" href="/">ARCTIC TRADE LANES</a>
@@ -473,6 +473,6 @@ ${rows}
   }
 })();
 </script>
-</body>
+${EDGE_BOOT}</body>
 </html>`;
 }

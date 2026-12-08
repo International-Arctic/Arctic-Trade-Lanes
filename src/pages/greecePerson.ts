@@ -4,7 +4,7 @@
  * Arctic-exposure check, cross-links to the ATL event node, the ATL people map and the
  * $UM-Radar dossier. Data: data/capital-link-greece-2026.json (organiser agenda listings only).
  */
-import { readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";import { EDGE_BOOT, EDGE_HEAD } from "../components/edgeApp";
 
 const ORIGIN = "https://www.arctictradelanes.com";
 const EVENT_PATH = "/radar/capital-link-invest-in-greece-forum-2026";
@@ -146,7 +146,7 @@ p{font-size:13px;line-height:1.62;color:#c3d3dd;margin:7px 0}
 footer{padding:14px 16px;border-top:1px solid var(--line);font-size:10.5px;color:#5d7b8d}
 footer a{color:#7fa4b8;text-decoration:none}
 </style>
-</head>
+${EDGE_HEAD}</head>
 <body>
 <header>
   <a class="brand" href="/">Arctic Trade Lanes</a>
@@ -190,7 +190,7 @@ footer a{color:#7fa4b8;text-decoration:none}
 <footer>
   Arctic Trade Lanes · <a href="/">map</a> · <a href="/people-map?cls=greek_maritime">people</a> · <a href="${EVENT_PATH}">event</a> · <a href="${UM_EVENT}" rel="noopener" target="_blank">$UM-Radar event page</a> · Public OSINT only, not investment advice.
 </footer>
-</body>
+${EDGE_BOOT}</body>
 </html>`;
   return new Response(html, {
     headers: {

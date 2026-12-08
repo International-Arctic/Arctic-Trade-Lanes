@@ -15,7 +15,7 @@ import { joinBand } from "./join";
  * Basemap: OpenFreeMap (liberty/dark) through MapLibre GL JS, per the GIS mandate.
  */
 
-import { readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";import { EDGE_BOOT, EDGE_HEAD } from "../components/edgeApp";
 
 const UM_FEED = "https://unicornsmap.com/v1/map/people.json?limit=400";
 async function fetchJson(url: string, ms: number) {
@@ -496,7 +496,7 @@ footer{padding:6px 16px;border-top:1px solid var(--line);font-size:10px;color:#5
 footer a{color:#7fa4b8;text-decoration:none}
 @media(max-width:820px){#panel{position:absolute;right:0;top:0;bottom:0;width:86vw;max-width:none;z-index:25;box-shadow:-8px 0 30px rgba(0,0,0,.6)}}
 </style>
-</head>
+${EDGE_HEAD}</head>
 <body>
 <header>
   <a class="brand" href="/">Arctic Trade Lanes</a>
@@ -787,7 +787,7 @@ ${joinBand("en")}
   });
 })();
 </script>
-</body>
+${EDGE_BOOT}</body>
 </html>`;
 
   return html;

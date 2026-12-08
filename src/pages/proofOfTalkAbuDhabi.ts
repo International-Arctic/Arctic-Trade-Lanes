@@ -13,7 +13,7 @@
  * (single source of truth). Basemap: OpenFreeMap through MapLibre GL JS, per the GIS mandate.
  */
 
-import { readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";import { EDGE_BOOT, EDGE_HEAD } from "../components/edgeApp";
 
 const ORIGIN = "https://arctictradelanes.com";
 const PAGE_PATH = "/radar/proof-of-talk-abu-dhabi-2026";
@@ -214,7 +214,7 @@ td.num{font-variant-numeric:tabular-nums;color:#8fd6a8;font-weight:700}
 footer{border-top:1px solid var(--line);margin-top:26px;padding-top:12px;font-size:11px;color:#6f8b9c}
 @media(max-width:640px){th:nth-child(2),td:nth-child(2){display:none}}
 </style>
-</head>
+${EDGE_HEAD}</head>
 <body>
 <header><a class="brand" href="/">Arctic Trade Lanes</a><nav><a href="/people-map">People map</a><a href="/radar">Radar</a><a href="https://unicornsmap.com/radar/${esc(e.slug)}" target="_blank" rel="noopener">$UM-Radar dossier</a></nav></header>
 <main class="wrap">
@@ -303,7 +303,7 @@ Every claim above is carried with its confidence score on the $UM-Radar node; no
   });
 })();
 </script>
-</body>
+${EDGE_BOOT}</body>
 </html>`;
 
   return new Response(html, {

@@ -14,7 +14,7 @@ import { joinBand } from "./join";
  * MapLibre GL JS, per the GIS mandate.
  */
 
-import { readFileSync, readdirSync, statSync } from "node:fs";
+import { readFileSync, readdirSync, statSync } from "node:fs";import { EDGE_BOOT, EDGE_HEAD } from "../components/edgeApp";
 
 const ORIGIN = "https://arctictradelanes.com";
 const PAGE_PATH = "/radar/capital-link-invest-in-greece-forum-2026";
@@ -232,7 +232,7 @@ footer{padding:14px 16px;border-top:1px solid var(--line);font-size:10.5px;color
 footer a{color:#7fa4b8;text-decoration:none}
 .maplibregl-ctrl-attrib{font-size:9px}
 </style>
-</head>
+${EDGE_HEAD}</head>
 <body>
 <header>
   <a class="brand" href="/">Arctic Trade Lanes</a>
@@ -381,7 +381,7 @@ document.getElementById("clg-q").addEventListener("input", function(e){
   document.getElementById("clg-count").textContent = String(n);
 });
 </script>
-</body>
+${EDGE_BOOT}</body>
 </html>`;
 
   return new Response(html, {

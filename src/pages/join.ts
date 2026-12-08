@@ -12,6 +12,7 @@
  * people-map gathering layer.
  */
 
+import { EDGE_BOOT, EDGE_HEAD } from "../components/edgeApp";
 export const JOIN_LOCALES = [
   "en", "ru", "zh", "ja", "ko", "el", "de", "nl", "fr", "es", "it",
   "pt", "tr", "ar", "hi", "vi", "id", "da", "fi", "sv", "nb", "is",
@@ -1457,7 +1458,7 @@ ${hreflang(lang)}
 <meta name="twitter:card" content="summary_large_image" />
 <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
 <style>${CSS}</style>
-</head><body>
+${EDGE_HEAD}</head><body>
 <header>
   <a class="brand" href="/">Arctic Trade Lanes</a>
   <nav>
@@ -1501,7 +1502,7 @@ ${hreflang(lang)}
   <a href="/companies">Companies</a>
   <a href="/advertise">Advertise</a>
 </footer>
-</body></html>`;
+${EDGE_BOOT}</body></html>`;
 
   return new Response(html, {
     headers: { "Content-Type": "text/html; charset=UTF-8", "Cache-Control": "public, max-age=120, s-maxage=600" },

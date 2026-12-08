@@ -11,7 +11,7 @@
  * homepage already ships) so this page can never leak English into a locale.
  * Settlement prices are quoted in USDC and converted for reference only.
  */
-import { readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";import { EDGE_BOOT, EDGE_HEAD } from "../components/edgeApp";
 import { HOME_LOCALES } from "../home/homeExtras";
 import { contributionStatus } from "../home/intakeRoutes";
 import { DEF_CUR } from "../home/currency";
@@ -141,7 +141,7 @@ ${alternates}
 <meta name="twitter:card" content="summary" />
 <script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, "\\u003c")}</script>
 <style>${CSS}</style>
-</head><body>
+${EDGE_HEAD}</head><body>
 <div class="wrap">
 <header class="top">
   <a class="brand" href="${p || "/"}">ArcticTradeLanes.com</a>
@@ -219,7 +219,7 @@ ${payBand}
       try{el.textContent='≈ '+new Intl.NumberFormat(L,{style:'currency',currency:cur,maximumFractionDigits:0}).format(v)}catch(e){el.textContent='≈ '+Math.round(v)+' '+cur}}
   }).catch(function(){});
 })();</script>
-</body></html>`;
+${EDGE_BOOT}</body></html>`;
   return new Response(html, { status: 200, headers: { "content-type": "text/html; charset=utf-8" } });
 }
 
