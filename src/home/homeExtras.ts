@@ -10,6 +10,7 @@
  */
 import { readFileSync } from "node:fs";
 import { joinBand } from "../pages/join";
+import { readFieldNotes } from "./intakeRoutes";
 
 type Dict = Record<string, string>;
 type Tri = { en: string; ru?: string; zh?: string };
@@ -27,6 +28,20 @@ const ORIGIN = "https://arctictradelanes.com";
 const UM_LANGS = new Set(["ru", "zh"]); // UM radar person pages verified live for these prefixes
 
 const esc = (s: string) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const cut = (s: string, n: number) => (s.length > n ? s.slice(0, n - 1) + "…" : s);
+const NOTE_TYPE_KEY: Record<string, string> = { business: "type_business", event: "type_event", port: "type_port", correction: "type_correction" };
+
+/** Approved field notes (UGC) published above the contribution form. Reads the
+ * moderator-approved JSON with a 60 s memo; entries keep the author's language. */
+function fieldNotesBlock(s: Dict): string {
+  const notes = readFieldNotes();
+  const items = notes.slice(0, 6).map((n) => {
+    const href = n.url ? ` href="${esc(n.url)}" rel="noopener" target="_blank"` : "";
+    const where = [n.location, n.date].filter(Boolean).map((v) => esc(v as string)).join(" · ");
+    return `<div class="x-card"><p class="x-small" style="margin:0 0 4px"><span class="x-tag">${esc(s[NOTE_TYPE_KEY[n.type] || ""] || n.type)}</span></p><h3><a${href}>${esc(n.name)}</a></h3><p lang="${esc(n.lang || "en")}" dir="auto">${esc(cut(n.details, 280))}</p>${where ? `<p class="x-small">${where}</p>` : ""}</div>`;
+  }).join("");
+  return `<div style="margin-bottom:18px"><h3 class="x-sub">${esc(s.fn_h)}${notes.length ? ` (${notes.length})` : ""}</h3>${items ? `<div class="x-grid">${items}</div>` : `<p class="x-small">${esc(s.fn_empty)}</p>`}<p class="x-small">${esc(s.fn_mod)} <a href="/api/field-notes.json">field-notes.json</a></p></div>`;
+}
 
 /** Live atlas feature counts from atlas.manifest.json (read once, cached at module load). */
 let _atlasCounts: string | null = null;
@@ -371,7 +386,8 @@ ${past.length ? `<h3 class="x-sub">${esc(s.ev_past)}</h3><ul class="x-ev">${past
 <p class="x-small"><a href="${p}/people">${esc(s.pp_back)} →</a></p>
 </div></section>`;
   const contribute = `<section id="atlx-contribute" aria-labelledby="atlx-contribute-h"><div class="x-wrap">
-<h2 id="atlx-contribute-h">${esc(s.con_h)}</h2><p class="x-lede">${esc(s.con_lede)}</p>
+<h2 id="atlx-contribute-h">${esc(s.con_h)}</h2><p class="x-lede">${esc(s.con_lede)}</p>${fieldNotesBlock(s)}
+<p><a href="${p}/contribute">${esc(s.nav_contrib)} →</a></p>
 <div class="x-card"><form method="post" action="/api/contributions" data-atlx="contribution" ${msgAttrs} novalidate>
 <input type="hidden" name="lang" value="${L}">
 <div class="x-row"><label>${esc(s.f_type)}<select name="type"><option value="business">${esc(s.type_business)}</option><option value="event">${esc(s.type_event)}</option><option value="port">${esc(s.type_port)}</option><option value="correction">${esc(s.type_correction)}</option></select></label>

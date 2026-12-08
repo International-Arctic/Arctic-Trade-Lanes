@@ -359,7 +359,7 @@ function inject(html: string, ctx: HeadContext): string {
   if (!/<html[^>]*\blang=/i.test(out) && out.includes("<html")) {
     out = out.replace(/<html/i, `<html lang="${contentLang}"`);
   }
-  if (RTL.has(contentLang)) {
+  if (RTL.has(contentLang) && !/<html[^>]*\bdir=/i.test(out)) {
     out = out.replace(/<html([^>]*)>/i, `<html$1 dir="rtl">`);
   }
   return out;

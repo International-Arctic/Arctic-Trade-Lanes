@@ -29,12 +29,13 @@ import {
 import { factNotFound, factResponse, factStats } from "./src/api/factRoutes";
 import { isKnownRoutePath, seoHtml } from "./src/api/seoMiddleware";
 // ATL-HOME-EXTRAS-HOOK (2026-10-18): additive homepage sections + private intake queues.
-import { injectHomeExtras } from "./src/home/homeExtras";
+import { injectHomeExtras, HOME_LOCALES } from "./src/home/homeExtras";
 import atlIntakeRoutes from "./src/home/intakeRoutes";
 // PEOPLE-MAP (2026-11-08): the money layer for the atlas. Server-rendered page +
 // same-origin proxy to the $UM-Radar people feed and its two paid intents.
 import { peopleMapJson, peopleMapPage } from "./src/pages/peopleMap";
 import { joinPage, joinSitemap, JOIN_LOCALES } from "./src/pages/join";
+import { contributePage, contributeSitemap } from "./src/pages/contribute";
 import { dpWorldPage } from "./src/pages/dpWorld";
 // ATL-V2-HOOK (2026-10-18): hubs, companies registry, sitemaps, hero/flags/logos/sprint, FX endpoint. Kill switch ATL_V2=0.
 import { v2HomeInject, v2Match, v2PageInject } from "./src/home/v2/atlV2";
@@ -174,6 +175,13 @@ app.get("/:lc/join", (c) => {
   const ok = [...JOIN_LOCALES, "no"];
   return ok.includes(lc) ? joinPage((lc === "no" ? "nb" : lc) as any) : c.notFound();
 });
+// CONTRIBUTE-20261208: stable UGC entry point -- reference id, status lookup, no-JS form.
+app.get("/contribute", (c) => contributePage("en", { id: c.req.query("id"), ref: c.req.query("ref"), type: c.req.query("type") }));
+app.get("/:lc/contribute", (c) => {
+  const lc = String(c.req.param("lc") || "").toLowerCase();
+  return HOME_LOCALES.includes(lc as never) ? contributePage(lc, { id: c.req.query("id"), ref: c.req.query("ref"), type: c.req.query("type") }) : c.notFound();
+});
+app.get("/sitemap-contribute.xml", () => contributeSitemap());
 // DP-WORLD-20261207: DP World global network layer over public/dpworld/ (data served from the public vault).
 app.get("/radar/proof-of-talk-abu-dhabi-2026", () => proofOfTalkAbuDhabiPage());
 app.get("/api/proof-of-talk-abu-dhabi-2026.geojson", () => proofOfTalkAbuDhabiGeoJSON());

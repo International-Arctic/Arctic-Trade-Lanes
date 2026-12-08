@@ -165,6 +165,38 @@
     });
   }
 
+  /* Live local-currency reference (2026-12-08): the static ≈ line each locale
+   * page ships goes stale as soon as FX moves. Refresh only the number from
+   * /api/atl-fx (ECB daily reference rates, CBR for RUB/AED) and keep the
+   * page's own currency code and localized suffix untouched. Any failure
+   * leaves the server-rendered value in place -- never a blank money line. */
+  function refreshLocalReference() {
+    var nums = document.querySelectorAll("[data-usdc-num]");
+    if (!nums.length || !window.fetch) return;
+    fetch("/api/atl-fx", { headers: { accept: "application/json" } })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (fx) {
+        if (!fx || !fx.rates || !fx.rates.USD) return;
+        for (var i = 0; i < nums.length; i += 1) {
+          var el = nums[i];
+          var ccy = el.getAttribute("data-usdc-ccy");
+          var rate = ccy && fx.rates[ccy];
+          if (!rate) continue;
+          var value = (5 * rate) / fx.rates.USD;
+          /* Yen, won, rupiah and ruble references read wrong with decimals;
+           * anything at 100+ is rounded, small-amount currencies keep cents. */
+          var digits = value >= 100 ? 0 : 2;
+          var nf = null;
+          try { nf = new Intl.NumberFormat(boot.locale || "en", { maximumFractionDigits: digits }); } catch (e) { nf = null; }
+          el.textContent = nf ? nf.format(value) : String(Math.round(value));
+          var src = (ccy === "RUB" || ccy === "AED") && fx.sources && fx.sources.CBR ? fx.sources.CBR : fx.sources && fx.sources.ECB;
+          if (src && src.date) el.parentNode.title = ccy + " · " + src.date;
+        }
+      })
+      .catch(function () { /* keep the static reference */ });
+  }
+  refreshLocalReference();
+
   /* Deep link with a known hash (Bankr share links carry ?tx=) renders the
    * receipt immediately instead of making the buyer press unlock again. */
   if (suppliedTx) {

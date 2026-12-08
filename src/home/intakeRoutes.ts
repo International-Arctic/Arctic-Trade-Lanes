@@ -19,6 +19,25 @@ const MAX_FILE = 25 * 1024 * 1024;
 const WINDOW_MS = 10 * 60 * 1000;
 const PER_IP = 5;
 const LOCALES = new Set(["en", "ru", "zh", "ja", "ko", "el", "de", "nl", "fr", "es", "it", "pt", "tr", "ar", "hi", "vi", "id", "da", "fi", "sv", "nb", "is"]);
+/** Published field notes (2026-12-08). Moderated by scripts/moderate-intake.mjs into a
+ * public JSON file; the homepage and /api/field-notes.json read the same source with a
+ * 60 s memo, so an approval shows up without a restart. */
+export type FieldNote = { id: string; type: string; name: string; details: string; url?: string; location?: string; date?: string; lang?: string; submittedAt?: string; approvedAt?: string; title?: string };
+export type FieldNotesDoc = { updated: string | null; count: number; notes: FieldNote[] };
+const NOTES_FILE = process.env.ATL_FIELD_NOTES_FILE || new URL("../../public/data/field-notes.json", import.meta.url);
+const EMPTY_NOTES: FieldNotesDoc = { updated: null, count: 0, notes: [] };
+let notesCache: { at: number; doc: FieldNotesDoc } | null = null;
+export function readFieldNotesDoc(): FieldNotesDoc {
+  const now = Date.now();
+  if (notesCache && now - notesCache.at < 60_000) return notesCache.doc;
+  try {
+    const j = JSON.parse(readFileSync(NOTES_FILE, "utf8"));
+    const notes: FieldNote[] = Array.isArray(j.notes) ? j.notes : [];
+    notesCache = { at: now, doc: { updated: typeof j.updated === "string" ? j.updated : null, count: notes.length, notes } };
+  } catch { notesCache = { at: now, doc: EMPTY_NOTES }; }
+  return notesCache.doc;
+}
+export const readFieldNotes = (): FieldNote[] => readFieldNotesDoc().notes;
 
 let salt = "";
 function ensureStore(): void {
@@ -45,7 +64,7 @@ const clean = (v: unknown, max: number) => (typeof v === "string" ? v.replace(/[
 const EMAIL = /^[^\s@<>"]{1,64}@[^\s@<>"]{1,190}\.[A-Za-z]{2,24}$/;
 const WALLET = [/^0x[a-fA-F0-9]{40}$/, /^[1-9A-HJ-NP-Za-km-z]{32,44}$/, /^[a-z0-9-]{1,63}(\.[a-z0-9-]{1,63})*\.eth$/i];
 const URL_RE = /^https?:\/\/[^\s<>"]{3,490}$/i;
-const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;const REF_RE = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,39}$/;
 
 async function readBody(c: Context): Promise<{ data: Record<string, unknown>; form: boolean } | null> {
   const len = Number(c.req.header("content-length") || "0");
@@ -100,7 +119,44 @@ function meta(c: Context, kind: string, data: Record<string, unknown>) {
   };
 }
 
+/** Last N contribution rows, newest last. One file, capped at 25 MB. */
+function recentContributions(limit = 500): Record<string, unknown>[] {
+  try {
+    return readFileSync(FILES.contribution, "utf8").split("\n").filter(Boolean).slice(-limit).map((l) => { try { return JSON.parse(l) as Record<string, unknown>; } catch { return {}; } });
+  } catch { return []; }
+}
+const fingerprint = (type: unknown, name: unknown, details: unknown, url: unknown) =>
+  createHash("sha256").update(JSON.stringify([type, name, details, url || ""])).digest("hex");
+function findRecentDuplicate(type: string, name: string, details: string, url: string): string | null {
+  const since = Date.now() - 24 * 3600 * 1000;
+  const h = fingerprint(type, name, details, url);
+  for (const r of recentContributions().reverse()) {
+    const ts = Date.parse(String(r.ts || ""));
+    if (Number.isFinite(ts) && ts < since) continue;
+    if (fingerprint(r.type, r.name, r.details, r.url) === h && /^[0-9a-f-]{36}$/.test(String(r.id))) return String(r.id);
+  }
+  return null;
+}
+
+let statusMemo: { at: number; rows: Map<string, Record<string, unknown>>; mod: Record<string, { status?: string }> } | null = null;
+export function contributionStatus(id: string): { status: string; type: string; at: string } | null {
+  if (!/^[0-9a-fA-F-]{36}$/.test(id)) return null;
+  const now = Date.now();
+  if (!statusMemo || now - statusMemo.at > 30_000) {
+    const rows = new Map<string, Record<string, unknown>>();
+    for (const r of recentContributions()) if (typeof r.id === "string") rows.set(r.id, r);
+    let mod: Record<string, { status?: string }> = {};
+    try { mod = JSON.parse(readFileSync(`${DIR}/moderation.json`, "utf8")); } catch { /* no decisions yet */ }
+    statusMemo = { at: now, rows, mod };
+  }
+  const row = statusMemo.rows.get(id);
+  if (!row) return null;
+  return { status: statusMemo.mod[id]?.status || "pending", type: String(row.type || ""), at: String(row.ts || "") };
+}
+
 const intake = new Hono();
+
+intake.get("/api/field-notes.json", (c) => c.json(readFieldNotesDoc(), 200, { "cache-control": "public, max-age=60" }));
 
 intake.post("/api/atl-interest", async (c) => {
   const parsed = await readBody(c);
@@ -129,9 +185,18 @@ intake.post("/api/contributions", async (c) => {
   if (!parsed) return c.json({ ok: false, error: "bad_request" }, 400);
   const { data, form } = parsed;
   const lang = LOCALES.has(String(data.lang)) ? String(data.lang) : "en";
-  if (clean(data.website, 200)) return reply(c, form, lang, 422, "atlx-contribute", { ok: false, error: "rejected" });
+  const next = data.next === "contribute" ? "contribute" : "home";
+  /* One redirect rule for both entry points: the homepage form stays on the
+   * homepage, the /contribute form comes back to itself with the reference id. */
+  const back = (status: number, body: Record<string, unknown>, id?: string) => {
+    if (!form) return c.json(body, status as 200);
+    const pre = lang === "en" ? "" : `/${lang}`;
+    if (next === "contribute") return c.redirect(`${pre}/contribute${status === 200 && id ? `?id=${id}` : ""}#c-form`, 303);
+    return c.redirect(`${pre}/?atlx=${status === 200 ? "ok" : "err"}#atlx-contribute`, 303);
+  };
+  if (clean(data.website, 200)) return back(422, { ok: false, error: "rejected" });
   ensureStore();
-  if (limited(`c:${clientIp(c)}`)) return reply(c, form, lang, 429, "atlx-contribute", { ok: false, error: "rate_limited" });
+  if (limited(`c:${clientIp(c)}`)) return back(429, { ok: false, error: "rate_limited" });
   const type = String(data.type);
   const name = clean(data.name, 160);
   const details = clean(data.details, 2000);
@@ -139,15 +204,34 @@ intake.post("/api/contributions", async (c) => {
   const location = clean(data.location, 160);
   const date = clean(data.date, 10);
   const contact = clean(data.contact, 254).toLowerCase();
+  const credit = clean(data.credit, 80);
+  const ref = clean(data.ref, 40);
+  const publish = data.public === "1" || data.public === "on" || data.public === true;
   const consent = data.consent === "1" || data.consent === "on" || data.consent === true;
   const bad =
     !["business", "event", "port", "correction"].includes(type) ||
     name.length < 2 || details.length < 10 || !consent ||
-    (url && !URL_RE.test(url)) || (date && !DATE_RE.test(date)) || (contact && !EMAIL.test(contact));
-  if (bad) return reply(c, form, lang, 400, "atlx-contribute", { ok: false, error: "invalid" });
-  const ok = store("contribution", { ...meta(c, "contribution", data), type, name, details, url: url || undefined, location: location || undefined, date: date || undefined, contact: contact || undefined });
-  if (!ok) return reply(c, form, lang, 503, "atlx-contribute", { ok: false, error: "unavailable" });
-  return reply(c, form, lang, 200, "atlx-contribute", { ok: true });
+    (url && !URL_RE.test(url)) || (date && !DATE_RE.test(date)) || (contact && !EMAIL.test(contact)) ||
+    (ref && !REF_RE.test(ref));
+  if (bad) return back(400, { ok: false, error: "invalid" });
+  /* Same person, same note, double click or a resubmitted form: answer with the
+   * first id instead of creating a second row for the moderator to reject. */
+  const dup = findRecentDuplicate(type, name, details, url);
+  if (dup) { statusMemo = null; return back(200, { ok: true, id: dup, duplicate: true }, dup); }
+  const m = meta(c, "contribution", data);
+  const ok = store("contribution", { ...m, type, name, details, url: url || undefined, location: location || undefined, date: date || undefined, contact: contact || undefined, credit: credit || undefined, ref: ref || undefined, publish: publish || undefined });
+  if (!ok) return back(503, { ok: false, error: "unavailable" });
+  statusMemo = null;
+  return back(200, { ok: true, id: m.id }, m.id);
 });
 
+/** Public status lookup for a submission reference (2026-12-08). Returns only
+ * the moderation state, the type and the timestamp -- never the note, the
+ * contact or the IP hash. UUIDs are unguessable, so the id is the capability. */
+intake.get("/api/contributions/status", (c) => {
+  const st = contributionStatus(c.req.query("id") || "");
+  return st
+    ? c.json({ ok: true, ...st }, 200, { "cache-control": "no-store" })
+    : c.json({ ok: false, error: "not_found" }, 404, { "cache-control": "no-store" });
+});
 export default intake;

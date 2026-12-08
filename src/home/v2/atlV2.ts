@@ -6,6 +6,7 @@
  * ATL atlas), src/home/v2/hubs.json (atlas) and public/atl-hero/credits.json. Kill switch: ATL_V2=0.
  */
 import { existsSync, readFileSync } from "node:fs";
+import { DEF_CUR, SW_CUR } from "../currency";
 
 type Dict = Record<string, string>;
 const ROOT = new URL("../../../", import.meta.url);
@@ -254,7 +255,7 @@ function sitemapLang(lang: string): string {
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `<url><loc>${u}</loc><lastmod>${BUILD_DATE}</lastmod></url>`).join("\n")}\n</urlset>\n`;
 }
 function sitemapIndex(): string {
-  const maps = ["/sitemap.xml", "/sitemap-people.xml", "/sitemap-greece-people.xml", "/sitemap-join.xml", ...factShards(), ...V2_LOCALES.map((l) => `/sitemaps/atl-v2-${l}.xml`)];
+  const maps = ["/sitemap.xml", "/sitemap-people.xml", "/sitemap-greece-people.xml", "/sitemap-join.xml", "/sitemap-contribute.xml", ...factShards(), ...V2_LOCALES.map((l) => `/sitemaps/atl-v2-${l}.xml`)];
   return `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${maps.map((m) => `<sitemap><loc>${SITE}${m}</loc><lastmod>${BUILD_DATE}</lastmod></sitemap>`).join("\n")}\n</sitemapindex>\n`;
 }
 
@@ -306,8 +307,6 @@ const SPRINT_AMOUNTS = [
   { name: "Innovasjon Norge Startup Grant 2", lo: 0, hi: 1000000, cur: "NOK", upto: true, src: "https://www.innovasjonnorge.no/en/tjeneste/oppstartstilskudd-2" },
   { name: "Arctic Business Incubator", lo: 400000, hi: 400000, cur: "SEK", src: "https://abi.se/services/incubator/" },
 ];
-const SW_CUR = ["EUR", "USD", "RUB", "NOK", "SEK", "DKK", "ISK", "CAD", "CNY", "JPY", "KRW", "INR", "GBP", "CHF", "PLN", "SGD", "AED", "TRY", "IDR"];
-const DEF_CUR: Dict = { en: "USD", ru: "RUB", zh: "CNY", ja: "JPY", ko: "KRW", el: "EUR", de: "EUR", nl: "EUR", fr: "EUR", es: "EUR", it: "EUR", pt: "EUR", tr: "TRY", ar: "AED", hi: "INR", vi: "USD", id: "IDR", da: "DKK", fi: "EUR", sv: "SEK", nb: "NOK", is: "ISK" };
 
 function heroBlock(lang: string): string {
   const t = tr(lang);
@@ -353,13 +352,13 @@ ${card(5, t.sp_s5_t, `<p>${esc(t.sp_s5_b)}</p><p><strong>${esc(t.sp_concept)}</s
 ${card(6, t.sp_s6_t, `<p>${esc(t.sp_s6_b)}</p><p><a href="${p || "/"}">${esc(t.hub_map)} →</a></p>`)}
 </div></div></section>
 <script>(function(){var s=document.getElementById("atlx-sprint");if(!s)return;var sel=s.querySelector("#atlx-cur"),note=s.querySelector(".v2-cur .v2-fxnote"),L=s.dataset.lang,fx=null,ld=0;
-try{var sv=localStorage.getItem("atlx-cur");if(sv&&sel.querySelector('option[value="'+sv+'"]'))sel.value=sv}catch(e){}
+try{var uq=new URLSearchParams(location.search).get("cur"),sv=localStorage.getItem("atlx-cur");[uq,sv].forEach(function(v){if(v&&sel.querySelector('option[value="'+v+'"]'))sel.value=v})}catch(e){}
 function f(v,c){try{return new Intl.NumberFormat(L,{style:"currency",currency:c,maximumFractionDigits:0}).format(v)}catch(e){return Math.round(v)+" "+c}}
 function cv(v,a,b){var r=fx.rates,x=a==="EUR"?1:r[a],y=b==="EUR"?1:r[b];return x&&y?v/x*y:null}
 function paint(){if(!fx)return;var to=sel.value,miss=0,cbr=to==="RUB"||to==="AED";s.querySelectorAll("data[data-amt]").forEach(function(el){var q=el.dataset.amt.split("|"),lo=+q[0],hi=+q[1],c=q[2];if(c==="RUB"||c==="AED")cbr=1;var y=cv(hi,c,to),x=cv(lo,c,to);if(y==null){el.textContent="";miss=1;return}el.textContent=c===to?"":"≈ "+(q[3]?"≤ "+f(y,to):lo===hi?f(y,to):f(x,to)+" – "+f(y,to))});
 var src="ECB",d=fx.sources.ECB.date;if(cbr&&fx.sources.CBR){src="ECB / CBR";d=d+" / "+fx.sources.CBR.date}note.textContent=miss?s.dataset.na:s.dataset.note.replace("{source}",src).replace("{date}",d)}
 function load(){if(ld)return;ld=1;fetch("/api/atl-fx").then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.rates){fx=j;paint()}else note.textContent=s.dataset.na}).catch(function(){note.textContent=s.dataset.na})}
-sel.addEventListener("change",function(){try{localStorage.setItem("atlx-cur",sel.value)}catch(e){}paint()});
+sel.addEventListener("change",function(){try{localStorage.setItem("atlx-cur",sel.value);var u=new URLSearchParams(location.search);u.set("cur",sel.value);history.replaceState(null,"",location.pathname+"?"+u.toString()+location.hash)}catch(e){}paint()});
 if("IntersectionObserver"in window){var io=new IntersectionObserver(function(e){if(e.some(function(x){return x.isIntersecting})){io.disconnect();load()}},{rootMargin:"400px"});io.observe(s)}else load()})();</script>`;
 }
 function netPlaceholders(): string {
