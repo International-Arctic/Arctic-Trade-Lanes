@@ -20,26 +20,19 @@ h1{font-size:clamp(1.6rem,4vw,2.2rem);line-height:1.25;margin-bottom:12px;backgr
 dl.rows{display:grid;grid-template-columns:max-content 1fr;gap:10px 18px;font-size:.95rem}
 dl.rows dt{color:var(--mut)}dl.rows dd{font-weight:600;unicode-bidi:plaintext}
 .local{color:var(--mut);font-size:.9rem;margin-top:12px}
-.warn{margin-top:12px;padding:12px 14px;border-left:3px solid var(--warn);background:rgba(255,183,77,.08);border-radius:8px;font-size:.88rem;color:#ffe0b2}
+.warn{margin-top:14px;padding:12px 14px;border-inline-start:3px solid var(--warn);background:rgba(255,183,77,.08);border-radius:8px;font-size:.88rem;color:#ffe0b2}
 .payto{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.82rem;word-break:break-all;color:var(--ink)}
-.cta{display:inline-block;margin-top:16px;background:linear-gradient(90deg,#1e88e5,#43a047);color:#fff;text-decoration:none;font-weight:650;padding:12px 20px;border-radius:10px}
-.meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:14px;font-size:.85rem;color:var(--mut)}
-.meta>span{display:inline-flex;gap:.4em;align-items:baseline}
-.meta bdi{unicode-bidi:isolate}
 ol.steps{list-style:none;counter-reset:s}
-ol.steps li{padding:16px 0;border-top:1px solid var(--line)}
+ol.steps li{padding:16px 0;border-top:1px solid var(--line);counter-increment:s;display:grid;grid-template-columns:2rem 1fr;gap:10px}
 ol.steps li:first-child{border-top:0;padding-top:0}
-ol.steps h3{font-size:.98rem;margin-bottom:6px}
+ol.steps li::before{content:counter(s);color:var(--ok);font-weight:700;font-size:.95rem;line-height:1.6}
 ol.steps p{color:var(--mut);font-size:.92rem}
+ul.facts{list-style:none;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);display:grid;gap:8px;font-size:.92rem}
+ul.facts li{padding-inline-start:1.1rem;position:relative;color:var(--ink)}
+ul.facts li::before{content:"·";position:absolute;inset-inline-start:0;color:var(--acc);font-weight:700}
 pre{background:#040b12;border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font-size:.82rem;margin-top:12px;direction:ltr;text-align:left}
-code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.86em;background:rgba(0,0,0,.35);padding:.1em .3em;border-radius:4px;unicode-bidi:isolate}
 .hint{color:var(--mut);font-size:.85rem;margin-top:8px}
-button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:13px 22px;font-weight:650;color:#04121c;background:linear-gradient(90deg,#81c784,#64b5f6)}
-button[disabled]{opacity:.6;cursor:progress}
-#receipt{margin-top:18px}
-#receipt .rline{font-size:.92rem;padding:6px 0;border-bottom:1px dashed var(--line);direction:inherit}
-#receipt .rline:last-of-type{border-bottom:0}
-#r-err{color:#ff8a80;font-size:.9rem;margin-top:12px}
 .foot{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);color:var(--mut);font-size:.82rem;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between}
 </style>
 </head>
@@ -57,43 +50,32 @@ button[disabled]{opacity:.6;cursor:progress}
 
   <main>
     <h1>Pague 5.00 USDC via x402</h1>
-    <p class="lede">Cinco passos, uma única via de liquidação. Veja o que está a comprar, abra o Bankr, confirme o montante e a rede, pague na Base e depois desbloqueie a inteligência das rotas dos corredores e guarde o recibo.</p>
+    <p class="lede">Pague 5.00 USDC via x402 v2. Apenas testnet — e sem botão de pagamento: uma pessoa não consegue concluir este pagamento à mão.</p>
 
     <section class="card">
       <h2>O que está a pagar</h2>
       <dl class="rows">
         <dt>Montante</dt><dd><bdi dir="ltr">5.00 USDC</bdi></dd>
-        <dt>Rede</dt><dd><bdi dir="ltr">Base · chainId 8453</bdi></dd>
-        <dt>Referência indicativa em moeda local</dt><dd>≈ 4,60 EUR (indicativo)</dd>
+        <dt>Rede</dt><dd><bdi dir="ltr">Base Sepolia · eip155:84532</bdi></dd>
+        <dt>payTo</dt><dd><bdi class="payto" dir="ltr">0x211D91beD006f7bB3Eaf97496260a8F905298Cea</bdi></dd>
       </dl>
-      <p class="local">O valor em moeda local é apenas uma referência indicativa de câmbio. O pagamento é sempre de 5.00 USDC na Base. Não existe via com cartão, nem transferência bancária, nem pagamento em moeda local.</p>
-      <p class="warn">Apenas câmbio indicativo. É-lhe debitado 5.00 USDC na Base, nunca um montante na sua moeda local.</p>
-      <div class="meta">
-        <span><bdi>payTo:</bdi><bdi class="payto" dir="ltr">0x211D91beD006f7bB3Eaf97496260a8F905298Cea</bdi></span>
-        <span><bdi>Código de referência:</bdi><code dir="ltr">RN982CZZ-BNKR</code></span>
-        <span><bdi>Descoberta:</bdi><a href="/.well-known/x402.json" dir="ltr">/.well-known/x402.json</a></span>
-      </div>
-      <a class="cta" href="https://bankr.bot?ref=um-radar" rel="noopener" target="_blank">Abra o Bankr e pague 5.00 USDC</a>
+      <p class="local"><bdi>Descoberta:</bdi> <a href="/.well-known/x402.json" dir="ltr">/.well-known/x402.json</a></p>
     </section>
 
-    <section class="card">
-      <h2>Passo a passo</h2>
-      <p class="local">Todos os passos abaixo são liquidados em 5.00 USDC na Base. Esta página nunca cobra na sua moeda local.</p>
-      <ol class="steps"><li><h3>1 · Veja o que está a comprar</h3><p>Uma execução de inteligência de rotas de corredores: a janela de verão do NSR, os waypoints da rota Korea Panstar e o bloco cambial CNY/KRW/RUB. O atlas e as camadas GeoJSON continuam gratuitos.</p></li><li><h3>2 · Abra o Bankr</h3><p>O @bankrbot trata do pagamento. Abra o Bankr no botão abaixo, ou envie a partir de qualquer carteira que tenha USDC na Base.</p></li><li><h3>3 · Confirme o montante e a rede</h3><p>Antes de confirmar: o montante deve indicar exatamente 5.00 USDC e a rede deve indicar Base (chainId 8453). Não confirme um montante apresentado na sua moeda local.</p></li><li><h3>4 · Envie 5.00 USDC e anexe o cabeçalho</h3><p>Envie 5.00 USDC na Base para o endereço payTo e anexe o cabeçalho do pedido mostrado abaixo. É esse cabeçalho que desbloqueia o payload para os scripts e para esta página.</p></li><li><h3>5 · Desbloqueie o payload e guarde o recibo</h3><p>Prima desbloquear. O payload de inteligência de rotas é libertado e aqui surge um recibo com o montante, a rede, o endereço payTo e o hash da transação.</p></li></ol>
-      <h3>Cabeçalho do pedido</h3>
-      <pre dir="ltr"><code>x402-payment: x402:0x211D91beD006f7bB3Eaf97496260a8F905298Cea:5</code></pre>
-      <p class="hint">O formato é x402:&lt;payTo&gt;:&lt;amount&gt;. Esta página envia-o por si quando prime desbloquear. Os agentes podem enviá-lo diretamente para /api/x402/fulfill.</p>
-      <h3 style="margin-top:18px">Recibo</h3>
-      <p class="hint">Liberta o payload dos corredores e mostra o recibo abaixo.</p>
-      <button id="unlock" type="button">Desbloquear o payload</button>
-      <div id="r-err" hidden></div>
-      <section id="receipt" hidden aria-live="polite">
-        <div id="r-lines"></div>
-        <button id="copy" type="button" style="margin-top:14px;background:rgba(100,181,246,.16);color:var(--acc)">Copiar o recibo em JSON</button>
-      </section>
+    <section class="card" id="x402-notice">
+      <h2>Como o pagamento funciona</h2>
+      <ol class="steps">
+        <li><p><code>GET /api/x402/fulfill</code> devolve <code>402</code> com um pedido de pagamento <code>x402Version: 2</code> que indica a rede, o ativo, o valor e o beneficiário.</p></li>
+        <li><p>Um cliente x402 paga esse pedido e reenvia o pedido com um cabeçalho <code>X-PAYMENT</code>.</p></li>
+        <li><p>O servidor verifica, liquida e devolve os dados com um cabeçalho <code>X-PAYMENT-RESPONSE</code>.</p></li>
+      </ol>
+      <ul class="facts">
+        <li>Apenas testnet: 5 USDC na Base Sepolia (eip155:84532). Não há mainnet, por isso não circula dinheiro real.</li>
+        <li>Tron e BNB não são oferecidos. $ATL não foi cunhado, não tem endereço de contrato e não está à venda.</li>
+      </ul>
+      <p class="warn">Uma pessoa não consegue concluir este pagamento à mão: não há cartão, transferência bancária nem botão de pagamento. Aponte um cliente x402 para o endpoint.</p>
+      <pre dir="ltr"><code>GET /api/x402/fulfill</code></pre>
     </section>
-
-    <p class="warn">O token $ATL ainda NÃO foi cunhado. Não existe endereço de contrato para comprar nem venda de tokens. Hoje o pagamento é de 5.00 USDC na Base.</p>
 
     <section class="card">
       <h2>Contacto</h2>
@@ -103,11 +85,9 @@ button[disabled]{opacity:.6;cursor:progress}
   </main>
 
   <footer class="foot">
-    <span>ArcticTradeLanes.com · checkout x402 · 5.00 USDC na Base</span>
-    <span>Base · USDC · x402</span>
+    <span>ArcticTradeLanes.com · x402 v2 · USDC on Base Sepolia (testnet)</span>
+    <span>eip155:84532 · USDC · x402 v2</span>
   </footer>
 </div>
-<script>window.__ATL_X402__ = {"locale": "pt", "dir": "ltr", "endpoint": "/api/x402/fulfill", "header": "x402:0x211D91beD006f7bB3Eaf97496260a8F905298Cea:5", "payTo": "0x211D91beD006f7bB3Eaf97496260a8F905298Cea", "bankr": "https://bankr.bot?ref=um-radar", "t": {"amount": "5.00 USDC", "network": "Base · chainId 8453", "receiptHeading": "Recibo", "receiptAmount": "Montante pago: {amount}", "receiptNetwork": "Rede: {network}", "receiptPayto": "Pago a: {payto}", "receiptTxhash": "Hash da transação: {tx}", "receiptTxhashNone": "Hash da transação: não fornecido", "receiptStatus": "Estado: {status}", "receiptStatusAlpha": "contrato alfa — a prova de liquidação on-chain ainda não está ligada", "receiptTime": "Registado {time}", "receiptCopy": "Copiar o recibo em JSON", "receiptCopied": "Recibo copiado", "unlockCta": "Desbloquear o payload", "busy": "A desbloquear…", "errHeader": "O cabeçalho de pagamento está ausente ou malformado. Deve indicar exatamente x402:<payTo>:5, como mostrado no bloco de código do passo 4.", "errNetwork": "O pedido não chegou ao endpoint de liquidação. Verifique a ligação e desbloqueie novamente."}};</script>
-<script src="/x402/x402-receipt.js?v=20261019a" defer></script>
 </body>
 </html>

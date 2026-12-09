@@ -51,15 +51,14 @@
     <p class="lede">图集访问始终免费。走廊航线情报按次通过 x402 出售，持续覆盖可选择企业级数据流。</p>
     <table><thead><tr><th>层级</th><th>价格</th><th>范围</th></tr></thead><tbody><tr><td><strong>图集访问</strong></td><td>0</td><td>GeoJSON 图层、清单、港口与设施 CSV、极地地图</td></tr><tr><td><strong>航线情报</strong></td><td>5 USDC</td><td>北方海航道窗口、航线航点、CNY/KRW/RUB 汇率，每 IP 每日 10 次免费</td></tr><tr><td><strong>企业走廊数据流</strong></td><td>49 USD / mo</td><td>季节窗口、自定义 CRS、白标走廊页面、优先支持</td></tr></tbody></table>
     <h2>今日结算通过 x402 USDC</h2>
-  <p>与 UnicornsMap.com $UM-Radar 共用的单一付费通道。格式正确的 x402-payment 请求头即可解锁航线情报负载；链上结算凭证尚未接入，因此付费响应属于 alpha 合约，而非加密收据。</p>
+  <p>与 UnicornsMap.com $UM-Radar 共用的单一付费通道。支付采用 Base Sepolia（eip155:84532）上的 x402 v2——仅限测试网，没有主网。GET 该端点会返回 402 和支付要求，其中注明网络、资产、金额和收款地址；x402 客户端支付后带 X-PAYMENT 请求头重发请求；服务器验证并结算后，用 X-PAYMENT-RESPONSE 返回数据。每次请求 5 USDC。不提供 Tron 和 BNB。$ATL 尚未铸造，也不出售。人工无法完成这笔支付。</p>
   <table><tbody>
-    <tr><td>资产</td><td>5 USDC · Base · chainId 8453</td></tr>
-    <tr><td>通道</td><td>Base USDC · Tron USDT-TRC20 · BNB USDT · Base $ATL <em>planned</em></td></tr>
+    <tr><td>资产</td><td>5 USDC · Base Sepolia · eip155:84532 · testnet only</td></tr>
+    <tr><td>通道</td><td>x402 v2 · Base Sepolia USDC <em>testnet only</em> · Tron and BNB not offered</td></tr>
     <tr><td>payTo</td><td><code>0x211D91beD006f7bB3Eaf97496260a8F905298Cea</code></td></tr>
-    <tr><td>Bankr</td><td><a href="https://bankr.bot?ref=um-radar" rel="noopener">https://bankr.bot?ref=um-radar</a> · ref <code>RN982CZZ-BNKR</code></td></tr>
     <tr><td>发现</td><td><a href="/.well-known/x402.json">/.well-known/x402.json</a></td></tr>
   </tbody></table>
-  <p class="note">$ATL 代币尚未铸造，没有可购买的合约地址。今日付款为 Base 网络上的 5 USDC。</p>
+  <p class="note">$ATL 代币尚未铸造，没有可购买的合约地址。今日付款为 Base Sepolia（测试网）上的 5 USDC；不提供 Tron 和 BNB。</p>
     <div class="actions">
       <a class="btn" href="/collaborate">洽谈合作</a>
       <a class="btn sec" href="/api/x402/status">/api/x402/status</a>

@@ -7,7 +7,7 @@
   "nav_atlas": "Atlante GeoJSON",
   "nav_github": "GitHub",
   "h1": "Paga 5.00 USDC tramite x402",
-  "lede": "Cinque passaggi, un'unica via di regolamento. Vedi che cosa stai acquistando, apri Bankr, controlla l'importo e la rete, paga su Base, poi sblocca l'intelligence sulle rotte dei corridoi e conserva la ricevuta.",
+  "lede": "Paga 5.00 USDC con x402 v2. Solo testnet — e nessun pulsante di pagamento: una persona non può completare questo pagamento a mano.",
   "settle_heading": "Che cosa stai pagando",
   "settle_amount_label": "Importo",
   "settle_amount_value": "5.00 USDC",
@@ -59,5 +59,12 @@
   "contact_heading": "Contatti",
   "contact_line": "collaborate@arctictradelanes.com · partners@arctictradelanes.com",
   "back_map": "Torna alla mappa live",
-  "footer_tag": "ArcticTradeLanes.com · checkout x402 · 5.00 USDC su Base"
+  "footer_tag": "ArcticTradeLanes.com · checkout x402 · 5.00 USDC su Base",
+  "notice_heading": "Come funziona il pagamento",
+  "notice_step1": "`GET /api/x402/fulfill` restituisce `402` con una richiesta di pagamento `x402Version: 2` che indica rete, asset, importo e beneficiario.",
+  "notice_step2": "Un client x402 paga quella richiesta e reinvia la richiesta con un header `X-PAYMENT`.",
+  "notice_step3": "Il server verifica, regola e restituisce i dati con un header `X-PAYMENT-RESPONSE`.",
+  "notice_fact1": "Solo testnet: 5 USDC su Base Sepolia (eip155:84532). La mainnet non è offerta, quindi non si muove denaro reale.",
+  "notice_fact2": "Tron e BNB non sono offerti. $ATL non è coniato, non ha un indirizzo di contratto e non è in vendita.",
+  "notice_human": "Una persona non può completare questo pagamento a mano: nessuna carta, nessun bonifico, nessun pulsante di pagamento. Punta un client x402 sull'endpoint."
 }

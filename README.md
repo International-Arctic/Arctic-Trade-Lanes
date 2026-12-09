@@ -28,8 +28,11 @@ Bankr: https://bankr.bot?ref=um-radar · ref `RN982CZZ-BNKR`
 Paid Panstar SKU example:
 
 ```bash
-curl -sS -H 'x402-payment: x402:0x211D91beD006f7bB3Eaf97496260a8F905298Cea:5' \
-  'https://arctictradelanes.com/api/x402/fulfill?slug=panstar-korea-nsr'
+# x402 v2: the endpoint answers 402 with the payment challenge (network, asset,
+# amount, payee). An x402 client pays that challenge and resends the request with
+# an X-PAYMENT header; the server verifies, settles, then returns the payload.
+# 5 USDC, testnet only (Base Sepolia, eip155:84532) — no mainnet, so no real money.
+curl -sS 'https://arctictradelanes.com/api/x402/fulfill?slug=panstar-korea-nsr'
 ```
 
 Native `$ATL` is **not** minted until paid waypoints + cashflow are proven.

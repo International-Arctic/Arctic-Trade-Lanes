@@ -20,26 +20,19 @@ h1{font-size:clamp(1.6rem,4vw,2.2rem);line-height:1.25;margin-bottom:12px;backgr
 dl.rows{display:grid;grid-template-columns:max-content 1fr;gap:10px 18px;font-size:.95rem}
 dl.rows dt{color:var(--mut)}dl.rows dd{font-weight:600;unicode-bidi:plaintext}
 .local{color:var(--mut);font-size:.9rem;margin-top:12px}
-.warn{margin-top:12px;padding:12px 14px;border-left:3px solid var(--warn);background:rgba(255,183,77,.08);border-radius:8px;font-size:.88rem;color:#ffe0b2}
+.warn{margin-top:14px;padding:12px 14px;border-inline-start:3px solid var(--warn);background:rgba(255,183,77,.08);border-radius:8px;font-size:.88rem;color:#ffe0b2}
 .payto{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.82rem;word-break:break-all;color:var(--ink)}
-.cta{display:inline-block;margin-top:16px;background:linear-gradient(90deg,#1e88e5,#43a047);color:#fff;text-decoration:none;font-weight:650;padding:12px 20px;border-radius:10px}
-.meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:14px;font-size:.85rem;color:var(--mut)}
-.meta>span{display:inline-flex;gap:.4em;align-items:baseline}
-.meta bdi{unicode-bidi:isolate}
 ol.steps{list-style:none;counter-reset:s}
-ol.steps li{padding:16px 0;border-top:1px solid var(--line)}
+ol.steps li{padding:16px 0;border-top:1px solid var(--line);counter-increment:s;display:grid;grid-template-columns:2rem 1fr;gap:10px}
 ol.steps li:first-child{border-top:0;padding-top:0}
-ol.steps h3{font-size:.98rem;margin-bottom:6px}
+ol.steps li::before{content:counter(s);color:var(--ok);font-weight:700;font-size:.95rem;line-height:1.6}
 ol.steps p{color:var(--mut);font-size:.92rem}
+ul.facts{list-style:none;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);display:grid;gap:8px;font-size:.92rem}
+ul.facts li{padding-inline-start:1.1rem;position:relative;color:var(--ink)}
+ul.facts li::before{content:"·";position:absolute;inset-inline-start:0;color:var(--acc);font-weight:700}
 pre{background:#040b12;border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font-size:.82rem;margin-top:12px;direction:ltr;text-align:left}
-code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.86em;background:rgba(0,0,0,.35);padding:.1em .3em;border-radius:4px;unicode-bidi:isolate}
 .hint{color:var(--mut);font-size:.85rem;margin-top:8px}
-button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:13px 22px;font-weight:650;color:#04121c;background:linear-gradient(90deg,#81c784,#64b5f6)}
-button[disabled]{opacity:.6;cursor:progress}
-#receipt{margin-top:18px}
-#receipt .rline{font-size:.92rem;padding:6px 0;border-bottom:1px dashed var(--line);direction:inherit}
-#receipt .rline:last-of-type{border-bottom:0}
-#r-err{color:#ff8a80;font-size:.9rem;margin-top:12px}
 .foot{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);color:var(--mut);font-size:.82rem;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between}
 </style>
 </head>
@@ -57,43 +50,32 @@ button[disabled]{opacity:.6;cursor:progress}
 
   <main>
     <h1>x402 के ज़रिए 5.00 USDC का भुगतान करें</h1>
-    <p class="lede">पाँच चरण, एक ही निपटान रेल। देखें कि आप क्या खरीद रहे हैं, Bankr खोलें, राशि और नेटवर्क जाँचें, Base पर भुगतान करें, फिर कॉरिडोर रूट इंटेलिजेंस अनलॉक करें और रसीद संभालकर रखें।</p>
+    <p class="lede">x402 v2 से 5.00 USDC का भुगतान करें। केवल टेस्टनेट — और कोई चेकआउट बटन नहीं: यह भुगतान कोई व्यक्ति हाथ से पूरा नहीं कर सकता।</p>
 
     <section class="card">
       <h2>आप किसका भुगतान कर रहे हैं</h2>
       <dl class="rows">
         <dt>राशि</dt><dd><bdi dir="ltr">5.00 USDC</bdi></dd>
-        <dt>नेटवर्क</dt><dd><bdi dir="ltr">Base · chainId 8453</bdi></dd>
-        <dt>स्थानीय मुद्रा में सांकेतिक संदर्भ</dt><dd>≈ 417 INR (सांकेतिक)</dd>
+        <dt>नेटवर्क</dt><dd><bdi dir="ltr">Base Sepolia · eip155:84532</bdi></dd>
+        <dt>payTo</dt><dd><bdi class="payto" dir="ltr">0x211D91beD006f7bB3Eaf97496260a8F905298Cea</bdi></dd>
       </dl>
-      <p class="local">स्थानीय मुद्रा की राशि केवल सांकेतिक विनिमय दर संदर्भ है। भुगतान हमेशा Base पर 5.00 USDC में होता है। न कार्ड रेल है, न बैंक ट्रांसफ़र, और न स्थानीय मुद्रा में भुगतान की कोई व्यवस्था।</p>
-      <p class="warn">केवल सांकेतिक विनिमय दर। आपसे Base पर 5.00 USDC लिया जाता है, स्थानीय मुद्रा में कभी नहीं।</p>
-      <div class="meta">
-        <span><bdi>payTo:</bdi><bdi class="payto" dir="ltr">0x211D91beD006f7bB3Eaf97496260a8F905298Cea</bdi></span>
-        <span><bdi>रेफ़रल कोड:</bdi><code dir="ltr">RN982CZZ-BNKR</code></span>
-        <span><bdi>डिस्कवरी:</bdi><a href="/.well-known/x402.json" dir="ltr">/.well-known/x402.json</a></span>
-      </div>
-      <a class="cta" href="https://bankr.bot?ref=um-radar" rel="noopener" target="_blank">Bankr खोलें और 5.00 USDC का भुगतान करें</a>
+      <p class="local"><bdi>डिस्कवरी:</bdi> <a href="/.well-known/x402.json" dir="ltr">/.well-known/x402.json</a></p>
     </section>
 
-    <section class="card">
-      <h2>चरण-दर-चरण</h2>
-      <p class="local">नीचे दिया हर चरण Base पर 5.00 USDC में तय होता है। यह पृष्ठ आपकी स्थानीय मुद्रा में कभी शुल्क नहीं लेता।</p>
-      <ol class="steps"><li><h3>1 · देखें कि आप क्या खरीद रहे हैं</h3><p>कॉरिडोर रूट इंटेलिजेंस का एक रन: NSR ग्रीष्मकालीन विंडो, Korea Panstar लेन के वेपॉइंट और CNY/KRW/RUB FX ब्लॉक। एटलस और GeoJSON परतें मुफ़्त रहती हैं।</p></li><li><h3>2 · Bankr खोलें</h3><p>@bankrbot भुगतान संभालता है। नीचे दिए बटन से Bankr खोलें, या किसी भी वॉलेट से भेजें जिसमें Base पर USDC हो।</p></li><li><h3>3 · राशि और नेटवर्क जाँचें</h3><p>पुष्टि करने से पहले: राशि ठीक 5.00 USDC पढ़नी चाहिए और नेटवर्क Base (chainId 8453) पढ़ना चाहिए। स्थानीय मुद्रा में दिखाई गई राशि की पुष्टि न करें।</p></li><li><h3>4 · 5.00 USDC भेजें और हेडर लगाएँ</h3><p>Base पर payTo पते को 5.00 USDC भेजें, फिर नीचे दिखाया गया अनुरोध हेडर लगाएँ। यही हेडर स्क्रिप्ट और इस पृष्ठ के लिए पेलोड अनलॉक करता है।</p></li><li><h3>5 · पेलोड अनलॉक करें और रसीद रखें</h3><p>अनलॉक दबाएँ। रूट-इंटेलिजेंस पेलोड जारी हो जाता है, और यहाँ राशि, नेटवर्क, payTo पता और ट्रांज़ैक्शन हैश के साथ रसीद दिखाई देती है।</p></li></ol>
-      <h3>अनुरोध हेडर</h3>
-      <pre dir="ltr"><code>x402-payment: x402:0x211D91beD006f7bB3Eaf97496260a8F905298Cea:5</code></pre>
-      <p class="hint">प्रारूप x402:&lt;payTo&gt;:&lt;amount&gt; है। अनलॉक दबाने पर यह पृष्ठ इसे आपके लिए भेज देता है। एजेंट इसे सीधे /api/x402/fulfill पर भेज सकते हैं।</p>
-      <h3 style="margin-top:18px">रसीद</h3>
-      <p class="hint">कॉरिडोर पेलोड जारी करता है और नीचे रसीद दिखाता है।</p>
-      <button id="unlock" type="button">पेलोड अनलॉक करें</button>
-      <div id="r-err" hidden></div>
-      <section id="receipt" hidden aria-live="polite">
-        <div id="r-lines"></div>
-        <button id="copy" type="button" style="margin-top:14px;background:rgba(100,181,246,.16);color:var(--acc)">रसीद JSON के रूप में कॉपी करें</button>
-      </section>
+    <section class="card" id="x402-notice">
+      <h2>भुगतान कैसे होता है</h2>
+      <ol class="steps">
+        <li><p><code>GET /api/x402/fulfill</code> <code>402</code> के साथ <code>x402Version: 2</code> भुगतान चुनौती लौटाता है, जिसमें नेटवर्क, एसेट, राशि और प्राप्तकर्ता दिए होते हैं।</p></li>
+        <li><p>एक x402 क्लाइंट उस चुनौती का भुगतान करता है और अनुरोध को <code>X-PAYMENT</code> हेडर के साथ दोबारा भेजता है।</p></li>
+        <li><p>सर्वर सत्यापन करता है, सेटल करता है और फिर <code>X-PAYMENT-RESPONSE</code> हेडर के साथ डेटा लौटाता है।</p></li>
+      </ol>
+      <ul class="facts">
+        <li>केवल टेस्टनेट: Base Sepolia (eip155:84532) पर 5 USDC। मेननेट नहीं दिया जाता, इसलिए कोई वास्तविक धन हस्तांतरित नहीं होता।</li>
+        <li>Tron और BNB नहीं दिए जाते। $ATL न तो ढाला गया है, न उसका कोई कॉन्ट्रैक्ट पता है और न ही वह बिक्री पर है।</li>
+      </ul>
+      <p class="warn">यह भुगतान कोई व्यक्ति हाथ से पूरा नहीं कर सकता: न कार्ड, न बैंक ट्रांसफर और न कोई चेकआउट बटन। x402 क्लाइंट को एंडपॉइंट पर लगाएँ।</p>
+      <pre dir="ltr"><code>GET /api/x402/fulfill</code></pre>
     </section>
-
-    <p class="warn">$ATL टोकन अभी मिंट नहीं हुआ है। खरीदने के लिए कोई कॉन्ट्रैक्ट पता नहीं है और कोई टोकन बिक्री नहीं है। आज का भुगतान Base पर 5.00 USDC है।</p>
 
     <section class="card">
       <h2>संपर्क</h2>
@@ -103,11 +85,9 @@ button[disabled]{opacity:.6;cursor:progress}
   </main>
 
   <footer class="foot">
-    <span>ArcticTradeLanes.com · x402 चेकआउट · Base पर 5.00 USDC</span>
-    <span>Base · USDC · x402</span>
+    <span>ArcticTradeLanes.com · x402 v2 · USDC on Base Sepolia (testnet)</span>
+    <span>eip155:84532 · USDC · x402 v2</span>
   </footer>
 </div>
-<script>window.__ATL_X402__ = {"locale": "hi", "dir": "ltr", "endpoint": "/api/x402/fulfill", "header": "x402:0x211D91beD006f7bB3Eaf97496260a8F905298Cea:5", "payTo": "0x211D91beD006f7bB3Eaf97496260a8F905298Cea", "bankr": "https://bankr.bot?ref=um-radar", "t": {"amount": "5.00 USDC", "network": "Base · chainId 8453", "receiptHeading": "रसीद", "receiptAmount": "भुगतान की गई राशि: {amount}", "receiptNetwork": "नेटवर्क: {network}", "receiptPayto": "भुगतान प्राप्तकर्ता: {payto}", "receiptTxhash": "ट्रांज़ैक्शन हैश: {tx}", "receiptTxhashNone": "ट्रांज़ैक्शन हैश: नहीं दिया गया", "receiptStatus": "स्थिति: {status}", "receiptStatusAlpha": "अल्फ़ा अनुबंध — ऑन-चेन निपटान प्रमाण अभी जोड़ा नहीं गया है", "receiptTime": "{time} को दर्ज किया गया", "receiptCopy": "रसीद JSON के रूप में कॉपी करें", "receiptCopied": "रसीद कॉपी हो गई", "unlockCta": "पेलोड अनलॉक करें", "busy": "अनलॉक हो रहा है…", "errHeader": "भुगतान हेडर मौजूद नहीं है या विकृत है। यह ठीक x402:<payTo>:5 होना चाहिए, जैसा चरण 4 के कोड ब्लॉक में दिखाया गया है।", "errNetwork": "अनुरोध निपटान एंडपॉइंट तक नहीं पहुँचा। कनेक्शन जाँचें और फिर से अनलॉक करें।"}};</script>
-<script src="/x402/x402-receipt.js?v=20261019a" defer></script>
 </body>
 </html>

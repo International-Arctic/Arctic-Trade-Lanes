@@ -55,15 +55,14 @@
     <h2>Live layers</h2>
     <table><thead><tr><th>Layer</th><th>Records</th></tr></thead><tbody><tr><td>ports</td><td>155</td></tr><tr><td>cities</td><td>103</td></tr><tr><td>shipyards</td><td>69</td></tr><tr><td>programs</td><td>713</td></tr><tr><td>industry</td><td>109</td></tr><tr><td>rail</td><td>14</td></tr><tr><td>lanes</td><td>27</td></tr><tr><td>tankers</td><td>51</td></tr><tr><td>icebreakers</td><td>55</td></tr><tr><td>airports</td><td>10</td></tr><tr><td>rescue</td><td>7</td></tr></tbody></table>
     <h2>Settlement today via x402 USDC</h2>
-  <p>One paid rail, shared with UnicornsMap.com $UM-Radar. A well-formed x402-payment request header unlocks the route-intelligence payload; on-chain settlement proof is not yet wired, so treat a paid response as an alpha contract, not a cryptographic receipt.</p>
+  <p>One paid rail, shared with UnicornsMap.com $UM-Radar. Payment is x402 v2 on Base Sepolia (eip155:84532) — testnet only, no mainnet. GET the endpoint for a 402 challenge naming the network, asset, amount and payee; an x402 client pays it and resends the request with an X-PAYMENT header; the server verifies, settles, then returns the payload with X-PAYMENT-RESPONSE. 5 USDC per request. Tron and BNB are not offered. $ATL is not minted and not for sale. A human cannot complete this payment by hand.</p>
   <table><tbody>
-    <tr><td>Asset</td><td>5 USDC · Base · chainId 8453</td></tr>
-    <tr><td>Rails</td><td>Base USDC · Tron USDT-TRC20 · BNB USDT · Base $ATL <em>planned</em></td></tr>
+    <tr><td>Asset</td><td>5 USDC · Base Sepolia · eip155:84532 · testnet only</td></tr>
+    <tr><td>Rails</td><td>x402 v2 · Base Sepolia USDC <em>testnet only</em> · Tron and BNB not offered</td></tr>
     <tr><td>payTo</td><td><code>0x211D91beD006f7bB3Eaf97496260a8F905298Cea</code></td></tr>
-    <tr><td>Bankr</td><td><a href="https://bankr.bot?ref=um-radar" rel="noopener">https://bankr.bot?ref=um-radar</a> · ref <code>RN982CZZ-BNKR</code></td></tr>
     <tr><td>Discovery</td><td><a href="/.well-known/x402.json">/.well-known/x402.json</a></td></tr>
   </tbody></table>
-  <p class="note">The $ATL token is NOT minted yet. There is no contract address to buy. Payment today is 5 USDC on Base.</p>
+  <p class="note">The $ATL token is NOT minted yet. There is no contract address to buy. Payment today is 5 USDC on Base Sepolia (testnet); Tron and BNB are not offered.</p>
     <div class="actions">
       <a class="btn" href="/pricing">See pricing · x402 USDC</a>
       <a class="btn sec" href="/.well-known/x402.json">x402 discovery</a>

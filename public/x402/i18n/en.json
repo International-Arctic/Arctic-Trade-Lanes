@@ -7,7 +7,7 @@
   "nav_atlas": "Atlas GeoJSON",
   "nav_github": "GitHub",
   "h1": "Pay 5.00 USDC over x402",
-  "lede": "Five steps, one settlement rail. See what you are buying, open Bankr, check the amount and the network, pay on Base, then unlock the corridor route intelligence and keep the receipt.",
+  "lede": "Pay 5.00 USDC over x402 v2. Testnet only — and no checkout button: a human cannot complete this payment by hand.",
   "settle_heading": "What you are paying",
   "settle_amount_label": "Amount",
   "settle_amount_value": "5.00 USDC",
@@ -59,5 +59,12 @@
   "contact_heading": "Contact",
   "contact_line": "collaborate@arctictradelanes.com · partners@arctictradelanes.com",
   "back_map": "Back to the live map",
-  "footer_tag": "ArcticTradeLanes.com · x402 checkout · 5.00 USDC on Base"
+  "footer_tag": "ArcticTradeLanes.com · x402 checkout · 5.00 USDC on Base",
+  "notice_heading": "How payment works",
+  "notice_step1": "`GET /api/x402/fulfill` returns `402` with an `x402Version: 2` challenge naming the network, the asset, the amount and the payee.",
+  "notice_step2": "An x402 client pays that challenge and resends the request with an `X-PAYMENT` header.",
+  "notice_step3": "The server verifies the payment, settles it, then returns the payload with an `X-PAYMENT-RESPONSE` header.",
+  "notice_fact1": "Testnet only: 5 USDC on Base Sepolia (eip155:84532). No mainnet is offered, so no real money changes hands.",
+  "notice_fact2": "Tron and BNB are not offered. $ATL is not minted, has no contract address and is not for sale.",
+  "notice_human": "A human cannot complete this payment by hand: there is no card, no bank transfer and no checkout button. Point an x402 client at the endpoint."
 }

@@ -2,8 +2,14 @@
  *
  * Server-rendered copy only: every string comes from the page's locale pack, so
  * this file stays language-neutral and can never leak English onto the money
- * surface. The unlock posts the same x402-payment header the page shows and
- * renders the receipt lines the server localises for this locale.
+ * surface.
+ *
+ * There is no browser payment path and none is pretended: x402 v2 requires a
+ * client to answer a 402 challenge and sign a payment, which a page cannot do.
+ * Pressing the button therefore fetches the live challenge (no payment header
+ * of any kind) and shows its terms — network, asset, amount, payee — so the
+ * buyer can see exactly what an x402 client has to settle. Receipts supplied by
+ * a real settlement are rendered from the ?tx= deep link.
  */
 (function () {
   "use strict";
@@ -95,6 +101,23 @@
     err.hidden = false;
   }
 
+  /* The page cannot pay. It can show what payment is being asked for: a plain
+   * GET on the endpoint returns the x402 v2 challenge, and its terms are
+   * rendered with the locale's own receipt templates. */
+  function challengeLines(res) {
+    var body = res.data || {};
+    var accepts = (body.accepts && body.accepts[0]) || {};
+    var amountText = accepts.amount
+      ? (Number(accepts.amount) / 1e6).toFixed(2) + " USDC"
+      : t.amount;
+    return [
+      t.receiptAmount.replace("{amount}", amountText),
+      t.receiptNetwork.replace("{network}", accepts.network || t.network),
+      t.receiptPayto.replace("{payto}", accepts.payTo || boot.payTo),
+      t.receiptStatus.replace("{status}", String(res.status))
+    ];
+  }
+
   var unlock = $("unlock");
   if (unlock) {
     unlock.addEventListener("click", function () {
@@ -108,29 +131,25 @@
       } catch (e) { /* ignore */ }
 
       fetch(boot.endpoint + "?slug=" + encodeURIComponent(slug) + "&lang=" + encodeURIComponent(boot.locale), {
-        method: "POST",
+        method: "GET",
         headers: {
-          "Content-Type": "application/json",
           "Accept": "application/json",
-          "Accept-Language": boot.locale,
-          "x402-payment": boot.header
-        },
-        body: JSON.stringify({ slug: slug, locale: boot.locale })
+          "Accept-Language": boot.locale
+        }
       })
         .then(function (r) {
           return r.text().then(function (body) {
             var data = null;
             try { data = JSON.parse(body); } catch (e) { data = null; }
-            return { ok: r.ok, status: r.status, data: data };
+            return { status: r.status, data: data };
           });
         })
         .then(function (res) {
-          if (!res.data || res.data.ok !== true || !res.data.receipt) {
-            fail(t.errHeader);
+          if (!res.data || !res.data.accepts) {
+            fail(t.errNetwork);
             return;
           }
-          render(res.data.receipt);
-          payloadBox();
+          render({ lines: challengeLines(res) });
         })
         .catch(function () { fail(t.errNetwork); })
         .then(function () {

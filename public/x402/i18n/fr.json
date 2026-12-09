@@ -7,7 +7,7 @@
   "nav_atlas": "Carte GeoJSON",
   "nav_github": "GitHub",
   "h1": "Payez 5.00 USDC via x402",
-  "lede": "Cinq étapes, un seul rail de règlement. Voyez ce que vous achetez, ouvrez Bankr, vérifiez le montant et le réseau, payez sur Base, puis débloquez le renseignement d'itinéraire du corridor et conservez le reçu.",
+  "lede": "Payer 5.00 USDC via x402 v2. Testnet uniquement — et aucun bouton de paiement : un humain ne peut pas effectuer ce paiement à la main.",
   "settle_heading": "Ce que vous payez",
   "settle_amount_label": "Montant",
   "settle_amount_value": "5.00 USDC",
@@ -59,5 +59,12 @@
   "contact_heading": "Nous contacter",
   "contact_line": "collaborate@arctictradelanes.com · partners@arctictradelanes.com",
   "back_map": "Retour à la carte en direct",
-  "footer_tag": "ArcticTradeLanes.com · paiement x402 · 5.00 USDC sur Base"
+  "footer_tag": "ArcticTradeLanes.com · paiement x402 · 5.00 USDC sur Base",
+  "notice_heading": "Comment le paiement fonctionne",
+  "notice_step1": "`GET /api/x402/fulfill` renvoie `402` avec une demande de paiement `x402Version: 2` indiquant le réseau, l'actif, le montant et le bénéficiaire.",
+  "notice_step2": "Un client x402 paie cette demande, puis renvoie la requête avec un en-tête `X-PAYMENT`.",
+  "notice_step3": "Le serveur vérifie, règle, puis renvoie les données avec un en-tête `X-PAYMENT-RESPONSE`.",
+  "notice_fact1": "Testnet uniquement : 5 USDC sur Base Sepolia (eip155:84532). Aucun mainnet n'est proposé, donc aucun argent réel ne circule.",
+  "notice_fact2": "Tron et BNB ne sont pas proposés. $ATL n'est pas émis, n'a pas d'adresse de contrat et n'est pas en vente.",
+  "notice_human": "Un humain ne peut pas effectuer ce paiement à la main : pas de carte, pas de virement, pas de bouton de paiement. Pointez un client x402 vers l'endpoint."
 }

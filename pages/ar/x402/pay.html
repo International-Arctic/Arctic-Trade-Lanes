@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -20,26 +20,19 @@ h1{font-size:clamp(1.6rem,4vw,2.2rem);line-height:1.25;margin-bottom:12px;backgr
 dl.rows{display:grid;grid-template-columns:max-content 1fr;gap:10px 18px;font-size:.95rem}
 dl.rows dt{color:var(--mut)}dl.rows dd{font-weight:600;unicode-bidi:plaintext}
 .local{color:var(--mut);font-size:.9rem;margin-top:12px}
-.warn{margin-top:12px;padding:12px 14px;border-left:3px solid var(--warn);background:rgba(255,183,77,.08);border-radius:8px;font-size:.88rem;color:#ffe0b2}
+.warn{margin-top:14px;padding:12px 14px;border-inline-start:3px solid var(--warn);background:rgba(255,183,77,.08);border-radius:8px;font-size:.88rem;color:#ffe0b2}
 .payto{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.82rem;word-break:break-all;color:var(--ink)}
-.cta{display:inline-block;margin-top:16px;background:linear-gradient(90deg,#1e88e5,#43a047);color:#fff;text-decoration:none;font-weight:650;padding:12px 20px;border-radius:10px}
-.meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:14px;font-size:.85rem;color:var(--mut)}
-.meta>span{display:inline-flex;gap:.4em;align-items:baseline}
-.meta bdi{unicode-bidi:isolate}
 ol.steps{list-style:none;counter-reset:s}
-ol.steps li{padding:16px 0;border-top:1px solid var(--line)}
+ol.steps li{padding:16px 0;border-top:1px solid var(--line);counter-increment:s;display:grid;grid-template-columns:2rem 1fr;gap:10px}
 ol.steps li:first-child{border-top:0;padding-top:0}
-ol.steps h3{font-size:.98rem;margin-bottom:6px}
+ol.steps li::before{content:counter(s);color:var(--ok);font-weight:700;font-size:.95rem;line-height:1.6}
 ol.steps p{color:var(--mut);font-size:.92rem}
+ul.facts{list-style:none;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);display:grid;gap:8px;font-size:.92rem}
+ul.facts li{padding-inline-start:1.1rem;position:relative;color:var(--ink)}
+ul.facts li::before{content:"·";position:absolute;inset-inline-start:0;color:var(--acc);font-weight:700}
 pre{background:#040b12;border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font-size:.82rem;margin-top:12px;direction:ltr;text-align:left}
-code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.86em;background:rgba(0,0,0,.35);padding:.1em .3em;border-radius:4px;unicode-bidi:isolate}
 .hint{color:var(--mut);font-size:.85rem;margin-top:8px}
-button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:13px 22px;font-weight:650;color:#04121c;background:linear-gradient(90deg,#81c784,#64b5f6)}
-button[disabled]{opacity:.6;cursor:progress}
-#receipt{margin-top:18px}
-#receipt .rline{font-size:.92rem;padding:6px 0;border-bottom:1px dashed var(--line);direction:inherit}
-#receipt .rline:last-of-type{border-bottom:0}
-#r-err{color:#ff8a80;font-size:.9rem;margin-top:12px}
 .foot{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);color:var(--mut);font-size:.82rem;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between}
 </style>
 </head>
@@ -57,43 +50,32 @@ button[disabled]{opacity:.6;cursor:progress}
 
   <main>
     <h1>ادفع 5.00 USDC عبر x402</h1>
-    <p class="lede">خمس خطوات ومسار تسوية واحد. اطّلع على ما تشتريه، وافتح Bankr، وتحقّق من المبلغ والشبكة، ثم ادفع على Base، وبعد ذلك افتح استخبارات مسارات الممرّات واحتفظ بالإيصال.</p>
+    <p class="lede">ادفع 5.00 USDC عبر x402 v2. شبكة اختبار فقط — ولا يوجد زر دفع: لا يمكن لإنسان إتمام هذه الدفعة يدويًا.</p>
 
     <section class="card">
       <h2>ما الذي تدفع مقابله</h2>
       <dl class="rows">
         <dt>المبلغ</dt><dd><bdi dir="ltr">5.00 USDC</bdi></dd>
-        <dt>الشبكة</dt><dd><bdi dir="ltr">Base · chainId 8453</bdi></dd>
-        <dt>مرجع استرشادي بالعملة المحلية</dt><dd>≈ 18.35 AED (استرشادي)</dd>
+        <dt>الشبكة</dt><dd><bdi dir="ltr">Base Sepolia · eip155:84532</bdi></dd>
+        <dt>payTo</dt><dd><bdi class="payto" dir="ltr">0x211D91beD006f7bB3Eaf97496260a8F905298Cea</bdi></dd>
       </dl>
-      <p class="local">المبلغ بالعملة المحلية هو مرجع استرشادي لسعر الصرف فقط. الدفع دائمًا 5.00 USDC على Base. لا يوجد مسار بطاقة ولا تحويل بنكي ولا مسار دفع بالعملة المحلية.</p>
-      <p class="warn">سعر صرف استرشادي فقط. يُخصم منك 5.00 USDC على Base، وليس أبدًا مبلغ بعملتك المحلية.</p>
-      <div class="meta">
-        <span><bdi>payTo:</bdi><bdi class="payto" dir="ltr">0x211D91beD006f7bB3Eaf97496260a8F905298Cea</bdi></span>
-        <span><bdi>رمز الإحالة:</bdi><code dir="ltr">RN982CZZ-BNKR</code></span>
-        <span><bdi>الاستكشاف:</bdi><a href="/.well-known/x402.json" dir="ltr">/.well-known/x402.json</a></span>
-      </div>
-      <a class="cta" href="https://bankr.bot?ref=um-radar" rel="noopener" target="_blank">افتح Bankr وادفع 5.00 USDC</a>
+      <p class="local"><bdi>الاستكشاف:</bdi> <a href="/.well-known/x402.json" dir="ltr">/.well-known/x402.json</a></p>
     </section>
 
-    <section class="card">
-      <h2>خطوة بخطوة</h2>
-      <p class="local">كل خطوة أدناه تُسوَّى بـ 5.00 USDC على Base. هذه الصفحة لا تحصّل أبدًا بعملتك المحلية.</p>
-      <ol class="steps"><li><h3>1 · اطّلع على ما تشتريه</h3><p>تشغيل واحد لاستخبارات مسارات الممرّات: نافذة الصيف في NSR، ونقاط مسار Korea Panstar، وكتلة أسعار الصرف CNY/KRW/RUB. يبقى الأطلس وطبقات GeoJSON مجانيين.</p></li><li><h3>2 · افتح Bankr</h3><p>يتولّى @bankrbot عملية الدفع. افتح Bankr من الزر أدناه، أو أرسل من أي محفظة تحمل USDC على Base.</p></li><li><h3>3 · تحقّق من المبلغ والشبكة</h3><p>قبل التأكيد: يجب أن يظهر المبلغ بدقة 5.00 USDC وأن تظهر الشبكة Base (chainId 8453). لا تؤكّد مبلغًا معروضًا بعملتك المحلية.</p></li><li><h3>4 · أرسل 5.00 USDC وأرفق الترويسة</h3><p>أرسل 5.00 USDC على Base إلى عنوان payTo، ثم أرفق ترويسة الطلب الموضّحة أدناه. هذه الترويسة هي التي تفتح الحمولة للسكربتات ولهذه الصفحة.</p></li><li><h3>5 · افتح الحمولة واحتفظ بالإيصال</h3><p>اضغط على فتح. تُطلَق حمولة استخبارات المسارات، ويظهر هنا إيصال يتضمّن المبلغ والشبكة وعنوان payTo وهاش المعاملة.</p></li></ol>
-      <h3>ترويسة الطلب</h3>
-      <pre dir="ltr"><code>x402-payment: x402:0x211D91beD006f7bB3Eaf97496260a8F905298Cea:5</code></pre>
-      <p class="hint">الصيغة هي x402:&lt;payTo&gt;:&lt;amount&gt;. ترسلها هذه الصفحة نيابة عنك عند الضغط على فتح. يمكن للوكلاء إرسالها مباشرة إلى /api/x402/fulfill.</p>
-      <h3 style="margin-top:18px">الإيصال</h3>
-      <p class="hint">تُطلق حمولة الممرّات وتُظهر الإيصال أدناه.</p>
-      <button id="unlock" type="button">افتح الحمولة</button>
-      <div id="r-err" hidden></div>
-      <section id="receipt" hidden aria-live="polite">
-        <div id="r-lines"></div>
-        <button id="copy" type="button" style="margin-top:14px;background:rgba(100,181,246,.16);color:var(--acc)">انسخ الإيصال بصيغة JSON</button>
-      </section>
+    <section class="card" id="x402-notice">
+      <h2>كيف تتم الدفعة</h2>
+      <ol class="steps">
+        <li><p>يعيد <code>GET /api/x402/fulfill</code> الرمز <code>402</code> مع طلب دفع <code>x402Version: 2</code> يحدد الشبكة والأصل والمبلغ والمستفيد.</p></li>
+        <li><p>يدفع عميل x402 ذلك الطلب ثم يعيد إرسال الطلب مع ترويسة <code>X-PAYMENT</code>.</p></li>
+        <li><p>يتحقق الخادم من الدفعة ويسوّيها ثم يعيد البيانات مع ترويسة <code>X-PAYMENT-RESPONSE</code>.</p></li>
+      </ol>
+      <ul class="facts">
+        <li>شبكة اختبار فقط: 5 USDC على Base Sepolia ‏(eip155:84532). لا تُعرض الشبكة الرئيسية، لذا لا تنتقل أموال حقيقية.</li>
+        <li>لا تُعرض Tron وBNB. و$ATL غير مسكوك، وليس له عنوان عقد، وليس للبيع.</li>
+      </ul>
+      <p class="warn">لا يمكن لإنسان إتمام هذه الدفعة يدويًا: لا بطاقة ولا حوالة بنكية ولا زر دفع. وجّه عميل x402 إلى نقطة النهاية.</p>
+      <pre dir="ltr"><code>GET /api/x402/fulfill</code></pre>
     </section>
-
-    <p class="warn">لم تُسكّ عملة $ATL بعد. لا يوجد عنوان عقد للشراء ولا بيع للعملة. الدفع اليوم هو 5.00 USDC على Base.</p>
 
     <section class="card">
       <h2>التواصل</h2>
@@ -103,11 +85,9 @@ button[disabled]{opacity:.6;cursor:progress}
   </main>
 
   <footer class="foot">
-    <span>ArcticTradeLanes.com · دفع x402 · 5.00 USDC على Base</span>
-    <span>Base · USDC · x402</span>
+    <span>ArcticTradeLanes.com · x402 v2 · USDC on Base Sepolia (testnet)</span>
+    <span>eip155:84532 · USDC · x402 v2</span>
   </footer>
 </div>
-<script>window.__ATL_X402__ = {"locale": "ar", "dir": "rtl", "endpoint": "/api/x402/fulfill", "header": "x402:0x211D91beD006f7bB3Eaf97496260a8F905298Cea:5", "payTo": "0x211D91beD006f7bB3Eaf97496260a8F905298Cea", "bankr": "https://bankr.bot?ref=um-radar", "t": {"amount": "5.00 USDC", "network": "Base · chainId 8453", "receiptHeading": "الإيصال", "receiptAmount": "المبلغ المدفوع: {amount}", "receiptNetwork": "الشبكة: {network}", "receiptPayto": "دُفع إلى: {payto}", "receiptTxhash": "هاش المعاملة: {tx}", "receiptTxhashNone": "هاش المعاملة: غير متوفّر", "receiptStatus": "الحالة: {status}", "receiptStatusAlpha": "عقد ألفا — إثبات التسوية على السلسلة غير موصول بعد", "receiptTime": "سُجِّل في {time}", "receiptCopy": "انسخ الإيصال بصيغة JSON", "receiptCopied": "تم نسخ الإيصال", "unlockCta": "افتح الحمولة", "busy": "جارٍ الفتح…", "errHeader": "ترويسة الدفع مفقودة أو غير صحيحة الصيغة. يجب أن تُقرأ بالضبط x402:<payTo>:5، كما هو موضّح في كتلة الكود في الخطوة 4.", "errNetwork": "لم يصل الطلب إلى نقطة نهاية التسوية. تحقّق من الاتصال وأعد الفتح."}};</script>
-<script src="/x402/x402-receipt.js?v=20261019a" defer></script>
 </body>
 </html>

@@ -51,15 +51,14 @@
     <p class="lede">Доступ к атласу остаётся бесплатным. Маршрутная аналитика продаётся за запуск через x402, а для непрерывного покрытия есть корпоративный поток.</p>
     <table><thead><tr><th>Тариф</th><th>Цена</th><th>Состав</th></tr></thead><tbody><tr><td><strong>Доступ к атласу</strong></td><td>0</td><td>Слои GeoJSON, манифест, CSV по портам и объектам, полярная карта</td></tr><tr><td><strong>Маршрутная аналитика</strong></td><td>5 USDC</td><td>Окно СМП, точки маршрута, курсы CNY/KRW/RUB, бесплатный лимит 10 запусков в сутки на IP</td></tr><tr><td><strong>Корпоративный поток по коридорам</strong></td><td>49 USD / mo</td><td>Сезонные окна, собственные CRS, white-label страницы коридоров, приоритетная поддержка</td></tr></tbody></table>
     <h2>Расчёты сегодня через x402 USDC</h2>
-  <p>Один платный рельс, общий с UnicornsMap.com $UM-Radar. Корректный заголовок запроса x402-payment открывает пакет маршрутной аналитики; подтверждение расчёта в сети пока не подключено, поэтому платный ответ — это alpha-контракт, а не криптографическая квитанция.</p>
+  <p>Один платный рельс, общий с UnicornsMap.com $UM-Radar. Оплата идёт по x402 v2 в сети Base Sepolia (eip155:84532) — только тестнет, основной сети нет. GET-запрос к эндпоинту возвращает 402 с запросом оплаты, где указаны сеть, актив, сумма и получатель; клиент x402 оплачивает его и повторяет запрос с заголовком X-PAYMENT; сервер проверяет, проводит расчёт и возвращает данные с заголовком X-PAYMENT-RESPONSE. 5 USDC за запрос. Tron и BNB не предлагаются. $ATL не выпущен и не продаётся. Человек не может провести эту оплату вручную.</p>
   <table><tbody>
-    <tr><td>Актив</td><td>5 USDC · Base · chainId 8453</td></tr>
-    <tr><td>Рельсы</td><td>Base USDC · Tron USDT-TRC20 · BNB USDT · Base $ATL <em>planned</em></td></tr>
+    <tr><td>Актив</td><td>5 USDC · Base Sepolia · eip155:84532 · testnet only</td></tr>
+    <tr><td>Рельсы</td><td>x402 v2 · Base Sepolia USDC <em>testnet only</em> · Tron and BNB not offered</td></tr>
     <tr><td>payTo</td><td><code>0x211D91beD006f7bB3Eaf97496260a8F905298Cea</code></td></tr>
-    <tr><td>Bankr</td><td><a href="https://bankr.bot?ref=um-radar" rel="noopener">https://bankr.bot?ref=um-radar</a> · ref <code>RN982CZZ-BNKR</code></td></tr>
     <tr><td>Обнаружение</td><td><a href="/.well-known/x402.json">/.well-known/x402.json</a></td></tr>
   </tbody></table>
-  <p class="note">Токен $ATL ещё НЕ выпущен. Адреса контракта для покупки не существует. Оплата сегодня — 5 USDC в сети Base.</p>
+  <p class="note">Токен $ATL ещё НЕ выпущен. Адреса контракта для покупки не существует. Оплата сегодня — 5 USDC в сети Base Sepolia (тестнет); Tron и BNB не предлагаются.</p>
     <div class="actions">
       <a class="btn" href="/collaborate">Обсудить партнёрство</a>
       <a class="btn sec" href="/api/x402/status">/api/x402/status</a>

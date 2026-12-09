@@ -7,7 +7,7 @@
   "nav_atlas": "GeoJSON Atlası",
   "nav_github": "GitHub",
   "h1": "x402 ile 5.00 USDC ödeyin",
-  "lede": "Beş adım, tek bir ödeme hattı. Ne satın aldığınızı görün, Bankr'ı açın, tutarı ve ağı kontrol edin, Base üzerinde ödeyin, ardından koridor rota istihbaratının kilidini açın ve makbuzu saklayın.",
+  "lede": "x402 v2 ile 5.00 USDC ödeyin. Yalnızca testnet — ödeme düğmesi yok: bu ödemeyi bir insan elle tamamlayamaz.",
   "settle_heading": "Ne için ödeme yapıyorsunuz",
   "settle_amount_label": "Tutar",
   "settle_amount_value": "5.00 USDC",
@@ -59,5 +59,12 @@
   "contact_heading": "İletişim",
   "contact_line": "collaborate@arctictradelanes.com · partners@arctictradelanes.com",
   "back_map": "Canlı haritaya dön",
-  "footer_tag": "ArcticTradeLanes.com · x402 ödeme · Base üzerinde 5.00 USDC"
+  "footer_tag": "ArcticTradeLanes.com · x402 ödeme · Base üzerinde 5.00 USDC",
+  "notice_heading": "Ödeme nasıl işliyor",
+  "notice_step1": "`GET /api/x402/fulfill` isteği, ağı, varlığı, tutarı ve alıcıyı belirten `x402Version: 2` ödeme talebiyle birlikte `402` döndürür.",
+  "notice_step2": "Bir x402 istemcisi bu talebi öder ve isteği `X-PAYMENT` başlığıyla yeniden gönderir.",
+  "notice_step3": "Sunucu ödemeyi doğrular, takas eder ve veriyi `X-PAYMENT-RESPONSE` başlığıyla döndürür.",
+  "notice_fact1": "Yalnızca testnet: Base Sepolia (eip155:84532) üzerinde 5 USDC. Mainnet sunulmuyor, bu yüzden gerçek para el değiştirmez.",
+  "notice_fact2": "Tron ve BNB sunulmuyor. $ATL basılmadı, sözleşme adresi yok ve satılık değil.",
+  "notice_human": "Bu ödemeyi bir insan elle tamamlayamaz: kart yok, banka havalesi yok, ödeme düğmesi yok. Bir x402 istemcisini uç noktaya yönlendirin."
 }

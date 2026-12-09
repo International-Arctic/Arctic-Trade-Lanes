@@ -7,7 +7,7 @@
   "nav_atlas": "Kartasto GeoJSON",
   "nav_github": "GitHub",
   "h1": "Maksa 5.00 USDC x402:n kautta",
-  "lede": "Viisi vaihetta, yksi maksuraide. Katso, mitä olet ostamassa, avaa Bankr, tarkista summa ja verkko, maksa Base-verkossa ja avaa sitten käytävän reitti-informaation sisältö ja säilytä kuitti.",
+  "lede": "Maksa 5.00 USDC x402 v2:n kautta. Vain testverkko — eikä maksupainiketta: ihminen ei voi suorittaa tätä maksua käsin.",
   "settle_heading": "Mitä maksat",
   "settle_amount_label": "Summa",
   "settle_amount_value": "5.00 USDC",
@@ -59,5 +59,12 @@
   "contact_heading": "Yhteystiedot",
   "contact_line": "collaborate@arctictradelanes.com · partners@arctictradelanes.com",
   "back_map": "Takaisin live-kartalle",
-  "footer_tag": "ArcticTradeLanes.com · x402-kassa · 5.00 USDC Base-verkossa"
+  "footer_tag": "ArcticTradeLanes.com · x402-kassa · 5.00 USDC Base-verkossa",
+  "notice_heading": "Näin maksaminen toimii",
+  "notice_step1": "`GET /api/x402/fulfill` palauttaa `402` ja `x402Version: 2` -maksupyynnön, jossa kerrotaan verkko, omaisuuserä, summa ja vastaanottaja.",
+  "notice_step2": "x402-asiakasohjelma maksaa pyynnön ja lähettää kutsun uudelleen `X-PAYMENT`-otsakkeella.",
+  "notice_step3": "Palvelin vahvistaa ja selvittää maksun ja palauttaa tiedot `X-PAYMENT-RESPONSE`-otsakkeella.",
+  "notice_fact1": "Vain testverkko: 5 USDC Base Sepolia -verkossa (eip155:84532). Mainnettiä ei tarjota, joten oikeaa rahaa ei liiku.",
+  "notice_fact2": "Tron ja BNB eivät ole tarjolla. $ATL:tä ei ole lyöty, sillä ei ole sopimusosoitetta eikä sitä myydä.",
+  "notice_human": "Ihminen ei voi suorittaa tätä maksua käsin: ei korttia, ei tilisiirtoa eikä maksupainiketta. Kohdista x402-asiakasohjelma päätepisteeseen."
 }

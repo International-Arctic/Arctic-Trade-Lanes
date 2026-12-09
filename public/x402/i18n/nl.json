@@ -7,7 +7,7 @@
   "nav_atlas": "GeoJSON-atlas",
   "nav_github": "GitHub",
   "h1": "Betaal 5.00 USDC via x402",
-  "lede": "Vijf stappen, één afwikkelingsrail. Bekijk wat u koopt, open Bankr, controleer het bedrag en het netwerk, betaal op Base en ontgrendel daarna de corridor-route-intelligentie en bewaar de bon.",
+  "lede": "Betaal 5.00 USDC via x402 v2. Alleen testnet — en geen afrekenknop: een mens kan deze betaling niet handmatig afronden.",
   "settle_heading": "Wat u betaalt",
   "settle_amount_label": "Bedrag",
   "settle_amount_value": "5.00 USDC",
@@ -59,5 +59,12 @@
   "contact_heading": "Contactgegevens",
   "contact_line": "collaborate@arctictradelanes.com · partners@arctictradelanes.com",
   "back_map": "Terug naar de live kaart",
-  "footer_tag": "ArcticTradeLanes.com · x402-afrekenen · 5.00 USDC op Base"
+  "footer_tag": "ArcticTradeLanes.com · x402-afrekenen · 5.00 USDC op Base",
+  "notice_heading": "Hoe de betaling werkt",
+  "notice_step1": "`GET /api/x402/fulfill` geeft `402` met een `x402Version: 2`-betaalverzoek dat netwerk, asset, bedrag en ontvanger noemt.",
+  "notice_step2": "Een x402-client betaalt dat verzoek en stuurt het verzoek opnieuw met een `X-PAYMENT`-header.",
+  "notice_step3": "De server verifieert, settle en geeft de data terug met een `X-PAYMENT-RESPONSE`-header.",
+  "notice_fact1": "Alleen testnet: 5 USDC op Base Sepolia (eip155:84532). Mainnet wordt niet aangeboden, dus er gaat geen echt geld om.",
+  "notice_fact2": "Tron en BNB worden niet aangeboden. $ATL is niet gemunt, heeft geen contractadres en is niet te koop.",
+  "notice_human": "Een mens kan deze betaling niet handmatig afronden: geen kaart, geen bankoverschrijving en geen afrekenknop. Richt een x402-client op het endpoint."
 }

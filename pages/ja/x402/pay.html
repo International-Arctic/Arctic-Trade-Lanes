@@ -20,26 +20,19 @@ h1{font-size:clamp(1.6rem,4vw,2.2rem);line-height:1.25;margin-bottom:12px;backgr
 dl.rows{display:grid;grid-template-columns:max-content 1fr;gap:10px 18px;font-size:.95rem}
 dl.rows dt{color:var(--mut)}dl.rows dd{font-weight:600;unicode-bidi:plaintext}
 .local{color:var(--mut);font-size:.9rem;margin-top:12px}
-.warn{margin-top:12px;padding:12px 14px;border-left:3px solid var(--warn);background:rgba(255,183,77,.08);border-radius:8px;font-size:.88rem;color:#ffe0b2}
+.warn{margin-top:14px;padding:12px 14px;border-inline-start:3px solid var(--warn);background:rgba(255,183,77,.08);border-radius:8px;font-size:.88rem;color:#ffe0b2}
 .payto{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.82rem;word-break:break-all;color:var(--ink)}
-.cta{display:inline-block;margin-top:16px;background:linear-gradient(90deg,#1e88e5,#43a047);color:#fff;text-decoration:none;font-weight:650;padding:12px 20px;border-radius:10px}
-.meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:14px;font-size:.85rem;color:var(--mut)}
-.meta>span{display:inline-flex;gap:.4em;align-items:baseline}
-.meta bdi{unicode-bidi:isolate}
 ol.steps{list-style:none;counter-reset:s}
-ol.steps li{padding:16px 0;border-top:1px solid var(--line)}
+ol.steps li{padding:16px 0;border-top:1px solid var(--line);counter-increment:s;display:grid;grid-template-columns:2rem 1fr;gap:10px}
 ol.steps li:first-child{border-top:0;padding-top:0}
-ol.steps h3{font-size:.98rem;margin-bottom:6px}
+ol.steps li::before{content:counter(s);color:var(--ok);font-weight:700;font-size:.95rem;line-height:1.6}
 ol.steps p{color:var(--mut);font-size:.92rem}
+ul.facts{list-style:none;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);display:grid;gap:8px;font-size:.92rem}
+ul.facts li{padding-inline-start:1.1rem;position:relative;color:var(--ink)}
+ul.facts li::before{content:"·";position:absolute;inset-inline-start:0;color:var(--acc);font-weight:700}
 pre{background:#040b12;border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font-size:.82rem;margin-top:12px;direction:ltr;text-align:left}
-code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.86em;background:rgba(0,0,0,.35);padding:.1em .3em;border-radius:4px;unicode-bidi:isolate}
 .hint{color:var(--mut);font-size:.85rem;margin-top:8px}
-button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:13px 22px;font-weight:650;color:#04121c;background:linear-gradient(90deg,#81c784,#64b5f6)}
-button[disabled]{opacity:.6;cursor:progress}
-#receipt{margin-top:18px}
-#receipt .rline{font-size:.92rem;padding:6px 0;border-bottom:1px dashed var(--line);direction:inherit}
-#receipt .rline:last-of-type{border-bottom:0}
-#r-err{color:#ff8a80;font-size:.9rem;margin-top:12px}
 .foot{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);color:var(--mut);font-size:.82rem;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between}
 </style>
 </head>
@@ -57,43 +50,32 @@ button[disabled]{opacity:.6;cursor:progress}
 
   <main>
     <h1>x402 で 5.00 USDC を支払う</h1>
-    <p class="lede">5 つのステップ、1 つの決済レール。購入内容を確認し、Bankr を開き、金額とネットワークを確認して Base で支払い、回廊の航路インテリジェンスを解除して領収書を受け取ります。</p>
+    <p class="lede">x402 v2 で 5.00 USDC を支払います。テストネットのみ — 決済ボタンはありません。この支払いは手作業では完了できません。</p>
 
     <section class="card">
       <h2>支払う内容</h2>
       <dl class="rows">
         <dt>金額</dt><dd><bdi dir="ltr">5.00 USDC</bdi></dd>
-        <dt>ネットワーク</dt><dd><bdi dir="ltr">Base · chainId 8453</bdi></dd>
-        <dt>現地通貨の参考値</dt><dd>≈ 760 JPY（参考値）</dd>
+        <dt>ネットワーク</dt><dd><bdi dir="ltr">Base Sepolia · eip155:84532</bdi></dd>
+        <dt>payTo</dt><dd><bdi class="payto" dir="ltr">0x211D91beD006f7bB3Eaf97496260a8F905298Cea</bdi></dd>
       </dl>
-      <p class="local">現地通貨の金額は為替の参考値にすぎません。支払いは常に Base 上の 5.00 USDC で行われます。カードも銀行振込も現地通貨での決済手段もありません。</p>
-      <p class="warn">参考為替です。お支払いは Base 上の 5.00 USDC で、現地通貨での請求は発生しません。</p>
-      <div class="meta">
-        <span><bdi>payTo:</bdi><bdi class="payto" dir="ltr">0x211D91beD006f7bB3Eaf97496260a8F905298Cea</bdi></span>
-        <span><bdi>紹介コード:</bdi><code dir="ltr">RN982CZZ-BNKR</code></span>
-        <span><bdi>ディスカバリ:</bdi><a href="/.well-known/x402.json" dir="ltr">/.well-known/x402.json</a></span>
-      </div>
-      <a class="cta" href="https://bankr.bot?ref=um-radar" rel="noopener" target="_blank">Bankr を開いて 5.00 USDC を支払う</a>
+      <p class="local"><bdi>ディスカバリ:</bdi> <a href="/.well-known/x402.json" dir="ltr">/.well-known/x402.json</a></p>
     </section>
 
-    <section class="card">
-      <h2>ステップごとの手順</h2>
-      <p class="local">以下のすべてのステップは Base 上の 5.00 USDC で行われます。このページが現地通貨で請求することはありません。</p>
-      <ol class="steps"><li><h3>1 · 購入内容を確認する</h3><p>回廊の航路インテリジェンス 1 回分です。NSR の夏季ウィンドウ、Korea Panstar 航路のウェイポイント、CNY/KRW/RUB の為替ブロックが含まれます。アトラスと GeoJSON は無料のままです。</p></li><li><h3>2 · Bankr を開く</h3><p>@bankrbot が支払いを処理します。下のボタンから Bankr を開くか、Base 上の USDC を持つウォレットから送金してください。</p></li><li><h3>3 · 金額とネットワークを確認する</h3><p>確定する前に、金額が正確に 5.00 USDC、ネットワークが Base（chainId 8453）と表示されていることを確認してください。現地通貨の金額を確定しないでください。</p></li><li><h3>4 · 5.00 USDC を送金しヘッダーを付ける</h3><p>Base 上で payTo アドレスへ 5.00 USDC を送金し、以下に示すリクエストヘッダーを付けます。このヘッダーが、スクリプトとこのページのペイロードを解除します。</p></li><li><h3>5 · ペイロードを解除し領収書を保管する</h3><p>解除ボタンを押します。航路インテリジェンスのペイロードが解放され、金額、ネットワーク、payTo アドレス、トランザクションハッシュを含む領収書がここに表示されます。</p></li></ol>
-      <h3>リクエストヘッダー</h3>
-      <pre dir="ltr"><code>x402-payment: x402:0x211D91beD006f7bB3Eaf97496260a8F905298Cea:5</code></pre>
-      <p class="hint">形式は x402:&lt;payTo&gt;:&lt;amount&gt; です。このページでは解除ボタンを押すと自動で送信します。エージェントは /api/x402/fulfill に直接送信できます。</p>
-      <h3 style="margin-top:18px">領収書</h3>
-      <p class="hint">回廊のペイロードを解放し、下に領収書を表示します。</p>
-      <button id="unlock" type="button">ペイロードを解除する</button>
-      <div id="r-err" hidden></div>
-      <section id="receipt" hidden aria-live="polite">
-        <div id="r-lines"></div>
-        <button id="copy" type="button" style="margin-top:14px;background:rgba(100,181,246,.16);color:var(--acc)">領収書を JSON でコピー</button>
-      </section>
+    <section class="card" id="x402-notice">
+      <h2>支払いの流れ</h2>
+      <ol class="steps">
+        <li><p><code>GET /api/x402/fulfill</code> は <code>402</code> とともに <code>x402Version: 2</code> の支払い要求を返し、ネットワーク、アセット、金額、受取先を示します。</p></li>
+        <li><p>x402 クライアントがその要求を支払い、<code>X-PAYMENT</code> ヘッダーを付けてリクエストを再送します。</p></li>
+        <li><p>サーバーが検証・決済したうえで、<code>X-PAYMENT-RESPONSE</code> ヘッダーとともにデータを返します。</p></li>
+      </ol>
+      <ul class="facts">
+        <li>テストネットのみ：Base Sepolia（eip155:84532）の 5 USDC。メインネットは提供しないため、実際の資金は移動しません。</li>
+        <li>Tron と BNB は提供していません。$ATL は未発行で、コントラクトアドレスも販売もありません。</li>
+      </ul>
+      <p class="warn">この支払いは手作業では完了できません。カードも銀行振込も決済ボタンもありません。x402 クライアントをエンドポイントに向けてください。</p>
+      <pre dir="ltr"><code>GET /api/x402/fulfill</code></pre>
     </section>
-
-    <p class="warn">$ATL トークンはまだミントされていません。購入できるコントラクトアドレスもトークン販売もありません。本日の支払いは Base 上の 5.00 USDC です。</p>
 
     <section class="card">
       <h2>お問い合わせ</h2>
@@ -103,11 +85,9 @@ button[disabled]{opacity:.6;cursor:progress}
   </main>
 
   <footer class="foot">
-    <span>ArcticTradeLanes.com · x402 チェックアウト · Base 上の 5.00 USDC</span>
-    <span>Base · USDC · x402</span>
+    <span>ArcticTradeLanes.com · x402 v2 · USDC on Base Sepolia (testnet)</span>
+    <span>eip155:84532 · USDC · x402 v2</span>
   </footer>
 </div>
-<script>window.__ATL_X402__ = {"locale": "ja", "dir": "ltr", "endpoint": "/api/x402/fulfill", "header": "x402:0x211D91beD006f7bB3Eaf97496260a8F905298Cea:5", "payTo": "0x211D91beD006f7bB3Eaf97496260a8F905298Cea", "bankr": "https://bankr.bot?ref=um-radar", "t": {"amount": "5.00 USDC", "network": "Base · chainId 8453", "receiptHeading": "領収書", "receiptAmount": "支払金額: {amount}", "receiptNetwork": "ネットワーク: {network}", "receiptPayto": "支払先: {payto}", "receiptTxhash": "トランザクションハッシュ: {tx}", "receiptTxhashNone": "トランザクションハッシュ: 未提供", "receiptStatus": "ステータス: {status}", "receiptStatusAlpha": "alpha 契約 — オンチェーンの証明はまだ接続されていません", "receiptTime": "記録日時 {time}", "receiptCopy": "領収書を JSON でコピー", "receiptCopied": "領収書をコピーしました", "unlockCta": "ペイロードを解除する", "busy": "解除中…", "errHeader": "支払ヘッダーがないか、形式が正しくありません。ステップ 4 のコードブロックにあるとおり、x402:<payTo>:5 と正確に記載する必要があります。", "errNetwork": "リクエストが決済エンドポイントに到達しませんでした。接続を確認し、もう一度解除してください。"}};</script>
-<script src="/x402/x402-receipt.js?v=20261019a" defer></script>
 </body>
 </html>

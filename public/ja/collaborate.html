@@ -55,15 +55,14 @@
     <h2>ライブレイヤー</h2>
     <table><thead><tr><th>レイヤー</th><th>レコード</th></tr></thead><tbody><tr><td>ports</td><td>155</td></tr><tr><td>cities</td><td>103</td></tr><tr><td>shipyards</td><td>69</td></tr><tr><td>programs</td><td>713</td></tr><tr><td>industry</td><td>109</td></tr><tr><td>rail</td><td>14</td></tr><tr><td>lanes</td><td>27</td></tr><tr><td>tankers</td><td>51</td></tr><tr><td>icebreakers</td><td>55</td></tr><tr><td>airports</td><td>10</td></tr><tr><td>rescue</td><td>7</td></tr></tbody></table>
     <h2>本日の決済は x402 USDC 経由</h2>
-  <p>UnicornsMap.com $UM-Radar と共用の単一の有償レールです。正しい形式の x402-payment リクエストヘッダーで航路インテリジェンスのペイロードが解放されます。オンチェーン決済の証明は未接続のため、有償レスポンスは暗号的な領収書ではなく alpha 契約として扱ってください。</p>
+  <p>UnicornsMap.com $UM-Radar と共用の単一の有償レールです。支払いは Base Sepolia（eip155:84532）上の x402 v2 で、テストネットのみ・メインネットはありません。エンドポイントに GET すると 402 と、ネットワーク・アセット・金額・受取先を示す支払い要求が返ります。x402 クライアントがそれを支払い、X-PAYMENT ヘッダーを付けて再送し、サーバーが検証・決済したうえで X-PAYMENT-RESPONSE とともにデータを返します。1 リクエスト 5 USDC。Tron と BNB は提供していません。$ATL は未発行で販売もしていません。この支払いは手作業では完了できません。</p>
   <table><tbody>
-    <tr><td>資産</td><td>5 USDC · Base · chainId 8453</td></tr>
-    <tr><td>レール</td><td>Base USDC · Tron USDT-TRC20 · BNB USDT · Base $ATL <em>planned</em></td></tr>
+    <tr><td>資産</td><td>5 USDC · Base Sepolia · eip155:84532 · testnet only</td></tr>
+    <tr><td>レール</td><td>x402 v2 · Base Sepolia USDC <em>testnet only</em> · Tron and BNB not offered</td></tr>
     <tr><td>payTo</td><td><code>0x211D91beD006f7bB3Eaf97496260a8F905298Cea</code></td></tr>
-    <tr><td>Bankr</td><td><a href="https://bankr.bot?ref=um-radar" rel="noopener">https://bankr.bot?ref=um-radar</a> · ref <code>RN982CZZ-BNKR</code></td></tr>
     <tr><td>ディスカバリ</td><td><a href="/.well-known/x402.json">/.well-known/x402.json</a></td></tr>
   </tbody></table>
-  <p class="note">$ATL トークンはまだミントされていません。購入できるコントラクトアドレスは存在しません。本日の支払いは Base 上の 5 USDC です。</p>
+  <p class="note">$ATL トークンはまだミントされていません。購入できるコントラクトアドレスは存在しません。本日の支払いは Base Sepolia（テストネット）上の 5 USDC です。Tron と BNB は提供していません。</p>
     <div class="actions">
       <a class="btn" href="/pricing">料金を見る · x402 USDC</a>
       <a class="btn sec" href="/.well-known/x402.json">x402 discovery</a>

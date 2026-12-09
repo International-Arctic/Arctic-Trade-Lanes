@@ -7,7 +7,7 @@
   "nav_atlas": "Kortasafn GeoJSON",
   "nav_github": "GitHub",
   "h1": "Borgaðu 5.00 USDC með x402",
-  "lede": "Fimm skref, ein uppgjörsleið. Sjáðu hvað þú ert að kaupa, opnaðu Bankr, athugaðu upphæðina og netið, borgaðu á Base, opnaðu síðan leiðagreiningu flutningsleiðarinnar og geymdu kvittunina.",
+  "lede": "Borgaðu 5.00 USDC með x402 v2. Aðeins prófunarnet — og enginn greiðsluhnappur: maður getur ekki klárað þessa greiðslu handvirkt.",
   "settle_heading": "Hvað þú borgar",
   "settle_amount_label": "Upphæð",
   "settle_amount_value": "5.00 USDC",
@@ -59,5 +59,12 @@
   "contact_heading": "Hafa samband",
   "contact_line": "collaborate@arctictradelanes.com · partners@arctictradelanes.com",
   "back_map": "Aftur á lifandi kortið",
-  "footer_tag": "ArcticTradeLanes.com · x402 greiðslusíða · 5.00 USDC á Base"
+  "footer_tag": "ArcticTradeLanes.com · x402 greiðslusíða · 5.00 USDC á Base",
+  "notice_heading": "Hvernig greiðslan virkar",
+  "notice_step1": "`GET /api/x402/fulfill` skilar `402` með `x402Version: 2` greiðslubeiðni sem tilgreinir net, eign, upphæð og viðtakanda.",
+  "notice_step2": "x402-klient greiðir beiðnina og sendir beiðnina aftur með `X-PAYMENT` haus.",
+  "notice_step3": "Þjónninn staðfestir, gerir upp og skilar gögnunum með `X-PAYMENT-RESPONSE` haus.",
+  "notice_fact1": "Aðeins prófunarnet: 5 USDC á Base Sepolia (eip155:84532). Ekkert aðalnet er í boði, þannig að engir raunpeningar færast.",
+  "notice_fact2": "Tron og BNB eru ekki í boði. $ATL er ekki slegið, hefur ekkert samningsvistfang og er ekki til sölu.",
+  "notice_human": "Maður getur ekki klárað þessa greiðslu handvirkt: ekkert kort, engin bankmillifærsla og enginn greiðsluhnappur. Beindu x402-klient að endapunktinum."
 }

@@ -7,7 +7,7 @@
   "nav_atlas": "Kartatlas GeoJSON",
   "nav_github": "GitHub",
   "h1": "Betala 5.00 USDC via x402",
-  "lede": "Fem steg, en avvecklingsräls. Se vad du köper, öppna Bankr, kontrollera beloppet och nätverket, betala på Base och lås sedan upp korridorens ruttintelligens och behåll kvittot.",
+  "lede": "Betala 5.00 USDC via x402 v2. Endast testnät — och ingen betalknapp: en människa kan inte slutföra betalningen för hand.",
   "settle_heading": "Vad du betalar",
   "settle_amount_label": "Belopp",
   "settle_amount_value": "5.00 USDC",
@@ -59,5 +59,12 @@
   "contact_heading": "Kontakt",
   "contact_line": "collaborate@arctictradelanes.com · partners@arctictradelanes.com",
   "back_map": "Tillbaka till den live-kartan",
-  "footer_tag": "ArcticTradeLanes.com · x402-kassa · 5.00 USDC på Base"
+  "footer_tag": "ArcticTradeLanes.com · x402-kassa · 5.00 USDC på Base",
+  "notice_heading": "Så fungerar betalningen",
+  "notice_step1": "`GET /api/x402/fulfill` svarar `402` med en `x402Version: 2`-betalningsbegäran som anger nätverk, tillgång, belopp och mottagare.",
+  "notice_step2": "En x402-klient betalar begäran och skickar om anropet med en `X-PAYMENT`-header.",
+  "notice_step3": "Servern verifierar, reglerar och returnerar data med en `X-PAYMENT-RESPONSE`-header.",
+  "notice_fact1": "Endast testnät: 5 USDC på Base Sepolia (eip155:84532). Mainnet erbjuds inte, så inga riktiga pengar flyttas.",
+  "notice_fact2": "Tron och BNB erbjuds inte. $ATL är inte präglad, har ingen kontraktsadress och säljs inte.",
+  "notice_human": "En människa kan inte slutföra betalningen för hand: inget kort, ingen banköverföring och ingen betalknapp. Rikta en x402-klient mot endpointen."
 }
