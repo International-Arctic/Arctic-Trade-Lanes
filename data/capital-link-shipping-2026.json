@@ -1,0 +1,982 @@
+{
+ "contract": "atl-capital-link-shipping-2026-v1",
+ "checked": "2026-12-11",
+ "event": {
+  "slug": "capital-link-shipping-webinar-series-2026",
+  "name": "Capital Link Shipping Sectors Webinar Series — December 2026",
+  "dateLabel": "9–16 December 2026 · six sector webinars · all times Eastern (ET)",
+  "format": "Online webinar series",
+  "organizer": "Capital Link Inc.",
+  "site": "https://capitallink.com/webinars/capital-link-shipping-sectors-webinar-series-december-2026/",
+  "press": "https://www.nasdaq.com/press-release/capital-link-shipping-sectors-webinar-series-december-2026-2026-12-04",
+  "city": "New York",
+  "country": "United States",
+  "lat": 40.7128,
+  "lng": -74.006,
+  "pinNote": "City-level pin on New York, Capital Link's headquarters city. The series is online; no venue is asserted.",
+  "umPage": "https://unicornsmap.com/radar/capital-link-shipping-webinar-series-2026",
+  "umPageEl": "https://unicornsmap.com/el/radar/capital-link-shipping-webinar-series-2026",
+  "umPeopleMap": "https://unicornsmap.com/people-map",
+  "sessions": [
+   {
+    "sector": "Product Tanker",
+    "date": "2026-12-09",
+    "time": "09:30",
+    "label": "Wednesday, December 9, 2026 · 9:30 AM ET",
+    "replay": "https://youtu.be/ChNDUNNMhyU"
+   },
+   {
+    "sector": "Crude Tanker",
+    "date": "2026-12-10",
+    "time": "09:30",
+    "label": "Thursday, December 10, 2026 · 9:30 AM ET"
+   },
+   {
+    "sector": "Dry Bulk",
+    "date": "2026-12-10",
+    "time": "11:00",
+    "label": "Thursday, December 10, 2026 · 11:00 AM ET"
+   },
+   {
+    "sector": "LNG",
+    "date": "2026-12-15",
+    "time": "09:30",
+    "label": "Tuesday, December 15, 2026 · 9:30 AM ET"
+   },
+   {
+    "sector": "Container",
+    "date": "2026-12-15",
+    "time": "11:00",
+    "label": "Tuesday, December 15, 2026 · 11:00 AM ET"
+   },
+   {
+    "sector": "LPG",
+    "date": "2026-12-16",
+    "time": "09:30",
+    "label": "Wednesday, December 16, 2026 · 9:30 AM ET"
+   }
+  ],
+  "sources": [
+   "https://capitallink.com/webinars/capital-link-shipping-sectors-webinar-series-december-2026/",
+   "https://www.nasdaq.com/press-release/capital-link-shipping-sectors-webinar-series-december-2026-2026-12-04"
+  ]
+ },
+ "people": [
+  {
+   "slug": "michael-webber",
+   "name": "Mr. Michael Webber, CFA",
+   "short": "Michael Webber",
+   "role": "Managing Partner, Energy Infrastructure",
+   "org": "Webber Research & Advisory",
+   "orgSlug": "webber-research-advisory",
+   "tickers": "",
+   "sector": "LNG",
+   "moderator": true,
+   "city": "New York",
+   "country": "United States",
+   "lat": 40.7128,
+   "lng": -74.006,
+   "sources": [
+    "https://capitallink.com/webinars/capital-link-shipping-sectors-webinar-series-december-2026/",
+    "https://pbs.twimg.com/media/HZMr9nRW8AAF57O.jpg"
+   ],
+   "note": "Moderator of the LNG Shipping Sector panel. Webber Research & Advisory covers energy infrastructure."
+  },
+  {
+   "slug": "nikos-tripodakis",
+   "name": "Mr. Nikos Tripodakis",
+   "short": "Nikos Tripodakis",
+   "role": "Chief Commercial Officer (CCO)",
+   "org": "Capital Clean Energy Carriers Corp. (NASDAQ: CCEC)",
+   "orgSlug": "capital-clean-energy-carriers",
+   "tickers": "NASDAQ: CCEC",
+   "sector": "LNG",
+   "moderator": false,
+   "city": "Piraeus",
+   "country": "Greece",
+   "lat": 37.942,
+   "lng": 23.646,
+   "sources": [
+    "https://capitallink.com/webinars/capital-link-shipping-sectors-webinar-series-december-2026/",
+    "https://pbs.twimg.com/media/HZMr9nRW8AAF57O.jpg"
+   ],
+   "note": "Listed as LNG panelist on Capital Link's official panel graphic. The webinar table checked 11 Dec 2026 lists Gordon Shearer instead; both listings are recorded, neither is treated as confirmed attendance."
+  },
+  {
+   "slug": "achilleas-tasioulas",
+   "name": "Mr. Achilleas Tasioulas",
+   "short": "Achilleas Tasioulas",
+   "role": "Chief Financial Officer (CFO)",
+   "org": "GasLog Ltd. and GasLog Partners LP",
+   "orgSlug": "gaslog-ltd",
+   "tickers": "",
+   "sector": "LNG",
+   "moderator": false,
+   "city": "Piraeus",
+   "country": "Greece",
+   "lat": 37.942,
+   "lng": 23.646,
+   "sources": [
+    "https://capitallink.com/webinars/capital-link-shipping-sectors-webinar-series-december-2026/",
+    "https://www.gaslogltd.com/"
+   ],
+   "note": "CFO of GasLog Ltd. and GasLog Partners LP, the Piraeus-headquartered LNG carrier owner and operator."
+  },
+  {
+   "slug": "spyros-leoussis",
+   "name": "Mr. Spyros Leoussis",
+   "short": "Spyros Leoussis",
+   "role": "Chief Commercial Officer (CCO)",
+   "org": "Maran Gas Maritime Inc.",
+   "orgSlug": "maran-gas-maritime",
+   "tickers": "",
+   "sector": "LNG",
+   "moderator": false,
+   "city": "Piraeus",
+   "country": "Greece",
+   "lat": 37.942,
+   "lng": 23.646,
+   "sources": [
+    "https://capitallink.com/webinars/capital-link-shipping-sectors-webinar-series-december-2026/",
+    "https://pbs.twimg.com/media/HZMr9nRW8AAF57O.jpg"
+   ],
+   "note": "CCO of Maran Gas Maritime, the gas-shipping arm of the Angelicoussis Group."
+  },
+  {
+   "slug": "gordon-shearer",
+   "name": "Mr. Gordon Shearer",
+   "short": "Gordon Shearer",
+   "role": "Senior Advisor",
+   "org": "Poten & Partners",
+   "orgSlug": "poten-partners",
+   "tickers": "",
+   "sector": "LNG",
+   "moderator": false,
+   "city": "New York",
+   "country": "United States",
+   "lat": 40.7128,
+   "lng": -74.006,
+   "sources": [
+    "https://capitallink.com/webinars/capital-link-shipping-sectors-webinar-series-december-2026/",
+    "https://www.poten.com/"
+   ],
+   "note": "Listed as LNG panelist in Capital Link's webinar table checked 11 Dec 2026. The official panel graphic shows Nikos Tripodakis instead; both listings are recorded."
+  },
+  {
+   "slug": "liam-burke",
+   "name": "Mr. Liam Burke",
+   "short": "Liam Burke",
+   "role": "Managing Director",
+   "org": "B. Riley Securities",
+   "orgSlug": "b-riley-securities",
+   "tickers": "",
+   "sector": "Dry Bulk",
+   "moderator": true,
+   "city": "New York",
+   "country": "United States",
+   "lat": 40.7128,
+   "lng": -74.006,
+   "sources": [
+    "https://capitallink.com/webinars/capital-link-shipping-sectors-webinar-series-december-2026/",
+    "https://www.brileysecurities.com/"
+   ],
+   "note": "Moderator of the Dry Bulk Shipping Sector panel."
+  },
+  {
+   "slug": "aristides-pittas",
+   "name": "Mr. Aristides J. Pittas",
+   "short": "Aristides J. Pittas",
+   "role": "Chairman & CEO",
+   "org": "EuroDry Ltd. (NASDAQ: EDRY); Euroseas Ltd. (NASDAQ: ESEA); Euroholdings Ltd. (NASDAQ: EHLD)",
+   "orgSlug": "eurodry-ltd",
+   "tickers": "NASDAQ: EDRY · ESEA · EHLD",
+   "sector": "Dry Bulk",
+   "moderator": false,
+   "city": "Athens",
+   "country": "Greece",
+   "lat": 37.9838,
+   "lng": 23.7275,
+   "sources": [
+    "https://capitallink.com/webinars/capital-link-shipping-sectors-webinar-series-december-2026/",
+    "https://pbs.twimg.com/media/HZBlILIWAAADJVA.jpg"
+   ],
+   "note": "Chairman & CEO of EuroDry, and also listed for Euroseas and Euroholdings. Appears on both the Dry Bulk and Container panels."
+  },
+  {
+   "slug": "loukas-barmparis",
+   "name": "Mr. Loukas Barmparis",
+   "short": "Loukas Barmparis",
+   "role": "President",
+   "org": "Safe Bulkers, Inc. (NYSE / Euronext Athens: SB)",
+   "orgSlug": "safe-bulkers-inc",
+   "tickers": "NYSE: SB · Euronext Athens: SB",
+   "sector": "Dry Bulk",
+   "moderator": false,
+   "city": "Athens",
+   "country": "Greece",
+   "lat": 37.9838,
+   "lng": 23.7275,
+   "sources": [
+    "https://capitallink.com/webinars/capital-link-shipping-sectors-webinar-series-december-2026/",
+    "https://www.safebulkers.com/"
+   ],
+   "note": "President of Safe Bulkers, the Athens-headquartered dry-bulk owner."
+  },
+  {
+   "slug": "stamatis-tsantanis",
+   "name": "Mr. Stamatis Tsantanis",
+   "short": "Stamatis Tsantanis",
+   "role": "Chairman & CEO",
+   "org": "Seanergy Maritime Holdings Corp. (NASDAQ: SHIP); United Maritime Corporation (NASDAQ: USEA)",
+   "orgSlug": "seanergy-maritime",
+   "tickers": "NASDAQ: SHIP · USEA",
+   "sector": "Dry Bulk",
+   "moderator": false,
+   "city": "Athens",
+   "country": "Greece",
+   "lat": 37.9838,
+   "lng": 23.7275,
+   "sources": [
+    "https://capitallink.com/webinars/capital-link-shipping-sectors-webinar-series-december-2026/",
+    "https://www.seanergymaritime.com/"
+   ],
+   "note": "Chairman & CEO of Seanergy Maritime and founder, chairman & CEO of United Maritime."
+  },
+  {
+   "slug": "hamish-norton",
+   "name": "Mr. Hamish Norton",
+   "short": "Hamish Norton",
+   "role": "President",
+   "org": "Star Bulk Carriers Corp. (NASDAQ / Euronext Athens: SBLK)",
+   "orgSlug": "star-bulk-carriers",
+   "tickers": "NASDAQ: SBLK · Euronext Athens: SBLK",
+   "sector": "Dry Bulk",
+   "moderator": false,
+   "city": "Athens",
+   "country": "Greece",
+   "lat": 37.9838,
+   "lng": 23.7275,
+   "sources": [
+    "https://capitallink.com/webinars/capital-link-shipping-sectors-webinar-series-december-2026/",
+    "https://pbs.twimg.com/media/HZBlILIWAAADJVA.jpg"
+   ],
+   "note": "Listed as Dry Bulk panelist on Capital Link's official panel graphic. The webinar table checked 11 Dec 2026 lists Christos Begleris instead; both are recorded."
+  },
+  {
+   "slug": "christos-begleris",
+   "name": "Mr. Christos Begleris",
+   "short": "Christos Begleris",
+   "role": "Co-Chief Financial Officer (Co-CFO)",
+   "org": "Star Bulk Carriers Corp. (NASDAQ / Euronext Athens: SBLK)",
+   "orgSlug": "star-bulk-carriers",
+   "tickers": "NASDAQ: SBLK · Euronext Athens: SBLK",
+   "sector": "Dry Bulk",
+   "moderator": false,
+   "city": "Athens",
+   "country": "Greece",
+   "lat": 37.9838,
+   "lng": 23.7275,
+   "sources": [
+    "https://capitallink.com/webinars/capital-link-shipping-sectors-webinar-series-december-2026/",
+    "https://www.starbulk.com/"
+   ],
+   "note": "Listed as Dry Bulk panelist in the webinar table checked 11 Dec 2026; the official panel graphic shows Hamish Norton instead."
+  },
+  {
+   "slug": "joergen-lian",
+   "name": "Mr. Jørgen Lian",
+   "short": "Jørgen Lian",
+   "role": "Senior Equity Research Analyst, Shipping & Maritime Transportation",
+   "org": "DNB Carnegie",
+   "orgSlug": "dnb-carnegie",
+   "tickers": "",
+   "sector": "Crude Tanker",
+   "moderator": true,
+   "city": "Oslo",
+   "country": "Norway",
+   "lat": 59.9139,
+   "lng": 10.7522,
+   "sources": [
+    "https://capitallink.com/webinars/capital-link-shipping-sectors-webinar-series-december-2026/",
+    "https://pbs.twimg.com/media/HYuoYYIXQAAO-Mt.jpg"
+   ],
+   "note": "Moderator of the Crude Tanker Sector panel."
+  },
+  {
+   "slug": "svein-moxnes-harfjeld",
+   "name": "Mr. Svein Moxnes Harfjeld",
+   "short": "Svein Moxnes Harfjeld",
+   "role": "President & CEO, member of the Board",
+   "org": "DHT Holdings, Inc. (NYSE: DHT)",
+   "orgSlug": "dht-holdings",
+   "tickers": "NYSE: DHT",
+   "sector": "Crude Tanker",
+   "moderator": false,
+   "city": "Oslo",
+   "country": "Norway",
+   "lat": 59.9139,
+   "lng": 10.7522,
+   "sources": [
+    "https://capitallink.com/webinars/capital-link-shipping-sectors-webinar-series-december-2026/",
+    "https://www.dhtankers.com/"
+   ],
+   "note": "President & CEO of DHT Holdings. The panel graphic spells the surname 'Harfield'; DHT's own materials use 'Harfjeld'."
+  },
+  {
+   "slug": "lars-barstad",
+   "name": "Mr. Lars H. Barstad",
+   "short": "Lars H. Barstad",
+   "role": "Chief Executive Officer (CEO)",
+   "org": "Frontline plc (NYSE: FRO · OSE: FRO)",
+   "orgSlug": "frontline-plc",
+   "tickers": "NYSE: FRO · OSE: FRO",
+   "sector": "Crude Tanker",
+   "moderator": false,
+   "city": "Oslo",
+   "country": "Norway",
+   "lat": 59.9139,
+   "lng": 10.7522,
+   "sources": [
+    "https://capitallink.com/webinars/capital-link-shipping-sectors-webinar-series-december-2026/",
+    "https://www.frontlineplc.com/"
+   ],
+   "note": "CEO of Frontline, the tanker owner with Oslo management and Limassol headquarters."
+  },
+  {
+   "slug": "aristidis-alafouzos",
+   "name": "Mr. Aristidis Alafouzos",
+   "short": "Aristidis Alafouzos",
+   "role": "Chief Executive Officer (CEO)",
+   "org": "Okeanis Eco Tankers Corp. (NYSE: ECO · OSE: OET)",
+   "orgSlug": "okeanis-eco-tankers",
+   "tickers": "NYSE: ECO · OSE: OET",
+   "sector": "Crude Tanker",
+   "moderator": false,
+   "city": "Athens",
+   "country": "Greece",
+   "lat": 37.9838,
+   "lng": 23.7275,
+   "sources": [
+    "https://capitallink.com/webinars/capital-link-shipping-sectors-webinar-series-december-2026/",
+    "https://www.okeanisecotankers.com/"
+   ],
+   "note": "CEO of Okeanis Eco Tankers."
+  },
+  {
+   "slug": "nikolas-tsakos",
+   "name": "Nikolas P. Tsakos",
+   "short": "Nikolas P. Tsakos",
+   "role": "Chief Executive Officer (CEO)",
+   "org": "TEN Ltd. (NYSE: TEN)",
+   "orgSlug": "ten-ltd",
+   "tickers": "NYSE: TEN",
+   "sector": "Crude Tanker",
+   "moderator": false,
+   "city": "Athens",
+   "country": "Greece",
+   "lat": 37.9449,
+   "lng": 23.6595,
+   "sources": [
+    "https://capitallink.com/webinars/capital-link-shipping-sectors-webinar-series-december-2026/",
+    "https://www.tenn.gr/"
+   ],
+   "note": "Existing UnicornsMap dossier; CEO of TEN Ltd. (Tsakos Energy Navigation). Not re-minted."
+  },
+  {
+   "slug": "gregory-lewis",
+   "name": "Mr. Gregory Lewis",
+   "short": "Gregory Lewis",
+   "role": "Managing Director",
+   "org": "BTIG",
+   "orgSlug": "btig",
+   "tickers": "",
+   "sector": "Product Tanker",
+   "moderator": true,
+   "city": "New York",
+   "country": "United States",
+   "lat": 40.7128,
+   "lng": -74.006,
+   "sources": [
+    "https://capitallink.com/webinars/capital-link-shipping-sectors-webinar-series-december-2026/",
+    "https://www.btig.com/"
+   ],
+   "note": "Moderator of the Product Tanker Sector panel."
+  },
+  {
+   "slug": "carlos-balestra-di-mottola",
+   "name": "Mr. Carlos Balestra di Mottola",
+   "short": "Carlos Balestra di Mottola",
+   "role": "Chief Executive Officer (CEO)",
+   "org": "d'Amico International Shipping S.A. (Borsa Italiana: DIS · OTCQX: DMCOF)",
+   "orgSlug": "damico-international-shipping",
+   "tickers": "Borsa Italiana: DIS · OTCQX: DMCOF",
+   "sector": "Product Tanker",
+   "moderator": false,
+   "city": "Luxembourg",
+   "country": "Luxembourg",
+   "lat": 49.6116,
+   "lng": 6.1319,
+   "sources": [
+    "https://capitallink.com/webinars/capital-link-shipping-sectors-webinar-series-december-2026/",
+    "https://pbs.twimg.com/media/HYt4mwHWAAA7k2E.jpg"
+   ],
+   "note": "CEO of d'Amico International Shipping, the product-tanker arm of the d'Amico group."
+  },
+  {
+   "slug": "soeren-skibdal-winther",
+   "name": "Mr. Søren Skibdal Winther",
+   "short": "Søren Skibdal Winther",
+   "role": "EVP, Head of Commercial",
+   "org": "Hafnia Ltd. (NYSE: HAFN · OSE: HAFNI)",
+   "orgSlug": "hafnia-ltd",
+   "tickers": "NYSE: HAFN · OSE: HAFNI",
+   "sector": "Product Tanker",
+   "moderator": false,
+   "city": "Singapore",
+   "country": "Singapore",
+   "lat": 1.3521,
+   "lng": 103.8198,
+   "sources": [
+    "https://capitallink.com/webinars/capital-link-shipping-sectors-webinar-series-december-2026/",
+    "https://www.hafnia.com/"
+   ],
+   "note": "EVP Head of Commercial at Hafnia, the Singapore-headquartered product-tanker owner."
+  },
+  {
+   "slug": "robert-bugbee",
+   "name": "Mr. Robert Bugbee",
+   "short": "Robert Bugbee",
+   "role": "Director & President",
+   "org": "Scorpio Tankers Inc. (NYSE: STNG)",
+   "orgSlug": "scorpio-tankers",
+   "tickers": "NYSE: STNG",
+   "sector": "Product Tanker",
+   "moderator": false,
+   "city": "Monaco",
+   "country": "Monaco",
+   "lat": 43.7384,
+   "lng": 7.4246,
+   "sources": [
+    "https://capitallink.com/webinars/capital-link-shipping-sectors-webinar-series-december-2026/",
+    "https://www.scorptankers.com/"
+   ],
+   "note": "Director & President of Scorpio Tankers."
+  },
+  {
+   "slug": "sigurd-gjone-gabrielsen",
+   "name": "Mr. Sigurd Gjone Gabrielsen",
+   "short": "Sigurd Gjone Gabrielsen",
+   "role": "Credit Research Analyst",
+   "org": "Fearnley Securities",
+   "orgSlug": "fearnley-securities",
+   "tickers": "",
+   "sector": "Container",
+   "moderator": true,
+   "city": "Oslo",
+   "country": "Norway",
+   "lat": 59.9139,
+   "lng": 10.7522,
+   "sources": [
+    "https://capitallink.com/webinars/capital-link-shipping-sectors-webinar-series-december-2026/",
+    "https://www.fearnleys.com/"
+   ],
+   "note": "Moderator of the Container Shipping Sector panel."
+  },
+  {
+   "slug": "evangelos-chatzis",
+   "name": "Mr. Evangelos Chatzis",
+   "short": "Evangelos Chatzis",
+   "role": "Chief Financial Officer (CFO)",
+   "org": "Danaos Corporation (NYSE: DAC)",
+   "orgSlug": "danaos-corporation",
+   "tickers": "NYSE: DAC",
+   "sector": "Container",
+   "moderator": false,
+   "city": "Athens",
+   "country": "Greece",
+   "lat": 37.9838,
+   "lng": 23.7275,
+   "sources": [
+    "https://capitallink.com/webinars/capital-link-shipping-sectors-webinar-series-december-2026/",
+    "https://www.danaos.com/"
+   ],
+   "note": "CFO of Danaos Corporation, the Athens-headquartered containership owner."
+  },
+  {
+   "slug": "thomas-lister",
+   "name": "Mr. Thomas Lister",
+   "short": "Thomas Lister",
+   "role": "Chief Executive Officer (CEO)",
+   "org": "Global Ship Lease, Inc. (NYSE: GSL)",
+   "orgSlug": "global-ship-lease",
+   "tickers": "NYSE: GSL",
+   "sector": "Container",
+   "moderator": false,
+   "city": "London",
+   "country": "United Kingdom",
+   "lat": 51.5074,
+   "lng": -0.1278,
+   "sources": [
+    "https://capitallink.com/webinars/capital-link-shipping-sectors-webinar-series-december-2026/",
+    "https://www.globalshiplease.com/"
+   ],
+   "note": "CEO of Global Ship Lease, the London-headquartered containership lessor."
+  },
+  {
+   "slug": "moritz-fuhrmann",
+   "name": "Mr. Moritz Fuhrmann",
+   "short": "Moritz Fuhrmann",
+   "role": "Co-CEO & Chief Financial Officer (CFO)",
+   "org": "MPC Container Ships ASA (OSE: MPCC)",
+   "orgSlug": "mpc-container-ships",
+   "tickers": "OSE: MPCC",
+   "sector": "Container",
+   "moderator": false,
+   "city": "Oslo",
+   "country": "Norway",
+   "lat": 59.9139,
+   "lng": 10.7522,
+   "sources": [
+    "https://capitallink.com/webinars/capital-link-shipping-sectors-webinar-series-december-2026/",
+    "https://www.mpccontainers.com/"
+   ],
+   "note": "Co-CEO & CFO of MPC Container Ships."
+  },
+  {
+   "slug": "chris-robertson",
+   "name": "Mr. Chris Robertson",
+   "short": "Chris Robertson",
+   "role": "Vice President",
+   "org": "Deutsche Bank",
+   "orgSlug": "deutsche-bank",
+   "tickers": "NYSE: DB (listing reference)",
+   "sector": "LPG",
+   "moderator": true,
+   "city": "Frankfurt",
+   "country": "Germany",
+   "lat": 50.1109,
+   "lng": 8.6821,
+   "sources": [
+    "https://capitallink.com/webinars/capital-link-shipping-sectors-webinar-series-december-2026/",
+    "https://www.db.com/"
+   ],
+   "note": "Moderator of the LPG Shipping Sector panel."
+  },
+  {
+   "slug": "kristian-soerensen",
+   "name": "Mr. Kristian Sørensen",
+   "short": "Kristian Sørensen",
+   "role": "Chief Executive Officer (CEO)",
+   "org": "BW LPG Ltd. (NYSE: BWLP · OSE: BWLPG)",
+   "orgSlug": "bw-lpg",
+   "tickers": "NYSE: BWLP · OSE: BWLPG",
+   "sector": "LPG",
+   "moderator": false,
+   "city": "Singapore",
+   "country": "Singapore",
+   "lat": 1.3521,
+   "lng": 103.8198,
+   "sources": [
+    "https://capitallink.com/webinars/capital-link-shipping-sectors-webinar-series-december-2026/",
+    "https://www.bwlpg.com/"
+   ],
+   "note": "CEO of BW LPG, the Singapore-headquartered LPG carrier owner."
+  },
+  {
+   "slug": "ted-young",
+   "name": "Mr. Ted Young",
+   "short": "Ted Young",
+   "role": "Chief Financial Officer (CFO)",
+   "org": "Dorian LPG Ltd. (NYSE: LPG)",
+   "orgSlug": "dorian-lpg",
+   "tickers": "NYSE: LPG",
+   "sector": "LPG",
+   "moderator": false,
+   "city": "Stamford",
+   "country": "United States",
+   "lat": 41.0534,
+   "lng": -73.5387,
+   "sources": [
+    "https://capitallink.com/webinars/capital-link-shipping-sectors-webinar-series-december-2026/",
+    "https://www.dorianlpg.com/"
+   ],
+   "note": "CFO of Dorian LPG, the Stamford-headquartered VLGC owner."
+  },
+  {
+   "slug": "mads-peter-zacho",
+   "name": "Mr. Mads Peter Zacho",
+   "short": "Mads Peter Zacho",
+   "role": "Chief Executive Officer (CEO)",
+   "org": "Navigator Gas plc (NYSE: NVGS)",
+   "orgSlug": "navigator-gas",
+   "tickers": "NYSE: NVGS",
+   "sector": "LPG",
+   "moderator": false,
+   "city": "London",
+   "country": "United Kingdom",
+   "lat": 51.5074,
+   "lng": -0.1278,
+   "sources": [
+    "https://capitallink.com/webinars/capital-link-shipping-sectors-webinar-series-december-2026/",
+    "https://www.navigatorgas.com/"
+   ],
+   "note": "CEO of Navigator Gas, the London-headquartered gas carrier."
+  }
+ ],
+ "orgs": [
+  {
+   "slug": "webber-research-advisory",
+   "name": "Webber Research & Advisory",
+   "ticker": "",
+   "domain": "webberresearch.com",
+   "city": "New York",
+   "country": "United States",
+   "lat": 40.7128,
+   "lng": -74.006,
+   "class": "research",
+   "note": "Energy-infrastructure research firm."
+  },
+  {
+   "slug": "capital-clean-energy-carriers",
+   "name": "Capital Clean Energy Carriers Corp.",
+   "ticker": "NASDAQ: CCEC",
+   "domain": "",
+   "city": "Piraeus",
+   "country": "Greece",
+   "lat": 37.942,
+   "lng": 23.646,
+   "class": "opco",
+   "note": "Gas carrier platform focused on LNG, dual-fuel and multi-gas/LCO2, listed on Nasdaq."
+  },
+  {
+   "slug": "gaslog-ltd",
+   "name": "GasLog Ltd. and GasLog Partners LP",
+   "ticker": "",
+   "domain": "gaslogltd.com",
+   "city": "Piraeus",
+   "country": "Greece",
+   "lat": 37.942,
+   "lng": 23.646,
+   "class": "opco",
+   "note": "LNG carrier owner and operator."
+  },
+  {
+   "slug": "maran-gas-maritime",
+   "name": "Maran Gas Maritime Inc.",
+   "ticker": "",
+   "domain": "marangas.gr",
+   "city": "Piraeus",
+   "country": "Greece",
+   "lat": 37.942,
+   "lng": 23.646,
+   "class": "opco",
+   "note": "Gas shipping arm of the Angelicoussis Group."
+  },
+  {
+   "slug": "poten-partners",
+   "name": "Poten & Partners",
+   "ticker": "",
+   "domain": "poten.com",
+   "city": "New York",
+   "country": "United States",
+   "lat": 40.7128,
+   "lng": -74.006,
+   "class": "advisor",
+   "note": "Shipping and LNG consultancy."
+  },
+  {
+   "slug": "b-riley-securities",
+   "name": "B. Riley Securities",
+   "ticker": "",
+   "domain": "brileysecurities.com",
+   "city": "New York",
+   "country": "United States",
+   "lat": 40.7128,
+   "lng": -74.006,
+   "class": "finance",
+   "note": "Investment bank and securities firm."
+  },
+  {
+   "slug": "eurodry-ltd",
+   "name": "EuroDry Ltd.",
+   "ticker": "NASDAQ: EDRY",
+   "domain": "",
+   "city": "Athens",
+   "country": "Greece",
+   "lat": 37.9838,
+   "lng": 23.7275,
+   "class": "opco",
+   "note": "Dry-bulk shipping company."
+  },
+  {
+   "slug": "euroseas-ltd",
+   "name": "Euroseas Ltd.",
+   "ticker": "NASDAQ: ESEA",
+   "domain": "",
+   "city": "Athens",
+   "country": "Greece",
+   "lat": 37.9838,
+   "lng": 23.7275,
+   "class": "opco",
+   "note": "Container and dry-bulk shipping company."
+  },
+  {
+   "slug": "euroholdings-ltd",
+   "name": "Euroholdings Ltd.",
+   "ticker": "NASDAQ: EHLD",
+   "domain": "",
+   "city": "Athens",
+   "country": "Greece",
+   "lat": 37.9838,
+   "lng": 23.7275,
+   "class": "holdco",
+   "note": "Shipping holding company in the EuroDry/Euroseas group."
+  },
+  {
+   "slug": "safe-bulkers-inc",
+   "name": "Safe Bulkers, Inc.",
+   "ticker": "NYSE: SB · Euronext Athens: SB",
+   "domain": "safebulkers.com",
+   "city": "Athens",
+   "country": "Greece",
+   "lat": 37.9838,
+   "lng": 23.7275,
+   "class": "opco",
+   "note": "Dry-bulk shipping company."
+  },
+  {
+   "slug": "seanergy-maritime",
+   "name": "Seanergy Maritime Holdings Corp.",
+   "ticker": "NASDAQ: SHIP",
+   "domain": "seanergymaritime.com",
+   "city": "Athens",
+   "country": "Greece",
+   "lat": 37.9838,
+   "lng": 23.7275,
+   "class": "opco",
+   "note": "Dry-bulk shipping company focused on Capesize vessels."
+  },
+  {
+   "slug": "united-maritime-corporation",
+   "name": "United Maritime Corporation",
+   "ticker": "NASDAQ: USEA",
+   "domain": "unitedmaritime.gr",
+   "city": "Athens",
+   "country": "Greece",
+   "lat": 37.9838,
+   "lng": 23.7275,
+   "class": "opco",
+   "note": "Shipping company affiliated with Seanergy."
+  },
+  {
+   "slug": "star-bulk-carriers",
+   "name": "Star Bulk Carriers Corp.",
+   "ticker": "NASDAQ: SBLK · Euronext Athens: SBLK",
+   "domain": "starbulk.com",
+   "city": "Athens",
+   "country": "Greece",
+   "lat": 37.9838,
+   "lng": 23.7275,
+   "class": "opco",
+   "note": "Dry-bulk shipping company."
+  },
+  {
+   "slug": "dnb-carnegie",
+   "name": "DNB Carnegie",
+   "ticker": "",
+   "domain": "dnbcarnegie.no",
+   "city": "Oslo",
+   "country": "Norway",
+   "lat": 59.9139,
+   "lng": 10.7522,
+   "class": "finance",
+   "note": "Nordic investment bank and equity research house."
+  },
+  {
+   "slug": "dht-holdings",
+   "name": "DHT Holdings, Inc.",
+   "ticker": "NYSE: DHT",
+   "domain": "dhtankers.com",
+   "city": "Hamilton",
+   "country": "Bermuda",
+   "lat": 32.2949,
+   "lng": -64.783,
+   "class": "opco",
+   "note": "Crude-tanker owner; registered in Bermuda, management office in Oslo."
+  },
+  {
+   "slug": "frontline-plc",
+   "name": "Frontline plc",
+   "ticker": "NYSE: FRO · OSE: FRO",
+   "domain": "frontlineplc.com",
+   "city": "Limassol",
+   "country": "Cyprus",
+   "lat": 34.7071,
+   "lng": 33.0226,
+   "class": "opco",
+   "note": "Crude-tanker owner; headquartered in Limassol with management in Oslo."
+  },
+  {
+   "slug": "okeanis-eco-tankers",
+   "name": "Okeanis Eco Tankers Corp.",
+   "ticker": "NYSE: ECO · OSE: OET",
+   "domain": "okeanisecotankers.com",
+   "city": "Athens",
+   "country": "Greece",
+   "lat": 37.9838,
+   "lng": 23.7275,
+   "class": "opco",
+   "note": "Crude-oil tanker company."
+  },
+  {
+   "slug": "btig",
+   "name": "BTIG",
+   "ticker": "",
+   "domain": "btig.com",
+   "city": "New York",
+   "country": "United States",
+   "lat": 40.7128,
+   "lng": -74.006,
+   "class": "finance",
+   "note": "Investment bank and brokerage."
+  },
+  {
+   "slug": "damico-international-shipping",
+   "name": "d'Amico International Shipping S.A.",
+   "ticker": "Borsa Italiana: DIS · OTCQX: DMCOF",
+   "domain": "",
+   "city": "Luxembourg",
+   "country": "Luxembourg",
+   "lat": 49.6116,
+   "lng": 6.1319,
+   "class": "opco",
+   "note": "Product-tanker shipping company of the d'Amico group."
+  },
+  {
+   "slug": "hafnia-ltd",
+   "name": "Hafnia Ltd.",
+   "ticker": "NYSE: HAFN · OSE: HAFNI",
+   "domain": "hafnia.com",
+   "city": "Singapore",
+   "country": "Singapore",
+   "lat": 1.3521,
+   "lng": 103.8198,
+   "class": "opco",
+   "note": "Product-tanker owner and operator."
+  },
+  {
+   "slug": "scorpio-tankers",
+   "name": "Scorpio Tankers Inc.",
+   "ticker": "NYSE: STNG",
+   "domain": "scorptankers.com",
+   "city": "Monaco",
+   "country": "Monaco",
+   "lat": 43.7384,
+   "lng": 7.4246,
+   "class": "opco",
+   "note": "Product-tanker owner."
+  },
+  {
+   "slug": "fearnley-securities",
+   "name": "Fearnley Securities",
+   "ticker": "",
+   "domain": "fearnleys.com",
+   "city": "Oslo",
+   "country": "Norway",
+   "lat": 59.9139,
+   "lng": 10.7522,
+   "class": "finance",
+   "note": "Shipping and offshore investment bank."
+  },
+  {
+   "slug": "danaos-corporation",
+   "name": "Danaos Corporation",
+   "ticker": "NYSE: DAC",
+   "domain": "danaos.com",
+   "city": "Athens",
+   "country": "Greece",
+   "lat": 37.9838,
+   "lng": 23.7275,
+   "class": "opco",
+   "note": "Containership owner and operator."
+  },
+  {
+   "slug": "global-ship-lease",
+   "name": "Global Ship Lease, Inc.",
+   "ticker": "NYSE: GSL",
+   "domain": "globalshiplease.com",
+   "city": "London",
+   "country": "United Kingdom",
+   "lat": 51.5074,
+   "lng": -0.1278,
+   "class": "opco",
+   "note": "Containership lessor."
+  },
+  {
+   "slug": "mpc-container-ships",
+   "name": "MPC Container Ships ASA",
+   "ticker": "OSE: MPCC",
+   "domain": "mpccontainers.com",
+   "city": "Oslo",
+   "country": "Norway",
+   "lat": 59.9139,
+   "lng": 10.7522,
+   "class": "opco",
+   "note": "Container-ship owner."
+  },
+  {
+   "slug": "deutsche-bank",
+   "name": "Deutsche Bank",
+   "ticker": "",
+   "domain": "db.com",
+   "city": "Frankfurt",
+   "country": "Germany",
+   "lat": 50.1109,
+   "lng": 8.6821,
+   "class": "finance",
+   "note": "Global bank with shipping finance coverage."
+  },
+  {
+   "slug": "bw-lpg",
+   "name": "BW LPG Ltd.",
+   "ticker": "NYSE: BWLP · OSE: BWLPG",
+   "domain": "bwlpg.com",
+   "city": "Singapore",
+   "country": "Singapore",
+   "lat": 1.3521,
+   "lng": 103.8198,
+   "class": "opco",
+   "note": "LPG carrier owner and operator."
+  },
+  {
+   "slug": "dorian-lpg",
+   "name": "Dorian LPG Ltd.",
+   "ticker": "NYSE: LPG",
+   "domain": "dorianlpg.com",
+   "city": "Stamford",
+   "country": "United States",
+   "lat": 41.0534,
+   "lng": -73.5387,
+   "class": "opco",
+   "note": "VLGC owner and operator."
+  },
+  {
+   "slug": "navigator-gas",
+   "name": "Navigator Gas plc",
+   "ticker": "NYSE: NVGS",
+   "domain": "navigatorgas.com",
+   "city": "London",
+   "country": "United Kingdom",
+   "lat": 51.5074,
+   "lng": -0.1278,
+   "class": "opco",
+   "note": "LPG and petrochemical gas carrier."
+  }
+ ],
+ "sourceNotes": [
+  "Primary roster: Capital Link official webinar page, checked 2026-12-11.",
+  "Second source: Capital Link's December 2026 series press release carried by Nasdaq GlobeNewswire.",
+  "Official panel graphics confirm most listings; two LNG listings (Nikos Tripodakis vs Gordon Shearer) and one dry-bulk listing (Hamish Norton vs Christos Begleris) differ between the panel graphics and the live webinar table. Both variants are recorded with provenance; neither is silently dropped.",
+  "No attendance, AUM, fleet value or deal is asserted. No X handle is claimed unless verified."
+ ]
+}

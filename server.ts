@@ -19,6 +19,7 @@ import {
 import { startAisIngestion } from "./src/services/aisIngest";
 import { capitalLinkGreecePage, capitalLinkGreeceGeoJSON } from "./src/pages/capitalLinkGreece";
 import { greecePersonPage, greecePeopleSitemap } from "./src/pages/greecePerson";
+import { capitalLinkShippingPage, capitalLinkShippingGeoJSON } from "./src/pages/capitalLinkShipping";
 import { proofOfTalkAbuDhabiPage, proofOfTalkAbuDhabiGeoJSON } from "./src/pages/proofOfTalkAbuDhabi";
 import {
   getGovernor,
@@ -210,6 +211,10 @@ app.get("/p/:slug", (c) => greecePersonPage(c.req.param("slug")));
 app.get("/sitemap-greece-people.xml", () => greecePeopleSitemap());
 app.get("/sitemap-join.xml", () => joinSitemap());
 app.get("/api/capital-link-invest-in-greece-forum-2026.geojson", () => capitalLinkGreeceGeoJSON());
+app.get("/radar/capital-link-shipping-webinar-series-2026", () => capitalLinkShippingPage());
+app.get("/el/radar/capital-link-shipping-webinar-series-2026", () => capitalLinkShippingPage("el"));
+app.get("/nb/radar/capital-link-shipping-webinar-series-2026", () => capitalLinkShippingPage("nb"));
+app.get("/api/capital-link-shipping-2026.geojson", () => capitalLinkShippingGeoJSON());
 // JOIN-20261207: commercial entry point, one edition per supported language (22).
 app.get("/join", () => joinPage());
 app.get("/:lc/join", (c) => {
