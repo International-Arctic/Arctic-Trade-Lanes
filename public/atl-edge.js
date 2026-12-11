@@ -8,14 +8,83 @@
   var DISMISS = "atl-install-dismissed";
   var secure = location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1";
 
+  /* Edge-first hardware adaptation (2026-12-11): the same pages are opened on
+     flagships, foldables, TVs, routers and old phones. Classify the device once,
+     expose it as data-atl-* on <html> for CSS, and push it to the worker so the
+     offline cache scales down instead of filling a 2 GB handset. */
+  var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+  var saveData = !!(conn && conn.saveData);
+  var mem = navigator.deviceMemory || 4;
+  var cores = navigator.hardwareConcurrency || 4;
+  var tier = saveData || mem <= 2 || cores <= 2 ? "lite" : mem >= 8 && cores >= 8 ? "full" : "std";
+  var root = document.documentElement;
+  if (root) {
+    root.setAttribute("data-atl-device", tier);
+    if (saveData) root.setAttribute("data-atl-save-data", "1");
+    try {
+      if (matchMedia("(display-mode: standalone)").matches || navigator.standalone) root.setAttribute("data-atl-standalone", "1");
+    } catch (_) {}
+  }
+
+  function postProfile() {
+    if (navigator.serviceWorker && navigator.serviceWorker.controller) {
+      navigator.serviceWorker.controller.postMessage({ type: "device-profile", tier: tier, saveData: saveData });
+    }
+  }
+
   if ("serviceWorker" in navigator && secure) {
     addEventListener("load", function () {
-      navigator.serviceWorker.register("/sw.js?v=2", { scope: "/", updateViaCache: "none" }).catch(function () {});
+      navigator.serviceWorker
+        .register("/sw.js?v=3", { scope: "/", updateViaCache: "none" })
+        .then(postProfile)
+        .catch(function () {});
+      navigator.serviceWorker.addEventListener("controllerchange", postProfile);
+      /* Ask the browser to keep the offline pack. Without it an installed
+         app's cache counts as "best effort" and the OS may evict it under
+         storage pressure. */
+      if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {});
     });
   }
 
   var deferred = null;
   var chip = null;
+
+  /* The install chip is the only visible string this bootstrap owns, so it
+     follows the visitor's language instead of staying English on a Japanese
+     phone. Unknown locales fall back to English; the rest of the site is
+     localized server-side. */
+  var CHIP = {
+    en: ["Install ATL", "Dismiss install prompt", "Install app"],
+    ru: ["Установить ATL", "Скрыть предложение установки", "Установить приложение"],
+    zh: ["安装 ATL", "关闭安装提示", "安装应用"],
+    ja: ["ATL をインストール", "インストール案内を閉じる", "アプリをインストール"],
+    ko: ["ATL 설치", "설치 안내 닫기", "앱 설치"],
+    el: ["Εγκατάσταση ATL", "Απόκρυψη πρότασης εγκατάστασης", "Εγκατάσταση εφαρμογής"],
+    de: ["ATL installieren", "Installationshinweis schließen", "App installieren"],
+    nl: ["ATL installeren", "Installatiemelding sluiten", "App installeren"],
+    fr: ["Installer ATL", "Fermer l'invite d'installation", "Installer l'application"],
+    es: ["Instalar ATL", "Cerrar aviso de instalación", "Instalar aplicación"],
+    it: ["Installa ATL", "Chiudi invito installazione", "Installa app"],
+    pt: ["Instalar ATL", "Fechar aviso de instalação", "Instalar aplicativo"],
+    tr: ["ATL'i yükle", "Yükleme istemini kapat", "Uygulamayı yükle"],
+    ar: ["تثبيت ATL", "إغلاق اقتراح التثبيت", "تثبيت التطبيق"],
+    hi: ["ATL इंस्टॉल करें", "इंस्टॉल सुझाव बंद करें", "ऐप इंस्टॉल करें"],
+    vi: ["Cài ATL", "Đóng gợi ý cài đặt", "Cài ứng dụng"],
+    id: ["Pasang ATL", "Tutup saran pemasangan", "Pasang aplikasi"],
+    da: ["Installer ATL", "Luk installationsforslag", "Installer app"],
+    fi: ["Asenna ATL", "Sulje asennusehdotus", "Asenna sovellus"],
+    sv: ["Installera ATL", "Stäng installationsförslaget", "Installera appen"],
+    nb: ["Installer ATL", "Lukk installasjonsforslaget", "Installer appen"],
+    is: ["Setja ATL upp", "Loka uppsetningartillögu", "Setja app upp"],
+  };
+  function chipText() {
+    var langs = navigator.languages || [navigator.language || "en"];
+    for (var i = 0; i < langs.length; i++) {
+      var k = String(langs[i] || "").toLowerCase().slice(0, 2);
+      if (CHIP[k]) return CHIP[k];
+    }
+    return CHIP.en;
+  }
 
   function remove() {
     if (chip && chip.parentNode) chip.parentNode.removeChild(chip);
@@ -24,16 +93,17 @@
 
   function show() {
     if (chip || !deferred) return;
-    if (!navigator.onLine) return;
+    if (!navigator.onLine) return;    if (saveData) return;
     try {
       if (matchMedia("(display-mode: standalone)").matches || navigator.standalone) return;
     } catch (_) {}
     try {
       if (localStorage.getItem(DISMISS)) return;
     } catch (_) {}
+    var t = chipText();
     chip = document.createElement("div");
     chip.setAttribute("role", "region");
-    chip.setAttribute("aria-label", "Install app");
+    chip.setAttribute("aria-label", t[2]);
     chip.style.cssText = [
       "position:fixed",
       "left:max(12px,env(safe-area-inset-left))",
@@ -52,12 +122,12 @@
     ].join(";");
     var go = document.createElement("button");
     go.type = "button";
-    go.textContent = "Install ATL";
+    go.textContent = t[0];
     go.style.cssText = "min-height:36px;padding:0 12px;border:0;border-radius:8px;background:#22d3ee;color:#061019;font:inherit;font-weight:700;cursor:pointer";
     var no = document.createElement("button");
     no.type = "button";
     no.textContent = "×";
-    no.setAttribute("aria-label", "Dismiss install prompt");
+    no.setAttribute("aria-label", t[1]);
     no.style.cssText = "width:36px;height:36px;border:0;border-radius:8px;background:transparent;color:#9fb0c6;font-size:18px;cursor:pointer";
     go.addEventListener("click", function () {
       if (!deferred) return remove();

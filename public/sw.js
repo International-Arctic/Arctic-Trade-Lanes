@@ -6,7 +6,7 @@
    - static assets are cache-first with a background refresh, bounded to 120
      entries / 30 days so the cache cannot grow without limit.
    The /dp-world tile cache stays in its own scoped worker (/dpworld-sw.js). */
-const VERSION = "atl-edge-v2";
+const VERSION = "atl-edge-v3";
 const PAGES = `${VERSION}-pages`;
 const ASSETS = `${VERSION}-assets`;
 const OFFLINE = "/offline.html";
@@ -14,6 +14,15 @@ const PRECACHE = [OFFLINE, "/favicon.svg", "/icons/icon-192.png", "/icons/icon-5
 const MAX_PAGES = 40;
 const MAX_ASSETS = 120;
 const ASSET_TTL = 30 * 24 * 3600 * 1000;
+
+/* Device profile (2026-12-11): the page reports what kind of hardware it runs
+   on (memory, cores, Save-Data) so the cache budget and the background refresh
+   scale to phones, foldables, TVs and routers instead of assuming a laptop.
+   Defaults are the old behaviour, so a page that never reports stays safe. */
+const DEVICE = { tier: "std", saveData: false };
+function assetCap() {
+  return DEVICE.tier === "lite" ? 60 : MAX_ASSETS;
+}
 const ASSET_RE = /\.(?:css|js|mjs|json|woff2?|ttf|otf|png|jpe?g|webp|avif|gif|svg|ico|webmanifest|geojson|csv|txt|md|xml)$/i;
 
 self.addEventListener("install", (e) => {
@@ -36,6 +45,10 @@ self.addEventListener("activate", (e) => {
 
 self.addEventListener("message", (e) => {
   if (e.data === "SKIP_WAITING") self.skipWaiting();
+  if (e.data && e.data.type === "device-profile") {
+    DEVICE.tier = e.data.tier === "lite" || e.data.tier === "full" ? e.data.tier : "std";
+    DEVICE.saveData = !!e.data.saveData;
+  }
 });
 
 function eligible(req) {
@@ -98,28 +111,39 @@ async function navigate(req, money) {
 async function asset(req) {
   const cache = await caches.open(ASSETS);
   const hit = await cache.match(req);
-  const network = fetch(req)
-    .then((res) => {
-      if (res && res.ok && res.type === "basic") {
-        const copy = res.clone();
-        const headers = new Headers(copy.headers);
-        headers.set("x-sw-cached-at", String(Date.now()));
-        cache
-          .put(req, new Response(copy.body, { status: copy.status, statusText: copy.statusText, headers }))
-          .then(() => trim(cache, MAX_ASSETS))
-          .catch(() => {});
-      }
-      return res;
-    })
-    .catch(() => null);
   if (hit) {
     const at = Number(hit.headers.get("x-sw-cached-at") || 0);
     if (at && Date.now() - at > ASSET_TTL) cache.delete(req).catch(() => {});
+    /* Save-Data: a cache hit is the whole answer; never revalidate an asset
+       that is already on disk on a metered connection. */
+    if (!DEVICE.saveData) refresh(req, cache);
     return hit;
   }
-  const res = await network;
+  const res = await fetch(req)
+    .then((r) => store(req, cache, r))
+    .catch(() => null);
   return res || Response.error();
 }
+
+function refresh(req, cache) {
+  fetch(req)
+    .then((r) => store(req, cache, r))
+    .catch(() => {});
+}
+
+function store(req, cache, res) {
+  if (res && res.ok && res.type === "basic") {
+    const copy = res.clone();
+    const headers = new Headers(copy.headers);
+    headers.set("x-sw-cached-at", String(Date.now()));
+    cache
+      .put(req, new Response(copy.body, { status: copy.status, statusText: copy.statusText, headers }))
+      .then(() => trim(cache, assetCap()))
+      .catch(() => {});
+  }
+  return res;
+}
+
 
 async function trim(cache, max) {
   try {
