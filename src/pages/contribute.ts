@@ -76,6 +76,9 @@ dl.rows dd{font-weight:600;word-break:break-all}
 .langs a[aria-current]{color:var(--ink);font-weight:700}
 .foot{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);color:var(--mut);font-size:.8rem;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 .linkbtn{background:none;border:0;color:var(--acc);padding:0;font:inherit;font-size:.8rem;cursor:pointer;text-decoration:underline}
+:focus-visible{outline:3px solid #81c784;outline-offset:2px}
+[aria-invalid="true"]{border-color:#ff8a80!important;box-shadow:0 0 0 2px rgba(255,138,128,.25)}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 `;
 
 function statusLabel(s: Record<string, string>, status: string): string {
@@ -111,7 +114,7 @@ export function contributePage(lang: string = "en", opts: { id?: string; ref?: s
   const statusBlock = `<section class="card" id="c-status" aria-labelledby="c-status-h">
 <h2 id="c-status-h">${esc(s.ct_status)}</h2>
 ${id ? `<dl class="rows"><dt>ID</dt><dd><code dir="ltr">${esc(id)}</code></dd>${st ? `<dt>${esc(s.f_type)}</dt><dd>${esc(s[TYPE_KEY[st.type] || ""] || st.type)}</dd><dt>${esc(s.ct_status)}</dt><dd><span class="st ${statusClass(stKey)}">${esc(statusLabel(s, stKey))}</span></dd>` : `<dt>${esc(s.ct_status)}</dt><dd><span class="st unknown">${esc(s.ct_st_unknown)}</span></dd>`}</dl>` : ""}
-<form method="get" action="${esc(href)}" style="margin-top:${id ? "14px" : "0"}"><label for="c-id">${esc(s.ct_status)}<input id="c-id" name="id" type="text" maxlength="36" dir="ltr" autocomplete="off" placeholder="00000000-0000-0000-0000-000000000000" value="${esc(id)}"></label><button type="submit">→</button></form>
+<form method="get" action="${esc(href)}" style="margin-top:${id ? "14px" : "0"}"><label for="c-id">${esc(s.ct_status)}<input id="c-id" name="id" type="text" maxlength="36" dir="ltr" autocomplete="off" placeholder="00000000-0000-0000-0000-000000000000" value="${esc(id)}"></label><button type="submit" aria-label="${esc(s.ct_status)}" title="${esc(s.ct_status)}">→</button></form>
 </section>`;
 
   const payBand = `<section class="card" id="c-pay" data-lang="${l}">
@@ -241,8 +244,19 @@ ${payBand}
   var qn=queue().length;if(qn)off(T.pending.replace('{n}',qn));
   addEventListener('atlx-queue',function(e){var d=(e&&e.detail)||{};if(d.sent)off(T.sent);else if(d.left)off(T.pending.replace('{n}',d.left))});
   if(clr)clr.addEventListener('click',function(){clearDraft();off('');showClear(false)});
+  F.addEventListener('input',function(e){if(e.target&&e.target.removeAttribute)e.target.removeAttribute('aria-invalid')});
   F.addEventListener('submit',function(e){
     if(!window.fetch)return;e.preventDefault();
+    /* Mirror the intake contract before spending a round trip: name >= 2,
+       details >= 10, consent checked, URL http(s), email shaped. The server
+       still validates -- this only turns a generic error into a focused field. */
+    var el=F.elements,bad=null;
+    if(!el.name.value.trim()||el.name.value.trim().length<2)bad=el.name;
+    else if(!el.details.value.trim()||el.details.value.trim().length<10)bad=el.details;
+    else if(el.url.value&&!/^https?:\\/\\//i.test(el.url.value.trim()))bad=el.url;
+    else if(el.contact.value&&!/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(el.contact.value.trim()))bad=el.contact;
+    else if(!el.consent.checked)bad=el.consent;
+    if(bad){bad.setAttribute('aria-invalid','true');try{bad.focus()}catch(_){}m.textContent=F.getAttribute('data-err');return}
     var o=fields();b.disabled=true;m.textContent='…';
     if(!navigator.onLine){enqueue(o);clearDraft();showClear(false);off(T.queued);m.textContent='';b.disabled=false;return}
     fetch(F.action,{method:'POST',headers:{'content-type':'application/json','accept':'application/json'},body:JSON.stringify(o)})

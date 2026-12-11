@@ -20,6 +20,7 @@ import { startAisIngestion } from "./src/services/aisIngest";
 import { capitalLinkGreecePage, capitalLinkGreeceGeoJSON } from "./src/pages/capitalLinkGreece";
 import { greecePersonPage, greecePeopleSitemap } from "./src/pages/greecePerson";
 import { capitalLinkShippingPage, capitalLinkShippingGeoJSON } from "./src/pages/capitalLinkShipping";
+import { arcticCapitalPage, arcticCapitalSitemap, arcticCapitalGeoJSON } from "./src/pages/arcticCapital";
 import { proofOfTalkAbuDhabiPage, proofOfTalkAbuDhabiGeoJSON } from "./src/pages/proofOfTalkAbuDhabi";
 import {
   getGovernor,
@@ -94,7 +95,7 @@ app.use("*", async (c, next) => {
   c.header("X-Frame-Options", "SAMEORIGIN");
   c.header("Permissions-Policy", "camera=(), microphone=(), geolocation=(), usb=(), serial=(), hid=(), midi=()");
   c.header("Strict-Transport-Security", "max-age=31536000");
-  c.header("Content-Security-Policy", "object-src 'none'; frame-ancestors 'self'; base-uri 'self'");
+  c.header("Content-Security-Policy", "object-src 'none'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'");
 });
 
 /**
@@ -215,6 +216,15 @@ app.get("/radar/capital-link-shipping-webinar-series-2026", () => capitalLinkShi
 app.get("/el/radar/capital-link-shipping-webinar-series-2026", () => capitalLinkShippingPage("el"));
 app.get("/nb/radar/capital-link-shipping-webinar-series-2026", () => capitalLinkShippingPage("nb"));
 app.get("/api/capital-link-shipping-2026.geojson", () => capitalLinkShippingGeoJSON());
+// ARCTIC-CAPITAL-20261211: sourced Arctic commercial roster (EN/RU/ZH/KO/JA) + ports GeoJSON + sitemap.
+app.get("/arctic-capital", () => arcticCapitalPage());
+app.get("/:lc/arctic-capital", (c) => {
+  const lc = String(c.req.param("lc") || "").toLowerCase();
+  return (["ru", "zh", "ko", "ja"] as string[]).includes(lc) ? arcticCapitalPage(lc as any) : c.notFound();
+});
+app.get("/sitemap-arctic-capital.xml", () => arcticCapitalSitemap());
+app.get("/api/arctic-capital-2026.geojson", () => arcticCapitalGeoJSON());
+
 // JOIN-20261207: commercial entry point, one edition per supported language (22).
 app.get("/join", () => joinPage());
 app.get("/:lc/join", (c) => {

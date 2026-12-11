@@ -98,7 +98,9 @@
       body: JSON.stringify(item && item.o ? item.o : item),
     })
       .then(function (r) {
-        if (!r.ok && r.status !== 400 && r.status !== 422 && r.status !== 429) return;
+        /* 429 is "try later", not "your note is bad": keep it queued so a rate
+           limit cannot silently delete a contribution. Only 400/422 discard. */
+        if (!r.ok && r.status !== 400 && r.status !== 422) return;
         q.shift();
         try {
           localStorage.setItem(QUEUE, JSON.stringify(q));
