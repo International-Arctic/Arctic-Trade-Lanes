@@ -17,7 +17,7 @@ import { joinBand } from "./join";
 
 import { readFileSync } from "node:fs";import { EDGE_BOOT, EDGE_HEAD } from "../components/edgeApp";
 
-const UM_FEED = "https://unicornsmap.com/v1/map/people.json?limit=400";
+const UM_FEED = "https://unicornsmap.com/v1/map/people.json?limit=600";
 async function fetchJson(url: string, ms: number) {
   const ctrl = new AbortController();
   const t = setTimeout(() => ctrl.abort(), ms);
