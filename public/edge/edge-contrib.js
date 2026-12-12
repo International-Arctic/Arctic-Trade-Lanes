@@ -68,9 +68,13 @@ async function api(path, body) {
 
 const hex = (bytes) => [...new Uint8Array(bytes)].map((b) => b.toString(16).padStart(2, "0")).join("");
 
+/* The cache-busting nonce keeps the service worker from answering a job with a
+   cached copy: the point of the audit is what THIS edge serves right now. */
+const NOCACHE = `?pool=${Math.random().toString(36).slice(2, 10)}`;
+
 async function runTask(task) {
   if (task.kind === "asset-hash") {
-    const r = await fetch(task.path, { cache: "no-store" });
+    const r = await fetch(task.path + NOCACHE, { cache: "no-store" });
     if (!r.ok) throw new Error(`fetch ${task.path}: HTTP ${r.status}`);
     const buf = new Uint8Array(await r.arrayBuffer());
     const slice = buf.slice(task.offset, task.offset + task.length);
@@ -78,7 +82,7 @@ async function runTask(task) {
     return { sha256: hex(digest), bytes: slice.length };
   }
   if (task.kind === "i18n-leak") {
-    const pack = (p) => fetch(p, { cache: "no-store" }).then((r) => (r.ok ? r.json() : {}));
+    const pack = (p) => fetch(p + NOCACHE, { cache: "no-store" }).then((r) => (r.ok ? r.json() : {}));
     const [en, lc] = await Promise.all([pack("/x402/i18n/en.json"), pack(`/x402/i18n/${task.lc}.json`)]);
     return { keys: i18nLeakKeys(en, lc) };
   }
