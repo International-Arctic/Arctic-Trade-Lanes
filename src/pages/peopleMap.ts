@@ -537,7 +537,8 @@ main{position:relative;flex:1;display:flex;min-height:0}
 @media(pointer:coarse){#panel .close{min-width:44px;min-height:44px;font-size:22px}}
 footer{padding:6px 16px;border-top:1px solid var(--line);font-size:10px;color:#5d7b8d;display:flex;gap:12px;flex-wrap:wrap}
 footer a{color:#7fa4b8;text-decoration:none}
-@media(max-width:820px){#panel{position:absolute;right:0;top:0;bottom:0;width:86vw;max-width:none;z-index:25;box-shadow:-8px 0 30px rgba(0,0,0,.6)}}
+@media(max-width:820px){#panel{position:absolute;right:0;top:0;bottom:0;width:min(86vw,380px);max-width:none;z-index:25;box-shadow:-8px 0 30px rgba(0,0,0,.6)}}
+@media(max-width:640px){#panel{left:0;right:0;top:auto;bottom:0;width:auto;max-height:46vh;max-height:46dvh;border-left:0;border-top:1px solid var(--line);border-radius:14px 14px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.6);padding-bottom:calc(14px + env(safe-area-inset-bottom))}#panel.on{display:block}}
 </style>
 ${EDGE_HEAD}</head>
 <body>
@@ -581,7 +582,14 @@ ${joinBand("en")}
   var byName={}; PEOPLE.forEach(function(p){byName[p.n.toLowerCase()]=p;});
   var bySlug={}; PEOPLE.forEach(function(p){bySlug[p.s]=p;});
   var RM=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
-  function flyTo(o){ if(RM){map.jumpTo({center:o.center,zoom:o.zoom});}else{map.easeTo(o);} }
+  function panelPad(){
+    var pad={top:0,right:0,bottom:0,left:0};
+    if(!panel.classList.contains('on')) return pad;
+    var w=window.innerWidth,r=panel.getBoundingClientRect();
+    if(r.width>=w-1) pad.bottom=Math.round(r.height); else pad.right=Math.round(r.width);
+    return pad;
+  }
+  function flyTo(o){ var opts={center:o.center,zoom:o.zoom,padding:panelPad(),duration:o.duration||600}; if(RM){map.jumpTo({center:opts.center,zoom:opts.zoom,padding:opts.padding});}else{map.easeTo(opts);} }
   function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}  function hidePeek(){peek.classList.remove('on');}
   function showPeek(p,el){
     peek.innerHTML='<b>'+esc(p.n)+'</b><em>'+esc(p.r)+(p.o?' &middot; '+esc(p.o):'')+'</em>';
