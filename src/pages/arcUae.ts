@@ -17,7 +17,7 @@ import { EDGE_BOOT, EDGE_HEAD } from "../components/edgeApp";
 const ORIGIN = "https://arctictradelanes.com";
 const PAGE_PATH = "/radar/arc-uae-community-conference-2026";
 
-type Person = { slug: string; name: string; org: string; role: string; handle: string; dossier: string };
+type Person = { slug: string; name: string; org: string; role: string; handle: string; dossier: string; face?: string };
 type Session = { t: string; k: number; title: string; who: string };
 type Dataset = {
   contract: string;
@@ -113,8 +113,9 @@ export function arcUaePage(): Response {
   const rows = d.people
     .map(
       (p) =>
-        `<tr><td>${esc(p.name)}</td><td>${esc(p.role)}</td><td>${esc(p.org)}</td>` +
-        `<td class="num">HANDLE_UNKNOWN</td></tr>`,
+        `<tr><td>${p.face ? `<img class="face" src="${esc(p.face)}" alt="${esc(p.name)}" width="34" height="34" loading="lazy" onerror="this.style.display='none'">` : ""}${p.dossier ? `<a href="${esc(p.dossier)}">${esc(p.name)}</a>` : esc(p.name)}</td>` +
+        `<td>${esc(p.role)}</td><td>${esc(p.org)}</td>` +
+        `<td class="num">${esc(p.handle || "HANDLE_UNKNOWN")}</td></tr>`,
     )
     .join("");
 
@@ -175,6 +176,7 @@ th{text-align:left;font-size:10px;letter-spacing:.09em;text-transform:uppercase;
 td{border-bottom:1px solid #14293a;padding:8px 6px;vertical-align:top;color:#cfe3ee}
 td a{color:#eaf6ff;text-decoration:none;border-bottom:1px dotted #3d6b86}
 td.num{font-variant-numeric:tabular-nums;color:#8fd6a8;font-weight:700;white-space:nowrap}
+.face{width:34px;height:34px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:8px;border:1px solid #2b5468}
 .who{font-size:11.5px;color:#8fa9b8}
 .cta{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
 .cta a{font-size:12.5px;font-weight:700;text-decoration:none;padding:9px 14px;border-radius:9px;border:1px solid #23445c;color:#dff2fb;background:#0d2634}

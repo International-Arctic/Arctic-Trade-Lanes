@@ -1,0 +1,339 @@
+{
+ "contract": "atl-arc-uae-community-conference-2026-v1",
+ "event": {
+  "slug": "arc-uae-community-conference-2026",
+  "name": "Arc UAE Community Conference 2026",
+  "theme": "Stablecoins, cross-border payments and onchain settlement for the UAE market",
+  "date": "2026-12-11",
+  "dateLabel": "Friday 11 December 2026 · 12:00-15:30 GST (UTC+4)",
+  "venue": "DMCC conference venue, Jumeirah Lakes Towers, Dubai",
+  "city": "Dubai",
+  "iso2": "AE",
+  "lat": 25.0606917,
+  "lng": 55.1415732,
+  "organizer": "Pulsar Money and Alex Radu (Arc community)",
+  "site": "https://luma.com/ovzd0i0e",
+  "umPage": "https://unicornsmap.com/radar/arc-uae-community-conference-2026",
+  "currencies": [
+   "AED",
+   "USD",
+   "EUR",
+   "GBP",
+   "INR",
+   "RUB",
+   "PHP",
+   "USDC"
+  ],
+  "agenda": [
+   {
+    "t": "12:00-12:10",
+    "k": 1,
+    "title": "Welcome to Arc",
+    "who": "Alex Radu (Pulsar Money)"
+   },
+   {
+    "t": "12:20-12:30",
+    "k": 2,
+    "title": "Keynote: From Tokenization to Trading: Building Markets on Arc",
+    "who": "Ruslan Fakhrutdinov (Extended)"
+   },
+   {
+    "t": "12:30-12:55",
+    "k": 3,
+    "title": "Payments, Perps and the Stablecoin Economy",
+    "who": "Ruslan Fakhrutdinov (Extended) · Georgy Sokolov (Wirex) · moderator Chiara Munaretto (Claireline)"
+   },
+   {
+    "t": "12:55-13:20",
+    "k": 4,
+    "title": "Banking on Blockchain",
+    "who": "Rohan Misra (AMINA) · Arya Nedaee (Cryptic) · Ahmed Shafi (Zig Finance) · Hamed Moussa (Axon) · moderator Alex Radu (Pulsar Money)"
+   },
+   {
+    "t": "13:20-13:45",
+    "k": 5,
+    "title": "Funding the Next Cycle",
+    "who": "Brenton Naicker (CV VC) · Juliet Su (NewTribe Capital) · Mansoor Madhavji (Blockchain Founders Fund) · Daniel Kislinskiy (Cicada Capital) · moderator Gigi de Vries (Cryptic)"
+   },
+   {
+    "t": "13:45-14:20",
+    "k": 6,
+    "title": "How Onchain Goes Mainstream",
+    "who": "Armand Didier (Aurora Labs) · Aravindh Kumar (Avail) · Etienne Gandon (Transak) · Yana Mar (ChangeNOW) · Isaev (LiftDotFun) · moderator Timur Galimov (Protofire)"
+   },
+   {
+    "t": "14:00",
+    "k": 7,
+    "title": "DMCC Remarks",
+    "who": "Alena Shmalko (DMCC Crypto Centre)"
+   },
+   {
+    "t": "14:20-14:45",
+    "k": 8,
+    "title": "Stablecoin Adoption in the UAE",
+    "who": "Mo Ali Yusuf (Fuze Finance) · Irina Karagyaur (Draper University) · Zachary John (Stable Summit) · moderator Maxime Baron (Hash Consulting)"
+   },
+   {
+    "t": "14:45-14:50",
+    "k": 9,
+    "title": "Closing Remarks",
+    "who": "Alex Radu (Pulsar Money) · Maxime Baron (Hash Consulting)"
+   },
+   {
+    "t": "14:50-15:30",
+    "k": 10,
+    "title": "Coffee, Food & Networking",
+    "who": ""
+   }
+  ]
+ },
+ "people": [
+  {
+   "slug": "alex-radu",
+   "name": "Alex Radu",
+   "org": "Pulsar Money",
+   "role": "Welcome to Arc · moderator, Banking on Blockchain · closing remarks",
+   "handle": "@Alex__Radu",
+   "dossier": "https://unicornsmap.com/person/alex-radu",
+   "face": "/images/people/arc-uae-2026/alex-radu.jpg"
+  },
+  {
+   "slug": "ruslan-fakhrutdinov",
+   "name": "Ruslan Fakhrutdinov",
+   "org": "Extended",
+   "role": "Keynote · Payments, perps and the stablecoin economy",
+   "handle": "HANDLE_UNKNOWN",
+   "dossier": "https://unicornsmap.com/person/ruslan-fakhrutdinov",
+   "face": "/images/people/arc-uae-2026/ruslan-fakhrutdinov.jpg"
+  },
+  {
+   "slug": "georgy-sokolov",
+   "name": "Georgy Sokolov",
+   "org": "Wirex",
+   "role": "Payments, perps and the stablecoin economy",
+   "handle": "HANDLE_UNKNOWN",
+   "dossier": "https://unicornsmap.com/person/georgy-sokolov",
+   "face": "/images/people/arc-uae-2026/georgy-sokolov.jpg"
+  },
+  {
+   "slug": "chiara-munaretto",
+   "name": "Chiara Munaretto",
+   "org": "Claireline",
+   "role": "Moderator, Payments, perps and the stablecoin economy",
+   "handle": "HANDLE_UNKNOWN",
+   "dossier": "https://unicornsmap.com/person/chiara-munaretto",
+   "face": "/images/people/arc-uae-2026/chiara-munaretto.jpg"
+  },
+  {
+   "slug": "rohan-misra",
+   "name": "Rohan Misra",
+   "org": "AMINA",
+   "role": "Banking on Blockchain",
+   "handle": "HANDLE_UNKNOWN",
+   "dossier": "https://unicornsmap.com/person/rohan-misra",
+   "face": "/images/people/arc-uae-2026/rohan-misra.jpg"
+  },
+  {
+   "slug": "arya-nedaee",
+   "name": "Arya Nedaee",
+   "org": "Cryptic",
+   "role": "Banking on Blockchain",
+   "handle": "HANDLE_UNKNOWN",
+   "dossier": "https://unicornsmap.com/person/arya-nedaee",
+   "face": "/images/people/arc-uae-2026/arya-nedaee.jpg"
+  },
+  {
+   "slug": "ahmed-shafi",
+   "name": "Ahmed Shafi",
+   "org": "Zig Finance",
+   "role": "Banking on Blockchain",
+   "handle": "HANDLE_UNKNOWN",
+   "dossier": "https://unicornsmap.com/person/ahmed-shafi",
+   "face": "/images/people/arc-uae-2026/ahmed-shafi.jpg"
+  },
+  {
+   "slug": "hamed-moussa",
+   "name": "Hamed Moussa",
+   "org": "Axon",
+   "role": "Banking on Blockchain",
+   "handle": "HANDLE_UNKNOWN",
+   "dossier": "https://unicornsmap.com/person/hamed-moussa",
+   "face": "/images/people/arc-uae-2026/hamed-moussa.jpg"
+  },
+  {
+   "slug": "brenton-naicker",
+   "name": "Brenton Naicker",
+   "org": "CV VC",
+   "role": "Funding the Next Cycle",
+   "handle": "HANDLE_UNKNOWN",
+   "dossier": "https://unicornsmap.com/person/brenton-naicker",
+   "face": "/images/people/arc-uae-2026/brenton-naicker.jpg"
+  },
+  {
+   "slug": "juliet-su",
+   "name": "Juliet Su",
+   "org": "NewTribe Capital",
+   "role": "Funding the Next Cycle",
+   "handle": "HANDLE_UNKNOWN",
+   "dossier": "https://unicornsmap.com/person/juliet-su",
+   "face": "/images/people/arc-uae-2026/juliet-su.jpg"
+  },
+  {
+   "slug": "mansoor-madhavji",
+   "name": "Mansoor Madhavji",
+   "org": "Blockchain Founders Fund",
+   "role": "Funding the Next Cycle",
+   "handle": "HANDLE_UNKNOWN",
+   "dossier": "https://unicornsmap.com/person/mansoor-madhavji",
+   "face": ""
+  },
+  {
+   "slug": "daniel-kislinskiy",
+   "name": "Daniel Kislinskiy",
+   "org": "Cicada Capital",
+   "role": "Funding the Next Cycle",
+   "handle": "HANDLE_UNKNOWN",
+   "dossier": "https://unicornsmap.com/person/daniel-kislinskiy",
+   "face": "/images/people/arc-uae-2026/daniel-kislinskiy.jpg"
+  },
+  {
+   "slug": "gigi-de-vries",
+   "name": "Gigi de Vries",
+   "org": "Cryptic",
+   "role": "Moderator, Funding the Next Cycle",
+   "handle": "HANDLE_UNKNOWN",
+   "dossier": "https://unicornsmap.com/person/gigi-de-vries",
+   "face": ""
+  },
+  {
+   "slug": "armand-didier",
+   "name": "Armand Didier",
+   "org": "Aurora Labs",
+   "role": "How Onchain Goes Mainstream",
+   "handle": "HANDLE_UNKNOWN",
+   "dossier": "https://unicornsmap.com/person/armand-didier",
+   "face": ""
+  },
+  {
+   "slug": "aravindh-kumar",
+   "name": "Aravindh Kumar",
+   "org": "Avail",
+   "role": "How Onchain Goes Mainstream",
+   "handle": "HANDLE_UNKNOWN",
+   "dossier": "https://unicornsmap.com/person/aravindh-kumar",
+   "face": ""
+  },
+  {
+   "slug": "etienne-gandon",
+   "name": "Etienne Gandon",
+   "org": "Transak",
+   "role": "How Onchain Goes Mainstream",
+   "handle": "HANDLE_UNKNOWN",
+   "dossier": "https://unicornsmap.com/person/etienne-gandon",
+   "face": ""
+  },
+  {
+   "slug": "yana-mar",
+   "name": "Yana Mar",
+   "org": "ChangeNOW",
+   "role": "How Onchain Goes Mainstream",
+   "handle": "HANDLE_UNKNOWN",
+   "dossier": "https://unicornsmap.com/person/yana-mar",
+   "face": ""
+  },
+  {
+   "slug": "isaev",
+   "name": "Isaev",
+   "org": "LiftDotFun",
+   "role": "How Onchain Goes Mainstream",
+   "handle": "HANDLE_UNKNOWN",
+   "dossier": "https://unicornsmap.com/person/isaev",
+   "face": ""
+  },
+  {
+   "slug": "timur-galimov",
+   "name": "Timur Galimov",
+   "org": "Protofire",
+   "role": "Moderator, How Onchain Goes Mainstream",
+   "handle": "HANDLE_UNKNOWN",
+   "dossier": "https://unicornsmap.com/person/timur-galimov",
+   "face": ""
+  },
+  {
+   "slug": "alena-shmalko",
+   "name": "Alena Shmalko",
+   "org": "DMCC Crypto Centre",
+   "role": "DMCC remarks",
+   "handle": "HANDLE_UNKNOWN",
+   "dossier": "https://unicornsmap.com/person/alena-shmalko",
+   "face": "/images/people/arc-uae-2026/alena-shmalko.jpg"
+  },
+  {
+   "slug": "mo-ali-yusuf",
+   "name": "Mo Ali Yusuf",
+   "org": "Fuze Finance",
+   "role": "Stablecoin Adoption in the UAE",
+   "handle": "HANDLE_UNKNOWN",
+   "dossier": "https://unicornsmap.com/person/mo-ali-yusuf",
+   "face": "/images/people/arc-uae-2026/mo-ali-yusuf.jpg"
+  },
+  {
+   "slug": "irina-karagyaur",
+   "name": "Irina Karagyaur",
+   "org": "Draper University",
+   "role": "Stablecoin Adoption in the UAE",
+   "handle": "HANDLE_UNKNOWN",
+   "dossier": "https://unicornsmap.com/person/irina-karagyaur",
+   "face": "/images/people/arc-uae-2026/irina-karagyaur.jpg"
+  },
+  {
+   "slug": "zachary-john",
+   "name": "Zachary John",
+   "org": "Stable Summit",
+   "role": "Stablecoin Adoption in the UAE",
+   "handle": "HANDLE_UNKNOWN",
+   "dossier": "https://unicornsmap.com/person/zachary-john",
+   "face": "/images/people/arc-uae-2026/zachary-john.jpg"
+  },
+  {
+   "slug": "maxime-baron",
+   "name": "Maxime Baron",
+   "org": "Hash Consulting",
+   "role": "Moderator, Stablecoin Adoption in the UAE · closing remarks",
+   "handle": "HANDLE_UNKNOWN",
+   "dossier": "https://unicornsmap.com/person/maxime-baron",
+   "face": ""
+  }
+ ],
+ "orgs": [
+  "AMINA",
+  "Aurora Labs",
+  "Avail",
+  "Axon",
+  "Blockchain Founders Fund",
+  "CV VC",
+  "ChangeNOW",
+  "Cicada Capital",
+  "Claireline",
+  "Cryptic",
+  "DMCC Crypto Centre",
+  "Draper University",
+  "Extended",
+  "Fuze Finance",
+  "Hash Consulting",
+  "LiftDotFun",
+  "NewTribe Capital",
+  "Protofire",
+  "Pulsar Money",
+  "Stable Summit",
+  "Transak",
+  "Wirex",
+  "Zig Finance"
+ ],
+ "counts": {
+  "people": 24,
+  "orgs": 23,
+  "sessions": 10,
+  "portraits": 17
+ }
+}
