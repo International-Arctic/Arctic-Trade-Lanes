@@ -129,6 +129,15 @@ function readPack(lang: string): Record<string, unknown> | null {
 
 function resolveSeo(lang: string, basePath: string): RouteSeo {
   const base = ROUTE_SEO[basePath] ?? DEFAULT_SEO;
+  if (basePath === "/" && lang !== "en") {
+    const pack = homePack(lang);
+    const heading = pack?.home_title || "";
+    const body = pack?.home_desc || "";
+    if (heading || body) {
+      return { ...base, title: heading ? `${heading} · ArcticTradeLanes.com` : base.title, description: body || base.description };
+    }
+    return base;
+  }
   const keys = LOCALISED_HEAD_ROUTES[basePath];
   if (!keys) return base;
   // English reads its own pack too: the money surface has one copy source, so
@@ -251,8 +260,33 @@ function readOwnPage(basePath: string, lang: string): string | null {
  * duplicate-content signal the sentence above promises to avoid.
  */
 export function availableLocales(basePath: string): string[] {
-  if (basePath === "/" || readOwnPage(basePath, "en") === null) return ["en"];
+  if (basePath === "/") return ["en", ...LOCALES.filter((l) => l !== "en" && homePack(l) !== null)];
+  if (readOwnPage(basePath, "en") === null) return ["en"];
   return ["en", ...LOCALES.filter((l) => l !== "en" && readOwnPage(basePath, l) !== null)];
+}
+
+/**
+ * Home editions that carry their own copy.
+ *
+ * The home body is the SPA mount plus the server-rendered home-extras block, so a home
+ * locale only becomes its own page once that block is fully translated. A locale with a
+ * missing key still renders an English string, and must stay an English-fallback URL
+ * (canonical to /, noindex) exactly like an untranslated sub-page.
+ */
+const homePackCache = new Map<string, Record<string, string> | null>();
+function homePack(lang: string): Record<string, string> | null {
+  if (!homePackCache.has(lang)) {
+    let pack: Record<string, string> | null = null;
+    try {
+      const all = JSON.parse(readFileSync(new URL("../home/home-extras.i18n.json", import.meta.url), "utf8")) as Record<string, Record<string, string>>;
+      const candidate = all[lang] || null;
+      pack = candidate && Object.keys(all.en).every((k) => k in candidate) ? candidate : null;
+    } catch {
+      pack = null;
+    }
+    homePackCache.set(lang, pack);
+  }
+  return homePackCache.get(lang)!;
 }
 
 type HeadContext = {
@@ -315,6 +349,8 @@ function headBlock(ctx: HeadContext): string {
     `    <meta property="og:description" content="${escapeHtml(seo.description)}" />`,
     `    <meta property="og:url" content="${escapeHtml(canonical)}" />`,
     `    <meta name="twitter:card" content="summary_large_image" />`,
+    `    <meta name="twitter:title" content="${escapeHtml(seo.title)}" />`,
+    `    <meta name="twitter:description" content="${escapeHtml(seo.description)}" />`,
     `    <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>`,
   ].join("\n");
 }
@@ -330,7 +366,10 @@ function headBlock(ctx: HeadContext): string {
  */
 const VENDORED_HEAD_TAGS = [
   /<link\s+rel=["']alternate["'][^>]*>\s*/gi,
+  /<link\s+rel=["']canonical["'][^>]*>\s*/gi,
   /<meta\s+property=["']og:locale(?::alternate)?["'][^>]*>\s*/gi,
+  /<meta\s+property=["']og:(?:title|description|url|type)["'][^>]*>\s*/gi,
+  /<meta\s+name=["']twitter:(?:title|description)["'][^>]*>\s*/gi,
   /<meta\s+name=["']robots["'][^>]*>\s*/gi,
 ];
 

@@ -2,6 +2,20 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
+    <loc>https://arctictradelanes.com/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arctictradelanes.com/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://arctictradelanes.com/zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arctictradelanes.com/"/>
+  </url>
+  <url>
+    <loc>https://arctictradelanes.com/zh</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arctictradelanes.com/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://arctictradelanes.com/zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arctictradelanes.com/"/>
+  </url>
+  <url>
     <loc>https://arctictradelanes.com/collaborate</loc>
     <lastmod>2026-10-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://arctictradelanes.com/collaborate"/>

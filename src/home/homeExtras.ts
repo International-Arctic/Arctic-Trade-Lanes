@@ -8,7 +8,7 @@
  * Templates only: every visible string comes from home-extras.i18n.json (22 locales) or from the
  * neutral data file home-extras.data.json. No per-page prose. Kill switch: ATL_HOME_EXTRAS=0.
  */
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { joinBand } from "../pages/join";
 import { readFieldNotes } from "./intakeRoutes";
 
@@ -140,6 +140,10 @@ function payBand(lang: string): string {
 }
 
 const CSS = `#atl-x{--x-bg:#0b1220;--x-card:#111a2b;--x-line:#1f2d44;--x-ink:#e5edf7;--x-mute:#9fb0c6;--x-acc:#22d3ee;--x-acc2:#f59e0b;background:var(--x-bg);color:var(--x-ink);font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;padding:0 0 88px;position:relative;overflow-x:hidden;border-top:1px solid var(--x-line)}
+#atl-x[lang="zh"]{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC","Source Han Sans SC",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.75}
+#atl-x[lang="zh"] h1,#atl-x[lang="zh"] h2,#atl-x[lang="zh"] h3{line-height:1.45;letter-spacing:0}
+#atl-x[lang="zh"] .x-lede{line-height:1.85}
+#atl-x[lang="zh"] .x-sub{text-transform:none;letter-spacing:.02em}
 #atl-x *{box-sizing:border-box}#atl-x a{color:var(--x-acc);text-decoration:none}#atl-x a:hover{text-decoration:underline}
 #atl-x .x-wrap{max-width:1180px;margin:0 auto;padding:0 16px}
 #atl-x .x-pay{background:linear-gradient(90deg,#0e2233,#0b1220 70%);border-bottom:1px solid var(--x-line)}
@@ -200,11 +204,11 @@ const CSS = `#atl-x{--x-bg:#0b1220;--x-card:#111a2b;--x-line:#1f2d44;--x-ink:#e5
 function t(lang: string): Dict { return { ...I18N.en, ...(I18N[lang] || {}) }; }
 
 /** Yandex RTB slot, same markup pattern as the SPA slots (atl-ads.js scans [data-yandex-rtb-slot]). */
-function adSlot(id: string): string {
-  return `<div class="x-adwrap"><aside id="${id}" data-yandex-rtb-slot="${id}" data-atl-ad="${id.replace(/^atl-ad-/, "")}" aria-label="Advertisement" class="atl-ad atlx-ad"><span class="atl-ad-label" aria-hidden="true">Advertisement</span><div id="yandex_rtb_${id}" class="atl-ad-body"></div></aside></div>`;
+function adSlot(id: string, label = "Advertisement"): string {
+  return `<div class="x-adwrap"><aside id="${id}" data-yandex-rtb-slot="${id}" data-atl-ad="${id.replace(/^atl-ad-/, "")}" aria-label="${esc(label)}" class="atl-ad atlx-ad"><span class="atl-ad-label" aria-hidden="true">${esc(label)}</span><div id="yandex_rtb_${id}" class="atl-ad-body"></div></aside></div>`;
 }
 /** Generic ad-network unit container: stays collapsed (:empty) until a network script fills it. */
-const netUnit = (id: string) => `<div class="atlx-net" id="${id}" data-atl-net-unit="${id}" aria-label="Advertisement"></div>`;
+const netUnit = (id: string, label = "Advertisement") => `<div class="atlx-net" id="${id}" data-atl-net-unit="${id}" aria-label="${esc(label)}"></div>`;
 
 function eventsLd(lang: string, now: number): object[] {
   return DATA.events
@@ -306,7 +310,7 @@ export function homeExtrasHtml(lang: string, now = Date.now()): string {
   const rtl = L === "ar";
   const msgAttrs = `data-ok="${esc(s.msg_ok)}" data-err="${esc(s.msg_err)}" data-rate="${esc(s.msg_rate)}"`;
 
-  const nav = [["atlx-offers", (OFFERS[L] || OFFERS.en).nav], ["atlx-star", s.nav_star], ["atlx-routes", s.nav_routes], ["atlx-corridor", s.nav_corridor], ["atlx-audiences", s.nav_audiences], ["atlx-vessels", s.nav_vessels], ["atlx-atlas", s.nav_atlas], ["atlx-funding", s.nav_funding], ["atlx-token", s.nav_token], ["atlx-events", s.nav_events], ["atlx-people", s.nav_people], ["atlx-contribute", s.nav_contrib], ["atlx-support", s.nav_support], ["atlx-diligence", s.nav_diligence || "Diligence"], ["atlx-population", s.pop_h ? "Population" : s.nav_audiences]]
+  const nav = [["atlx-offers", (OFFERS[L] || OFFERS.en).nav], ["atlx-star", s.nav_star], ["atlx-routes", s.nav_routes], ["atlx-corridor", s.nav_corridor], ["atlx-audiences", s.nav_audiences], ["atlx-vessels", s.nav_vessels], ["atlx-atlas", s.nav_atlas], ["atlx-funding", s.nav_funding], ["atlx-token", s.nav_token], ["atlx-events", s.nav_events], ["atlx-people", s.nav_people], ["atlx-contribute", s.nav_contrib], ["atlx-support", s.nav_support], ["atlx-diligence", s.nav_diligence || "Diligence"], ["atlx-population", s.nav_population || "Population"]]
     .map(([id, label]) => `<li><a href="#${id}">${esc(label)}</a></li>`).join("");
 
   const facts = DATA.fact_indexes.map((k) => `<a href="${p}/${k}">${esc(s[`fx_${k}`] || k)}</a>`).join("");
@@ -332,7 +336,7 @@ export function homeExtrasHtml(lang: string, now = Date.now()): string {
 <button type="submit">${esc(s.f_submit_tok)}</button><p class="x-msg" role="status" aria-live="polite"></p>
 <p class="x-small">${esc(s.privacy)}</p></form></div>
 <div class="x-disc" role="note"><strong>${esc(s.disc_h)}</strong>${esc(s.disc_p)}</div>
-<a class="x-um" href="${esc(DATA.um_banner.href)}" rel="noopener" target="_blank" data-atl-crossbanner="unicornsmap">${esc(DATA.um_banner.copy)} →</a>
+<a class="x-um" href="${esc(DATA.um_banner.href)}" rel="noopener" target="_blank" data-atl-crossbanner="unicornsmap">${esc(s.um_banner || DATA.um_banner.copy)} →</a>
 </div></section>`;
 
 
@@ -361,7 +365,7 @@ export function homeExtrasHtml(lang: string, now = Date.now()): string {
   const routes = `<section id="atlx-routes" aria-labelledby="atlx-routes-h"><div class="x-wrap">
 <h2 id="atlx-routes-h">${esc(s.routes_h)}</h2><p class="x-lede">${esc(s.routes_lede)}</p>
 <div class="x-grid">${[1,2,3,4,5,6].map((i) => `<div class="x-card"><h3>${esc(s[`route${i}_h`])}</h3><p>${esc(s[`route${i}_p`])}</p></div>`).join("")}</div>
-<div class="x-cta" style="margin-top:12px"><a href="${p}/arctic-economic-atlas">${esc(s.routes_cta)} →</a><a href="${p}/companies">${esc(s.routes_cta)} →</a><a href="${p}/programs">${esc(s.routes_cta)} →</a></div>
+<div class="x-cta" style="margin-top:12px"><a href="${p}/arctic-economic-atlas">${esc(s.routes_cta_atlas || s.routes_cta)} →</a><a href="${p}/companies">${esc(s.routes_cta_companies || s.routes_cta)} →</a><a href="${p}/programs">${esc(s.routes_cta_programs || s.routes_cta)} →</a></div>
 <p class="x-small">${esc(s.routes_total)}</p>
 </div></section>`;
 
@@ -373,7 +377,7 @@ ${rankTable(L)}
 </div></section>`;
 
   const yacht = `<section id="atlx-yacht" aria-labelledby="atlx-yacht-h"><div class="x-wrap">
-<p class="x-kick">Polar yacht dossier</p><h2 id="atlx-yacht-h">${esc(s.yacht_h)}</h2><p class="x-lede">${esc(s.yacht_lede)}</p>
+<p class="x-kick">${esc(s.yacht_kick || "Polar yacht dossier")}</p><h2 id="atlx-yacht-h">${esc(s.yacht_h)}</h2><p class="x-lede">${esc(s.yacht_lede)}</p>
 <div class="x-grid">
 <div class="x-card"><h3>${esc(s.yacht_y1_h)}</h3><p>${esc(s.yacht_y1_p)}</p></div>
 <div class="x-card"><h3>${esc(s.yacht_y2_h)}</h3><p>${esc(s.yacht_y2_p)}</p></div>
@@ -458,9 +462,9 @@ ${past.length ? `<h3 class="x-sub">${esc(s.ev_past)}</h3><ul class="x-ev">${past
 
   // Neutral people section: name, public role, Arctic relevance, radar + ATL profile links. No CTA/ads/token here.
   const people = `<section id="atlx-people" class="x-ppl" aria-labelledby="atlx-people-h"><div class="x-wrap">
-<h2 id="atlx-people-h">${esc(s.ppl_h)}</h2><p class="x-lede">${esc(s.ppl_lede)}</p><p class="x-small">Map pins now use polar-ring initials, with a named source on every tier tag. No portrait imagery, no net-worth figures, no invented wealth.</p>
-<div class="x-grid">${DATA.people.map((x) => { const badge = x.tier === "UHNWI" ? `<span class="x-pin-hnwi">${esc(s.pin_uh || s.ppl_pin_hnwi)}</span>` : x.tier === "HNWI" ? `<span class="x-pin-hnwi">${esc(s.pin_hnwi || s.ppl_pin_uh)}</span>` : x.tier === "institution" ? `<span class="x-pin-inst">${esc(s.pin_inst)}</span>` : ""; const coord = x.coords ? `<span class="x-coord">${x.coords[0].toFixed(4)}° / ${x.coords[1].toFixed(4)}°</span>` : ""; const aff = x.affiliation ? `<p class="x-aff">${esc(tri(x.affiliation, L))}</p>` : ""; const src = x.source_url ? `<a href="${esc(x.source_url)}" rel="noopener" target="_blank">${esc(s.ppl_src)}</a>` : ""; const mapHref = x.coords ? `href="/#atlx-people" data-atlx-pin="${esc(x.slug)}"` : ""; return `<div class="x-card"><div class="x-pc-head">${polarPin(tri(x.name, L))}<div><h3><a href="${p}/people/${x.slug}">${esc(tri(x.name, L))}</a></h3><p class="x-role">${esc(tri(x.role, L))}</p></div></div>${badge ? `<p class="x-tier">${badge}</p>` : ""}${coord ? `<p class="x-coords"><a ${mapHref} title="${esc(s.pin_open || "Open on the polar map")}">◎ ${coord}</a></p>` : ""}${aff}<p>${esc(tri(x.rel, L))}</p><p class="x-small">${src ? `${esc(s.pin_verify || "Verified source")}: ${src} · ` : ""}<a href="${umRadarUrl(x.slug, L)}" rel="noopener" target="_blank">${esc(s.ppl_radar)} ↗</a></p></div>`; }).join("")}</div>
-<div class="x-cta" style="margin-top:14px"><a href="/people-map">People map — filter by UHNWI / HNWI / family office, request intel, list an offer →</a><a href="/people-map?gat=1">Owner gatherings — yacht shows and Arctic convenings →</a><a href="/dp-world">DP World port network map →</a><a href="https://unicornsmap.com/capital" rel="noopener" target="_blank">Capital registry — funds, tickers, agencies ↗</a><a href="https://unicornsmap.com/gatherings" rel="noopener" target="_blank">Gathering calendar ↗</a><a href="https://unicornsmap.com/v1/map/people.json" rel="noopener" target="_blank">Machine feed (um-people-v1)</a></div>
+<h2 id="atlx-people-h">${esc(s.ppl_h)}</h2><p class="x-lede">${esc(s.ppl_lede)}</p><p class="x-small">${esc(s.ppl_pin_note)}</p>
+<div class="x-grid">${DATA.people.map((x) => { const badge = x.tier === "UHNWI" ? `<span class="x-pin-hnwi">${esc(s.pin_uh || s.ppl_pin_hnwi)}</span>` : x.tier === "HNWI" ? `<span class="x-pin-hnwi">${esc(s.pin_hnwi || s.ppl_pin_uh)}</span>` : x.tier === "institution" ? `<span class="x-pin-inst">${esc(s.pin_inst)}</span>` : ""; const coord = x.coords ? `<span class="x-coord">${x.coords[0].toFixed(4)}° / ${x.coords[1].toFixed(4)}°</span>` : ""; const aff = x.affiliation ? `<p class="x-aff">${esc(tri(x.affiliation, L))}</p>` : ""; const src = x.source_url ? `<a href="${esc(x.source_url)}" rel="noopener" target="_blank">${esc(s.ppl_src)}</a>` : ""; const mapHref = x.coords ? `href="/#atlx-people" data-atlx-pin="${esc(x.slug)}"` : ""; const personHref = existsSync(`./pages/${L}/people/${x.slug}.html`) ? `${p}/people/${x.slug}` : existsSync(`./pages/people/${x.slug}.html`) ? `/people/${x.slug}` : ""; return `<div class="x-card"><div class="x-pc-head">${polarPin(tri(x.name, L))}<div><h3>${personHref ? `<a href="${personHref}">${esc(tri(x.name, L))}</a>` : esc(tri(x.name, L))}</h3><p class="x-role">${esc(tri(x.role, L))}</p></div></div>${badge ? `<p class="x-tier">${badge}</p>` : ""}${coord ? `<p class="x-coords"><a ${mapHref} title="${esc(s.pin_open || "Open on the polar map")}">◎ ${coord}</a></p>` : ""}${aff}<p>${esc(tri(x.rel, L))}</p><p class="x-small">${src ? `${esc(s.pin_verify || "Verified source")}: ${src} · ` : ""}<a href="${umRadarUrl(x.slug, L)}" rel="noopener" target="_blank">${esc(s.ppl_radar)} ↗</a></p></div>`; }).join("")}</div>
+<div class="x-cta" style="margin-top:14px"><a href="/people-map">${esc(s.ppl_cta_map)}</a><a href="/people-map?gat=1">${esc(s.ppl_cta_gat)}</a><a href="/dp-world">${esc(s.ppl_cta_dpw)}</a><a href="https://unicornsmap.com/capital" rel="noopener" target="_blank">${esc(s.ppl_cta_cap)}</a><a href="https://unicornsmap.com/gatherings" rel="noopener" target="_blank">${esc(s.ppl_cta_gcal)}</a><a href="https://unicornsmap.com/v1/map/people.json" rel="noopener" target="_blank">${esc(s.ppl_cta_feed)}</a></div>
 <p class="x-small"><a href="${p}/people">${esc(s.pp_back)} →</a></p>
 </div></section>`;
   const contribute = `<section id="atlx-contribute" aria-labelledby="atlx-contribute-h"><div class="x-wrap">
@@ -516,14 +520,14 @@ ${atlasSec}
 ${fundingSec}
 ${diligence}
 ${population}
-<div class="x-wrap">${adSlot("atl-ad-home-inc-3")}</div>
+<div class="x-wrap">${adSlot("atl-ad-home-inc-3", s.ad_label)}</div>
 ${token}
 ${events}
 ${people}
 ${contribute}
-<div class="x-wrap">${adSlot("atl-ad-home-inc-4")}${netUnit("atl-net-home-1")}</div>
+<div class="x-wrap">${adSlot("atl-ad-home-inc-4", s.ad_label)}${netUnit("atl-net-home-1", s.ad_label)}</div>
 ${support}
-<div class="x-wrap">${adSlot("atl-ad-home-inc-5")}${netUnit("atl-net-home-2")}</div>
+<div class="x-wrap">${adSlot("atl-ad-home-inc-5", s.ad_label)}${netUnit("atl-net-home-2", s.ad_label)}</div>
 <div class="x-wrap">${arcticCapitalBand(L)}</div><div class="x-wrap">${joinBand(L)}</div>
 ${langs}
 <script type="application/ld+json" id="atlx-ld">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>
