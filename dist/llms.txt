@@ -21,6 +21,7 @@
 
 ## APIs and agents
 - x402 discovery (v1): https://arctictradelanes.com/.well-known/x402.json
+- Edge hardware pool: https://arctictradelanes.com/api/edge/pool.json (opt-in browser contributions; verified asset-integrity and language-pack jobs, append-only public snapshot)
 - A2A agent card: https://arctictradelanes.com/.well-known/agent-card.json
 - Alpha status: https://arctictradelanes.com/api/alpha/status
 - Route optimize (POST, paid or 10 free runs/day/IP): https://arctictradelanes.com/api/alpha/route-optimize

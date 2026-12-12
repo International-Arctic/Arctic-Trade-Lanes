@@ -27,6 +27,9 @@ const save = () => {
 };
 store.totals = store.totals || { tasks: 0, bytes: 0, credits: 0 };
 store.receipts = Array.isArray(store.receipts) ? store.receipts.slice(0, 8) : [];
+/* n survives reloads: /next maps n -> task, so restarting at 0 replays tasks
+   this worker already credited and the server answers already_credited. */
+store.n = Number.isFinite(store.n) ? store.n : 0;
 
 const status = (msg, kind = "info") => {
   const el = $("ec-contrib-status");
@@ -111,7 +114,7 @@ async function start() {
   $("ec-contrib-stop").disabled = false;
   status("Joining the pool…");
   let backoff = 1000;
-  let n = 0;
+  let skips = 0;
   while (running) {
     try {
       await online();
@@ -124,7 +127,8 @@ async function start() {
         counts();
         status("Joined. Running the first job…", "ok");
       }
-      const { task } = await api("/api/edge/pool/next", { worker: store.worker, token: store.token, n: n++ });
+      const { task } = await api("/api/edge/pool/next", { worker: store.worker, token: store.token, n: store.n++ });
+      save();
       if (!task) {
         status("Pool is empty; retrying in a minute.");
         await sleep(60_000);
@@ -144,15 +148,35 @@ async function start() {
       log(`${res.receipt} · ${res.kind} · +${res.credits} credits · ${ms} ms`);
       status(`Verified job ${res.receipt}. Continuing…`, "ok");
       backoff = 1000;
+      skips = 0;
       await sleep(400);
     } catch (err) {
       if (!running) break;
       if (err.status === 401 && store.worker) {
         store.worker = "";
         store.token = "";
+        store.n = 0;
         save();
         counts();
         status("Worker session expired; press Start to rejoin.", "warn");
+        break;
+      }
+      if (err.message === "already_credited") {
+        /* A task this worker already earned: move on instead of replaying it. */
+        if (++skips > 200) {
+          store.worker = "";
+          store.token = "";
+          store.n = 0;
+          skips = 0;
+          save();
+          counts();
+        }
+        status("Skipping an already-credited task…");
+        await sleep(150);
+        continue;
+      }
+      if (err.message === "hourly_credit_cap") {
+        status("Hourly credit cap reached. Stopping; Start again next hour.", "warn");
         break;
       }
       status(`Paused: ${err.message}. Retrying…`, "warn");

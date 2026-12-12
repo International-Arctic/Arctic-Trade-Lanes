@@ -7,7 +7,12 @@ const add = fs.readFileSync('mvp-static/llms-accounts-agents.txt', 'utf8');
 function append(file, marker, text) {
   const cur = fs.readFileSync(file, 'utf8');
   if (cur.includes(marker)) return console.log(`[discovery] ${file}: already has "${marker}"`);
-  fs.writeFileSync(file, cur + (cur.endsWith('\n') ? '' : '\n') + text);
+  const next = cur + (cur.endsWith('\n') ? '' : '\n') + text;
+  fs.writeFileSync(file, next);
+  // The running service serves the built copy from dist/; keep it in sync or the
+  // deployed file silently drifts from the source (the edge pool reports that).
+  const dist = file.replace(/^public\//, 'dist/');
+  if (dist !== file && fs.existsSync(dist)) fs.writeFileSync(dist, next);
   console.log(`[discovery] ${file}: appended "${marker}"`);
 }
 append(LLMS, '## Accounts & agents (new)', add.replace(/^\n/, '\n'));
