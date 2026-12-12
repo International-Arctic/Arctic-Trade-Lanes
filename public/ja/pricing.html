@@ -43,33 +43,40 @@
 </head>
 <body>
   <header>
-    <a class="brand" href="/">Arctic Trade Lanes</a>
-    <nav><a href="/ja/collaborate">協業</a><a href="/ja/pricing">料金</a><a href="/atlas/atlas.geojson">アトラス GeoJSON</a><a href="https://github.com/International-Arctic/Arctic-Trade-Lanes">GitHub</a></nav>
+    <a class="brand" href="/ja">Arctic Trade Lanes</a>
+    <nav><a href="/ja/collaborate">協業</a><a href="/ja/pricing">料金</a><a href="/atlas/atlas.geojson">Atlas GeoJSON</a><a href="https://github.com/International-Arctic/Arctic-Trade-Lanes">GitHub</a></nav>
   </header>
   <main>
     <h1>料金 — x402 USDC 決済</h1>
-    <p class="lede">アトラスへのアクセスは無料のままです。回廊の航路インテリジェンスは x402 で実行単位に販売し、継続的なカバレッジにはエンタープライズフィードをご用意しています。</p>
-    <table><thead><tr><th>プラン</th><th>価格</th><th>範囲</th></tr></thead><tbody><tr><td><strong>アトラスアクセス</strong></td><td>0</td><td>GeoJSON レイヤー、マニフェスト、港湾・施設 CSV、極投影マップ</td></tr><tr><td><strong>航路インテリジェンス</strong></td><td>5 USDC</td><td>NSR ウィンドウ、航路ウェイポイント、CNY/KRW/RUB 為替、1 IP あたり 1 日 10 回まで無料</td></tr><tr><td><strong>エンタープライズ回廊フィード</strong></td><td>49 USD / mo</td><td>シーズンウィンドウ、カスタム CRS、ホワイトラベル回廊ページ、優先サポート</td></tr></tbody></table>
-    <h2>本日の決済は x402 USDC 経由</h2>
-  <p>UnicornsMap.com $UM-Radar と共用の単一の有償レールです。正しい形式の x402-payment リクエストヘッダーで航路インテリジェンスのペイロードが解放されます。オンチェーン決済の証明は未接続のため、有償レスポンスは暗号的な領収書ではなく alpha 契約として扱ってください。</p>
+    <p class="lede">アトラスへのアクセスは無料のままです。回廊インテリジェンスは x402 による実行ごとの課金、継続的なカバレッジには企業向けフィードをご用意しています。</p>
+    <table><thead><tr><th>プラン</th><th>価格</th><th>内容</th></tr></thead><tbody><tr><td><strong>アトラス・アクセス</strong></td><td>0</td><td>GeoJSON レイヤー、マニフェスト、港湾・施設 CSV、極域マップ</td></tr><tr><td><strong>航路インテリジェンス</strong></td><td>5 USDC</td><td>NSR 航行期間、航海ウェイポイント、CNY/KRW/RUB 為替、1 IP あたり 1 日 10 回まで無料</td></tr><tr><td><strong>企業向け回廊フィード</strong></td><td>49 USD / 月</td><td>季節ウィンドウ、カスタム CRS、ホワイトラベル回廊ページ、優先サポート</td></tr></tbody></table>
+    <h2>現在は x402 USDC で決済</h2>
+  <p>UnicornsMap.com $UM-Radar と共用の単一の有料レーン。正しい形式の x402-payment ヘッダーで航路インテリジェンスが解除されます。オンチェーン決済検証は未接続のため、有料応答は暗号学的な領収書ではなくアルファ契約です。</p>
   <table><tbody>
     <tr><td>資産</td><td>5 USDC · Base · chainId 8453</td></tr>
-    <tr><td>レール</td><td>Base USDC · Tron USDT-TRC20 · BNB USDT · Base $ATL <em>planned</em></td></tr>
+    <tr><td>Rails</td><td>Base USDC · Tron USDT-TRC20 · BNB USDT · Base $ATL <em>予定</em></td></tr>
     <tr><td>payTo</td><td><code>0x211D91beD006f7bB3Eaf97496260a8F905298Cea</code></td></tr>
     <tr><td>Bankr</td><td><a href="https://bankr.bot?ref=um-radar" rel="noopener">https://bankr.bot?ref=um-radar</a> · ref <code>RN982CZZ-BNKR</code></td></tr>
-    <tr><td>ディスカバリ</td><td><a href="/.well-known/x402.json">/.well-known/x402.json</a></td></tr>
+    <tr><td>発見</td><td><a href="/.well-known/x402.json">/.well-known/x402.json</a></td></tr>
   </tbody></table>
-  <p class="note">$ATL トークンはまだミントされていません。購入できるコントラクトアドレスは存在しません。本日の支払いは Base 上の 5 USDC です。</p>
+  <p class="note">$ATL トークンはまだ発行されていません。購入できるコントラクトアドレスはありません。現在の支払い：Base 上の 5 USDC。</p>
+    <h2>研究機関・大学・コントリビューター</h2>
+    <div class="grid">
+      <div class="card"><span class="tag">大学</span><h3>研究と教育</h3><p style="margin:.35rem 0 0;font-size:.92rem">授業・卒業研究・研究室向けのアトラスおよび API アクセスを申請ベースで提供。非営利研究は無料です。</p><a href="mailto:partners@arctictradelanes.com?subject=Research%20access">partners@arctictradelanes.com</a></div>
+      <div class="card"><span class="tag">機関</span><h3>データライセンス / SLA</h3><p style="margin:.35rem 0 0;font-size:.92rem">一括エクスポート、カスタム CRS、アーカイブスナップショット、政府・大手企業向けの専任窓口。</p><a href="/ja/collaborate">/collaborate</a></div>
+      <div class="card"><span class="tag">コントリビューター</span><h3>データを提供</h3><p style="margin:.35rem 0 0;font-size:.92rem">出典付きの訂正をお送りください。採用された行はあなたのハンドル名で公開されます。有料実行への充当についてお問い合わせください。</p><a href="https://github.com/International-Arctic/Arctic-Trade-Lanes/issues/new/choose">Issue を作成</a></div>
+    </div>
     <div class="actions">
-      <a class="btn" href="/collaborate">協業について相談する</a>
+      <a class="btn" href="/ja/collaborate">パートナーシップを相談</a>
       <a class="btn sec" href="/api/x402/status">/api/x402/status</a>
       <a class="btn sec" href="/api/alpha/status">/api/alpha/status</a>
     </div>
-    <h2>連絡先</h2>
+    <h2>お問い合わせ</h2>
   <p>collaborate@arctictradelanes.com · partners@arctictradelanes.com</p>
   <p>オープンソース: <a href="https://github.com/International-Arctic/Arctic-Trade-Lanes" rel="noopener">Arctic-Trade-Lanes</a> ·
   <a href="https://github.com/International-Arctic/ArcticTradeLanes-Dataset" rel="noopener">ArcticTradeLanes-Dataset</a> ·
-  <a href="/">ライブマップ</a></p>
+  <a href="https://github.com/International-Arctic/Arctic-Trade-Lanes/discussions" rel="noopener">Discussions</a> ·
+  <a href="/ja">ライブマップ</a></p>
   </main>
   <footer>
     <span>ArcticTradeLanes.com · 料金 · Base 上の x402 USDC</span>

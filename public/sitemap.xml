@@ -645,7 +645,7 @@
     <xhtml:link rel="alternate" hreflang="ko" href="https://arctictradelanes.com/ko/collaborate"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://arctictradelanes.com/collaborate"/>
   </url>
-  <url>
+    <url>
     <loc>https://arctictradelanes.com/pricing</loc>
     <lastmod>2026-10-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://arctictradelanes.com/pricing"/>
@@ -653,9 +653,11 @@
     <xhtml:link rel="alternate" hreflang="zh" href="https://arctictradelanes.com/zh/pricing"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://arctictradelanes.com/ja/pricing"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://arctictradelanes.com/ko/pricing"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://arctictradelanes.com/el/pricing"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://arctictradelanes.com/de/pricing"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://arctictradelanes.com/pricing"/>
   </url>
-  <url>
+    <url>
     <loc>https://arctictradelanes.com/ru/pricing</loc>
     <lastmod>2026-10-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://arctictradelanes.com/pricing"/>
@@ -663,9 +665,11 @@
     <xhtml:link rel="alternate" hreflang="zh" href="https://arctictradelanes.com/zh/pricing"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://arctictradelanes.com/ja/pricing"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://arctictradelanes.com/ko/pricing"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://arctictradelanes.com/el/pricing"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://arctictradelanes.com/de/pricing"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://arctictradelanes.com/pricing"/>
   </url>
-  <url>
+    <url>
     <loc>https://arctictradelanes.com/zh/pricing</loc>
     <lastmod>2026-10-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://arctictradelanes.com/pricing"/>
@@ -673,9 +677,11 @@
     <xhtml:link rel="alternate" hreflang="zh" href="https://arctictradelanes.com/zh/pricing"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://arctictradelanes.com/ja/pricing"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://arctictradelanes.com/ko/pricing"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://arctictradelanes.com/el/pricing"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://arctictradelanes.com/de/pricing"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://arctictradelanes.com/pricing"/>
   </url>
-  <url>
+    <url>
     <loc>https://arctictradelanes.com/ja/pricing</loc>
     <lastmod>2026-10-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://arctictradelanes.com/pricing"/>
@@ -683,9 +689,11 @@
     <xhtml:link rel="alternate" hreflang="zh" href="https://arctictradelanes.com/zh/pricing"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://arctictradelanes.com/ja/pricing"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://arctictradelanes.com/ko/pricing"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://arctictradelanes.com/el/pricing"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://arctictradelanes.com/de/pricing"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://arctictradelanes.com/pricing"/>
   </url>
-  <url>
+    <url>
     <loc>https://arctictradelanes.com/ko/pricing</loc>
     <lastmod>2026-10-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://arctictradelanes.com/pricing"/>
@@ -693,6 +701,8 @@
     <xhtml:link rel="alternate" hreflang="zh" href="https://arctictradelanes.com/zh/pricing"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://arctictradelanes.com/ja/pricing"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://arctictradelanes.com/ko/pricing"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://arctictradelanes.com/el/pricing"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://arctictradelanes.com/de/pricing"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://arctictradelanes.com/pricing"/>
   </url>
   <url>
