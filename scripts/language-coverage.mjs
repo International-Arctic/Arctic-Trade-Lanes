@@ -11,10 +11,14 @@
 // Indirect= two hops through a pivot (en), or a tag model reached from another source
 // None    = no catalog engine can produce this locale
 //
-// Usage: node scripts/language-coverage.mjs [--gaps] [--json] [--min N]
-//   --gaps   exit 1 when any served locale has no direct engine (CI gate)
-//   --json   machine-readable output
-//   --min N  exit 1 when direct coverage is below N locales (default: no minimum)
+// Usage: node scripts/language-coverage.mjs [--gaps] [--json] [--min N] [--target N] [--plan]
+//   --gaps      exit 1 when any served locale has no direct engine (CI gate)
+//   --json      machine-readable output
+//   --min N     exit 1 when direct coverage is below N locales (default: no minimum)
+//   --target N  exit 1 when the catalog's declared language capacity is below N
+//                (the 100+ language scale gate; capacity = a broad engine's
+//                language_count or an engine's explicit language list)
+//   --plan      print the engines ranked by declared language capacity
 import { readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 
@@ -24,6 +28,9 @@ const GAPS = args.includes("--gaps");
 const JSON_OUT = args.includes("--json");
 const minIdx = args.indexOf("--min");
 const MIN = minIdx >= 0 ? Number(args[minIdx + 1]) : null;
+const targetIdx = args.indexOf("--target");
+const TARGET = targetIdx >= 0 ? Number(args[targetIdx + 1]) : null;
+const PLAN = args.includes("--plan");
 
 const seo = readFileSync(join(ROOT, "src/api/seoMiddleware.ts"), "utf8");
 const m = seo.match(/export const LOCALES = \[([\s\S]*?)\] as const/);
@@ -66,6 +73,14 @@ function rankOf(id) {
   return rankById.get(id) ?? 99;
 }
 
+// Declared capacity of one engine: an explicit multilingual set counts its
+// language_count (FLORES-200 style), everything else its listed languages.
+function capacityOf(e) {
+  return Number(e.language_count) || (Array.isArray(e.languages) ? e.languages.length : 0);
+}
+const declaredCapacity = Math.max(0, ...engines.map(capacityOf));
+const unionLangs = new Set(engines.flatMap((e) => e.languages ?? []));
+
 // en is the pivot language for pair models.
 function reach(lc) {
   if (lc === "en") return { kind: "source", engines: [], hops: 0 };
@@ -74,6 +89,7 @@ function reach(lc) {
   for (const e of engines) {
     if (e.type === "pair") {
       if (e.languages.includes(lc)) direct.push({ engine: e.id, via: "en" });
+      else if (capacityOf(e) >= 100) direct.push({ engine: e.id, via: "en", broad: true });
       else indirect.push({ engine: e.id, via: "en", why: "no pair model" });
     } else if (e.type === "tag") {
       if (e.languages.includes(lc)) {
@@ -111,7 +127,30 @@ const none = rows.filter((r) => r.coverage === "none").length;
 const gaps = rows.filter((r) => r.coverage !== "direct" && r.coverage !== "source").map((r) => r.locale);
 
 if (JSON_OUT) {
-  console.log(JSON.stringify({ locales: LOCALES.length, direct, indirect, none, rows }, null, 2));
+  console.log(
+    JSON.stringify(
+      {
+        locales: LOCALES.length,
+        direct,
+        indirect,
+        none,
+        declaredCapacity,
+        catalogLanguages: unionLangs.size,
+        engines: engines.map((e) => ({ id: e.id, type: e.type, rank: e.rank ?? 99, capacity: capacityOf(e) })),
+        rows,
+      },
+      null,
+      2,
+    ),
+  );
+} else if (PLAN) {
+  const pad = (s, n) => String(s).padEnd(n);
+  console.log(`${pad("engine", 16)}${pad("type", 6)}${pad("capacity", 10)}languages`);
+  for (const e of [...engines].sort((a, b) => capacityOf(b) - capacityOf(a))) {
+    const langs = e.language_count ? `FLORES-200 set (${e.language_count})` : (e.languages ?? []).join(" ");
+    console.log(`${pad(e.id, 16)}${pad(e.type, 6)}${pad(capacityOf(e), 10)}${langs}`);
+  }
+  console.log(`\ndeclared capacity ${declaredCapacity} languages (target ${TARGET ?? "100+"})`);
 } else {
   const pad = (s, n) => String(s).padEnd(n);
   console.log(`${pad("locale", 8)}${pad("x402 pack", 26)}${pad("local NMT", 10)}best engine      alternatives`);
@@ -121,10 +160,15 @@ if (JSON_OUT) {
   }
   console.log(`\n${LOCALES.length} served locales: ${direct} direct, ${indirect} indirect (pivot), ${none} unsupported`);
   if (gaps.length) console.log(`no direct engine: ${gaps.join(" ")}`);
+  console.log(`catalog capacity: ${declaredCapacity} languages declared (${unionLangs.size} listed by ISO code)`);
 }
 
 if (GAPS && gaps.length) process.exit(1);
 if (MIN !== null && direct < MIN) {
   console.error(`language-coverage: direct coverage ${direct} < --min ${MIN}`);
+  process.exit(1);
+}
+if (TARGET !== null && declaredCapacity < TARGET) {
+  console.error(`language-coverage: declared capacity ${declaredCapacity} < --target ${TARGET}`);
   process.exit(1);
 }

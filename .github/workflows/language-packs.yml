@@ -33,8 +33,13 @@ jobs:
         run: jq -e '.engines[] | .id' data/qvac-nmt-catalog.json > /dev/null
       - name: Locale coverage (direct NMT engines >= 13)
         run: node scripts/language-coverage.mjs --min 13
+      - name: 100+ language capacity (declared by the catalog)
+        run: node scripts/language-coverage.mjs --target 100
       - name: x402 money-path i18n QA (22 locales, strict leak check)
         run: node scripts/x402-i18n-qa.mjs --strict-leak
       - name: Coverage summary
         if: always()
-        run: node scripts/language-coverage.mjs | tee -a "$GITHUB_STEP_SUMMARY"
+        run: |
+          node scripts/language-coverage.mjs | tee -a "$GITHUB_STEP_SUMMARY"
+          echo >> "$GITHUB_STEP_SUMMARY"
+          node scripts/language-coverage.mjs --plan | tee -a "$GITHUB_STEP_SUMMARY"

@@ -1,5 +1,5 @@
 {
-  "$comment": "Local NMT engines available through QVAC (Tether). Language codes are ISO 639-1. 'directions' = language pairs the engine ships a model for; 'tag' = multilingual model that decodes by a target tag, so any tag language is reachable from any other tag language through the model's source language. Sources: docs.qvac.tether.io (translation-nmtcpp, SDK v0.8.0), huggingface.co/qvac.",
+  "$comment": "Local NMT engines available through QVAC (Tether). Language codes are ISO 639-1. 'directions' = language pairs the engine ships a model for; 'tag' = multilingual model that decodes by a target tag, so any tag language is reachable from any other tag language through the model's source language. Sources: docs.qvac.tether.io (translation-nmtcpp, SDK), qvac.tether.io/plugins (nmtcpp-translation: 200+ language pairs via NLLB-200), huggingface.co/qvac.",
   "updated": "2026-12-12",
   "engines": [
     {
@@ -58,6 +58,18 @@
       "directions": "any pair among English + the 19 African languages via the prompt format",
       "footprint": "0.8B-4B params, Apache-2.0",
       "hardware": "phone or laptop, fully offline"
+    },
+    {
+      "id": "nllb-200",
+      "name": "NLLB-200 (nmtcpp-translation plugin)",
+      "package": "@qvac/translation-nmtcpp",
+      "type": "pair",
+      "rank": 6,
+      "languages": ["ar", "da", "de", "el", "en", "es", "fi", "fr", "hi", "id", "is", "it", "ja", "ko", "nb", "nl", "pt", "ru", "sv", "tr", "vi", "zh"],
+      "language_count": 202,
+      "directions": "en<->X for the FLORES-200 set (202 languages); the ISO codes listed are the ones ATL serves today",
+      "footprint": "NLLB-200 family GGML weights, quantized",
+      "hardware": "CPU; GPU accelerated when the backend allows"
     }
   ],
   "pivot": {

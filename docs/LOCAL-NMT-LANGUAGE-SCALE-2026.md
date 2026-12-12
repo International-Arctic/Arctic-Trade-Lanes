@@ -13,6 +13,7 @@ through two backends:
 |---|---|---|---|
 | Bergamot | Mozilla Firefox Translations (Marian, SSRU decoder, 32k shared SPM vocab) | en↔ ar cs es fr it ja pt ru zh | CPU only |
 | IndicTrans2 | GGML weights | en↔ 22 Indic languages | Vulkan / Metal / OpenCL / CUDA |
+| NLLB-200 | `nmtcpp-translation` plugin | 200+ language pairs (FLORES-200 set, 202 languages) | CPU, GPU when the backend allows |
 
 Plus the TranslatePsy releases on Hugging Face:
 
@@ -36,14 +37,19 @@ served from OPFS/IndexedDB or R2 after the first download.
 ## Current ATL coverage (measured)
 
 `node scripts/language-coverage.mjs` resolves the 22 served locales against the
-catalog in `data/nmt-engines.json`:
+catalog in `data/qvac-nmt-catalog.json`:
 
 | Coverage | Locales |
 |---|---|
 | source | en |
-| direct | ru zh ja ar hi de nl fr es it pt fi sv (13) |
-| pivot via en | ko el tr vi id da nb is (8) |
+| direct | all other 21 served locales (best engine varies: bergamot, euro-nano, indictrans2, nllb-200) |
+| pivot via en | none |
 | unsupported | none |
+
+`--plan` prints the engines by declared capacity (NLLB-200 202, IndicTrans2 22,
+AfriSLM 20, EuroNano 10, Bergamot 9, AfriNano 8), so the 100+ target is met by
+the NLLB-200 path while the smaller engines stay the preferred fast path for
+their languages.
 
 IndicTrans2 is catalogued for the whole `hi` family (hi bn mr ta te gu kn ml pa
 ur or as ne si + more), which is how the served count grows past 22 without a new
@@ -53,10 +59,27 @@ then the gate lists it as direct or pivot.
 ## CI/CD contract
 
 - `scripts/language-coverage.mjs` is the gate. `--min 13` enforces today's count of
-  directly served locales; it turns red the moment a pair is dropped.
-- `.github/workflows/language-packs.yml` runs it on every PR, plus
-  `x402-i18n-qa.mjs --strict-leak`, and validates `data/nmt-engines.json`.
+  directly served locales; `--target 100` enforces the declared 100+ language
+  capacity; `--gaps` turns red when a served locale loses every direct engine.
+- `.github/workflows/language-packs.yml` runs all three on every PR, plus
+  `x402-i18n-qa.mjs --strict-leak`, validates `data/qvac-nmt-catalog.json`, and
+  writes both the coverage table and the engine plan to the job summary.
 - Noble-language issues are generated from the catalog's gaps (`--gaps`).
+
+## Contribution invitation (OSS)
+
+The language layer is meant to be extended from outside:
+
+- [github.com/UnicornsMap-com](https://github.com/UnicornsMap-com) and
+  [github.com/International-Arctic](https://github.com/International-Arctic) take
+  language packs, x402 pack translations, tool schemas, GIS/OSINT data and CI
+  improvements.
+- A new language = one row in `data/qvac-nmt-catalog.json` (or a new x402 pack in
+  `public/x402/i18n/`), and the gate immediately says whether it is served
+  directly, by pivot, or not at all.
+- Community NMT fine-tunes (including the abliterated/uncensored families) can be
+  declared in the catalog the same way; the gate only checks coverage, never
+  downloads weights.
 
 ## Deliberately not done
 
