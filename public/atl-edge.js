@@ -151,36 +151,53 @@
      localStorage when the network is down; replay it from any ATL page. One item
      at a time, same-origin only. The intake dedupes a resend by content
      fingerprint, so racing the /contribute page cannot create two rows. */
-  var QUEUE = "atlx-contribute-queue";
+  var QUEUE = "atlx-contribute-queue", LOCK = "atlx-contribute-lock", TTL = 2592000000;
+  function readQ() { try { return JSON.parse(localStorage.getItem(QUEUE) || "[]"); } catch (_) { return []; } }
+  function writeQ(q) { try { localStorage.setItem(QUEUE, JSON.stringify(q)); } catch (_) {} }
+  function retryAfter(r) {
+    var v = r && r.headers && r.headers.get ? r.headers.get("retry-after") : null;
+    if (!v) return 0;
+    var n = Number(v);
+    if (isFinite(n) && n > 0) return Math.min(n * 1000, 3600000);
+    var d = Date.parse(v);
+    return isFinite(d) ? Math.min(Math.max(d - Date.now(), 0), 3600000) : 0;
+  }
+  function release() { try { localStorage.removeItem(LOCK); } catch (_) {} }
   function flushQueue() {
     if (!navigator.onLine || typeof fetch !== "function") return;
-    var q;
-    try {
-      q = JSON.parse(localStorage.getItem(QUEUE) || "[]");
-    } catch (_) {
-      q = [];
-    }
+    var now = Date.now(), q = readQ().filter(function (x) { return x && (x.o || x) && now - (x.t || now) < TTL; });
+    writeQ(q);
     if (!q.length) return;
+    var held = 0;
+    try { held = Number(localStorage.getItem(LOCK) || 0); } catch (_) {}
+    if (held && now - held < 120000) return;
+    try { localStorage.setItem(LOCK, String(now)); } catch (_) {}
     var item = q[0];
+    if (item.next && now < item.next) { release(); setTimeout(flushQueue, Math.min(item.next - now, 60000)); return; }
     fetch("/api/contributions", {
       method: "POST",
       headers: { "content-type": "application/json", "accept": "application/json" },
-      body: JSON.stringify(item && item.o ? item.o : item),
+      body: JSON.stringify(item.o || item),
+      keepalive: true,
     })
       .then(function (r) {
-        /* 429 is "try later", not "your note is bad": keep it queued so a rate
-           limit cannot silently delete a contribution. Only 400/422 discard. */
-        if (!r.ok && r.status !== 400 && r.status !== 422) return;
-        q.shift();
-        try {
-          localStorage.setItem(QUEUE, JSON.stringify(q));
-        } catch (_) {}
-        try {
-          dispatchEvent(new CustomEvent("atlx-queue", { detail: { sent: r.ok ? 1 : 0, left: q.length } }));
-        } catch (_) {}
+        if (r.status === 429 || r.status === 503) {
+          item.n = (item.n || 0) + 1;
+          item.next = Date.now() + (retryAfter(r) || Math.min(1800000, 30000 * Math.pow(2, item.n)));
+          q[0] = item; writeQ(q); release();
+          setTimeout(flushQueue, Math.min(item.next - Date.now(), 60000));
+          return;
+        }
+        if (!r.ok && r.status !== 400 && r.status !== 422) { release(); return; }
+        q.shift(); writeQ(q); release();
+        try { dispatchEvent(new CustomEvent("atlx-queue", { detail: { sent: r.ok ? 1 : 0, left: q.length } })); } catch (_) {}
         if (q.length) flushQueue();
       })
-      .catch(function () {});
+      .catch(function () {
+        item.n = (item.n || 0) + 1;
+        item.next = Date.now() + Math.min(1800000, 30000 * Math.pow(2, item.n));
+        q[0] = item; writeQ(q); release();
+      });
   }
   addEventListener("online", flushQueue);
   flushQueue();

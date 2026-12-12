@@ -248,7 +248,7 @@ function factShards(): string[] {
 }
 function sitemapLang(lang: string): string {
   const p = pre(lang);
-  const urls: string[] = [];
+  const urls: string[] = [`${SITE}${p || "/"}`];
   for (const iso of HUBDATA.order) if (hubWeight(HUBDATA.hubs[iso]) >= 3) urls.push(`${SITE}${p}/country/${iso}`);
   urls.push(`${SITE}${p}/companies`);
   for (const b of brands()) urls.push(`${SITE}${p}/company/${b.slug}`);
@@ -357,7 +357,8 @@ function f(v,c){try{return new Intl.NumberFormat(L,{style:"currency",currency:c,
 function cv(v,a,b){var r=fx.rates,x=a==="EUR"?1:r[a],y=b==="EUR"?1:r[b];return x&&y?v/x*y:null}
 function paint(){if(!fx)return;var to=sel.value,miss=0,cbr=to==="RUB"||to==="AED";s.querySelectorAll("data[data-amt]").forEach(function(el){var q=el.dataset.amt.split("|"),lo=+q[0],hi=+q[1],c=q[2];if(c==="RUB"||c==="AED")cbr=1;var y=cv(hi,c,to),x=cv(lo,c,to);if(y==null){el.textContent="";miss=1;return}el.textContent=c===to?"":"≈ "+(q[3]?"≤ "+f(y,to):lo===hi?f(y,to):f(x,to)+" – "+f(y,to))});
 var src="ECB",d=fx.sources.ECB.date;if(cbr&&fx.sources.CBR){src="ECB / CBR";d=d+" / "+fx.sources.CBR.date}note.textContent=miss?s.dataset.na:s.dataset.note.replace("{source}",src).replace("{date}",d)}
-function load(){if(ld)return;ld=1;fetch("/api/atl-fx").then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.rates){fx=j;paint()}else note.textContent=s.dataset.na}).catch(function(){note.textContent=s.dataset.na})}
+function addCur(j){var have={};[].forEach.call(sel.options,function(o){have[o.value]=1});Object.keys(j.rates||{}).concat(["EUR"]).forEach(function(c){if(!have[c]){var o=document.createElement("option");o.value=c;o.textContent=c;sel.appendChild(o)}});try{var uq2=new URLSearchParams(location.search).get("cur"),sv2=localStorage.getItem("atlx-cur");[uq2,sv2].forEach(function(v){if(v&&sel.querySelector('option[value="'+v+'"]'))sel.value=v})}catch(e){}}
+function load(){if(ld)return;ld=1;fetch("/api/atl-fx").then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.rates){fx=j;addCur(j);paint()}else note.textContent=s.dataset.na}).catch(function(){note.textContent=s.dataset.na})}
 sel.addEventListener("change",function(){try{localStorage.setItem("atlx-cur",sel.value);var u=new URLSearchParams(location.search);u.set("cur",sel.value);history.replaceState(null,"",location.pathname+"?"+u.toString()+location.hash)}catch(e){}paint()});
 if("IntersectionObserver"in window){var io=new IntersectionObserver(function(e){if(e.some(function(x){return x.isIntersecting})){io.disconnect();load()}},{rootMargin:"400px"});io.observe(s)}else load()})();</script>`;
 }

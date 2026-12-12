@@ -237,7 +237,8 @@ ${payBand}
     for(var k in o){var el=F.elements[k];if(!el||el.type==='checkbox'||el.type==='hidden'||el.tagName==='BUTTON')continue;if(el.value)continue;if(typeof o[k]==='string')el.value=o[k]}
     return true;
   }
-  function enqueue(o){var q=queue();q.push({o:o,t:Date.now()});while(q.length>5)q.shift();setQueue(q)}
+  function fp(o){return [o.type,o.name,o.details,o.url].map(function(v){return String(v||'')}).join('|')}
+  function enqueue(o){var q=queue(),now=Date.now(),k=fp(o);q=q.filter(function(x){return x&&x.o&&now-(x.t||0)<2592000000});if(q.some(function(x){return fp(x.o)===k})){setQueue(q);return}q.push({o:o,t:now,n:0});while(q.length>5)q.shift();setQueue(q)}
   var t=null;
   F.addEventListener('input',function(){clearTimeout(t);t=setTimeout(function(){saveDraft();off(T.draft);showClear(true)},600)});
   if(restore()){off(T.draft);showClear(true)}
@@ -259,7 +260,7 @@ ${payBand}
     if(bad){bad.setAttribute('aria-invalid','true');try{bad.focus()}catch(_){}m.textContent=F.getAttribute('data-err');return}
     var o=fields();b.disabled=true;m.textContent='…';
     if(!navigator.onLine){enqueue(o);clearDraft();showClear(false);off(T.queued);m.textContent='';b.disabled=false;return}
-    fetch(F.action,{method:'POST',headers:{'content-type':'application/json','accept':'application/json'},body:JSON.stringify(o)})
+    fetch(F.action,{method:'POST',headers:{'content-type':'application/json','accept':'application/json'},body:JSON.stringify(o),keepalive:true})
       .then(function(r){return r.json().catch(function(){return {}}).then(function(j){return {s:r.status,j:j}})})
       .then(function(x){
         if(x.s===200&&x.j&&x.j.id){clearDraft();location.href=F.getAttribute('data-atl-c')+'?id='+encodeURIComponent(x.j.id);return;}

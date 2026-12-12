@@ -165,7 +165,7 @@ intake.post("/api/atl-interest", async (c) => {
   const lang = LOCALES.has(String(data.lang)) ? String(data.lang) : "en";
   if (clean(data.website, 200)) return reply(c, form, lang, 422, "atlx-token", { ok: false, error: "rejected" });
   ensureStore();
-  if (limited(`i:${clientIp(c)}`)) return reply(c, form, lang, 429, "atlx-token", { ok: false, error: "rate_limited" });
+  if (limited(`i:${clientIp(c)}`)) { c.header("Retry-After", "600"); return reply(c, form, lang, 429, "atlx-token", { ok: false, error: "rate_limited" }); }
   const email = clean(data.email, 254).toLowerCase();
   const wallet = clean(data.wallet, 128);
   const emailOk = !!email && EMAIL.test(email);
@@ -196,7 +196,7 @@ intake.post("/api/contributions", async (c) => {
   };
   if (clean(data.website, 200)) return back(422, { ok: false, error: "rejected" });
   ensureStore();
-  if (limited(`c:${clientIp(c)}`)) return back(429, { ok: false, error: "rate_limited" });
+  if (limited(`c:${clientIp(c)}`)) { c.header("Retry-After", "600"); return back(429, { ok: false, error: "rate_limited" }); }
   const type = String(data.type);
   const name = clean(data.name, 160);
   const details = clean(data.details, 2000);
