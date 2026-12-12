@@ -30,6 +30,10 @@
    "match": "<h3>Canada–Alaska · Northwest Passage</h3>"
   },
   {
+   "key": "c2p",
+   "match": "<p style=\"margin:.35rem 0 0;font-size:.92rem\">Northwest Passage · Bering Strait · Arctic 8</p>"
+  },
+  {
    "key": "c3h",
    "match": "<h3>Korea–Japan–China · Polar Silk Road</h3>"
   },
