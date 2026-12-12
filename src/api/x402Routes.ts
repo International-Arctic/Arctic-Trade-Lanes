@@ -1,5 +1,6 @@
 import { Hono } from "hono";
 import { readFileSync } from "node:fs";
+import { loadFx } from "../home/v2/v2Routes";
 
 export const X402_VERSION = "edge-v2026-09-01-atl-wellknown-x402";
 export const PAY_WALLET = "0x211D91beD006f7bB3Eaf97496260a8F905298Cea";
@@ -25,6 +26,31 @@ const PANSTAR_FX = {
   asOf: "2026-09-01",
   note: "Heuristic FX snapshot for the Panstar SKU; not live DeepSeek (keyConfigured=false).",
 };
+
+/**
+ * FX for the paid SKU: cross-rates per USD derived from the same public
+ * reference rates the site serves at /api/atl-fx (ECB euro reference rates,
+ * Bank of Russia for RUB). Falls back to the dated snapshot when unavailable.
+ */
+async function panstarFx() {
+  const live = await loadFx();
+  const r = live?.rates;
+  if (r?.USD && r.CNY && r.KRW && r.RUB) {
+    const perUsd = (x: number) => {
+      const v = x / r.USD;
+      return Number(v.toFixed(v >= 100 ? 0 : 2));
+    };
+    const dates = [...new Set(Object.values(live.sources).map((s) => s.date).filter(Boolean))].sort();
+    return {
+      CNY: perUsd(r.CNY),
+      KRW: perUsd(r.KRW),
+      RUB: perUsd(r.RUB),
+      asOf: dates.join(" / "),
+      note: "Cross-rates per USD from the site's public reference rates (ECB; Bank of Russia for RUB). Indicative only, not a settlement rate.",
+    };
+  }
+  return PANSTAR_FX;
+}
 
 const RAILS = [
   { network: "Base", asset: "USDC", status: "live" },
@@ -255,7 +281,7 @@ function paymentRequired(slug: string): Response {
   );
 }
 
-function fulfillPayload(slug: string, paymentHeader: string) {
+function fulfillPayload(slug: string, paymentHeader: string, fx: typeof PANSTAR_FX) {
   return {
     ok: true,
     service: "ArcticTradeLanes.com $ATL x402",
@@ -267,7 +293,7 @@ function fulfillPayload(slug: string, paymentHeader: string) {
     window: "2026 NSR summer (Jul–Oct ice window)",
     lane: "Korea Panstar Busan NSR",
     waypoints: PANSTAR_WAYPOINTS,
-    fx: PANSTAR_FX,
+    fx,
     paid: true,
     payment: {
       headerPresent: true,
@@ -405,9 +431,10 @@ const paidHandler = async (c: any) => {
 
   const txHash = c.req.query("tx") || null;
   const receiptBlock = receiptFor(locale, { slug: bodySlug, txHash });
+  const fx = await panstarFx();
 
   return c.json({
-    ...fulfillPayload(bodySlug, paymentHeader as string),
+    ...fulfillPayload(bodySlug, paymentHeader as string, fx),
     ts: receiptBlock.receipt.issuedAt,
     locale,
     ...receiptBlock,
