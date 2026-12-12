@@ -64,6 +64,7 @@ then the gate lists it as direct or pivot.
 - `.github/workflows/language-packs.yml` runs all three on every PR, plus
   `x402-i18n-qa.mjs --strict-leak`, validates `data/qvac-nmt-catalog.json`, and
   writes both the coverage table and the engine plan to the job summary.
+- `scripts/language-expansion.mjs` ranks every catalog language ATL does not serve yet by engine depth (how many engines can reach it) and drafts a per-locale issue (`--markdown`): pack, pay/receipt pages, `LOCALES` row, home-extras copy, coverage check. `--require 10` keeps the expansion path from silently shrinking.
 - Noble-language issues are generated from the catalog's gaps (`--gaps`).
 
 ## Contribution invitation (OSS)
@@ -76,7 +77,9 @@ The language layer is meant to be extended from outside:
   improvements.
 - A new language = one row in `data/qvac-nmt-catalog.json` (or a new x402 pack in
   `public/x402/i18n/`), and the gate immediately says whether it is served
-  directly, by pivot, or not at all.
+  directly, by pivot, or not at all. `node scripts/language-expansion.mjs --markdown`
+  prints ready-to-file issue drafts for the 41 languages that already have a local
+  engine.
 - Community NMT fine-tunes (including the abliterated/uncensored families) can be
   declared in the catalog the same way; the gate only checks coverage, never
   downloads weights.

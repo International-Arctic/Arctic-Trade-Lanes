@@ -8,6 +8,7 @@ on:
     paths:
       - "data/qvac-nmt-catalog.json"
       - "scripts/language-coverage.mjs"
+      - "scripts/language-expansion.mjs"
       - "public/x402/i18n/**"
       - "pages/**/x402/**"
       - "src/api/seoMiddleware.ts"
@@ -17,6 +18,7 @@ on:
     paths:
       - "data/qvac-nmt-catalog.json"
       - "scripts/language-coverage.mjs"
+      - "scripts/language-expansion.mjs"
   workflow_dispatch:
 permissions:
   contents: read
@@ -35,6 +37,8 @@ jobs:
         run: node scripts/language-coverage.mjs --min 13
       - name: 100+ language capacity (declared by the catalog)
         run: node scripts/language-coverage.mjs --target 100
+      - name: Expansion path (at least 10 candidate locales remain)
+        run: node scripts/language-expansion.mjs --require 10
       - name: x402 money-path i18n QA (22 locales, strict leak check)
         run: node scripts/x402-i18n-qa.mjs --strict-leak
       - name: Coverage summary
@@ -43,3 +47,5 @@ jobs:
           node scripts/language-coverage.mjs | tee -a "$GITHUB_STEP_SUMMARY"
           echo >> "$GITHUB_STEP_SUMMARY"
           node scripts/language-coverage.mjs --plan | tee -a "$GITHUB_STEP_SUMMARY"
+          echo >> "$GITHUB_STEP_SUMMARY"
+          node scripts/language-expansion.mjs | tee -a "$GITHUB_STEP_SUMMARY"
