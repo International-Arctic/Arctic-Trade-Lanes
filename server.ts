@@ -38,6 +38,8 @@ import atlIntakeRoutes from "./src/home/intakeRoutes";
 import { peopleMapJson, peopleMapPage } from "./src/pages/peopleMap";
 import { joinPage, joinSitemap, JOIN_LOCALES } from "./src/pages/join";
 import { contributePage, contributeSitemap } from "./src/pages/contribute";
+// EDGE-20261212: local-first intelligence surface (capability probe, offline BM25 search, local OpenAI-compatible chat).
+import { edgeComputePage, edgeSitemap } from "./src/pages/edgeCompute";
 import { dpWorldPage } from "./src/pages/dpWorld";
 // ATL-V2-HOOK (2026-10-18): hubs, companies registry, sitemaps, hero/flags/logos/sprint, FX endpoint. Kill switch ATL_V2=0.
 import { v2HomeInject, v2Match, v2PageInject } from "./src/home/v2/atlV2";
@@ -53,7 +55,7 @@ const app = new Hono();
  */
 app.onError((err, c) => {
   countRequest("errors");
-  console.error(`[atl] ${c.req.method} ${c.req.path} -> ${err instanceof Error ? err.message : String(err)}`);
+  console.error(`[atl] ${c.req.method} ${c.req.path} -> ${err instanceof Error ? err.stack : String(err)}`);
   return c.json({ error: "internal_error" }, 500);
 });
 
@@ -239,6 +241,13 @@ app.get("/:lc/contribute", (c) => {
   return HOME_LOCALES.includes(lc as never) ? contributePage(lc, { id: c.req.query("id"), ref: c.req.query("ref"), type: c.req.query("type"), name: c.req.query("name"), details: c.req.query("details"), url: c.req.query("url") }) : c.notFound();
 });
 app.get("/sitemap-contribute.xml", () => contributeSitemap());
+// EDGE-20261212: local-first surface -- device probe, offline search, local OpenAI-compatible chat.
+app.get("/edge", () => edgeComputePage());
+app.get("/:lc/edge", (c) => {
+  const lc = String(c.req.param("lc") || "").toLowerCase();
+  return HOME_LOCALES.includes(lc as never) ? edgeComputePage(lc) : c.notFound();
+});
+app.get("/sitemap-edge.xml", () => edgeSitemap());
 // DP-WORLD-20261207: DP World global network layer over public/dpworld/ (data served from the public vault).
 app.get("/radar/proof-of-talk-abu-dhabi-2026", () => proofOfTalkAbuDhabiPage());
 app.get("/api/proof-of-talk-abu-dhabi-2026.geojson", () => proofOfTalkAbuDhabiGeoJSON());

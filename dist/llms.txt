@@ -8,6 +8,8 @@
 - [Home](https://arctictradelanes.com/): atlas entry point and live GeoJSON downloads.
 - [Collaborate](https://arctictradelanes.com/collaborate): corridor partnerships (RU / CA-AK / KR-JP-CN).
 - [Pricing](https://arctictradelanes.com/pricing): x402 USDC settlement and enterprise corridor feed.
+- [Arctic capital map](https://arctictradelanes.com/arctic-capital): Arctic shipping capital 2026 - container lines, energy and icebreaking infrastructure, banks, Korean shipping lenders, China P&I Club, 9 people, 14 organisations, 11 liquidity events, 4 ports. EN/RU/ZH/KO/JA, every entry labelled VERIFIED / LIKELY / UNVERIFIED with sources; each entry links to its UnicornsMap radar node.
+- [DP World network](https://arctictradelanes.com/dp-world): global port operator layer - terminals, logistics parks, rail nodes and shipping-line topology on one map.- [Edge compute](https://arctictradelanes.com/edge): local-first layer - device capability probe, offline BM25 search over embedded ATL pages (IndexedDB), and an OpenAI-compatible chat box that only talks to a local engine you run yourself (QVAC, WebLLM, llama.cpp, Ollama). Model ladder manifest at /slm/manifest.json; no weights bundled, nothing downloads without an explicit click. 22 locales.
 - Localised copies of the above: /ru, /zh, /ja, /ko
 
 ## Data
@@ -15,6 +17,7 @@
 - Manifest: https://arctictradelanes.com/atlas/atlas.manifest.json (generated 2026-10-14T07:26:36.374680+00:00)
 - Ports CSV: https://arctictradelanes.com/data/ports.csv
 - Industrial facilities CSV: https://arctictradelanes.com/data/arctic_industrial_facilities.csv
+- DP World bundle (GeoJSON + routes): https://arctictradelanes.com/dpworld/dpworld-manifest.json
 
 ## APIs and agents
 - x402 discovery (v1): https://arctictradelanes.com/.well-known/x402.json

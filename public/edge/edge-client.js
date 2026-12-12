@@ -1,0 +1,243 @@
+/**
+ * ATL edge client (2026-12-12) -- wires the shared edge core into /edge.
+ *
+ * Everything here is opt-in and local:
+ *   - the search index is built in the browser and persisted in IndexedDB
+ *   - the chat only talks to an OpenAI-compatible engine the visitor points
+ *     it at (QVAC, WebLLM, llama.cpp, Ollama, a household peer ...)
+ *   - no third-party request is made; the only network calls are same-origin
+ *     and the visitor's own engine URL
+ */
+/* The core URL carries the content hash the SSR page rendered (meta ec-core-v),
+   so an updated module is never served from a stale browser cache. */
+const CORE_V = document.querySelector('meta[name="ec-core-v"]')?.content || "1";
+const {
+  BM25Index, EdgeRouter, ToolRegistry, benchMatmul, chooseModel,
+  chunkText, detectCapabilities, x402Header,
+} = await import(`/edge/edge-core.mjs?v=${CORE_V}`);
+
+const $ = (id) => document.getElementById(id);
+/* Localised UI strings shipped by the SSR page (#ec-strings); English is the fallback. */
+const STR = (() => { try { return JSON.parse($("ec-strings")?.textContent || "{}"); } catch { return {}; } })();
+const tr = (key, vars = {}) => Object.entries(vars).reduce((out, [k, v]) => out.replaceAll(`{${k}}`, String(v)), STR[key] || key);
+const status = (msg, kind = "info") => {
+  const el = $("ec-status");
+  if (!el) return;
+  el.textContent = msg;
+  el.dataset.kind = kind;
+};
+
+/* ---------------- IndexedDB (small key/value store) ---------------- */
+function idb() {
+  return new Promise((resolve) => {
+    if (typeof indexedDB === "undefined") return resolve(null);
+    const req = indexedDB.open("atl-edge", 1);
+    req.onupgradeneeded = () => req.result.createObjectStore("kv");
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => resolve(null);
+  });
+}
+async function idbGet(key) {
+  const db = await idb();
+  if (!db) return null;
+  return new Promise((resolve) => {
+    const req = db.transaction("kv", "readonly").objectStore("kv").get(key);
+    req.onsuccess = () => resolve(req.result ?? null);
+    req.onerror = () => resolve(null);
+  });
+}
+async function idbSet(key, value) {
+  const db = await idb();
+  if (!db) return false;
+  return new Promise((resolve) => {
+    const tx = db.transaction("kv", "readwrite");
+    tx.objectStore("kv").put(value, key);
+    tx.oncomplete = () => resolve(true);
+    tx.onerror = () => resolve(false);
+  });
+}
+
+const hash32 = (str) => {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 0x01000193); }
+  return (h >>> 0).toString(16);
+};
+
+/* ---------------- Capability probe ---------------- */
+function capsChips(caps) {
+  const wrap = $("ec-caps");
+  if (!wrap) return;
+  const rows = [
+    ["WebGPU", caps.webgpu ? "on" : "off"],
+    ["WASM", caps.wasm ? "on" : "off"],
+    ["Memory", caps.memoryGB ? `>= ${caps.memoryGB} GB` : "n/a"],
+    ["Cores", caps.cores ?? "n/a"],
+    ["Network", caps.online ? (caps.effectiveType || "online") : "offline"],
+    ["Save-Data", caps.saveData ? "on" : "off"],
+    ["Tier", caps.tier],
+  ];
+  wrap.replaceChildren(...rows.map(([k, v]) => {
+    const chip = document.createElement("span");
+    chip.className = "chip";
+    chip.dataset.on = v === "off" || v === "offline" ? "no" : "yes";
+    chip.innerHTML = `<b>${k}</b> <span>${String(v)}</span>`;
+    return chip;
+  }));
+  const bench = $("ec-bench");
+  if (bench) {
+    const r = benchMatmul();
+    bench.textContent = `~${(r.gflops || 0).toFixed(2)} GFLOP/s local matmul (${r.ms.toFixed(1)} ms)`;
+  }
+}
+
+/* ---------------- Offline corpus search ---------------- */
+async function buildIndex() {
+  const payload = $("ec-corpus");
+  let docs = [];
+  try { docs = JSON.parse(payload?.textContent || "{}").docs || []; } catch { docs = []; }
+  if (!docs.length) { status(tr("no_corpus"), "warn"); return null; }
+
+  const key = `index:${hash32(JSON.stringify(docs))}`;
+  const cached = await idbGet(key);
+  if (cached) return { index: BM25Index.fromJSON(cached), count: docs.length, cached: true };
+
+  const index = new BM25Index();
+  const rows = [];
+  for (const doc of docs) {
+    for (const chunk of chunkText(`${doc.title}\n${doc.text}`, { maxChars: 900, overlap: 120 })) {
+      rows.push({ id: `${doc.id}#${chunk.id}`, title: doc.title, url: doc.url, text: chunk.text });
+    }
+  }
+  index.add(rows);
+  idbSet(key, index.toJSON());
+  return { index, count: rows.length, cached: false };
+}
+
+let searchIndex = null;
+async function search(query) {
+  if (!searchIndex) searchIndex = await buildIndex();
+  const out = $("ec-results");
+  if (!out) return;
+  if (!searchIndex) { out.replaceChildren(); return; }
+  const hits = searchIndex.index.search(query, { k: 8 });
+  if (!hits.length) {
+    out.innerHTML = `<li class="mut">${tr("no_match")}</li>`;
+    return;
+  }
+  out.replaceChildren(...hits.map((hit) => {
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+    a.href = hit.meta?.url || "#";
+    a.textContent = hit.meta?.title || hit.id;
+    const p = document.createElement("p");
+    p.textContent = String(hit.text || "").slice(0, 220);
+    li.append(a, p);
+    return li;
+  }));
+}
+
+/* ---------------- Local OpenAI-compatible chat ---------------- */
+const ENGINE_KEY = "atl-edge-engine";
+const engineUrl = () => ($("ec-engine")?.value || localStorage.getItem(ENGINE_KEY) || "http://127.0.0.1:8080/v1").replace(/\/+$/, "");
+let connectedModels = [];
+
+async function connectEngine() {
+  const url = engineUrl();
+  localStorage.setItem(ENGINE_KEY, url);
+  const out = $("ec-models");
+  status(tr("connecting"));
+  try {
+    const r = await fetch(`${url}/models`, { headers: { accept: "application/json" } });
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    const data = await r.json();
+    connectedModels = (data.data || []).map((m) => m.id).filter(Boolean);
+    if (out) out.replaceChildren(...connectedModels.map((id) => {
+      const o = document.createElement("option");
+      o.value = id; o.textContent = id; return o;
+    }));
+    status(tr("connected", { n: connectedModels.length, url }), "ok");
+    $("ec-send").disabled = false;
+  } catch (err) {
+    connectedModels = [];
+    status(tr("no_engine", { url, err: err.message }), "warn");
+  }
+}
+
+async function sendChat() {
+  const input = $("ec-prompt");
+  const log = $("ec-log");
+  const text = (input?.value || "").trim();
+  if (!text) return;
+  const model = $("ec-models")?.value || connectedModels[0];
+  if (!model) { status(tr("connect_first"), "warn"); return; }
+  const bubble = (role, body) => {
+    const el = document.createElement("div");
+    el.className = `msg ${role}`;
+    el.textContent = body;
+    log?.append(el);
+    return el;
+  };
+  bubble("user", text);
+  input.value = "";
+  const reply = bubble("bot", "…");
+  try {
+    const r = await fetch(`${engineUrl()}/chat/completions`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({
+        model,
+        messages: [
+          { role: "system", content: "You are a concise Arctic trade and GIS analyst. Answer from the context the user gives; say when you do not know." },
+          { role: "user", content: text },
+        ],
+        temperature: 0.2,
+        stream: false,
+      }),
+    });
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    const data = await r.json();
+    reply.textContent = data.choices?.[0]?.message?.content || "(empty reply)";
+  } catch (err) {
+    reply.textContent = `engine error: ${err.message}`;
+  }
+}
+
+/* ---------------- Boot ---------------- */
+function boot() {
+  const caps = detectCapabilities();
+  capsChips(caps);
+  fetch("/slm/manifest.json").then((r) => r.json()).then((manifest) => {
+    const pick = chooseModel(caps, manifest.ladder || []);
+    const el = $("ec-model-pick");
+    if (el) el.textContent = pick.model ? `${pick.model.family} ${pick.model.size} (${pick.tier})` : pick.tier;
+    const note = $("ec-model-why");
+    if (note) note.textContent = pick.why.join(" · ");
+  }).catch(() => {});
+
+  $("ec-search")?.addEventListener("submit", (e) => { e.preventDefault(); search($("ec-q")?.value || ""); });
+  let t = null;
+  $("ec-q")?.addEventListener("input", (e) => {
+    clearTimeout(t);
+    t = setTimeout(() => search(e.target.value), 220);
+  });
+  $("ec-connect")?.addEventListener("click", connectEngine);
+  $("ec-send")?.addEventListener("click", sendChat);
+  $("ec-prompt")?.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) { e.preventDefault(); sendChat(); }
+  });
+
+  const net = $("ec-net");
+  const paintNet = () => { if (net) net.textContent = navigator.onLine ? "online" : "offline"; };
+  addEventListener("online", paintNet);
+  addEventListener("offline", paintNet);
+  paintNet();
+
+  if ($("ec-engine")) $("ec-engine").value = localStorage.getItem(ENGINE_KEY) || "http://127.0.0.1:8080/v1";
+  searchIndex = null;
+  status(tr("ready"), "ok");
+}
+
+if (document.readyState === "loading") addEventListener("DOMContentLoaded", boot);
+else boot();
+
+export { EdgeRouter, ToolRegistry, x402Header };

@@ -1,0 +1,5 @@
+This folder is intentionally empty of weights.
+
+A deployment that wants a bundled model drops a file here and records its name, sha256
+and licence in ../manifest.json. The public site does not bundle one: /edge loads no
+weights and offline search runs without any model.

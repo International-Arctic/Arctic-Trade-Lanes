@@ -1,0 +1,381 @@
+/**
+ * /edge and /{lc}/edge (2026-12-12) -- the local-first intelligence surface.
+ *
+ * One page, three honest layers:
+ *   1. a capability probe of the visitor's device (client-side, nothing uploaded)
+ *   2. offline BM25 search over an embedded corpus, persisted in IndexedDB
+ *   3. an OpenAI-compatible chat box that only talks to an engine the visitor
+ *      runs themselves (QVAC, WebLLM, llama.cpp, Ollama, a household peer)
+ *
+ * The heavy lifting lives in /edge/edge-core.mjs (shared with other $ATL/$UM
+ * properties and unit-tested in src/edge/), so this module is markup + copy.
+ * No model weights are bundled: the ladder names what fits, the manifest says
+ * where weights come from, and nothing is downloaded without an explicit click.
+ */
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
+import { EDGE_BOOT, EDGE_HEAD } from "../components/edgeApp";
+import { PAY_WALLET } from "../api/x402Routes";
+
+const SITE = "https://arctictradelanes.com";
+/** Content hashes so a changed edge module is never served from a browser cache. */
+const EDGE_ASSET_V = (() => {
+  const h = (rel: string) => createHash("sha256").update(readFileSync(new URL(rel, import.meta.url))).digest("hex").slice(0, 10);
+  try {
+    return { client: h("../../public/edge/edge-client.js"), core: h("../../public/edge/edge-core.mjs") };
+  } catch {
+    return { client: "1", core: "1" };
+  }
+})();
+const LOCALES = [
+  "en", "ru", "zh", "ja", "ko", "el", "de", "nl", "fr", "es", "it",
+  "pt", "tr", "ar", "hi", "vi", "id", "da", "fi", "sv", "nb", "is",
+] as const;
+type Lc = (typeof LOCALES)[number];
+
+const LOCALE_NAMES: Record<string, string> = {
+  en: "English", ru: "Русский", zh: "中文", ja: "日本語", ko: "한국어", el: "Ελληνικά",
+  de: "Deutsch", nl: "Nederlands", fr: "Français", es: "Español", it: "Italiano",
+  pt: "Português", tr: "Türkçe", ar: "العربية", hi: "हिन्दी", vi: "Tiếng Việt",
+  id: "Bahasa Indonesia", da: "Dansk", fi: "Suomi", sv: "Svenska", nb: "Norsk bokmål", is: "Íslenska",
+};
+
+type Copy = {
+  title: string; lede: string; caps_h: string; search_h: string; search_ph: string;
+  model_h: string; chat_h: string; engine_l: string; connect: string; chat_ph: string;
+  send: string; privacy_h: string; privacy_note: string; pay_h: string; back: string;
+};
+
+const EN: Copy = {
+  title: "Edge compute — ATL intelligence on your own device",
+  lede: "Local-first layer: search this site offline, run a small model on your hardware, and opt in to sharing spare compute.",
+  caps_h: "What this device can do",
+  search_h: "Offline search",
+  search_ph: "Search ATL pages stored on this device",
+  model_h: "Local model",
+  chat_h: "Local chat (OpenAI-compatible)",
+  engine_l: "Engine URL",
+  connect: "Connect",
+  chat_ph: "Ask about Arctic routes, ports, capital…",
+  send: "Send",
+  privacy_h: "Privacy",
+  privacy_note: "Local paths never send your text off the device. Nothing here runs without your action.",
+  pay_h: "Machine-payable access",
+  back: "Back to the atlas",
+};
+
+const L10N: Record<string, Partial<Copy>> = {
+  ru: { title: "Вычисления на периферии — интеллект ATL на вашем устройстве", lede: "Локальный слой: поиск по сайту офлайн, небольшая модель на вашем железе и добровольное участие в общих вычислениях.", caps_h: "Что умеет это устройство", search_h: "Офлайн-поиск", search_ph: "Поиск по страницам ATL, сохранённым на устройстве", model_h: "Локальная модель", chat_h: "Локальный чат (совместим с OpenAI)", engine_l: "Адрес движка", connect: "Подключить", chat_ph: "Спросите о маршрутах, портах, капитале Арктики…", send: "Отправить", privacy_h: "Приватность", privacy_note: "Локальные сценарии не отправляют ваш текст с устройства. Здесь ничего не запускается без вашего действия.", pay_h: "Машинная оплата доступа", back: "Назад к атласу" },
+  zh: { title: "边缘计算 — 在您自己的设备上运行 ATL 智能", lede: "本地优先层：离线搜索本站、在您的硬件上加载小型模型，并可选择共享闲置算力。", caps_h: "此设备支持的能力", search_h: "离线搜索", search_ph: "搜索已缓存到此设备的 ATL 页面", model_h: "本地模型", chat_h: "本地对话（兼容 OpenAI）", engine_l: "引擎地址", connect: "连接", chat_ph: "询问北极航线、港口、资本…", send: "发送", privacy_h: "隐私", privacy_note: "本地路径不会把您的文本发送到设备之外。没有您的操作，这里不会运行任何东西。", pay_h: "机器可支付访问", back: "返回地图集" },
+  ja: { title: "エッジコンピューティング — ATL のインテリジェンスを自分の端末で", lede: "ローカルファーストの層です。オフラインでサイト内を検索し、手持ちのハードウェアで小型モデルを動かし、余剰計算資源の共有は任意で参加できます。", caps_h: "この端末でできること", search_h: "オフライン検索", search_ph: "この端末に保存された ATL のページを検索", model_h: "ローカルモデル", chat_h: "ローカルチャット（OpenAI 互換）", engine_l: "エンジン URL", connect: "接続", chat_ph: "北極海航路・港湾・資本について質問…", send: "送信", privacy_h: "プライバシー", privacy_note: "ローカルの経路では入力が端末の外に出ません。ここではあなたの操作なしに何も実行されません。", pay_h: "機械決済アクセス", back: "アトラスに戻る" },
+  ko: { title: "엣지 컴퓨팅 — 내 기기에서 ATL 인텔리전스 실행", lede: "로컬 우선 계층: 사이트를 오프라인으로 검색하고, 내 하드웨어에 소형 모델을 올리고, 여유 컴퓨팅을 선택적으로 공유합니다.", caps_h: "이 기기에서 할 수 있는 것", search_h: "오프라인 검색", search_ph: "이 기기에 캐시된 ATL 페이지 검색", model_h: "로컬 모델", chat_h: "로컬 채팅(OpenAI 호환)", engine_l: "엔진 URL", connect: "연결", chat_ph: "북극 항로·항구·자본에 대해 질문…", send: "보내기", privacy_h: "개인정보", privacy_note: "로컬 경로는 텍스트를 기기 밖으로 보내지 않습니다. 여기서는 사용자의 조작 없이 아무것도 실행되지 않습니다.", pay_h: "기계 결제 접근", back: "지도로 돌아가기" },
+  el: { title: "Υπολογισμός άκρης — νοημοσύνη ATL στη συσκευή σου", lede: "Ένα επίπεδο τοπικής προτεραιότητας: αναζήτηση στον ιστότοπο εκτός σύνδεσης, μικρό μοντέλο στο υλικό σου και προαιρετική κοινή χρήση υπολογιστικής ισχύος.", caps_h: "Τι μπορεί να κάνει αυτή η συσκευή", search_h: "Αναζήτηση εκτός σύνδεσης", search_ph: "Αναζήτηση σε σελίδες ATL αποθηκευμένες σε αυτή τη συσκευή", model_h: "Τοπικό μοντέλο", chat_h: "Τοπική συνομιλία (συμβατή με OpenAI)", engine_l: "URL μηχανής", connect: "Σύνδεση", chat_ph: "Ρώτησε για αρκτικές διαδρομές, λιμάνια, κεφάλαια…", send: "Αποστολή", privacy_h: "Απόρρητο", privacy_note: "Οι τοπικές διαδρομές δεν στέλνουν ποτέ το κείμενό σου εκτός συσκευής. Τίποτα εδώ δεν εκτελείται χωρίς ενέργειά σου.", pay_h: "Πρόσβαση με μηχανική πληρωμή", back: "Επιστροφή στον άτλαντα" },
+  de: { title: "Edge-Compute — ATL-Intelligenz auf deinem Gerät", lede: "Eine Local-First-Schicht: die Seite offline durchsuchen, ein kleines Modell auf deiner Hardware laden und freie Rechenleistung freiwillig teilen.", caps_h: "Was dieses Gerät kann", search_h: "Offline-Suche", search_ph: "Auf diesem Gerät gespeicherte ATL-Seiten durchsuchen", model_h: "Lokales Modell", chat_h: "Lokaler Chat (OpenAI-kompatibel)", engine_l: "Engine-URL", connect: "Verbinden", chat_ph: "Frag zu arktischen Routen, Häfen, Kapital…", send: "Senden", privacy_h: "Datenschutz", privacy_note: "Lokale Wege senden deinen Text nie vom Gerät. Hier läuft nichts ohne deine Aktion.", pay_h: "Maschinell bezahlbarer Zugang", back: "Zurück zum Atlas" },
+  nl: { title: "Edge-computing — ATL-intelligentie op je eigen apparaat", lede: "Een local-first laag: zoek de site offline, laad een klein model op je hardware en deel vrije rekenkracht als je wilt.", caps_h: "Wat dit apparaat kan", search_h: "Offline zoeken", search_ph: "Zoek in ATL-pagina's die op dit apparaat zijn opgeslagen", model_h: "Lokaal model", chat_h: "Lokale chat (OpenAI-compatibel)", engine_l: "Engine-URL", connect: "Verbinden", chat_ph: "Vraag naar Arctische routes, havens, kapitaal…", send: "Versturen", privacy_h: "Privacy", privacy_note: "Lokale paden sturen je tekst nooit van het apparaat. Niets hier draait zonder jouw actie.", pay_h: "Machinaal betaalbare toegang", back: "Terug naar de atlas" },
+  fr: { title: "Calcul en périphérie — l'intelligence ATL sur votre appareil", lede: "Une couche locale d'abord : recherchez le site hors ligne, chargez un petit modèle sur votre matériel et partagez vos ressources inutilisées si vous le souhaitez.", caps_h: "Ce que cet appareil sait faire", search_h: "Recherche hors ligne", search_ph: "Rechercher dans les pages ATL enregistrées sur cet appareil", model_h: "Modèle local", chat_h: "Chat local (compatible OpenAI)", engine_l: "URL du moteur", connect: "Connecter", chat_ph: "Posez une question sur les routes, ports et capitaux arctiques…", send: "Envoyer", privacy_h: "Confidentialité", privacy_note: "Les chemins locaux n'envoient jamais votre texte hors de l'appareil. Rien ne s'exécute ici sans votre action.", pay_h: "Accès payable par machine", back: "Retour à l'atlas" },
+  es: { title: "Cómputo en el borde: inteligencia de ATL en tu dispositivo", lede: "Una capa local primero: busca en el sitio sin conexión, carga un modelo pequeño en tu hardware y comparte capacidad libre si quieres.", caps_h: "Lo que puede hacer este dispositivo", search_h: "Búsqueda sin conexión", search_ph: "Buscar en las páginas de ATL guardadas en este dispositivo", model_h: "Modelo local", chat_h: "Chat local (compatible con OpenAI)", engine_l: "URL del motor", connect: "Conectar", chat_ph: "Pregunta por rutas, puertos y capital del Ártico…", send: "Enviar", privacy_h: "Privacidad", privacy_note: "Las rutas locales nunca envían tu texto fuera del dispositivo. Aquí nada se ejecuta sin tu acción.", pay_h: "Acceso pagable por máquina", back: "Volver al atlas" },
+  it: { title: "Edge computing — l'intelligenza di ATL sul tuo dispositivo", lede: "Uno strato local-first: cerca nel sito offline, carica un piccolo modello sul tuo hardware e condividi potenza inutilizzata se vuoi.", caps_h: "Cosa può fare questo dispositivo", search_h: "Ricerca offline", search_ph: "Cerca nelle pagine ATL salvate su questo dispositivo", model_h: "Modello locale", chat_h: "Chat locale (compatibile OpenAI)", engine_l: "URL del motore", connect: "Connetti", chat_ph: "Chiedi di rotte, porti e capitali artici…", send: "Invia", privacy_h: "Privacy", privacy_note: "I percorsi locali non inviano mai il testo fuori dal dispositivo. Qui nulla viene eseguito senza la tua azione.", pay_h: "Accesso pagabile da macchina", back: "Torna all'atlante" },
+  pt: { title: "Computação na borda — inteligência ATL no seu dispositivo", lede: "Uma camada local primeiro: pesquise o site offline, carregue um modelo pequeno no seu hardware e compartilhe capacidade livre se quiser.", caps_h: "O que este dispositivo faz", search_h: "Pesquisa offline", search_ph: "Pesquisar páginas ATL guardadas neste dispositivo", model_h: "Modelo local", chat_h: "Chat local (compatível com OpenAI)", engine_l: "URL do motor", connect: "Conectar", chat_ph: "Pergunte sobre rotas, portos e capital do Ártico…", send: "Enviar", privacy_h: "Privacidade", privacy_note: "Os caminhos locais nunca enviam o seu texto para fora do dispositivo. Nada aqui é executado sem a sua ação.", pay_h: "Acesso pagável por máquina", back: "Voltar ao atlas" },
+  tr: { title: "Uç bilişim — ATL zekâsı kendi cihazınızda", lede: "Yerel öncelikli bir katman: siteyi çevrimdışı arayın, donanımınızda küçük bir model çalıştırın ve boş hesaplama gücünü isterseniz paylaşın.", caps_h: "Bu cihaz neler yapabilir", search_h: "Çevrimdışı arama", search_ph: "Bu cihazda kayıtlı ATL sayfalarında ara", model_h: "Yerel model", chat_h: "Yerel sohbet (OpenAI uyumlu)", engine_l: "Motor URL'si", connect: "Bağlan", chat_ph: "Arktik rotalar, limanlar, sermaye hakkında sorun…", send: "Gönder", privacy_h: "Gizlilik", privacy_note: "Yerel yollar metninizi cihazdan dışarı göndermez. Burada sizin işleminiz olmadan hiçbir şey çalışmaz.", pay_h: "Makineyle ödenebilir erişim", back: "Atlasa dön" },
+  ar: { title: "الحوسبة الطرفية — ذكاء ATL على جهازك", lede: "طبقة محلية أولًا: ابحث في الموقع دون اتصال، وحمّل نموذجًا صغيرًا على عتادك، وشارك قدرة الحوسبة الفائضة إن أردت.", caps_h: "ما يستطيع هذا الجهاز فعله", search_h: "بحث دون اتصال", search_ph: "ابحث في صفحات ATL المحفوظة على هذا الجهاز", model_h: "نموذج محلي", chat_h: "محادثة محلية (متوافقة مع OpenAI)", engine_l: "عنوان المحرك", connect: "اتصال", chat_ph: "اسأل عن مسارات القطب الشمالي والموانئ والرأسمال…", send: "إرسال", privacy_h: "الخصوصية", privacy_note: "لا ترسل المسارات المحلية نصك خارج الجهاز. لا شيء هنا يعمل دون إجراء منك.", pay_h: "وصول قابل للدفع الآلي", back: "العودة إلى الأطلس" },
+  hi: { title: "एज कंप्यूट — अपने ही डिवाइस पर ATL इंटेलिजेंस", lede: "लोकल-फर्स्ट परत: साइट को ऑफ़लाइन खोजें, अपने हार्डवेयर पर छोटा मॉडल चलाएँ, और खाली कंप्यूट साझा करना चाहें तो करें।", caps_h: "यह डिवाइस क्या कर सकता है", search_h: "ऑफ़लाइन खोज", search_ph: "इस डिवाइस पर सहेजे गए ATL पेज खोजें", model_h: "लोकल मॉडल", chat_h: "लोकल चैट (OpenAI-संगत)", engine_l: "इंजन URL", connect: "कनेक्ट करें", chat_ph: "आर्कटिक मार्गों, बंदरगाहों, पूँजी के बारे में पूछें…", send: "भेजें", privacy_h: "निजता", privacy_note: "लोकल रास्ते आपका टेक्स्ट डिवाइस से बाहर नहीं भेजते। यहाँ आपकी कार्रवाई के बिना कुछ नहीं चलता।", pay_h: "मशीन से भुगतान योग्य पहुँच", back: "एटलस पर वापस" },
+  vi: { title: "Điện toán biên — trí tuệ ATL trên thiết bị của bạn", lede: "Lớp ưu tiên cục bộ: tìm kiếm trang web khi ngoại tuyến, chạy mô hình nhỏ trên phần cứng của bạn và chia sẻ công suất nhàn rỗi nếu muốn.", caps_h: "Thiết bị này làm được gì", search_h: "Tìm kiếm ngoại tuyến", search_ph: "Tìm trong các trang ATL đã lưu trên thiết bị này", model_h: "Mô hình cục bộ", chat_h: "Trò chuyện cục bộ (tương thích OpenAI)", engine_l: "URL công cụ", connect: "Kết nối", chat_ph: "Hỏi về tuyến Bắc Cực, cảng, vốn…", send: "Gửi", privacy_h: "Quyền riêng tư", privacy_note: "Các đường cục bộ không bao giờ gửi văn bản khỏi thiết bị. Không có gì ở đây chạy mà không do bạn thao tác.", pay_h: "Truy cập trả tiền bằng máy", back: "Quay lại bản đồ" },
+  id: { title: "Komputasi tepi — kecerdasan ATL di perangkat Anda", lede: "Lapisan lokal pertama: cari situs secara offline, jalankan model kecil di perangkat Anda, dan bagikan daya komputasi menganggur bila mau.", caps_h: "Yang bisa dilakukan perangkat ini", search_h: "Pencarian offline", search_ph: "Cari halaman ATL yang tersimpan di perangkat ini", model_h: "Model lokal", chat_h: "Obrolan lokal (kompatibel OpenAI)", engine_l: "URL mesin", connect: "Hubungkan", chat_ph: "Tanya soal rute Arktik, pelabuhan, modal…", send: "Kirim", privacy_h: "Privasi", privacy_note: "Jalur lokal tidak pernah mengirim teks Anda keluar perangkat. Tidak ada yang berjalan di sini tanpa tindakan Anda.", pay_h: "Akses yang bisa dibayar mesin", back: "Kembali ke atlas" },
+  da: { title: "Edge-computing — ATL-intelligens på din egen enhed", lede: "Et local-first-lag: søg på siden offline, indlæs en lille model på din hardware, og del ledig regnekraft hvis du vil.", caps_h: "Hvad denne enhed kan", search_h: "Offline søgning", search_ph: "Søg i ATL-sider gemt på denne enhed", model_h: "Lokal model", chat_h: "Lokal chat (OpenAI-kompatibel)", engine_l: "Motor-URL", connect: "Forbind", chat_ph: "Spørg om arktiske ruter, havne, kapital…", send: "Send", privacy_h: "Privatliv", privacy_note: "Lokale veje sender aldrig din tekst væk fra enheden. Intet kører her uden din handling.", pay_h: "Maskinbetalbar adgang", back: "Tilbage til atlas" },
+  fi: { title: "Reunalaskenta — ATL-äly omalla laitteellasi", lede: "Local-first-kerros: hae sivustoa offline-tilassa, aja pieni malli laitteellasi ja jaa vapaata laskentatehoa halutessasi.", caps_h: "Mitä tämä laite osaa", search_h: "Offline-haku", search_ph: "Hae tälle laitteelle tallennetuilta ATL-sivuilta", model_h: "Paikallinen malli", chat_h: "Paikallinen chat (OpenAI-yhteensopiva)", engine_l: "Moottorin URL", connect: "Yhdistä", chat_ph: "Kysy arktisista reiteistä, satamista, pääomasta…", send: "Lähetä", privacy_h: "Yksityisyys", privacy_note: "Paikalliset polut eivät koskaan lähetä tekstiäsi laitteen ulkopuolelle. Täällä ei tapahdu mitään ilman sinun toimintaasi.", pay_h: "Koneellisesti maksettava pääsy", back: "Takaisin atlakseen" },
+  sv: { title: "Edge-datorer — ATL-intelligens på din egen enhet", lede: "Ett local-first-lager: sök på sajten offline, kör en liten modell på din hårdvara och dela ledig beräkningskraft om du vill.", caps_h: "Vad den här enheten kan", search_h: "Offlinesökning", search_ph: "Sök bland ATL-sidor som sparats på enheten", model_h: "Lokal modell", chat_h: "Lokal chatt (OpenAI-kompatibel)", engine_l: "Motor-URL", connect: "Anslut", chat_ph: "Fråga om arktiska rutter, hamnar, kapital…", send: "Skicka", privacy_h: "Integritet", privacy_note: "Lokala vägar skickar aldrig din text utanför enheten. Inget körs här utan din åtgärd.", pay_h: "Maskinbetalbar åtkomst", back: "Tillbaka till atlasen" },
+  nb: { title: "Edge-databehandling — ATL-intelligens på din egen enhet", lede: "Et local-first-lag: søk på nettstedet offline, kjør en liten modell på maskinvaren din, og del ledig regnekraft hvis du vil.", caps_h: "Hva denne enheten kan", search_h: "Offlinesøk", search_ph: "Søk i ATL-sider lagret på denne enheten", model_h: "Lokal modell", chat_h: "Lokal chat (OpenAI-kompatibel)", engine_l: "Motor-URL", connect: "Koble til", chat_ph: "Spør om arktiske ruter, havner, kapital…", send: "Send", privacy_h: "Personvern", privacy_note: "Lokale veier sender aldri teksten din ut av enheten. Ingenting kjøres her uten din handling.", pay_h: "Maskinbetalbar tilgang", back: "Tilbake til atlaset" },
+  is: { title: "Jaðartölvun — ATL-greind á eigin tæki", lede: "Staðfyrst lag: leitaðu á vefnum án nettengingar, keyrðu lítið líkan á þínum vélbúnaði og deildu lausu reikniafli ef þú vilt.", caps_h: "Hvað þetta tæki getur", search_h: "Leit án nettengingar", search_ph: "Leita í ATL-síðum sem geymdar eru á þessu tæki", model_h: "Staðbundið líkan", chat_h: "Staðbundinn spjallþráður (OpenAI-samhæfur)", engine_l: "Vefslóð vélar", connect: "Tengja", chat_ph: "Spyrðu um norðurslóðaleiðir, hafnir, fjármagn…", send: "Senda", privacy_h: "Friðhelgi", privacy_note: "Staðbundnar leiðir senda aldrei textann þinn frá tækinu. Ekkert keyrir hér án aðgerðar frá þér.", pay_h: "Aðgangur greiðanlegur af vél", back: "Til baka á atlasið" },
+};
+
+const t = (l: string): Copy => ({ ...EN, ...(L10N[l] || {}) });
+/* Client-side status strings (public/edge/edge-client.js reads #ec-strings). */
+const UEN: Record<string, string> = {
+  no_corpus: "No local corpus embedded on this page.",
+  no_match: "No local match.",
+  connecting: "Connecting…",
+  connected: "Connected: {n} model(s) on {url}",
+  no_engine: "No local engine at {url} ({err}). Start one (QVAC, WebLLM, llama.cpp, Ollama) or paste its URL.",
+  connect_first: "Connect a local engine first.",
+  ready: "Ready. Search works offline; chat needs a local engine you point at.",
+};
+const U10N: Record<string, Record<string, string>> = {
+  ru: { no_corpus: "На этой странице нет локального корпуса.", no_match: "Локальных совпадений нет.", connecting: "Подключение…", connected: "Подключено: моделей {n} на {url}", no_engine: "Локальный движок на {url} не отвечает ({err}). Запустите QVAC, WebLLM, llama.cpp или Ollama либо вставьте его адрес.", connect_first: "Сначала подключите локальный движок.", ready: "Готово. Поиск работает офлайн; чату нужен локальный движок, который вы укажете." },
+  zh: { no_corpus: "此页面未内置本地语料。", no_match: "本地没有匹配结果。", connecting: "正在连接…", connected: "已连接：{url} 上有 {n} 个模型", no_engine: "在 {url} 未发现本地引擎（{err}）。请启动 QVAC、WebLLM、llama.cpp 或 Ollama，或粘贴其地址。", connect_first: "请先连接本地引擎。", ready: "就绪。搜索可离线使用；对话需要一个由你指定的本地引擎。" },
+  ja: { no_corpus: "このページにはローカルコーパスが埋め込まれていません。", no_match: "ローカルに一致する項目はありません。", connecting: "接続中…", connected: "接続済み: {url} に {n} 個のモデル", no_engine: "{url} にローカルエンジンがありません（{err}）。QVAC、WebLLM、llama.cpp、Ollama を起動するか URL を貼り付けてください。", connect_first: "先にローカルエンジンへ接続してください。", ready: "準備完了。検索はオフラインで動作し、チャットには指定したローカルエンジンが必要です。" },
+  ko: { no_corpus: "이 페이지에는 로컬 코퍼스가 포함되어 있지 않습니다.", no_match: "로컬 일치 항목이 없습니다.", connecting: "연결 중…", connected: "연결됨: {url}에서 모델 {n}개", no_engine: "{url}에 로컬 엔진이 없습니다({err}). QVAC, WebLLM, llama.cpp, Ollama를 실행하거나 URL을 붙여넣으세요.", connect_first: "먼저 로컬 엔진을 연결하세요.", ready: "준비됨. 검색은 오프라인으로 작동하며, 채팅에는 지정한 로컬 엔진이 필요합니다." },
+  el: { no_corpus: "Αυτή η σελίδα δεν περιέχει τοπικό σώμα κειμένων.", no_match: "Καμία τοπική αντιστοίχιση.", connecting: "Σύνδεση…", connected: "Συνδέθηκε: {n} μοντέλα στο {url}", no_engine: "Δεν βρέθηκε τοπική μηχανή στο {url} ({err}). Ξεκινήστε QVAC, WebLLM, llama.cpp ή Ollama ή επικολλήστε τη διεύθυνσή της.", connect_first: "Συνδέστε πρώτα μια τοπική μηχανή.", ready: "Έτοιμο. Η αναζήτηση λειτουργεί εκτός σύνδεσης· η συνομιλία χρειάζεται τοπική μηχανή που θα ορίσετε." },
+  de: { no_corpus: "Auf dieser Seite ist kein lokaler Korpus eingebettet.", no_match: "Kein lokaler Treffer.", connecting: "Verbinden…", connected: "Verbunden: {n} Modell(e) auf {url}", no_engine: "Keine lokale Engine unter {url} ({err}). Starte QVAC, WebLLM, llama.cpp oder Ollama oder füge die URL ein.", connect_first: "Zuerst eine lokale Engine verbinden.", ready: "Bereit. Die Suche funktioniert offline; der Chat braucht eine lokale Engine, die du angibst." },
+  nl: { no_corpus: "Deze pagina bevat geen lokaal corpus.", no_match: "Geen lokale match.", connecting: "Verbinden…", connected: "Verbonden: {n} model(len) op {url}", no_engine: "Geen lokale engine op {url} ({err}). Start QVAC, WebLLM, llama.cpp of Ollama, of plak de URL.", connect_first: "Verbind eerst een lokale engine.", ready: "Gereed. Zoeken werkt offline; chat heeft een lokale engine nodig die je aanwijst." },
+  fr: { no_corpus: "Aucun corpus local n'est intégré à cette page.", no_match: "Aucune correspondance locale.", connecting: "Connexion…", connected: "Connecté : {n} modèle(s) sur {url}", no_engine: "Aucun moteur local sur {url} ({err}). Lancez QVAC, WebLLM, llama.cpp ou Ollama, ou collez son URL.", connect_first: "Connectez d'abord un moteur local.", ready: "Prêt. La recherche fonctionne hors ligne ; le chat nécessite un moteur local que vous désignez." },
+  es: { no_corpus: "Esta página no incluye un corpus local.", no_match: "Sin coincidencias locales.", connecting: "Conectando…", connected: "Conectado: {n} modelo(s) en {url}", no_engine: "No hay motor local en {url} ({err}). Inicia QVAC, WebLLM, llama.cpp u Ollama, o pega su URL.", connect_first: "Conecta primero un motor local.", ready: "Listo. La búsqueda funciona sin conexión; el chat necesita un motor local que indiques." },
+  it: { no_corpus: "Questa pagina non include un corpus locale.", no_match: "Nessuna corrispondenza locale.", connecting: "Connessione…", connected: "Connesso: {n} modello/i su {url}", no_engine: "Nessun motore locale su {url} ({err}). Avvia QVAC, WebLLM, llama.cpp o Ollama, oppure incolla il suo URL.", connect_first: "Connetti prima un motore locale.", ready: "Pronto. La ricerca funziona offline; la chat richiede un motore locale che indichi tu." },
+  pt: { no_corpus: "Esta página não inclui um corpus local.", no_match: "Sem correspondências locais.", connecting: "A ligar…", connected: "Ligado: {n} modelo(s) em {url}", no_engine: "Não há motor local em {url} ({err}). Inicie QVAC, WebLLM, llama.cpp ou Ollama, ou cole o URL.", connect_first: "Ligue primeiro um motor local.", ready: "Pronto. A pesquisa funciona offline; o chat precisa de um motor local que indique." },
+  tr: { no_corpus: "Bu sayfada yerel derlem gömülü değil.", no_match: "Yerel eşleşme yok.", connecting: "Bağlanıyor…", connected: "Bağlandı: {url} üzerinde {n} model", no_engine: "{url} adresinde yerel motor yok ({err}). QVAC, WebLLM, llama.cpp veya Ollama başlatın ya da URL'sini yapıştırın.", connect_first: "Önce bir yerel motor bağlayın.", ready: "Hazır. Arama çevrimdışı çalışır; sohbet için belirttiğiniz yerel motor gerekir." },
+  ar: { no_corpus: "لا يوجد متن محلي مضمّن في هذه الصفحة.", no_match: "لا تطابق محلي.", connecting: "جارٍ الاتصال…", connected: "تم الاتصال: {n} نموذج على {url}", no_engine: "لا يوجد محرك محلي على {url} ({err}). شغّل QVAC أو WebLLM أو llama.cpp أو Ollama أو الصق عنوانه.", connect_first: "اتصل بمحرك محلي أولاً.", ready: "جاهز. يعمل البحث دون اتصال، وتحتاج المحادثة إلى محرك محلي تحدده أنت." },
+  hi: { no_corpus: "इस पृष्ठ में कोई स्थानीय कॉर्पस शामिल नहीं है।", no_match: "कोई स्थानीय मिलान नहीं।", connecting: "कनेक्ट हो रहा है…", connected: "कनेक्ट हुआ: {url} पर {n} मॉडल", no_engine: "{url} पर कोई स्थानीय इंजन नहीं ({err})। QVAC, WebLLM, llama.cpp या Ollama चलाएँ या उसका URL चिपकाएँ।", connect_first: "पहले स्थानीय इंजन कनेक्ट करें।", ready: "तैयार। खोज ऑफ़लाइन चलती है; चैट के लिए आपके द्वारा बताया गया स्थानीय इंजन चाहिए।" },
+  vi: { no_corpus: "Trang này không nhúng kho dữ liệu cục bộ.", no_match: "Không có kết quả khớp cục bộ.", connecting: "Đang kết nối…", connected: "Đã kết nối: {n} mô hình trên {url}", no_engine: "Không có công cụ cục bộ tại {url} ({err}). Hãy chạy QVAC, WebLLM, llama.cpp hoặc Ollama, hoặc dán URL của nó.", connect_first: "Hãy kết nối công cụ cục bộ trước.", ready: "Sẵn sàng. Tìm kiếm chạy ngoại tuyến; trò chuyện cần công cụ cục bộ do bạn chỉ định." },
+  id: { no_corpus: "Halaman ini tidak menyertakan korpus lokal.", no_match: "Tidak ada kecocokan lokal.", connecting: "Menghubungkan…", connected: "Terhubung: {n} model di {url}", no_engine: "Tidak ada mesin lokal di {url} ({err}). Jalankan QVAC, WebLLM, llama.cpp, atau Ollama, atau tempel URL-nya.", connect_first: "Hubungkan mesin lokal terlebih dahulu.", ready: "Siap. Pencarian berjalan offline; obrolan memerlukan mesin lokal yang Anda tentukan." },
+  da: { no_corpus: "Denne side indeholder ikke et lokalt korpus.", no_match: "Ingen lokale match.", connecting: "Forbinder…", connected: "Forbundet: {n} model(ler) på {url}", no_engine: "Ingen lokal motor på {url} ({err}). Start QVAC, WebLLM, llama.cpp eller Ollama, eller indsæt dens URL.", connect_first: "Forbind en lokal motor først.", ready: "Klar. Søgning virker offline; chat kræver en lokal motor, du peger på." },
+  fi: { no_corpus: "Tälle sivulle ei ole upotettu paikallista aineistoa.", no_match: "Ei paikallista osumaa.", connecting: "Yhdistetään…", connected: "Yhdistetty: {n} mallia osoitteessa {url}", no_engine: "Paikallista moottoria ei löytynyt osoitteesta {url} ({err}). Käynnistä QVAC, WebLLM, llama.cpp tai Ollama tai liitä sen URL.", connect_first: "Yhdistä ensin paikallinen moottori.", ready: "Valmis. Haku toimii offline-tilassa; chat tarvitsee paikallisen moottorin, jonka osoitat." },
+  sv: { no_corpus: "Den här sidan innehåller inget lokalt korpus.", no_match: "Ingen lokal träff.", connecting: "Ansluter…", connected: "Ansluten: {n} modell(er) på {url}", no_engine: "Ingen lokal motor på {url} ({err}). Starta QVAC, WebLLM, llama.cpp eller Ollama, eller klistra in dess URL.", connect_first: "Anslut en lokal motor först.", ready: "Klar. Sökningen fungerar offline; chatten kräver en lokal motor som du pekar ut." },
+  nb: { no_corpus: "Denne siden inneholder ikke et lokalt korpus.", no_match: "Ingen lokale treff.", connecting: "Kobler til…", connected: "Tilkoblet: {n} modell(er) på {url}", no_engine: "Ingen lokal motor på {url} ({err}). Start QVAC, WebLLM, llama.cpp eller Ollama, eller lim inn URL-en.", connect_first: "Koble til en lokal motor først.", ready: "Klar. Søk fungerer offline; chat krever en lokal motor du peker på." },
+  is: { no_corpus: "Þessi síða inniheldur ekkert staðbundið textasafn.", no_match: "Engin staðbundin samsvörun.", connecting: "Tengist…", connected: "Tengt: {n} líkön á {url}", no_engine: "Engin staðbundin vél á {url} ({err}). Ræstu QVAC, WebLLM, llama.cpp eða Ollama, eða límdu slóðina.", connect_first: "Tengdu staðbundna vél fyrst.", ready: "Tilbúið. Leitin virkar án nettengingar; spjallið þarf staðbundna vél sem þú tilgreinir." },
+};
+const u = (l: string): Record<string, string> => ({ ...UEN, ...(U10N[l] || {}) });
+const esc = (s: unknown) =>
+  String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const pre = (l: string) => (l === "en" ? "" : `/${l}`);
+
+/* ---------------- local model ladder (single source: public/slm/manifest.json) ---------------- */
+type LadderRow = { tier: string; minMemoryGB: number; model: { family: string; size: string; note?: string } };
+let LADDER: LadderRow[] = [];
+try {
+  const manifest = JSON.parse(readFileSync(new URL("../../public/slm/manifest.json", import.meta.url), "utf8"));
+  LADDER = Array.isArray(manifest.ladder) ? manifest.ladder : [];
+} catch {
+  LADDER = [];
+}
+
+/* ---------------- embedded corpus for offline search ---------------- */
+type Doc = { id: string; title: string; url: string; text: string };
+const PAGES: Doc[] = [
+  { id: "home", title: "ArcticTradeLanes.com", url: "/", text: "Arctic GIS OSINT atlas of ports, lanes, cities, programmes, shipyards and industry sites for the Northern Sea Route and the Polar Silk Road. EPSG:3996 polar map, 22 languages, free GeoJSON." },
+  { id: "atlas", title: "Arctic economic atlas", url: "/arctic-economic-atlas", text: "155 ports, 27 lanes, 109 industry sites, 69 shipyards, 713 programmes, 103 cities and 51 tankers on an EPSG:3996 polar projection with live GeoJSON export." },
+  { id: "people-map", title: "People map", url: "/people-map", text: "Server-rendered map of Arctic people, organisations and gatherings with deep links, keyboard parity and polar position (DMS, km north of the Arctic Circle)." },
+  { id: "arctic-capital", title: "Arctic capital 2026", url: "/arctic-capital", text: "Q4 2026 Arctic commercial roster: 8 people, 13 organisations, 9 liquidity events, 4 ports. NSR 2026 scoreboard: 175 voyages, 126 vessels, 6.29 Mt transit, over 41 Mt total. Every row carries a VERIFIED, LIKELY or UNVERIFIED label and its sources." },
+  { id: "dp-world", title: "DP World port network", url: "/dp-world", content: "", text: "76 DP World terminals and logistics parks, 14 rail intermodal nodes, 48-country coverage and 1,595 shipping-line services, geocoded from OSM and DP World's published map data." },
+  { id: "pricing", title: "Pricing", url: "/pricing", text: "Free atlas lookups, x402 route intelligence at 5 USDC on Base via Bankr, 149 USDC corridor sponsorship, 49 USD per month enterprise feed and dataset licensing." },
+  { id: "x402-pay", title: "x402 payment", url: "/x402/pay", text: "Pay 5.00 USDC on Base through Bankr, attach the x402-payment header, unlock the corridor payload and receive a localised receipt. Local currency figures are reference only; the charge is always 5.00 USDC." },
+  { id: "join", title: "Join", url: "/join", text: "Commercial entry point in 22 languages: six reasons to work with ATL, country cards, and the price ladder from 5 USDC route intel to corridor sponsorship." },
+  { id: "contribute", title: "Contribute", url: "/contribute", text: "Submit a source tip, correction or partnership note. Offline drafts are queued and replayed; every submission gets a reference id and a status lookup." },
+  { id: "greece", title: "Capital Link Greece forum", url: "/radar/capital-link-invest-in-greece-forum-2026", text: "Greek maritime capital event page: 91 organiser-listed speakers with portraits, cities and organisations, plus an Arctic-proven capital block naming only fleets with a public Arctic record." },
+  { id: "shipping", title: "Capital Link shipping webinar series", url: "/radar/capital-link-shipping-webinar-series-2026", text: "Shipping webinar series dossier in English, Greek and Norwegian." },
+  { id: "proof", title: "Proof of Talk Abu Dhabi", url: "/radar/proof-of-talk-abu-dhabi-2026", text: "Abu Dhabi digital-asset gathering dossier with a venue map and x402 unlock in AED-first display." },
+  { id: "china", title: "China Polar Silk Road", url: "/china-polar-silk-road", text: "Polar Silk Road intelligence: Chinese Arctic shipping capacity, ice-container tonnage and NSR transit windows against public records." },
+  { id: "funding", title: "Arctic funding programmes", url: "/funding", text: "Public Arctic funding programmes and calls, with dates and sources, as a CSV and a page." },
+  { id: "collaborate", title: "Collaborate", url: "/collaborate", text: "Partner with ATL on RU, CA-AK and KR-JP-CN corridors: open GIS OSINT, machine-payable APIs, corridor intelligence and USDC settlement." },
+  { id: "advertise", title: "Advertise", url: "/advertise", text: "Sponsored rows, corridor sponsorship and audience placement on the atlas and people map." },
+  { id: "edge", title: "Edge compute", url: "/edge", text: "Local-first layer: on-device capability probe, offline search over this site's corpus, an OpenAI-compatible chat that connects only to engines you run yourself, and opt-in compute sharing." },
+  { id: "llms", title: "llms.txt", url: "/llms.txt", text: "Machine-readable index of the site for agents: routes, feeds, pricing and contacts." },
+];
+
+function fieldNoteDocs(): Doc[] {
+  try {
+    const rows = JSON.parse(readFileSync(new URL("../../public/data/field-notes.json", import.meta.url), "utf8"));
+    return (Array.isArray(rows) ? rows : []).slice(0, 40).map((r: Record<string, unknown>, i: number) => ({
+      id: `field-${i}`,
+      title: String(r.title || r.type || `Field note ${i + 1}`),
+      url: "/contribute",
+      text: String(r.details || r.summary || "").slice(0, 600),
+    })).filter((d) => d.text.trim().length > 0);
+  } catch {
+    return [];
+  }
+}
+
+/* ---------------- page ---------------- */
+const CSS = `
+:root{color-scheme:dark;--bg:#071018;--bg2:#0f2740;--ink:#e8eef4;--mut:#9fb3c8;--line:rgba(120,170,220,.22);--acc:#64b5f6;--ok:#81c784;--warn:#ffb74d}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans',sans-serif;background:linear-gradient(160deg,var(--bg) 0%,var(--bg2) 45%,var(--bg) 100%);color:var(--ink);min-height:100vh;line-height:1.6}
+a{color:var(--acc)}
+.wrap{max-width:920px;margin:0 auto;padding:26px 18px 64px}
+header.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.brand{font-weight:700;font-size:1.05rem;color:var(--ink);text-decoration:none}
+nav{display:flex;gap:14px;font-size:.88rem;flex-wrap:wrap}
+h1{font-size:clamp(1.55rem,4vw,2.15rem);line-height:1.25;margin-bottom:10px;background:linear-gradient(90deg,#64b5f6,#81c784);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.lede{color:var(--mut);max-width:70ch;margin-bottom:22px}
+.card{background:rgba(12,28,44,.72);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:18px}
+.card h2{font-size:1.02rem;margin-bottom:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.card p{color:var(--mut);font-size:.9rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-size:.8rem;background:rgba(4,18,28,.6)}
+.chip b{color:var(--mut);font-weight:600;margin-right:4px}
+.chip[data-on="no"]{border-color:rgba(255,183,77,.4)}
+.mut{color:var(--mut)}
+.small{font-size:.8rem}
+form.search{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+form.search input{flex:1 1 260px;min-width:0;background:#04121c;border:1px solid var(--line);border-radius:9px;color:var(--ink);padding:11px 12px;font:inherit}
+button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:11px 18px;font-weight:650;color:#04121c;background:linear-gradient(90deg,#81c784,#64b5f6)}
+button[disabled]{opacity:.55;cursor:not-allowed}
+input[type=url]{background:#04121c;border:1px solid var(--line);border-radius:9px;color:var(--ink);padding:10px 11px;font:inherit;min-width:0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row input{flex:1 1 260px}
+ol.results,ol#ec-results{list-style:none;display:grid;gap:10px;margin-top:12px}
+ol#ec-results li{border-bottom:1px dashed var(--line);padding-bottom:9px}
+ol#ec-results a{font-weight:650;text-decoration:none}
+ol#ec-results p{font-size:.82rem;margin-top:2px}
+select,textarea{background:#04121c;border:1px solid var(--line);border-radius:9px;color:var(--ink);padding:10px 11px;font:inherit;width:100%}
+textarea{min-height:78px;resize:vertical;margin-top:8px}
+#ec-log{display:grid;gap:8px;margin-top:12px}
+.msg{border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:.88rem;white-space:pre-wrap}
+.msg.user{border-color:rgba(100,181,246,.45)}
+.msg.bot{background:rgba(4,18,28,.55)}
+#ec-status{font-size:.85rem;margin-top:6px}
+#ec-status[data-kind=ok]{color:var(--ok)}
+#ec-status[data-kind=warn]{color:var(--warn)}
+code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:rgba(4,18,28,.7);border:1px solid var(--line);border-radius:6px;padding:2px 6px;font-size:.82em;word-break:break-all}
+table.ladder{width:100%;border-collapse:collapse;font-size:.84rem;margin-top:8px}
+table.ladder th,table.ladder td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}
+table.ladder th{color:var(--mut);font-weight:600}
+.langs{display:flex;flex-wrap:wrap;gap:6px 10px;font-size:.78rem;margin-top:14px}
+.langs a{color:var(--mut);text-decoration:none}
+.langs a[aria-current]{color:var(--ink);font-weight:700}
+.foot{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);color:var(--mut);font-size:.8rem;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+.badge{font-size:.72rem;border:1px solid var(--line);border-radius:999px;padding:2px 8px;color:var(--mut)}
+:focus-visible{outline:3px solid #81c784;outline-offset:2px}
+@media(max-width:640px){header.top nav a{min-height:44px;display:inline-flex;align-items:center}}
+`;
+
+function head(l: Lc, c: Copy): string {
+  const canonical = `${SITE}${pre(l)}/edge`;
+  const alts = LOCALES.map((x) => `<link rel="alternate" hreflang="${x}" href="${SITE}${pre(x)}/edge">`).join("\n");
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: c.title,
+    url: canonical,
+    inLanguage: l,
+    isPartOf: { "@type": "WebSite", name: "ArcticTradeLanes.com", url: SITE },
+    description: c.lede,
+  };
+  return `<!DOCTYPE html>
+<html lang="${l}"${l === "ar" ? ' dir="rtl"' : ""}>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>${esc(c.title)} · ArcticTradeLanes.com</title>
+<meta name="description" content="${esc(c.lede)}">
+<link rel="canonical" href="${canonical}">
+${alts}
+<link rel="alternate" hreflang="x-default" href="${SITE}/edge">
+<meta name="ec-core-v" content="${EDGE_ASSET_V.core}">
+<link rel="alternate" type="application/json" href="/slm/manifest.json" title="Edge model manifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ArcticTradeLanes.com">
+<meta property="og:title" content="${esc(c.title)}">
+<meta property="og:description" content="${esc(c.lede)}">
+<meta property="og:url" content="${canonical}">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="${esc(c.title)}">
+<meta name="twitter:description" content="${esc(c.lede)}">
+${EDGE_HEAD}
+<style>${CSS}</style>
+<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
+</head>`;
+}
+
+export function edgeComputePage(lang = "en"): Response {
+  const l = (LOCALES as readonly string[]).includes(lang) ? (lang as Lc) : "en";
+  const c = t(l);
+  const p = pre(l);
+  const docs = [...PAGES, ...fieldNoteDocs()];
+  const corpus = JSON.stringify({ v: 1, docs }).replace(/</g, "\\u003c");
+  const header = `x402:${PAY_WALLET}:5`;
+  const ladderRows = LADDER.map((row) => `<tr><td>${esc(row.tier)}</td><td>${esc(row.minMemoryGB)}+ GB</td><td>${esc(row.model?.family || "")} ${esc(row.model?.size || "")}${row.model?.note ? `<br><span class="mut small">${esc(row.model.note)}</span>` : ""}</td></tr>`).join("");
+
+  return new Response(`${head(l, c)}
+<body>
+${EDGE_BOOT}
+<div class="wrap">
+<header class="top">
+  <a class="brand" href="${p || "/"}">ArcticTradeLanes.com</a>
+  <nav aria-label="Site">
+    <a href="${p || "/"}">${esc(c.back)}</a>
+    <a href="${p}/pricing">Pricing</a>
+    <a href="${p}/x402/pay">x402</a>
+    <a href="https://github.com/International-Arctic" rel="noopener">GitHub</a>
+  </nav>
+</header>
+
+<main>
+<h1>${esc(c.title)}</h1>
+<p class="lede">${esc(c.lede)}</p>
+<p class="small mut"><span class="badge">network: <span id="ec-net">…</span></span> <span id="ec-bench" lang="en"></span></p>
+<p id="ec-status" lang="en" data-kind="info"></p>
+
+<section class="card" aria-labelledby="h-caps">
+  <h2 id="h-caps">${esc(c.caps_h)}</h2>
+  <div class="chips" id="ec-caps"></div>
+  <p class="small mut" lang="en">Probed in your browser. Memory is the browser's capped hint (often 8 GB), so the tier is a floor, not the real RAM. Nothing is uploaded.</p>
+</section>
+
+<section class="card" aria-labelledby="h-search">
+  <h2 id="h-search">${esc(c.search_h)}</h2>
+  <form class="search" id="ec-search" role="search">
+    <input id="ec-q" type="search" autocomplete="off" placeholder="${esc(c.search_ph)}" aria-label="${esc(c.search_ph)}">
+    <button type="submit">${esc(c.search_h)}</button>
+  </form>
+  <ol id="ec-results"></ol>
+  <p class="small mut" lang="en">The index is built in this browser and kept in IndexedDB; it keeps working with the network off. Paid data is not included in the local corpus.</p>
+</section>
+
+<section class="card" aria-labelledby="h-model">
+  <h2 id="h-model">${esc(c.model_h)}</h2>
+  <p><strong id="ec-model-pick">…</strong></p>
+  <p class="small mut" id="ec-model-why" lang="en"></p>
+  ${ladderRows ? `<table class="ladder"><thead><tr><th>Tier</th><th>Memory floor</th><th>Model</th></tr></thead><tbody>${ladderRows}</tbody></table>` : ""}
+  <p class="small mut" lang="en">No weights are bundled with this page. The manifest (<a href="/slm/manifest.json">/slm/manifest.json</a>) names the fits; weights come from Hugging Face as the primary source, Pirate Face magnets for checksum-verified permanence, or a QVAC peer. Download only what you choose.</p>
+</section>
+
+<section class="card" aria-labelledby="h-chat">
+  <h2 id="h-chat">${esc(c.chat_h)}</h2>
+  <div class="row">
+    <label class="small mut" for="ec-engine">${esc(c.engine_l)}</label>
+    <input id="ec-engine" type="url" inputmode="url" spellcheck="false" placeholder="http://127.0.0.1:8080/v1">
+    <button id="ec-connect" type="button">${esc(c.connect)}</button>
+  </div>
+  <p class="small mut" style="margin-top:8px"><label for="ec-models">Model</label></p>
+  <select id="ec-models" aria-label="Model"></select>
+  <div id="ec-log" aria-live="polite"></div>
+  <textarea id="ec-prompt" placeholder="${esc(c.chat_ph)}"></textarea>
+  <div class="row" style="margin-top:8px">
+    <button id="ec-send" type="button" disabled>${esc(c.send)}</button>
+    <span class="small mut" lang="en">Ctrl/Cmd + Enter</span>
+  </div>
+  <p class="small mut" lang="en">Works with any OpenAI-compatible engine you run: QVAC's local HTTP server, WebLLM, llama.cpp, Ollama, LM Studio or a peer on your own network. The page never ships an API key and never calls a cloud provider by itself.</p>
+</section>
+
+<section class="card" aria-labelledby="h-priv">
+  <h2 id="h-priv">${esc(c.privacy_h)}</h2>
+  <p>${esc(c.privacy_note)}</p>
+  <p class="small mut" lang="en">No third-party script, font or tracker is loaded by this page. Searches stay in IndexedDB. Chat text goes only to the engine URL you type. You can clear the local index from your browser's site-data settings at any time.</p>
+</section>
+
+<section class="card" aria-labelledby="h-contrib">
+  <h2 id="h-contrib">Contribute hardware <span class="badge">opt-in</span></h2>
+  <p class="small mut" lang="en">Spare capacity can serve open-weight inference from browser tabs, apps, QVAC nodes or DePIN workers, coordinated by the platform's workers. Contribution is off by default, capability-aware, and revocable by closing the tab or node. This page does not start a worker on its own.</p>
+  <p style="margin-top:8px"><a href="${p}/contribute">${esc(c.search_h === "Offline search" ? "Contribute a source" : "Contribute a source")}</a> · <a href="https://github.com/International-Arctic" rel="noopener">github.com/International-Arctic</a></p>
+</section>
+
+<section class="card" aria-labelledby="h-pay">
+  <h2 id="h-pay">${esc(c.pay_h)}</h2>
+  <p class="small mut" lang="en">Paid corridor intelligence settles on the x402 rail at 5.00 USDC on Base. Send the header:</p>
+  <p style="margin:6px 0"><code>${esc(header)}</code></p>
+  <p class="small mut" lang="en">The local features on this page are free and never ask for payment. <a href="${p}/x402/pay">Open the x402 pay sheet</a>.</p>
+</section>
+</main>
+
+<footer class="foot">
+  <span>© 2026 ArcticTradeLanes.com · $ATL</span>
+  <span><a href="${p}/pricing">Pricing</a> · <a href="${p}/join">Join</a> · <a href="${p}/contribute">Contribute</a></span>
+</footer>
+<nav class="langs" aria-label="Languages">
+${LOCALES.map((x) => `<a href="${pre(x)}/edge" hreflang="${x}" lang="${x}"${x === l ? " aria-current=\"page\"" : ""}>${esc(LOCALE_NAMES[x])}</a>`).join("")}
+</nav>
+</div>
+<script type="application/json" id="ec-corpus">${corpus}</script>
+<script type="application/json" id="ec-strings">${JSON.stringify(u(l)).replace(/</g, "\\u003c")}</script>
+<script type="module" src="/edge/edge-client.js?v=${EDGE_ASSET_V.client}"></script>
+</body>
+</html>`, { status: 200, headers: { "content-type": "text/html; charset=utf-8" } });
+}
+
+export function edgeSitemap(): Response {
+  const urls = LOCALES.map((l) => {
+    const alts = LOCALES.map((x) => `    <xhtml:link rel="alternate" hreflang="${x}" href="${SITE}${pre(x)}/edge"/>`).join("\n");
+    return `  <url>\n    <loc>${SITE}${pre(l)}/edge</loc>\n${alts}\n  </url>`;
+  }).join("\n");
+  return new Response(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls}\n</urlset>\n`, { status: 200, headers: { "content-type": "application/xml; charset=utf-8" } });
+}

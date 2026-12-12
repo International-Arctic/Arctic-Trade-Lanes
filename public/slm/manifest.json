@@ -1,0 +1,32 @@
+{
+  "schema": "atl-edge-model-manifest/1",
+  "updated": "2026-12-12",
+  "policy": {
+    "weights_bundled": false,
+    "download_requires_user_action": true,
+    "licence_check_before_hosting": true,
+    "sha256_verification_required": true,
+    "no_credentials_in_manifest": true
+  },
+  "ladder": [
+    { "tier": "phone-lite", "minMemoryGB": 0, "model": { "family": "Gemma 4 QAT", "size": "E2B", "note": "CPU/GGUF path when WebGPU is missing" } },
+    { "tier": "phone", "minMemoryGB": 4, "model": { "family": "Gemma 4 QAT", "size": "E2B", "note": "phones and low-power laptops" } },
+    { "tier": "laptop", "minMemoryGB": 8, "model": { "family": "Gemma 4 QAT", "size": "E4B", "note": "laptops, tablets, handhelds" } },
+    { "tier": "hub", "minMemoryGB": 16, "model": { "family": "Gemma 4 QAT", "size": "E4B", "note": "home hubs and high-RAM workstations; larger engines are an optional escalation" } }
+  ],
+  "sources": {
+    "huggingface": "https://huggingface.co",
+    "pirateface": "https://pirateface.co",
+    "qvac": "https://qvac.tether.io"
+  },
+  "engines": [
+    { "name": "WebLLM", "surface": "OpenAI-compatible in the browser", "url": "https://webllm.mlc.ai" },
+    { "name": "QVAC", "surface": "local-first SDK with an OpenAI-compatible HTTP server", "url": "https://qvac.tether.io" },
+    { "name": "llama.cpp / Ollama", "surface": "OpenAI-compatible local server", "url": "https://ollama.com" }
+  ],
+  "notes": [
+    "No model weights are bundled with the site. Exact Hugging Face repository ids are deliberately not pinned here until a licence check and a sha256 are recorded.",
+    "Pirate Face only mirrors Apache-2.0 and MIT weights, verified against the Hugging Face checksums; use its published magnet links, never an invented one.",
+    "The local chat surface talks only to an engine the visitor runs. It never proxies text to a third party."
+  ]
+}
