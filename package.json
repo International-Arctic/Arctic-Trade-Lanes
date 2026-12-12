@@ -7,7 +7,8 @@
     "build": "bun run clear-cache && bun scripts/build_seo.ts && vite build",
     "prod": "bun run build && NODE_ENV=production bun run server.ts",
     "preview": "bun run vite preview",
-    "build:i18n": "node src/i18n/scripts/build-i18n.mjs"
+    "build:i18n": "node src/i18n/scripts/build-i18n.mjs",
+    "qa:seo:intl": "node scripts/intl-seo-qa.mjs --domain arctictradelanes.com"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",

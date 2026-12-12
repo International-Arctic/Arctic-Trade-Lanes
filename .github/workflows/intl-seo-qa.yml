@@ -1,0 +1,34 @@
+name: International SEO QA
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 5 * * *"
+  push:
+    paths:
+      - "scripts/intl-seo-qa.mjs"
+      - ".github/workflows/intl-seo-qa.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  intl-seo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: QA arctictradelanes.com across search engines
+        run: node scripts/intl-seo-qa.mjs --domain arctictradelanes.com --md intl-seo-qa.md
+      - name: QA unicornsmap.com across search engines
+        run: node scripts/intl-seo-qa.mjs --domain unicornsmap.com --md intl-seo-qa-unicornsmap.md
+        continue-on-error: true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: intl-seo-qa
+          path: intl-seo-qa*.md
+          if-no-files-found: ignore
