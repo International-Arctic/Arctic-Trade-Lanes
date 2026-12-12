@@ -44,11 +44,27 @@ const counts = () => {
   const who = store.worker ? `worker ${store.worker}` : "not joined yet";
   el.textContent = `This browser: ${t.tasks} verified jobs · ${formatBytes(t.bytes)} checked · ${t.credits} credits · ${who}`;
 };
-const log = (line) => {
+const log = (line, receipt) => {
   const el = $("ec-contrib-log");
   if (!el) return;
   const li = document.createElement("li");
   li.textContent = line;
+  if (receipt && navigator.clipboard) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "copy";
+    b.textContent = "copy";
+    b.setAttribute("aria-label", `Copy receipt ${receipt}`);
+    b.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(receipt);
+        b.textContent = "copied";
+      } catch {
+        b.textContent = receipt;
+      }
+    });
+    li.append(" ", b);
+  }
   el.prepend(li);
   while (el.children.length > 8) el.lastChild.remove();
 };
@@ -145,7 +161,7 @@ async function start() {
       store.receipts = store.receipts.slice(0, 8);
       save();
       counts();
-      log(`${res.receipt} · ${res.kind} · +${res.credits} credits · ${ms} ms`);
+      log(`${res.receipt} · ${res.kind} · +${res.credits} credits · ${ms} ms`, res.receipt);
       status(`Verified job ${res.receipt}. Continuing…`, "ok");
       backoff = 1000;
       skips = 0;

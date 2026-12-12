@@ -44,7 +44,7 @@ const LOCALE_NAMES: Record<string, string> = {
 type Copy = {
   title: string; lede: string; caps_h: string; search_h: string; search_ph: string;
   model_h: string; chat_h: string; engine_l: string; connect: string; chat_ph: string;
-  send: string; privacy_h: string; privacy_note: string; pay_h: string; back: string;
+  send: string; privacy_h: string; privacy_note: string; langs_h: string; pay_h: string; back: string;
 };
 
 const EN: Copy = {
@@ -61,6 +61,7 @@ const EN: Copy = {
   send: "Send",
   privacy_h: "Privacy",
   privacy_note: "Local paths never send your text off the device. Nothing here runs without your action.",
+  langs_h: "Languages and local translation",
   pay_h: "Machine-payable access",
   back: "Back to the atlas",
 };
@@ -136,6 +137,23 @@ try {
   LADDER = Array.isArray(manifest.ladder) ? manifest.ladder : [];
 } catch {
   LADDER = [];
+}
+/* ---------------- local NMT engines (single source: data/qvac-nmt-catalog.json) ---------------- */
+type NmtEngine = { name: string; type: string; languages: number; capacity: number; footprint: string; hardware: string };
+let NMT: { engines: NmtEngine[]; capacity: number } = { engines: [], capacity: 0 };
+try {
+  const cat = JSON.parse(readFileSync(new URL("../../data/qvac-nmt-catalog.json", import.meta.url), "utf8"));
+  const engines: NmtEngine[] = (Array.isArray(cat.engines) ? cat.engines : []).map((e: any) => ({
+    name: String(e.name || e.id || ""),
+    type: String(e.type || ""),
+    languages: Array.isArray(e.languages) ? e.languages.length : 0,
+    capacity: Number(e.language_count) || (Array.isArray(e.languages) ? e.languages.length : 0),
+    footprint: String(e.footprint || ""),
+    hardware: String(e.hardware || ""),
+  }));
+  NMT = { engines, capacity: engines.reduce((m, e) => Math.max(m, e.capacity), 0) };
+} catch {
+  NMT = { engines: [], capacity: 0 };
 }
 
 /* ---------------- embedded corpus for offline search ---------------- */
@@ -290,6 +308,9 @@ export function edgeComputePage(lang = "en"): Response {
     .map((w, i) => `<li><span class="mut">${i + 1}.</span> <code>${esc(w.worker.slice(0, 8))}</code> ${w.credits} credits · ${w.tasks} jobs</li>`)
     .join("");
   const ladderRows = LADDER.map((row) => `<tr><td>${esc(row.tier)}</td><td>${esc(row.minMemoryGB)}+ GB</td><td>${esc(row.model?.family || "")} ${esc(row.model?.size || "")}${row.model?.note ? `<br><span class="mut small">${esc(row.model.note)}</span>` : ""}</td></tr>`).join("");
+  const nmtRows = NMT.engines
+    .map((e) => `<tr><td>${esc(e.name)}</td><td>${esc(e.type)}</td><td>${e.languages}</td><td>${esc(e.footprint)}</td><td>${esc(e.hardware)}</td></tr>`)
+    .join("");
 
   return new Response(`${head(l, c)}
 <body>
@@ -357,6 +378,13 @@ ${EDGE_BOOT}
   <h2 id="h-priv">${esc(c.privacy_h)}</h2>
   <p>${esc(c.privacy_note)}</p>
   <p class="small mut" lang="en">No third-party script, font or tracker is loaded by this page. Searches stay in IndexedDB. Chat text goes only to the engine URL you type. You can clear the local index from your browser's site-data settings at any time.</p>
+</section>
+
+<section class="card" aria-labelledby="h-langs">
+  <h2 id="h-langs">${esc(c.langs_h)}</h2>
+  <p class="small mut" lang="en">Local translation engines declared in the catalog: ${NMT.engines.length} · locales served on this page: ${LOCALES.length} · catalog capacity: ${NMT.capacity} languages (English pivot, so N-1 pairs, not N²).</p>
+  ${nmtRows ? `<table class="ladder"><thead><tr><th>Engine</th><th>Type</th><th>Languages</th><th>Footprint</th><th>Hardware</th></tr></thead><tbody>${nmtRows}</tbody></table>` : ""}
+  <p class="small mut" lang="en">Every language pack is a declaration, not proof that weights are downloaded: translation runs on the device you are using, and a new locale needs its pack plus one catalog line. The language-packs CI gate refuses a locale that loses its engine. Catalog: <code>data/qvac-nmt-catalog.json</code> · plan: <a href="https://github.com/International-Arctic/Arctic-Trade-Lanes" rel="noopener">the open repository</a> · locale list: <a href="/sitemap-edge.xml">/sitemap-edge.xml</a>.</p>
 </section>
 
 <section class="card" aria-labelledby="h-contrib" id="atlx-hw">
