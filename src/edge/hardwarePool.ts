@@ -13,7 +13,7 @@
  */
 import { Hono, type Context } from "hono";
 import { randomBytes } from "node:crypto";
-import { HOURLY_CREDIT_CAP, checkWorker, pickTask, poolSnapshot, recordResult, workerToken } from "./poolCore";
+import { CREDITS, HOURLY_CREDIT_CAP, checkWorker, pickTask, poolSnapshot, recordResult, workerToken } from "./poolCore";
 
 const MAX_BODY = 8 * 1024;
 const WINDOW_MS = 10 * 60 * 1000;
@@ -70,7 +70,7 @@ edgePoolRoutes.post("/pool/join", async (c) => {
       worker,
       token,
       task,
-      credits: { "asset-hash": 2, "i18n-leak": 5 },
+      credits: CREDITS,
       limits: { hourly_credit_cap: HOURLY_CREDIT_CAP },
       pool: poolSnapshot(),
     },
