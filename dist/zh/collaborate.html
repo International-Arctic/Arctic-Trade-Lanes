@@ -3,7 +3,6 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <!--ATL-SEO-->
   <style>
     :root { color-scheme: dark; --ink:#e8eef4; --mut:#90a4ae; --line:rgba(100,181,246,.22); }
@@ -44,37 +43,39 @@
 </head>
 <body>
   <header>
-    <a class="brand" href="/">Arctic Trade Lanes</a>
+    <a class="brand" href="/zh">Arctic Trade Lanes</a>
     <nav><a href="/zh/collaborate">合作</a><a href="/zh/pricing">价格</a><a href="/atlas/atlas.geojson">图集 GeoJSON</a><a href="https://github.com/International-Arctic/Arctic-Trade-Lanes">GitHub</a></nav>
   </header>
   <main>
     <h1>北极贸易走廊合作 — 开放 GIS OSINT 与机器可支付 API</h1>
     <p class="lede">ArcticTradeLanes.com 发布实时北极图集与机器可支付的走廊情报，覆盖北方海航道与冰上丝绸之路。图层来自公开记录，以 EPSG:3996 极地投影的 GeoJSON 发布，人与智能体均可访问。</p>
-    <h2>优先走廊</h2><div class="grid"><div class="card"><span class="tag">RU</span><h3>Russia · Northern Sea Route</h3><p style="margin:.35rem 0 0;font-size:.92rem">Murmansk · Sabetta · Dudinka · Pevek · AZRF / KRDV</p></div><div class="card"><span class="tag">CA–AK</span><h3>Canada–Alaska · Northwest Passage</h3><p style="margin:.35rem 0 0;font-size:.92rem">Northwest Passage · Bering Strait · Arctic 8</p></div><div class="card"><span class="tag">KR–JP–CN</span><h3>Korea–Japan–China · Polar Silk Road</h3><p style="margin:.35rem 0 0;font-size:.92rem">Busan · Yokohama · Ningbo · Tianjin</p></div></div>
+    <h2>优先走廊</h2><div class="grid"><div class="card"><span class="tag">RU</span><h3>俄罗斯 · 北方海航道</h3><p style="margin:.35rem 0 0;font-size:.92rem">Murmansk · Sabetta · Dudinka · Pevek · AZRF / KRDV</p></div><div class="card"><span class="tag">CA–AK</span><h3>加拿大–阿拉斯加 · 西北航道</h3><p style="margin:.35rem 0 0;font-size:.92rem">西北航道 · 白令海峡 · 北极八国</p></div><div class="card"><span class="tag">KR–JP–CN</span><h3>韩国–日本–中国 · 冰上丝绸之路</h3><p style="margin:.35rem 0 0;font-size:.92rem">Busan · Yokohama · Ningbo · Tianjin</p></div></div>
     <h2>合作伙伴可获得</h2>
     <p>RU、CA–AK 与 KR–JP–CN 走廊的联合研究、共同扩展的数据集，以及航线 API 的白标或企业级访问。我们只使用公开来源——不涉及涉密材料，也不使用窃取的凭据。</p>
+    <h2>开源优先</h2>
+    <p>The code, the dataset and the issue tracker are public: <a href="https://github.com/International-Arctic/Arctic-Trade-Lanes" rel="noopener">Arctic-Trade-Lanes</a>, <a href="https://github.com/International-Arctic/ArcticTradeLanes-Dataset" rel="noopener">ArcticTradeLanes-Dataset</a>, <a href="https://github.com/International-Arctic/Arctic-Trade-Lanes/discussions" rel="noopener">Discussions</a>. 大学与机构可申请研究访问；企业可授权走廊数据流；个人可贡献带来源链接的更正。所有贡献均为增量式，并受字节预算约束。</p>
     <h2>实时图层</h2>
-    <table><thead><tr><th>图层</th><th>记录数</th></tr></thead><tbody><tr><td>ports</td><td>155</td></tr><tr><td>cities</td><td>103</td></tr><tr><td>shipyards</td><td>69</td></tr><tr><td>programs</td><td>713</td></tr><tr><td>industry</td><td>109</td></tr><tr><td>rail</td><td>14</td></tr><tr><td>lanes</td><td>27</td></tr><tr><td>tankers</td><td>51</td></tr><tr><td>icebreakers</td><td>55</td></tr><tr><td>airports</td><td>10</td></tr><tr><td>rescue</td><td>7</td></tr></tbody></table>
-    <h2>今日结算通过 x402 USDC</h2>
-  <p>与 UnicornsMap.com $UM-Radar 共用的单一付费通道。格式正确的 x402-payment 请求头即可解锁航线情报负载；链上结算凭证尚未接入，因此付费响应属于 alpha 合约，而非加密收据。</p>
+    <table><thead><tr><th>图层</th><th>记录数</th></tr></thead><tbody><tr><td>港口</td><td>155</td></tr><tr><td>城市</td><td>103</td></tr><tr><td>造船厂</td><td>69</td></tr><tr><td>项目</td><td>713</td></tr><tr><td>工业</td><td>109</td></tr><tr><td>铁路</td><td>14</td></tr><tr><td>航线</td><td>27</td></tr><tr><td>油轮</td><td>51</td></tr><tr><td>破冰船</td><td>55</td></tr><tr><td>机场</td><td>10</td></tr><tr><td>救援</td><td>7</td></tr></tbody></table>
+    <h2>当前通过 x402 USDC 结算</h2>
+  <p>与 UnicornsMap.com $UM-Radar 共用的单一付费通道。格式正确的 x402-payment 请求头即可解锁航线情报负载；链上结算证明尚未接入，因此付费响应应视为 Alpha 合约，而非加密收据。</p>
   <table><tbody>
-    <tr><td>资产</td><td>5 USDC · Base · chainId 8453</td></tr>
-    <tr><td>通道</td><td>Base USDC · Tron USDT-TRC20 · BNB USDT · Base $ATL <em>planned</em></td></tr>
+    <tr><td>Asset</td><td>5 USDC · Base · chainId 8453</td></tr>
+    <tr><td>支付通道</td><td>Base USDC · Tron USDT-TRC20 · BNB USDT · Base $ATL <em>计划中</em></td></tr>
     <tr><td>payTo</td><td><code>0x211D91beD006f7bB3Eaf97496260a8F905298Cea</code></td></tr>
     <tr><td>Bankr</td><td><a href="https://bankr.bot?ref=um-radar" rel="noopener">https://bankr.bot?ref=um-radar</a> · ref <code>RN982CZZ-BNKR</code></td></tr>
-    <tr><td>发现</td><td><a href="/.well-known/x402.json">/.well-known/x402.json</a></td></tr>
+    <tr><td>Discovery</td><td><a href="/.well-known/x402.json">/.well-known/x402.json</a></td></tr>
   </tbody></table>
-  <p class="note">$ATL 代币尚未铸造，没有可购买的合约地址。今日付款为 Base 网络上的 5 USDC。</p>
+  <p class="note">$ATL 代币尚未铸造。目前没有可购买的合约地址。当前支付为 Base 上的 5 USDC。</p>
     <div class="actions">
-      <a class="btn" href="/pricing">查看价格 · x402 USDC</a>
+      <a class="btn" href="/zh/pricing">查看价格 · x402 USDC</a>
       <a class="btn sec" href="/.well-known/x402.json">x402 discovery</a>
       <a class="btn sec" href="https://github.com/International-Arctic/Arctic-Trade-Lanes">GitHub</a>
     </div>
     <h2>联系</h2>
   <p>collaborate@arctictradelanes.com · partners@arctictradelanes.com</p>
-  <p>开源: <a href="https://github.com/International-Arctic/Arctic-Trade-Lanes" rel="noopener">Arctic-Trade-Lanes</a> ·
+  <p>Open source: <a href="https://github.com/International-Arctic/Arctic-Trade-Lanes" rel="noopener">Arctic-Trade-Lanes</a> ·
   <a href="https://github.com/International-Arctic/ArcticTradeLanes-Dataset" rel="noopener">ArcticTradeLanes-Dataset</a> ·
-  <a href="/">实时地图</a></p>
+  <a href="/zh">实时地图</a></p>
   </main>
   <footer>
     <span>ArcticTradeLanes.com · 合作 · 走廊视野 2036+</span>
