@@ -1,0 +1,62 @@
+{
+  "$comment": "Local NMT engines available through QVAC (Tether). Language codes are ISO 639-1. 'directions' = language pairs the engine ships a model for; 'tag' = multilingual model that decodes by a target tag, so any tag language is reachable from any other tag language through the model's source language. Sources: docs.qvac.tether.io (translation-nmtcpp, SDK v0.8.0), huggingface.co/qvac.",
+  "updated": "2026-12-12",
+  "engines": [
+    {
+      "id": "bergamot",
+      "name": "Bergamot (Firefox Translations / Marian SSRU)",
+      "package": "@qvac/translation-nmtcpp",
+      "type": "pair",
+      "languages": ["ar", "cs", "es", "fr", "it", "ja", "pt", "ru", "zh"],
+      "directions": "en<->X for every listed X",
+      "footprint": "~17-42 MB per direction (intgemm)",
+      "hardware": "CPU only"
+    },
+    {
+      "id": "indictrans2",
+      "name": "IndicTrans2",
+      "package": "@qvac/translation-nmtcpp",
+      "type": "pair",
+      "languages": ["as", "bn", "brx", "doi", "gom", "gu", "hi", "kn", "ks", "mai", "ml", "mni", "mr", "ne", "or", "pa", "sa", "sat", "sd", "ta", "te", "ur"],
+      "directions": "en<->X for every listed X",
+      "footprint": "GGML weights",
+      "hardware": "Vulkan / Metal / OpenCL / CUDA accelerated"
+    },
+    {
+      "id": "euro-nano",
+      "name": "TranslatePsy-EuroNano",
+      "package": "@qvac/sdk",
+      "type": "tag",
+      "source": "en",
+      "languages": ["de", "es", "fr", "it", "pt", "fi", "cs", "nl", "sv"],
+      "tag_syntax": "##DE, ##ES, ...",
+      "footprint": "~36 MB quantized",
+      "hardware": "CPU, ~46 ms per sentence"
+    },
+    {
+      "id": "afri-nano",
+      "name": "TranslatePsy-AfriNano",
+      "package": "@qvac/sdk",
+      "type": "tag",
+      "source": "en",
+      "languages": ["sw", "am", "ha", "ig", "yo", "zu", "af", "xh"],
+      "tag_syntax": "##SW, ... (whitelisted by the afritranslate wrapper)",
+      "footprint": "quantized",
+      "hardware": "CPU"
+    },
+    {
+      "id": "afrislm",
+      "name": "TranslatePsy-AfriSLM (0.8B / 2B / 4B)",
+      "package": "Hugging Face qvac/TranslatePsy-AfriSLM-*",
+      "type": "llm",
+      "languages": ["af", "am", "ha", "ig", "rw", "ln", "lg", "mg", "ny", "om", "sn", "so", "st", "sw", "tn", "wo", "xh", "yo", "zu"],
+      "directions": "any pair between listed languages via the prompt format",
+      "footprint": "0.8B-4B params, Apache-2.0",
+      "hardware": "phone or laptop, fully offline"
+    }
+  ],
+  "pivot": {
+    "supported": true,
+    "note": "QVAC SDK v0.8.0 supports Bergamot pivot translation (modelConfig.pivotModel), typically through English, so any locale with an en<->X direction reaches any other such locale in two hops."
+  }
+}

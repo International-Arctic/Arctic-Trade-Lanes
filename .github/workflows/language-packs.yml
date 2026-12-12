@@ -1,0 +1,40 @@
+# Local NMT language packs: coverage gate + money-path i18n QA.
+# Read-only, no secrets, no model downloads, no third-party actions.
+# Fails if a served locale loses its direct NMT engine (--min) or an x402
+# locale pack stops being a complete edition of the pay/receipt path.
+name: language-packs
+on:
+  pull_request:
+    paths:
+      - "data/qvac-nmt-catalog.json"
+      - "scripts/language-coverage.mjs"
+      - "public/x402/i18n/**"
+      - "pages/**/x402/**"
+      - "src/api/seoMiddleware.ts"
+      - ".github/workflows/language-packs.yml"
+  push:
+    branches: [main]
+    paths:
+      - "data/qvac-nmt-catalog.json"
+      - "scripts/language-coverage.mjs"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  coverage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Catalog is valid JSON
+        run: jq -e '.engines[] | .id' data/qvac-nmt-catalog.json > /dev/null
+      - name: Locale coverage (direct NMT engines >= 13)
+        run: node scripts/language-coverage.mjs --min 13
+      - name: x402 money-path i18n QA (22 locales, strict leak check)
+        run: node scripts/x402-i18n-qa.mjs --strict-leak
+      - name: Coverage summary
+        if: always()
+        run: node scripts/language-coverage.mjs | tee -a "$GITHUB_STEP_SUMMARY"

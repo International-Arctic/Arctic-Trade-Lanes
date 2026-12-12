@@ -1,0 +1,70 @@
+# Local NMT language scale: 22 → 100+ languages with QVAC-family models
+
+Status: plan + CI gate (2026-12-12). This document records what exists, what the
+engine catalog claims, and what is deliberately not done yet.
+
+## What QVAC ships (local-first NMT)
+
+QVAC is Tether's local-first AI SDK (`@qvac/sdk`, Apache-2.0). Its translation
+plugin `@qvac/translation-nmtcpp` runs neural machine translation fully offline
+through two backends:
+
+| Backend | Model family | Languages | Accelerator |
+|---|---|---|---|
+| Bergamot | Mozilla Firefox Translations (Marian, SSRU decoder, 32k shared SPM vocab) | en↔ ar cs es fr it ja pt ru zh | CPU only |
+| IndicTrans2 | GGML weights | en↔ 22 Indic languages | Vulkan / Metal / OpenCL / CUDA |
+
+Plus the TranslatePsy releases on Hugging Face:
+
+- `qvac/TranslatePsy-EuroNano` (~36 MB INTGEMM) — English ↔ de es fr it pt fi cs nl sv.
+- `qvac/TranslatePsy-AfriNano` — English ↔ 8 African languages.
+- `qvac/TranslatePsy-AfriSLM` (0.8B–4B, Apache-2.0) — 19 Sub-Saharan African
+  languages; the 0.8B model is reported to match or beat systems up to 152× larger
+  on FLORES-200 / BOUQuET / SMOL.
+
+The SDK supports **pivot translation** (v0.8.0+): a pair without a direct model is
+chained through a pivot language (English by default).
+
+## The 100+ language math
+
+For N languages with every direction you need N×(N−1) models. With an English
+pivot you need 2×(N−1). 100 languages = 198 pivot pairs (99 target models + 99
+source models), 101 languages = 200. Every one of those pair models is a small
+INTGEMM bundle (tens of MB), so the whole catalog is cacheable on a phone and
+served from OPFS/IndexedDB or R2 after the first download.
+
+## Current ATL coverage (measured)
+
+`node scripts/language-coverage.mjs` resolves the 22 served locales against the
+catalog in `data/nmt-engines.json`:
+
+| Coverage | Locales |
+|---|---|
+| source | en |
+| direct | ru zh ja ar hi de nl fr es it pt fi sv (13) |
+| pivot via en | ko el tr vi id da nb is (8) |
+| unsupported | none |
+
+IndicTrans2 is catalogued for the whole `hi` family (hi bn mr ta te gu kn ml pa
+ur or as ne si + more), which is how the served count grows past 22 without a new
+pipeline: add a locale to `LOCALES` in `src/api/seoMiddleware.ts` and its x402 pack,
+then the gate lists it as direct or pivot.
+
+## CI/CD contract
+
+- `scripts/language-coverage.mjs` is the gate. `--min 13` enforces today's count of
+  directly served locales; it turns red the moment a pair is dropped.
+- `.github/workflows/language-packs.yml` runs it on every PR, plus
+  `x402-i18n-qa.mjs --strict-leak`, and validates `data/nmt-engines.json`.
+- Noble-language issues are generated from the catalog's gaps (`--gaps`).
+
+## Deliberately not done
+
+- No QVAC package is installed in the ATL runtime; the catalog records what would
+  be loaded, not what is loaded.
+- Browser (WASM/WebGPU) deployment of Bergamot is unverified here; the plugin's
+  documented paths are Node, Bare and Expo, with Metal/Vulkan native backends.
+- IndicTrans2 GPU acceleration requires a Vulkan/Metal/OpenCL/CUDA device; CPU
+  fallback is the default in a Cloudflare-style edge runtime.
+- Page content for new locales still needs a native pack (home-extras, x402 pack);
+  a translation model does not replace human or QA review.
