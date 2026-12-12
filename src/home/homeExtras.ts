@@ -161,6 +161,7 @@ const CSS = `#atl-x{--x-bg:#0b1220;--x-card:#111a2b;--x-line:#1f2d44;--x-ink:#e5
 #atl-x .x-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
 #atl-x .x-card{background:var(--x-card);border:1px solid var(--x-line);border-radius:14px;padding:16px;min-width:0;overflow-wrap:anywhere}
 #atl-x .x-card p{margin:0;color:var(--x-mute);font-size:14px}
+#atl-x .x-offers .x-offer{background:linear-gradient(180deg,#122039,#111a2b);border-color:#24405f;display:flex;flex-direction:column;gap:4px}#atl-x .x-price{font-size:26px;font-weight:800;color:#fff;margin:0;letter-spacing:-.01em;line-height:1.1}#atl-x .x-price span{font-size:13px;font-weight:600;color:var(--x-mute);letter-spacing:0}#atl-x .x-offer h3{margin:4px 0 0}#atl-x .x-offer .x-small{margin-top:auto;padding-top:6px}#atl-x .x-trust{margin:14px 0 0;letter-spacing:.02em}
 #atl-x .x-road{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:8px}
 #atl-x .x-road li{padding:10px 14px;border-inline-start:3px solid var(--x-acc);background:var(--x-card);border-radius:8px;color:var(--x-ink)}
 #atl-x .x-chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
@@ -194,7 +195,7 @@ const CSS = `#atl-x{--x-bg:#0b1220;--x-card:#111a2b;--x-line:#1f2d44;--x-ink:#e5
 #atl-x .atlx-ad:not([data-atl-rendered]),#atl-x .atlx-net:empty{height:0;min-height:0;margin:0;padding:0;border:0;overflow:hidden}
 #atl-x .atlx-ad:not([data-atl-rendered]) .atl-ad-label{display:none}
 #atl-x .x-small{font-size:12px;color:var(--x-mute);margin:8px 0 0}
-@media (max-width:640px){#atl-x section{padding-top:34px}#atl-x .x-ev li{grid-template-columns:1fr;gap:4px}}#atl-x a:focus-visible,#atl-x button:focus-visible{outline:2px solid var(--x-acc);outline-offset:2px}#atl-x .x-cta a,#atl-x .x-nav a{min-height:44px;display:inline-flex;align-items:center}#atl-x .x-nav{scroll-margin-top:0}@media print{#atl-x .x-nav,#atl-x .x-pay,.x-adwrap{display:none!important}#atl-x{padding-bottom:0}}#atl-x .x-pc-head{display:flex;gap:10px;align-items:flex-start;margin-bottom:4px}#atl-x .x-polar-pin{flex:0 0 auto;width:36px;height:36px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 30%,#164e63,#0b1220 70%);border:2px solid var(--x-acc);color:#e0f7fb;font-weight:800;font-size:13px;letter-spacing:.02em}#atl-x .x-pc-head h3{margin:0}#atl-x .x-tier{margin:6px 0 0}#atl-x .x-pin-hnwi{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:#3b2a07;color:#fcd34d;border:1px solid #6b4e0f}#atl-x .x-pin-inst{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:#0f2236;color:#7dd3fc;border:1px solid #1f4d6b}#atl-x .x-coords a{font-size:11px;letter-spacing:.04em}#atl-x .x-polar-pin{cursor:pointer;transition:transform .15s ease}#atl-x .x-polar-pin:hover{transform:scale(1.12)}#atl-x .x-card{transition:border-color .15s ease}#atl-x .x-card:hover{border-color:#2a4a6b}#atl-x .x-rank-card h3{font-size:26px}#atl-x .x-pay-cta{min-height:44px}#atl-x .x-cta a{min-height:44px}#atl-x .x-coords{margin:4px 0 0}#atl-x .x-coord{font-size:11px;color:var(--x-mute);letter-spacing:.04em}#atl-x .x-aff{font-size:13px;color:var(--x-ink);margin:4px 0 0}`;
+@media (max-width:640px){#atl-x section{padding-top:34px}#atl-x .x-ev li{grid-template-columns:1fr;gap:4px}}#atl-x a:focus-visible,#atl-x button:focus-visible{outline:2px solid var(--x-acc);outline-offset:2px}#atl-x .x-cta a,#atl-x .x-nav a{min-height:44px;display:inline-flex;align-items:center}#atl-x .x-nav{scroll-margin-top:0}@media print{#atl-x .x-nav,#atl-x .x-pay,.x-adwrap{display:none!important}#atl-x{padding-bottom:0}}#atl-x .x-pc-head{display:flex;gap:10px;align-items:flex-start;margin-bottom:4px}#atl-x .x-polar-pin{flex:0 0 auto;width:36px;height:36px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 30%,#164e63,#0b1220 70%);border:2px solid var(--x-acc);color:#e0f7fb;font-weight:800;font-size:13px;letter-spacing:.02em}#atl-x .x-pc-head h3{margin:0}#atl-x .x-tier{margin:6px 0 0}#atl-x .x-pin-hnwi{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:#3b2a07;color:#fcd34d;border:1px solid #6b4e0f}#atl-x .x-pin-inst{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:#0f2236;color:#7dd3fc;border:1px solid #1f4d6b}#atl-x .x-coords a{font-size:11px;letter-spacing:.04em}#atl-x .x-polar-pin{cursor:pointer;transition:transform .15s ease}#atl-x .x-polar-pin:hover{transform:scale(1.12)}#atl-x .x-card{transition:border-color .15s ease}#atl-x .x-card:hover{border-color:#2a4a6b}#atl-x .x-rank-card h3{font-size:26px}#atl-x .x-pay-cta{min-height:44px}#atl-x .x-cta a{min-height:44px}#atl-x .x-coords{margin:4px 0 0}#atl-x .x-coord{font-size:11px;color:var(--x-mute);letter-spacing:.04em}#atl-x .x-aff{font-size:13px;color:var(--x-ink);margin:4px 0 0}#atl-x .x-offers .x-offer{display:flex;flex-direction:column;gap:4px;background:linear-gradient(180deg,#12203a,#111a2b);border-color:#24405f}#atl-x .x-price{font-size:26px;font-weight:800;color:#fff;margin:0;letter-spacing:-.01em}#atl-x .x-price span{font-size:13px;font-weight:600;color:var(--x-mute);letter-spacing:0}#atl-x .x-offer h3{margin:2px 0 0}#atl-x .x-offer .x-small{margin-top:auto;padding-top:6px}#atl-x .x-trust{margin-top:12px}@media(max-width:640px){#root div:has(>.atl-home-brandrow){flex-wrap:wrap;height:auto;row-gap:4px;padding-top:4px;padding-bottom:4px}#root .atl-home-brandrow{flex-basis:100%}#root .atl-home-brandrow h1{flex-shrink:1!important;min-width:0;overflow:hidden}#root .atl-home-brandrow h1 span:first-child{overflow:hidden;text-overflow:ellipsis}}`;
 
 function t(lang: string): Dict { return { ...I18N.en, ...(I18N[lang] || {}) }; }
 
@@ -221,6 +222,83 @@ function eventsLd(lang: string, now: number): object[] {
 }
 
 /** Build the whole extras block for one locale. Pure function of (lang, now). */
+/** ARCTIC-CAPITAL-20261211: internal link band to /arctic-capital (EN/RU/ZH/KO/JA). */
+const ARCTIC_CAPITAL_BAND: Record<string, { t: string; p: string; cta: string }> = {
+  en: { t: "Arctic shipping capital 2026", p: "Container lines, Russian energy and icebreakers, the banks behind them and the Korean state lenders - 34 sourced entities with confidence labels.", cta: "Open the capital map" },
+  ru: { t: "Капитал арктического судоходства 2026", p: "Контейнерные линии, российская энергетика и ледоколы, финансирующие банки и корейские государственные кредиторы - 34 сущности с метками достоверности.", cta: "Открыть карту капитала" },
+  zh: { t: "2026 北极航运资本", p: "集装箱航线、俄罗斯能源与破冰船、其背后的银行以及韩国国有金融机构 - 34 个有来源与可信度标签的实体。", cta: "打开资本地图" },
+  ko: { t: "2026 북극 해운 자본", p: "컨테이너 선사, 러시아 에너지와 쇄빙선, 이를 뒷받침하는 은행과 한국 국책 금융기관 - 신뢰도 라벨이 붙은 34개 주체.", cta: "자본 지도 열기" },
+  ja: { t: "2026年 北極海運の資本", p: "コンテナ船社、ロシアのエネルギーと砕氷船、それを支える銀行、韓国の国策金融機関 - 信頼度ラベル付きの34主体。", cta: "資本マップを開く" },
+};
+function arcticCapitalBand(lang: string): string {
+  const b = ARCTIC_CAPITAL_BAND[lang] || ARCTIC_CAPITAL_BAND.en;
+  return `<section id="atlx-arctic-capital" aria-labelledby="atlx-ac-h"><h2 id="atlx-ac-h">${esc(b.t)}</h2><p class="x-lede">${esc(b.p)}</p><p><a href="/arctic-capital">${esc(b.cta)}</a></p></section>`;
+}
+/** OFFERS-20261212: commercial ladder rendered directly under the x402 strip, so the
+ *  price list is reachable before the long-form sections instead of 10,000 px down.
+ *  Product names and prices are the live SKUs already sold on /pricing and /x402/pay. */
+interface OfferText { h: string; l: string; a_h: string; a_p: string; b_h: string; b_p: string; c_h: string; c_p: string; cta: string; nav: string }
+const OFFERS: Record<string, OfferText> = {
+  en: { h: "Arctic intelligence, priced in the open", l: "Pay per run in USDC over x402, sponsor a corridor, or subscribe to the feed. Every product resolves to a sourced page.", a_h: "Route intel run", a_p: "One route, port or program answered from the atlas and settled per request.", b_h: "Corridor sponsorship", b_p: "Your brand on one Arctic corridor layer for 30 days.", c_h: "Enterprise feed", c_p: "Atlas JSON and alerts by machine, billed monthly.", cta: "Details", nav: "Offers" },
+  ru: { h: "Арктическая аналитика с открытыми ценами", l: "Платите за запрос в USDC через x402, спонсируйте коридор или оформите подписку на ленту. Каждый продукт ведёт на страницу с источниками.", a_h: "Справка по маршруту", a_p: "Ответ по маршруту, порту или программе из атласа, оплата за запрос.", b_h: "Спонсорство коридора", b_p: "Ваш бренд на одном арктическом коридоре 30 дней.", c_h: "Корпоративная лента", c_p: "JSON атласа и уведомления для машин, помесячно.", cta: "Подробнее", nav: "Тарифы" },
+  zh: { h: "北极情报，价格公开", l: "按次用 x402 支付 USDC、赞助一条走廊，或订阅数据源。每个产品都对应一个有来源的页面。", a_h: "航线情报单次", a_p: "从地图集回答一条航线、港口或项目问题，按次结算。", b_h: "走廊赞助", b_p: "您的品牌在一层北极走廊上展示 30 天。", c_h: "企业数据源", c_p: "机器可读的地图集 JSON 与提醒，按月计费。", cta: "详情", nav: "产品" },
+  ja: { h: "北極インテリジェンスを、公開価格で", l: "x402 で USDC を都度支払う、回廊をスポンサーする、フィードを購読する。どの製品も出典付きページに結び付きます。", a_h: "航路インテルの都度実行", a_p: "航路・港・プログラムの質問にアトラスから回答し、リクエストごとに決済。", b_h: "回廊スポンサー", b_p: "北極の回廊レイヤー1つに30日間ブランドを掲載。", c_h: "エンタープライズ・フィード", c_p: "アトラス JSON とアラートを機械向けに、月額課金。", cta: "詳細", nav: "製品" },
+  ko: { h: "북극 인텔리전스, 공개 가격으로", l: "x402로 USDC를 건별 결제하거나, 회랑을 후원하거나, 피드를 구독하세요. 모든 상품은 출처가 있는 페이지로 이어집니다.", a_h: "항로 인텔 단건 실행", a_p: "항로·항만·프로그램 질문에 아틀라스가 답하고 건별로 정산합니다.", b_h: "회랑 스폰서십", b_p: "북극 회랑 레이어 하나에 30일간 브랜드를 노출합니다.", c_h: "엔터프라이즈 피드", c_p: "아틀라스 JSON과 알림을 기계용으로 월 구독.", cta: "자세히", nav: "상품" },
+  el: { h: "Αρκτική πληροφόρηση με ανοιχτή τιμολόγηση", l: "Πληρωμή ανά εκτέλεση σε USDC μέσω x402, χορηγία διαδρόμου ή συνδρομή στη ροή. Κάθε προϊόν οδηγεί σε σελίδα με πηγές.", a_h: "Εκτέλεση πληροφοριών διαδρομής", a_p: "Μία απάντηση για διαδρομή, λιμάνι ή πρόγραμμα από τον άτλαντα, με χρέωση ανά αίτημα.", b_h: "Χορηγία διαδρόμου", b_p: "Το σήμα σας σε ένα επίπεδο αρκτικού διαδρόμου για 30 ημέρες.", c_h: "Εταιρική ροή", c_p: "JSON του άτλαντα και ειδοποιήσεις για μηχανές, μηνιαία χρέωση.", cta: "Λεπτομέρειες", nav: "Προσφορές" },
+  de: { h: "Arktische Intelligenz zu offenen Preisen", l: "Pro Abruf in USDC über x402 zahlen, einen Korridor sponsern oder das Feed abonnieren. Jedes Produkt führt zu einer belegten Seite.", a_h: "Routen-Intel-Abruf", a_p: "Eine Antwort zu Route, Hafen oder Programm aus dem Atlas, pro Anfrage abgerechnet.", b_h: "Korridor-Sponsoring", b_p: "Ihre Marke 30 Tage auf einer arktischen Korridorebene.", c_h: "Enterprise-Feed", c_p: "Atlas-JSON und Alerts maschinenlesbar, monatlich abgerechnet.", cta: "Details", nav: "Angebote" },
+  nl: { h: "Arctische intelligentie met open prijzen", l: "Betaal per aanvraag in USDC via x402, sponser een corridor of neem een abonnement op de feed. Elk product leidt naar een pagina met bronnen.", a_h: "Route-intel-aanvraag", a_p: "Eén antwoord over route, haven of programma uit de atlas, per aanvraag afgerekend.", b_h: "Corridor-sponsoring", b_p: "Uw merk 30 dagen op één Arctische corridorlaag.", c_h: "Enterprise-feed", c_p: "Atlas-JSON en meldingen machinaal, maandelijks gefactureerd.", cta: "Details", nav: "Aanbod" },
+  fr: { h: "L'intelligence arctique à prix ouvert", l: "Payez à la requête en USDC via x402, sponsorisez un corridor ou abonnez-vous au flux. Chaque produit mène à une page sourcée.", a_h: "Requête d'intel de route", a_p: "Une réponse sur une route, un port ou un programme depuis l'atlas, réglée à la requête.", b_h: "Sponsoring de corridor", b_p: "Votre marque sur une couche de corridor arctique pendant 30 jours.", c_h: "Flux entreprise", c_p: "JSON de l'atlas et alertes pour machines, facturés au mois.", cta: "Détails", nav: "Offres" },
+  es: { h: "Inteligencia ártica con precios abiertos", l: "Paga por consulta en USDC vía x402, patrocina un corredor o suscríbete al feed. Cada producto lleva a una página con fuentes.", a_h: "Consulta de inteligencia de ruta", a_p: "Una respuesta sobre ruta, puerto o programa desde el atlas, liquidada por consulta.", b_h: "Patrocinio de corredor", b_p: "Tu marca en una capa de corredor ártico durante 30 días.", c_h: "Feed empresarial", c_p: "JSON del atlas y alertas para máquinas, facturado mensualmente.", cta: "Detalles", nav: "Ofertas" },
+  it: { h: "Intelligenza artica a prezzi aperti", l: "Paghi per richiesta in USDC via x402, sponsorizzi un corridoio o ti abboni al feed. Ogni prodotto porta a una pagina con fonti.", a_h: "Richiesta di intel di rotta", a_p: "Una risposta su rotta, porto o programma dall'atlante, regolata per richiesta.", b_h: "Sponsorizzazione di corridoio", b_p: "Il tuo marchio su uno strato di corridoio artico per 30 giorni.", c_h: "Feed enterprise", c_p: "JSON dell'atlante e avvisi per macchine, fatturati al mese.", cta: "Dettagli", nav: "Offerte" },
+  pt: { h: "Inteligência ártica com preços abertos", l: "Pague por consulta em USDC via x402, patrocine um corredor ou assine o feed. Cada produto leva a uma página com fontes.", a_h: "Consulta de inteligência de rota", a_p: "Uma resposta sobre rota, porto ou programa a partir do atlas, liquidada por pedido.", b_h: "Patrocínio de corredor", b_p: "A sua marca numa camada de corredor ártico durante 30 dias.", c_h: "Feed empresarial", c_p: "JSON do atlas e alertas para máquinas, faturados mensalmente.", cta: "Detalhes", nav: "Ofertas" },
+  tr: { h: "Açık fiyatlı Arktik istihbaratı", l: "x402 ile USDC ödeyerek istek başına alın, bir koridora sponsor olun veya akışa abone olun. Her ürün kaynaklı bir sayfaya bağlanır.", a_h: "Rota istihbarat isteği", a_p: "Atlastan rota, liman veya program için tek yanıt, istek başına ödenir.", b_h: "Koridor sponsorluğu", b_p: "Markanız 30 gün boyunca bir Arktik koridor katmanında.", c_h: "Kurumsal akış", c_p: "Atlas JSON'u ve uyarılar makineler için, aylık faturalanır.", cta: "Ayrıntılar", nav: "Teklifler" },
+  ar: { h: "استخبارات القطب الشمالي بأسعار معلنة", l: "ادفع لكل طلب بعملة USDC عبر x402، أو ارعَ ممرًا، أو اشترك في التغذية. كل منتج يقود إلى صفحة موثقة المصادر.", a_h: "طلب استخبارات مسار", a_p: "إجابة واحدة عن مسار أو ميناء أو برنامج من الأطلس، تُسوَّى لكل طلب.", b_h: "رعاية ممر", b_p: "علامتك على طبقة ممر قطبي واحد لمدة 30 يومًا.", c_h: "تغذية المؤسسات", c_p: "JSON الأطلس والتنبيهات للآلات، بفاتورة شهرية.", cta: "التفاصيل", nav: "العروض" },
+  hi: { h: "आर्कटिक इंटेलिजेंस, खुली कीमतों पर", l: "x402 से USDC में प्रति-अनुरोध भुगतान करें, किसी कॉरिडोर को प्रायोजित करें या फ़ीड की सदस्यता लें। हर उत्पाद स्रोत-सहित पेज पर जाता है।", a_h: "रूट इंटेल अनुरोध", a_p: "एटलस से मार्ग, बंदरगाह या कार्यक्रम पर एक उत्तर, प्रति अनुरोध निपटान।", b_h: "कॉरिडोर प्रायोजन", b_p: "30 दिनों के लिए एक आर्कटिक कॉरिडोर लेयर पर आपका ब्रांड।", c_h: "एंटरप्राइज़ फ़ीड", c_p: "मशीनों के लिए एटलस JSON और अलर्ट, मासिक बिलिंग।", cta: "विवरण", nav: "ऑफ़र" },
+  vi: { h: "Tình báo Bắc Cực với giá công khai", l: "Trả theo lượt bằng USDC qua x402, tài trợ một hành lang hoặc đăng ký nguồn tin. Mọi sản phẩm đều dẫn tới trang có nguồn.", a_h: "Lượt tình báo tuyến", a_p: "Một câu trả lời về tuyến, cảng hoặc chương trình từ atlas, thanh toán theo lượt.", b_h: "Tài trợ hành lang", b_p: "Thương hiệu của bạn trên một lớp hành lang Bắc Cực trong 30 ngày.", c_h: "Nguồn tin doanh nghiệp", c_p: "JSON atlas và cảnh báo cho máy, tính phí theo tháng.", cta: "Chi tiết", nav: "Ưu đãi" },
+  id: { h: "Intelijen Arktik dengan harga terbuka", l: "Bayar per permintaan dalam USDC via x402, sponsori koridor, atau berlangganan feed. Setiap produk mengarah ke halaman bersumber.", a_h: "Permintaan intel rute", a_p: "Satu jawaban tentang rute, pelabuhan, atau program dari atlas, diselesaikan per permintaan.", b_h: "Sponsor koridor", b_p: "Merek Anda pada satu lapisan koridor Arktik selama 30 hari.", c_h: "Feed perusahaan", c_p: "JSON atlas dan peringatan untuk mesin, ditagih bulanan.", cta: "Detail", nav: "Penawaran" },
+  da: { h: "Arktisk intelligens til åbne priser", l: "Betal pr. kørsel i USDC via x402, sponsorér en korridor eller abonnér på feedet. Hvert produkt fører til en side med kilder.", a_h: "Rute-intel-kørsel", a_p: "Ét svar om rute, havn eller program fra atlasset, afregnet pr. forespørgsel.", b_h: "Korridorsponsorat", b_p: "Dit brand på ét arktisk korridorlag i 30 dage.", c_h: "Enterprise-feed", c_p: "Atlas-JSON og advarsler maskinelt, faktureret månedligt.", cta: "Detaljer", nav: "Tilbud" },
+  fi: { h: "Arktista tiedustelua avoimin hinnoin", l: "Maksa pyynnöittäin USDC:nä x402:n kautta, sponsoroi käytävä tai tilaa syöte. Jokainen tuote johtaa lähteistettyyn sivuun.", a_h: "Reitti-intel-pyyntö", a_p: "Yksi vastaus reitistä, satamasta tai ohjelmasta atlaksesta, selvitetään pyynnöittäin.", b_h: "Käytäväsponsorointi", b_p: "Brändisi yhdellä arktisella käytäväkerroksella 30 päivää.", c_h: "Yrityssyöte", c_p: "Atlas-JSON ja hälytykset koneille, kuukausilaskutus.", cta: "Lisätiedot", nav: "Tarjoukset" },
+  sv: { h: "Arktisk intelligens till öppna priser", l: "Betala per körning i USDC via x402, sponsra en korridor eller prenumerera på flödet. Varje produkt leder till en sida med källor.", a_h: "Rutt-intel-körning", a_p: "Ett svar om rutt, hamn eller program från atlasen, avräknas per förfrågan.", b_h: "Korridorssponsring", b_p: "Ditt varumärke på ett arktiskt korridorlager i 30 dagar.", c_h: "Enterprise-flöde", c_p: "Atlas-JSON och larm maskinellt, faktureras månadsvis.", cta: "Detaljer", nav: "Erbjudanden" },
+  nb: { h: "Arktisk etterretning til åpne priser", l: "Betal per kjøring i USDC via x402, spons en korridor eller abonnér på feeden. Hvert produkt fører til en side med kilder.", a_h: "Rute-intel-kjøring", a_p: "Ett svar om rute, havn eller program fra atlaset, gjort opp per forespørsel.", b_h: "Korridorsponsing", b_p: "Merkevaren din på ett arktisk korridorslag i 30 dager.", c_h: "Enterprise-feed", c_p: "Atlas-JSON og varsler maskinelt, faktureres månedlig.", cta: "Detaljer", nav: "Tilbud" },
+  is: { h: "Norðurslóðaupplýsingar á opnum verðum", l: "Greiddu fyrir hverja beiðni í USDC í gegnum x402, styrktu gang eða gerðu áskrift að straumnum. Hver vara leiðir á síðu með heimildum.", a_h: "Leiðaupplýsingabeiðni", a_p: "Eitt svar um leið, höfn eða áætlun úr atlasinu, gert upp fyrir hverja beiðni.", b_h: "Styrking gangs", b_p: "Vörumerkið þitt á einu norðurslóðagangs lagi í 30 daga.", c_h: "Fyrirtækjastraumur", c_p: "Atlas-JSON og viðvaranir fyrir vélar, mánaðarleg innheimta.", cta: "Nánar", nav: "Tilboð" },
+};
+const TRUST: Record<string, string> = {
+  en: "155 ports · 27 lanes · 714 programs · 22 languages · x402 · USDC · Base",
+  ru: "155 портов · 27 маршрутов · 714 программ · 22 языка · x402 · USDC · Base",
+  zh: "155 个港口 · 27 条航线 · 714 个项目 · 22 种语言 · x402 · USDC · Base",
+  ja: "155 港 · 27 航路 · 714 プログラム · 22 言語 · x402 · USDC · Base",
+  ko: "155개 항만 · 27개 항로 · 714개 프로그램 · 22개 언어 · x402 · USDC · Base",
+  el: "155 λιμάνια · 27 διαδρομές · 714 προγράμματα · 22 γλώσσες · x402 · USDC · Base",
+  de: "155 Häfen · 27 Routen · 714 Programme · 22 Sprachen · x402 · USDC · Base",
+  nl: "155 havens · 27 routes · 714 programma's · 22 talen · x402 · USDC · Base",
+  fr: "155 ports · 27 routes · 714 programmes · 22 langues · x402 · USDC · Base",
+  es: "155 puertos · 27 rutas · 714 programas · 22 idiomas · x402 · USDC · Base",
+  it: "155 porti · 27 rotte · 714 programmi · 22 lingue · x402 · USDC · Base",
+  pt: "155 portos · 27 rotas · 714 programas · 22 idiomas · x402 · USDC · Base",
+  tr: "155 liman · 27 rota · 714 program · 22 dil · x402 · USDC · Base",
+  ar: "155 ميناءً · 27 مسارًا · 714 برنامجًا · 22 لغة · x402 · USDC · Base",
+  hi: "155 बंदरगाह · 27 मार्ग · 714 कार्यक्रम · 22 भाषाएँ · x402 · USDC · Base",
+  vi: "155 cảng · 27 tuyến · 714 chương trình · 22 ngôn ngữ · x402 · USDC · Base",
+  id: "155 pelabuhan · 27 rute · 714 program · 22 bahasa · x402 · USDC · Base",
+  da: "155 havne · 27 ruter · 714 programmer · 22 sprog · x402 · USDC · Base",
+  fi: "155 satamaa · 27 reittiä · 714 ohjelmaa · 22 kieltä · x402 · USDC · Base",
+  sv: "155 hamnar · 27 rutter · 714 program · 22 språk · x402 · USDC · Base",
+  nb: "155 havner · 27 ruter · 714 programmer · 22 språk · x402 · USDC · Base",
+  is: "155 hafnir · 27 leiðir · 714 áætlanir · 22 tungumál · x402 · USDC · Base",
+};
+function offersBand(lang: string): string {
+  const o = OFFERS[lang] || OFFERS.en;
+  const p = pre(lang);
+  return `<section id="atlx-offers" aria-labelledby="atlx-offers-h"><div class="x-wrap">
+<h2 id="atlx-offers-h">${esc(o.h)}</h2><p class="x-lede">${esc(o.l)}</p>
+<div class="x-grid x-offers">
+<div class="x-card x-offer"><p class="x-price" dir="ltr">5 <span>USDC</span></p><h3>${esc(o.a_h)}</h3><p>${esc(o.a_p)}</p><p class="x-small"><a href="${p}/x402/pay">${esc(o.cta)} →</a></p></div>
+<div class="x-card x-offer"><p class="x-price" dir="ltr">149 <span>USDC / 30d</span></p><h3>${esc(o.b_h)}</h3><p>${esc(o.b_p)}</p><p class="x-small"><a href="${p}/pricing">${esc(o.cta)} →</a></p></div>
+<div class="x-card x-offer"><p class="x-price" dir="ltr">49 <span>USD / mo</span></p><h3>${esc(o.c_h)}</h3><p>${esc(o.c_p)}</p><p class="x-small"><a href="${p}/pricing">${esc(o.cta)} →</a></p></div>
+</div>
+<p class="x-small x-trust" dir="auto">${esc(TRUST[lang] || TRUST.en)}</p>
+</div></section>`;
+}
 export function homeExtrasHtml(lang: string, now = Date.now()): string {
   const L = (HOME_LOCALES as readonly string[]).includes(lang) ? lang : "en";
   const s = t(L);
@@ -228,7 +306,7 @@ export function homeExtrasHtml(lang: string, now = Date.now()): string {
   const rtl = L === "ar";
   const msgAttrs = `data-ok="${esc(s.msg_ok)}" data-err="${esc(s.msg_err)}" data-rate="${esc(s.msg_rate)}"`;
 
-  const nav = [["atlx-star", s.nav_star], ["atlx-routes", s.nav_routes], ["atlx-corridor", s.nav_corridor], ["atlx-audiences", s.nav_audiences], ["atlx-vessels", s.nav_vessels], ["atlx-atlas", s.nav_atlas], ["atlx-funding", s.nav_funding], ["atlx-token", s.nav_token], ["atlx-events", s.nav_events], ["atlx-people", s.nav_people], ["atlx-contribute", s.nav_contrib], ["atlx-support", s.nav_support], ["atlx-diligence", s.nav_diligence || "Diligence"], ["atlx-population", s.pop_h ? "Population" : s.nav_audiences]]
+  const nav = [["atlx-offers", (OFFERS[L] || OFFERS.en).nav], ["atlx-star", s.nav_star], ["atlx-routes", s.nav_routes], ["atlx-corridor", s.nav_corridor], ["atlx-audiences", s.nav_audiences], ["atlx-vessels", s.nav_vessels], ["atlx-atlas", s.nav_atlas], ["atlx-funding", s.nav_funding], ["atlx-token", s.nav_token], ["atlx-events", s.nav_events], ["atlx-people", s.nav_people], ["atlx-contribute", s.nav_contrib], ["atlx-support", s.nav_support], ["atlx-diligence", s.nav_diligence || "Diligence"], ["atlx-population", s.pop_h ? "Population" : s.nav_audiences]]
     .map(([id, label]) => `<li><a href="#${id}">${esc(label)}</a></li>`).join("");
 
   const facts = DATA.fact_indexes.map((k) => `<a href="${p}/${k}">${esc(s[`fx_${k}`] || k)}</a>`).join("");
@@ -281,7 +359,7 @@ export function homeExtrasHtml(lang: string, now = Date.now()): string {
 </div></div></section>`;
 
   const routes = `<section id="atlx-routes" aria-labelledby="atlx-routes-h"><div class="x-wrap">
-<p class="x-kick">${esc(s.nav_routes)}</p><h2 id="atlx-routes-h">${esc(s.routes_h)}</h2><p class="x-lede">${esc(s.routes_lede)}</p>
+<h2 id="atlx-routes-h">${esc(s.routes_h)}</h2><p class="x-lede">${esc(s.routes_lede)}</p>
 <div class="x-grid">${[1,2,3,4,5,6].map((i) => `<div class="x-card"><h3>${esc(s[`route${i}_h`])}</h3><p>${esc(s[`route${i}_p`])}</p></div>`).join("")}</div>
 <div class="x-cta" style="margin-top:12px"><a href="${p}/arctic-economic-atlas">${esc(s.routes_cta)} →</a><a href="${p}/companies">${esc(s.routes_cta)} →</a><a href="${p}/programs">${esc(s.routes_cta)} →</a></div>
 <p class="x-small">${esc(s.routes_total)}</p>
@@ -415,7 +493,7 @@ ${past.length ? `<h3 class="x-sub">${esc(s.ev_past)}</h3><ul class="x-ev">${past
     "@context": "https://schema.org",
     "@graph": [
       { "@type": "ItemList", "@id": `${ORIGIN}${p || ""}/#atlx-events`, name: s.ev_h, itemListElement: eventsLd(L, now).map((item, i) => ({ "@type": "ListItem", position: i + 1, item })) },
-      { "@type": "FAQPage", "@id": `${ORIGIN}${p || ""}/#atlx-token`, inLanguage: L, mainEntity: [{ "@type": "Question", name: s.faq_q, acceptedAnswer: { "@type": "Answer", text: s.disc_p } }] },
+      { "@type": "FAQPage", "@id": `${ORIGIN}${p || ""}/#atlx-token`, inLanguage: L, mainEntity: [{ "@type": "Question", name: s.faq_q, acceptedAnswer: { "@type": "Answer", text: s.disc_p } }] },      { "@type": "OfferCatalog", "@id": `${ORIGIN}${p || ""}/#atlx-offers`, name: OFFERS[L].h, itemListElement: [[OFFERS[L].a_h, "5"], [OFFERS[L].b_h, "149"], [OFFERS[L].c_h, "49"]].map(([name, price]) => ({ "@type": "Offer", name, price, priceCurrency: "USD", availability: "https://schema.org/InStock", url: `${ORIGIN}${p || ""}/pricing` })) },
     ],
   };
 
@@ -426,6 +504,7 @@ ${past.length ? `<h3 class="x-sub">${esc(s.ev_past)}</h3><ul class="x-ev">${past
 <div id="atl-x" lang="${L}" dir="${rtl ? "rtl" : "ltr"}" data-atlx-locale="${L}">
 <nav class="x-nav" aria-label="${esc(s.nav_label)}"><ul>${nav}</ul></nav>
 ${payBand(L)}
+${offersBand(L)}
 ${star}
 ${routes}
 ${corridor}
@@ -445,7 +524,7 @@ ${contribute}
 <div class="x-wrap">${adSlot("atl-ad-home-inc-4")}${netUnit("atl-net-home-1")}</div>
 ${support}
 <div class="x-wrap">${adSlot("atl-ad-home-inc-5")}${netUnit("atl-net-home-2")}</div>
-<div class="x-wrap">${joinBand(L)}</div>
+<div class="x-wrap">${arcticCapitalBand(L)}</div><div class="x-wrap">${joinBand(L)}</div>
 ${langs}
 <script type="application/ld+json" id="atlx-ld">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>
 <script>${js}</script>

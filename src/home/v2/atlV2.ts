@@ -255,7 +255,7 @@ function sitemapLang(lang: string): string {
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `<url><loc>${u}</loc><lastmod>${BUILD_DATE}</lastmod></url>`).join("\n")}\n</urlset>\n`;
 }
 function sitemapIndex(): string {
-  const maps = ["/sitemap.xml", "/sitemap-people.xml", "/sitemap-greece-people.xml", "/sitemap-join.xml", "/sitemap-contribute.xml", ...factShards(), ...V2_LOCALES.map((l) => `/sitemaps/atl-v2-${l}.xml`)];
+  const maps = ["/sitemap.xml", "/sitemap-people.xml", "/sitemap-greece-people.xml", "/sitemap-join.xml", "/sitemap-contribute.xml", "/sitemap-arctic-capital.xml", "/sitemap-edge.xml", ...factShards(), ...V2_LOCALES.map((l) => `/sitemaps/atl-v2-${l}.xml`)];
   return `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${maps.map((m) => `<sitemap><loc>${SITE}${m}</loc><lastmod>${BUILD_DATE}</lastmod></sitemap>`).join("\n")}\n</sitemapindex>\n`;
 }
 
@@ -281,9 +281,9 @@ export function v2Match(path: string): V2Hit | null {
 }
 
 /* ---------------------------------------------------------------- homepage blocks */
-const HOME_CSS = `#atl-x .v2-hero{position:relative;width:100%;aspect-ratio:1280/500;max-height:440px;overflow:hidden;background:#0b1220;contain:paint}
-#atl-x .v2-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:v2fade 40s linear infinite both}
-#atl-x .v2-hero img:nth-child(1){opacity:1;animation-delay:0s}#atl-x .v2-hero img:nth-child(2){animation-delay:10s}#atl-x .v2-hero img:nth-child(3){animation-delay:20s}#atl-x .v2-hero img:nth-child(4){animation-delay:30s}
+const HOME_CSS = `#atl-x .v2-hero{position:relative;width:100%;aspect-ratio:1280/500;max-height:440px;overflow:hidden;background:#0b1220 url(/atl-hero/atlas.webp) center/cover no-repeat;contain:paint}
+#atl-x .v2-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:v2fade 32s linear infinite both}
+#atl-x .v2-hero img:nth-child(1){opacity:1;animation:none}#atl-x .v2-hero img:nth-child(2){animation-delay:8s}#atl-x .v2-hero img:nth-child(3){animation-delay:16s}#atl-x .v2-hero img:nth-child(4){animation-delay:24s}
 @keyframes v2fade{0%{opacity:0}3%{opacity:1}25%{opacity:1}28%{opacity:0}100%{opacity:0}}
 #atl-x .v2-hero figcaption{position:absolute;inset:auto 0 0 0;padding:28px 16px 12px;background:linear-gradient(transparent,rgba(11,18,32,.92));font-weight:700;font-size:clamp(15px,2.4vw,22px)}
 #atl-x .v2-hero figcaption span{display:block;max-width:1180px;margin:0 auto}
@@ -310,7 +310,7 @@ const SPRINT_AMOUNTS = [
 
 function heroBlock(lang: string): string {
   const t = tr(lang);
-  const imgs = (["atlas", "shipping", "aurora", "business"] as const).map((k) => `<img src="/atl-hero/${k}.webp" width="1280" height="500" loading="lazy" decoding="async" alt="${esc(t["hero_alt_" + k])}">`).join("");
+  const imgs = (["atlas", "shipping", "aurora", "business"] as const).map((k, i) => `<img src="/atl-hero/${k}.webp" width="1280" height="500" loading="${i ? "lazy" : "eager"}"${i ? "" : ' fetchpriority="high"'} decoding="async" alt="${esc(t["hero_alt_" + k])}">`).join("");
   return `<figure class="v2-hero" aria-label="${esc(t.hero_caption)}" style="margin:0">${imgs}<figcaption><span>${esc(t.hero_caption)}</span></figcaption></figure>
 <div class="x-wrap"><nav aria-label="${esc(t.flags_title)}">${flagStrip(lang)}</nav></div>`;
 }
