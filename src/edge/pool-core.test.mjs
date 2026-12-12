@@ -40,7 +40,7 @@ describe("verification", () => {
     const id = assetTaskId(path, 0, length, edgeTaskBucket());
     const good = { sha256: sha(bytes.subarray(0, length)), bytes: length };
     expect(pool.verifyTask(id, good)).toEqual({ ok: true, kind: "asset-hash", credits: 2, bytes: length });
-    expect(pool.verifyTask(id, { ...good, sha256: "0".repeat(64) })).toEqual({ ok: false, reason: "hash_mismatch" });
+    expect(pool.verifyTask(id, { ...good, sha256: "0".repeat(64) })).toMatchObject({ ok: false, reason: "hash_mismatch", path, offset: 0, length });
     expect(pool.verifyTask(id, { ...good, bytes: length - 1 })).toEqual({ ok: false, reason: "length_mismatch" });
   });
 
@@ -66,8 +66,19 @@ describe("verification", () => {
   test("records a finding, never a credit, when a chunk hash does not match", () => {
     const path = "/llms.txt";
     const bytes = readFileSync(new URL("." + path, PUB));
-    const id = assetTaskId(path, 0, Math.min(64, bytes.length), edgeTaskBucket());
-    expect(pool.verifyTask(id, { sha256: "0".repeat(64), bytes: Math.min(64, bytes.length) }).ok).toBe(false);
+    const length = Math.min(64, bytes.length);
+    const id = assetTaskId(path, 0, length, edgeTaskBucket());
+    const worker = "0011223344556677";
+    const wrong = "0".repeat(64);
+    const res = pool.recordResult(worker, id, { sha256: wrong, bytes: length });
+    expect(res).toMatchObject({ ok: false, reason: "hash_mismatch" });
+    const rep = pool.integrityReport();
+    const chunk = rep.chunks.find((c) => c.path === path && c.served === wrong);
+    expect(chunk).toMatchObject({ offset: 0, length, reports: 1, workers: 1 });
+    expect(rep.confirmed).toBe(0);
+    pool.recordResult("8899aabbccddeeff", id, { sha256: wrong, bytes: length });
+    expect(pool.integrityReport().chunks.find((c) => c.served === wrong).workers).toBe(2);
+    expect(pool.integrityReport().confirmed).toBe(1);
   });
 
   test("accepts exactly the leaked key set of a language pack", () => {

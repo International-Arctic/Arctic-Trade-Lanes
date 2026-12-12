@@ -119,7 +119,15 @@ export type PoolSnapshot = {
   bytes: number;
   by_kind: Record<string, { tasks: number; credits: number; bytes: number }>;
   top: { worker: string; credits: number; tasks: number }[];
+  integrity: { reports: number; confirmed: number; chunks: IntegrityFinding[] };
 };
+
+export type IntegrityFinding = { path: string; offset: number; length: number; served: string; expected: string; reports: number; workers: number };
+
+/** Rows of the findings file, last 24 h. Unlike the credit ledger a finding
+ *  carries no receipt -- it is a report that the edge served bytes which do not
+ *  match the origin file. */
+type Finding = { t: number; w?: string; id: string; got: string; want: string };
 
 type Row = { t: number; w: string; k: string; id: string; b: number; c: number; r: string };
 
@@ -193,7 +201,7 @@ export function pickTask(worker: string, n = 0, now = Date.now()): Task | null {
 
 export type Verdict =
   | { ok: true; kind: string; credits: number; bytes: number }
-  | { ok: false; reason: string };
+  | { ok: false; reason: string; path?: string; offset?: number; length?: number; got?: string; expected?: string };
 
 export function verifyTask(taskId: string, output: unknown, now = Date.now()): Verdict {
   const parsed = parseEdgeTaskId(taskId);
@@ -212,8 +220,7 @@ export function verifyTask(taskId: string, output: unknown, now = Date.now()): V
     const sha = createHash("sha256").update(bytes).digest("hex");
     const got = typeof out.sha256 === "string" ? out.sha256.toLowerCase() : "";
     if (!/^[a-f0-9]{64}$/.test(got) || got !== sha) {
-      appendFinding({ t: Date.now(), id: taskId, reason: "hash_mismatch", got, want: sha });
-      return { ok: false, reason: "hash_mismatch" };
+      return { ok: false, reason: "hash_mismatch", path: parsed.path, offset: parsed.offset, length: parsed.length, got, expected: sha };
     }
     if (Number(out.bytes) !== bytes.length) return { ok: false, reason: "length_mismatch" };
     return { ok: true, kind: parsed.kind, credits: CREDITS["asset-hash"], bytes: bytes.length };
@@ -323,6 +330,44 @@ function appendFinding(f: Record<string, unknown>): void {
   }
 }
 
+/** Aggregate of the last 24 h of integrity reports: a chunk is only
+ *  "confirmed" when two distinct workers served the same wrong hash -- one
+ *  worker alone is a report, not a finding. */
+export function integrityReport(now = Date.now()): PoolSnapshot["integrity"] {
+  let text = "";
+  try {
+    text = tailText(FINDINGS, MAX_FINDINGS);
+  } catch {
+    return { reports: 0, confirmed: 0, chunks: [] };
+  }
+  const groups = new Map<string, { path: string; offset: number; length: number; served: string; expected: string; reports: number; workers: Set<string> }>();
+  for (const line of text.split("\n")) {
+    if (!line) continue;
+    let f: Finding;
+    try {
+      f = JSON.parse(line);
+    } catch {
+      continue;
+    }
+    if (!f || !Number.isFinite(f.t) || now - f.t > WINDOW_MS || typeof f.id !== "string") continue;
+    const parsed = parseEdgeTaskId(f.id);
+    if (!parsed || parsed.kind !== "asset-hash") continue;
+    const key = `${parsed.path}|${parsed.offset}|${parsed.length}|${f.got}`;
+    let g = groups.get(key);
+    if (!g) {
+      g = { path: parsed.path, offset: parsed.offset, length: parsed.length, served: f.got, expected: f.want, reports: 0, workers: new Set() };
+      groups.set(key, g);
+    }
+    g.reports += 1;
+    g.workers.add(f.w || "?");
+  }
+  const all = [...groups.values()].map((g) => ({
+    path: g.path, offset: g.offset, length: g.length, served: g.served, expected: g.expected, reports: g.reports, workers: g.workers.size,
+  }));
+  const chunks = all.sort((a, b) => b.workers - a.workers || b.reports - a.reports).slice(0, 10);
+  return { reports: all.reduce((n, g) => n + g.reports, 0), confirmed: all.filter((g) => g.workers >= 2).length, chunks };
+}
+
 export function poolSnapshot(now = Date.now()): PoolSnapshot {
   const rows = ledgerRows(now).filter((r) => now - r.t <= WINDOW_MS);
   const workers = new Set<string>();
@@ -350,7 +395,7 @@ export function poolSnapshot(now = Date.now()): PoolSnapshot {
     .map(([worker, v]) => ({ worker, ...v }))
     .sort((a, b) => b.credits - a.credits)
     .slice(0, 10);
-  return { updated: new Date(now).toISOString(), window_hours: 24, workers: workers.size, tasks: rows.length, credits, bytes, by_kind: by, top };
+  return { updated: new Date(now).toISOString(), window_hours: 24, workers: workers.size, tasks: rows.length, credits, bytes, by_kind: by, top, integrity: integrityReport(now) };
 }
 
 export function workerCreditsLastHour(worker: string, now = Date.now()): number {
@@ -365,7 +410,12 @@ export type ResultOut =
 
 export function recordResult(worker: string, taskId: string, output: unknown, now = Date.now()): ResultOut {
   const verdict = verifyTask(taskId, output, now);
-  if (!verdict.ok) return verdict;
+  if (!verdict.ok) {
+    if (verdict.reason === "hash_mismatch" && verdict.got) {
+      appendFinding({ t: now, w: worker, id: taskId, got: verdict.got, want: verdict.expected || "" });
+    }
+    return verdict;
+  }
   if (workerCreditsLastHour(worker, now) + verdict.credits > HOURLY_CREDIT_CAP) return { ok: false, reason: "hourly_credit_cap" };
   if (ledgerRows(now).some((r) => r.w === worker && r.id === taskId)) return { ok: false, reason: "already_credited" };
   const receipt = "atl-" + createHash("sha256").update(`${worker}|${taskId}|${verdict.credits}|${getSalt()}`).digest("hex").slice(0, 16);

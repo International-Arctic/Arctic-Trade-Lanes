@@ -283,6 +283,7 @@ export function edgeComputePage(lang = "en"): Response {
     `${pool.tasks} verified jobs`,
     `${pool.credits} credits`,
     `${(pool.bytes / 1048576).toFixed(1)} MiB checked`,
+    `${pool.integrity.confirmed} confirmed drift / ${pool.integrity.reports} reports`,
   ].map((x) => `<span class="chip">${esc(x)}</span>`).join("");
   const ladderRows = LADDER.map((row) => `<tr><td>${esc(row.tier)}</td><td>${esc(row.minMemoryGB)}+ GB</td><td>${esc(row.model?.family || "")} ${esc(row.model?.size || "")}${row.model?.note ? `<br><span class="mut small">${esc(row.model.note)}</span>` : ""}</td></tr>`).join("");
 
@@ -356,7 +357,7 @@ ${EDGE_BOOT}
 
 <section class="card" aria-labelledby="h-contrib" id="atlx-hw">
   <h2 id="h-contrib">Contribute hardware <span class="badge">opt-in</span></h2>
-  <p class="small mut" lang="en">Lend this tab's spare cycles to the platform. Jobs are tiny and deterministic: hashing chunks of public ATL assets for the integrity audit, and scanning language packs for strings that are still English. The server re-computes every answer before crediting it, and each verified job returns a receipt.</p>
+  <p class="small mut" lang="en">Lend this tab's spare cycles to the platform. Jobs are tiny and deterministic: hashing chunks of public ATL assets for the integrity audit, scanning language packs for strings that are still English, and counting DP World map pins inside one bounding box. A chunk that does not match the origin is reported as a drift finding, never credited. The server re-computes every answer before crediting it, and each verified job returns a receipt.</p>
   <div class="chips" aria-label="Pool in the last 24 hours">${poolChips}</div>
   <div class="row" style="margin-top:12px">
     <button id="ec-contrib-start" type="button">Start contributing</button>
@@ -365,7 +366,7 @@ ${EDGE_BOOT}
   <p id="ec-contrib-status" class="small" data-kind="info" lang="en">Idle. Nothing runs until you press Start.</p>
   <p id="ec-contrib-counts" class="small mut" lang="en">This browser: 0 verified jobs · 0 B checked · 0 credits · not joined yet</p>
   <ol id="ec-contrib-log" class="small mut" style="list-style:none;display:grid;gap:6px;margin-top:8px"></ol>
-  <p class="small mut" lang="en" style="margin-top:10px">Credits are recognition on the public ledger, not money (2 per asset chunk, 5 per language pack, capped at 300 per worker per hour). Paid work stays on the x402 rail. <a href="${p}/contribute">Contribute a source</a> · <a href="https://github.com/International-Arctic" rel="noopener">github.com/International-Arctic</a></p>
+  <p class="small mut" lang="en" style="margin-top:10px">Credits are recognition on the public ledger, not money (2 per asset chunk, 5 per language pack, 3 per pin box, capped at 300 per worker per hour). Paid work stays on the x402 rail. <a href="${p}/contribute">Contribute a source</a> · <a href="https://github.com/International-Arctic" rel="noopener">github.com/International-Arctic</a></p>
 </section>
 
 <section class="card" aria-labelledby="h-pay">

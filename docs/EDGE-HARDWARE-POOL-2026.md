@@ -20,6 +20,7 @@ packs are.
 | --- | --- | --- | --- |
 | `asset-hash` | one 64 KiB chunk of a public ATL asset | `{sha256, bytes}` | 2 |
 | `i18n-leak` | one locale of `public/x402/i18n/` | `{keys: [...]}` -- keys still identical to English prose | 5 |
+| `pin-bbox` | one 30x20 degree cell of `/dpworld/dpworld.geojson` | `{count, countries}` -- DP World pins in the box | 3 |
 
 `asset-hash` catches mirror/CDN drift: the visitor hashes what the edge served,
 the server hashes the file on disk, and a mismatch is a real integrity finding.
@@ -27,6 +28,27 @@ the server hashes the file on disk, and a mismatch is a real integrity finding.
 `i18n-leak` feeds the language plan (`docs/LOCAL-NMT-LANGUAGE-SCALE-2026.md`):
 it is the same leak definition as the money-path QA, computed by the visitor and
 re-checked by the server.
+
+`pin-bbox` exercises the GIS bundle: the visitor counts the point features of
+the public DP World GeoJSON inside one bbox and lists their country codes, the
+server does the same over the file on disk.
+
+## Integrity findings
+
+A chunk hash that does not match the origin is **never** a credit. It is written
+to `_private-intake/edge-pool-findings.ndjson` (0600, rotates at 1 MiB) as
+`{t, w, id, got, want}` -- the served hash versus the origin hash, with the
+worker id that reported it. The 24 h public snapshot aggregates them by
+`path|offset|length|served hash`:
+
+```json
+"integrity": {"reports": 3, "confirmed": 1, "chunks": [{"path": "/llms.txt", "offset": 0, "length": 4096, "served": "<sha>", "expected": "<sha>", "reports": 3, "workers": 2}]}
+```
+
+`confirmed` counts chunks where at least two distinct workers reported the same
+wrong hash -- one worker can be wrong or lying, two agreeing on the same wrong
+bytes is a real mirror/CDN drift signal. `/pool.json` and the `/edge` chips show
+the totals.
 
 ## Contract
 
@@ -50,7 +72,7 @@ the shared implementation used by both the browser and the server.
 | `POST /pool/join` | `{}` | `{worker, token, task, credits, limits, pool}` |
 | `POST /pool/next` | `{worker, token, n}` | `{task}` |
 | `POST /pool/result` | `{worker, token, task_id, output, ms}` | `{ok, receipt, credits, bytes, kind, worker_credits_24h}` or `{ok:false, reason}` |
-| `GET /pool.json` | -- | the public 24 h snapshot |
+| `GET /pool.json` | -- | the public 24 h snapshot (`workers`, `tasks`, `credits`, `bytes`, `by_kind`, `top`, `integrity`) |
 
 Reasons a result is refused: `bad_task_id`, `task_expired`, `unknown_asset`,
 `hash_mismatch`, `length_mismatch`, `unknown_locale`, `pack_missing`,
