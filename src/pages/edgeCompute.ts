@@ -285,6 +285,10 @@ export function edgeComputePage(lang = "en"): Response {
     `${(pool.bytes / 1048576).toFixed(1)} MiB checked`,
     `${pool.integrity.confirmed} confirmed drift / ${pool.integrity.reports} reports`,
   ].map((x) => `<span class="chip">${esc(x)}</span>`).join("");
+  const topRows = pool.top
+    .slice(0, 5)
+    .map((w, i) => `<li><span class="mut">${i + 1}.</span> <code>${esc(w.worker.slice(0, 8))}</code> ${w.credits} credits · ${w.tasks} jobs</li>`)
+    .join("");
   const ladderRows = LADDER.map((row) => `<tr><td>${esc(row.tier)}</td><td>${esc(row.minMemoryGB)}+ GB</td><td>${esc(row.model?.family || "")} ${esc(row.model?.size || "")}${row.model?.note ? `<br><span class="mut small">${esc(row.model.note)}</span>` : ""}</td></tr>`).join("");
 
   return new Response(`${head(l, c)}
@@ -359,6 +363,7 @@ ${EDGE_BOOT}
   <h2 id="h-contrib">Contribute hardware <span class="badge">opt-in</span></h2>
   <p class="small mut" lang="en">Lend this tab's spare cycles to the platform. Jobs are tiny and deterministic: hashing chunks of public ATL assets for the integrity audit, scanning language packs for strings that are still English, and counting DP World map pins inside one bounding box. A chunk that does not match the origin is reported as a drift finding, never credited. The server re-computes every answer before crediting it, and each verified job returns a receipt.</p>
   <div class="chips" aria-label="Pool in the last 24 hours">${poolChips}</div>
+${topRows ? `  <div style="margin-top:10px"><p class="small mut" lang="en">Top contributors, last 24 h (the worker id is random and local to one browser):</p><ol class="small mut" style="margin-left:18px">${topRows}</ol></div>` : ""}
   <div class="row" style="margin-top:12px">
     <button id="ec-contrib-start" type="button">Start contributing</button>
     <button id="ec-contrib-stop" type="button" disabled>Stop</button>
