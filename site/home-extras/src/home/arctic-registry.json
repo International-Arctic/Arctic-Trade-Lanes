@@ -1,0 +1,1667 @@
+{
+ "generated": "2026-11-07",
+ "sources": {
+  "stocks": "data/arctic-brands/brands.json (Wikidata exchange facts, 1,326 brands)",
+  "funds": "data/arctic-funding-programs-2026.csv + EXTRA",
+  "govbiz": "atlas.3996.geojson layers programs+industry (773 distinct operators)",
+  "locations": "atlas.manifest.json arctic_reference (8 states)"
+ },
+ "totals": {
+  "brands": 1326,
+  "listed": 135,
+  "programs": 713,
+  "operators": 773,
+  "fund_rows": 42,
+  "locations": 8,
+  "unique_programs": 42
+ },
+ "funds": [
+  {
+   "n": "Arctic Business Incubator",
+   "r": "Sweden (Luleå Piteå Skellefteå)",
+   "t": "incubator plus partner credits",
+   "amt": "400000 SEK angel after criteria; AWS 10000; GitHub 10000; Fireworks 5000",
+   "ccy": "mixed",
+   "dl": "2026-11-02 24:00 CET",
+   "u": "https://abi.se/services/incubator/",
+   "as": "2026-10-05"
+  },
+  {
+   "n": "UArctic Entrepreneurship Fund",
+   "r": "Circumpolar",
+   "t": "seed grant",
+   "amt": "2000-5000",
+   "ccy": "USD",
+   "dl": "2026-10-31",
+   "u": "https://www.uarctic.org/activities/awards-grants/entrepreneurship-fund/apply-now/",
+   "as": "2026-10-05"
+  },
+  {
+   "n": "Arctic Accelerator",
+   "r": "Norway North",
+   "t": "accelerator",
+   "amt": "Program valued 350000 NOK; prizes 100000/50000/25000 NOK",
+   "ccy": "NOK",
+   "dl": "cohort page",
+   "u": "https://www.arcticaccelerator.no/",
+   "as": "2026-10-05"
+  },
+  {
+   "n": "UAF Arctic Innovation Competition",
+   "r": "Alaska",
+   "t": "idea contest",
+   "amt": "about 45000 sponsor pool; 2026 main prize 15000",
+   "ccy": "USD",
+   "dl": "annual spring",
+   "u": "https://www.uaf.edu/news/arctic-innovation-competition-presents-2026-awards.php",
+   "as": "2026-10-05"
+  },
+  {
+   "n": "Alaska SBDC AI pitch",
+   "r": "Alaska",
+   "t": "in-kind services",
+   "amt": "50000 / 35000 / 25000 AWS partner professional services",
+   "ccy": "USD",
+   "dl": "2026 round closed 2026-02-18",
+   "u": "https://aksbdc.org/",
+   "as": "2026-10-05"
+  },
+  {
+   "n": "AWS Activate Founders",
+   "r": "Global",
+   "t": "cloud credits",
+   "amt": "1000-5000",
+   "ccy": "USD",
+   "dl": "rolling",
+   "u": "https://aws.amazon.com/startups/credits",
+   "as": "2026-10-05"
+  },
+  {
+   "n": "AWS Activate Portfolio",
+   "r": "Global",
+   "t": "cloud credits",
+   "amt": "up to 100000",
+   "ccy": "USD",
+   "dl": "rolling",
+   "u": "https://aws.amazon.com/startups/credits",
+   "as": "2026-10-05"
+  },
+  {
+   "n": "Google for Startups Cloud Start",
+   "r": "Global",
+   "t": "cloud credits",
+   "amt": "up to 2000",
+   "ccy": "USD",
+   "dl": "rolling",
+   "u": "https://startup.google.com/cloud/",
+   "as": "2026-10-05"
+  },
+  {
+   "n": "Google for Startups Cloud Scale / AI",
+   "r": "Global",
+   "t": "cloud credits",
+   "amt": "up to 200000; AI-first up to 350000",
+   "ccy": "USD",
+   "dl": "rolling",
+   "u": "https://startup.google.com/cloud/",
+   "as": "2026-10-05"
+  },
+  {
+   "n": "Microsoft for Startups",
+   "r": "Global",
+   "t": "cloud credits",
+   "amt": "1000 then 4000; partner path toward 100000-150000",
+   "ccy": "USD",
+   "dl": "rolling",
+   "u": "https://www.microsoft.com/en-us/startups",
+   "as": "2026-10-05"
+  },
+  {
+   "n": "Cloudflare for Startups",
+   "r": "Global",
+   "t": "cloud credits",
+   "amt": "about 10000 self-serve; partner tiers cited up to 250000-350000",
+   "ccy": "USD",
+   "dl": "rolling",
+   "u": "https://www.cloudflare.com/forstartups/",
+   "as": "2026-10-05"
+  },
+  {
+   "n": "UpCloud startup program",
+   "r": "Nordics and EU",
+   "t": "cloud credits",
+   "amt": "1000 EU; 5000 Nordic; up to 25000 with partner",
+   "ccy": "EUR",
+   "dl": "rolling",
+   "u": "https://upcloud.com/",
+   "as": "2026-10-05"
+  },
+  {
+   "n": "OVHcloud Startup",
+   "r": "Europe",
+   "t": "cloud credits",
+   "amt": "10000 to 100000",
+   "ccy": "EUR",
+   "dl": "rolling",
+   "u": "https://startup.ovhcloud.com/",
+   "as": "2026-10-05"
+  },
+  {
+   "n": "Anthropic Claude for Startups",
+   "r": "Global",
+   "t": "API credits",
+   "amt": "unpublished; secondary reports a few thousand to about 100000",
+   "ccy": "USD",
+   "dl": "rolling",
+   "u": "https://claude.com/programs/startups",
+   "as": "2026-10-05"
+  },
+  {
+   "n": "Deepgram for Startups",
+   "r": "Global",
+   "t": "voice credits",
+   "amt": "up to 100000 over 12 months; 200 on signup",
+   "ccy": "USD",
+   "dl": "rolling",
+   "u": "https://deepgram.com/startup-program",
+   "as": "2026-10-05"
+  },
+  {
+   "n": "ElevenLabs Startup Grants",
+   "r": "Global",
+   "t": "voice credits",
+   "amt": "33000000 characters over 12 months",
+   "ccy": "characters",
+   "dl": "rolling",
+   "u": "https://elevenlabs.io/",
+   "as": "2026-10-05"
+  },
+  {
+   "n": "Together AI Startup Accelerator",
+   "r": "Global",
+   "t": "inference credits",
+   "amt": "15000 / 30000 / 50000 by capital raised",
+   "ccy": "USD",
+   "dl": "rolling",
+   "u": "https://www.together.ai/startup-accelerator",
+   "as": "2026-10-05"
+  },
+  {
+   "n": "OpenRouter for Startups",
+   "r": "Global",
+   "t": "inference credits",
+   "amt": "up to 5000",
+   "ccy": "USD",
+   "dl": "rolling",
+   "u": "https://openrouter.ai/startup-program",
+   "as": "2026-10-05"
+  },
+  {
+   "n": "Alibaba Cloud Startup Catalyst",
+   "r": "Global international account",
+   "t": "cloud credits",
+   "amt": "1000 / 20000 / 100000; lifetime cap about 120000",
+   "ccy": "USD",
+   "dl": "rolling",
+   "u": "https://www.alibabacloud.com/en/startup",
+   "as": "2026-10-05"
+  },
+  {
+   "n": "Volcengine Ark free tier",
+   "r": "China",
+   "t": "tokens",
+   "amt": "about 500000 per model plus collaboration plan often cited at 2000000 per day",
+   "ccy": "tokens",
+   "dl": "signup",
+   "u": "https://console.volcengine.com",
+   "as": "2026-10-05"
+  },
+  {
+   "n": "SiliconFlow signup",
+   "r": "China",
+   "t": "tokens",
+   "amt": "about 20000000-30000000",
+   "ccy": "tokens",
+   "dl": "signup",
+   "u": "https://siliconflow.cn",
+   "as": "2026-10-05"
+  },
+  {
+   "n": "Zhipu / Z.ai startup program",
+   "r": "Global",
+   "t": "API credits",
+   "amt": "unpublished; signup guides cite about 20000000 tokens",
+   "ccy": "tokens",
+   "dl": "check console",
+   "u": "https://open.bigmodel.cn",
+   "as": "2026-10-05"
+  },
+  {
+   "n": "F6S perks",
+   "r": "Global",
+   "t": "directory",
+   "amt": "varies",
+   "ccy": "mixed",
+   "dl": "rolling",
+   "u": "https://www.f6s.com",
+   "as": "2026-10-05"
+  },
+  {
+   "n": "Google AI Studio free tier",
+   "r": "Global",
+   "t": "free tokens",
+   "amt": "ongoing rate limit",
+   "ccy": "tokens",
+   "dl": "signup",
+   "u": "https://aistudio.google.com",
+   "as": "2026-10-05"
+  },
+  {
+   "n": "Groq free tier",
+   "r": "Global",
+   "t": "free tokens",
+   "amt": "daily rate limit",
+   "ccy": "tokens",
+   "dl": "signup",
+   "u": "https://console.groq.com",
+   "as": "2026-10-05"
+  },
+  {
+   "n": "Cerebras free tier",
+   "r": "Global",
+   "t": "free tokens",
+   "amt": "about 1000000 tokens per day",
+   "ccy": "tokens",
+   "dl": "signup",
+   "u": "https://inference.cerebras.ai",
+   "as": "2026-10-05"
+  },
+  {
+   "n": "Interreg Aurora 7th small-scale and 9th regular calls",
+   "r": "Sweden Finland Norway Sápmi",
+   "t": "EU Interreg grant",
+   "amt": "limited remaining programme funds; check Terms of Reference",
+   "ccy": "EUR",
+   "dl": "2026-10-07 16:00 CET",
+   "u": "https://www.interregaurora.eu/news/now-open-new-interreg-aurora-calls-for-crossborder-project-applications/",
+   "as": "2026-10-05"
+  },
+  {
+   "n": "Interreg NPA Youth Call",
+   "r": "Northern Periphery and Arctic",
+   "t": "EU Interreg grant",
+   "amt": "max project budget 50000 / 100000 / 200000 for 6 / 12 / 18 months; NPA covers 65% (NO 50%)",
+   "ccy": "EUR",
+   "dl": "2026-10-02 12:00 CET closed",
+   "u": "https://www.interreg-npa.eu/apply-for-funding/calls-for-projects/youth-call/",
+   "as": "2026-10-05"
+  },
+  {
+   "n": "Interreg NPA 6th Call Main and Small-scale",
+   "r": "Northern Periphery and Arctic",
+   "t": "EU Interreg grant",
+   "amt": "unpublished per call ToR",
+   "ccy": "EUR",
+   "dl": "2026-02-02 closed; 15 projects approved Jun 2026",
+   "u": "https://www.interreg-npa.eu/apply-for-funding/calls-for-projects/",
+   "as": "2026-10-05"
+  },
+  {
+   "n": "Innovasjon Norge Næringsrettet tilskudd Arktis 2030",
+   "r": "Norway Arctic (Troms Finnmark)",
+   "t": "business grant",
+   "amt": "depends on project",
+   "ccy": "NOK",
+   "dl": "rolling",
+   "u": "https://www.innovasjonnorge.no/tjeneste/naeringsrettet-tilskudd-arktis-2030",
+   "as": "2026-10-05"
+  },
+  {
+   "n": "Innovasjon Norge Startup Grant 2",
+   "r": "Norway",
+   "t": "startup grant",
+   "amt": "up to 1000000",
+   "ccy": "NOK",
+   "dl": "rolling",
+   "u": "https://www.innovasjonnorge.no/en/tjeneste/oppstartstilskudd-2",
+   "as": "2026-10-05"
+  },
+  {
+   "n": "Arctic Accelerator application deadline update",
+   "r": "Norway North",
+   "t": "accelerator",
+   "amt": "Program valued 350000 NOK; prizes 100000/50000/25000 NOK",
+   "ccy": "NOK",
+   "dl": "2026-12-01",
+   "u": "https://www.arcticaccelerator.no/soknadsskjema",
+   "as": "2026-10-05"
+  },
+  {
+   "n": "Business Finland Sprint Grant",
+   "r": "Finland (incl. North)",
+   "t": "startup grant",
+   "amt": "75000-100000",
+   "ccy": "EUR",
+   "dl": "rolling from 2026-09-01",
+   "u": "https://www.businessfinland.fi/en/services/funding/calls/2026/ongoing-sprint-grant-funding/",
+   "as": "2026-10-05"
+  },
+  {
+   "n": "Business Finland Deep Tech Accelerator DTA 2026",
+   "r": "Finland",
+   "t": "deep-tech grant then loan",
+   "amt": "400000 phase 1 (75% of costs); three phases total",
+   "ccy": "EUR",
+   "dl": "2026-08-16 closed; decisions by Jan 2027",
+   "u": "https://www.businessfinland.fi/en/services/funding/calls/2026/dta-funding-call-2026/",
+   "as": "2026-10-05"
+  },
+  {
+   "n": "Region Norrbotten project support",
+   "r": "Sweden Norrbotten",
+   "t": "regional project co-funding",
+   "amt": "unpublished",
+   "ccy": "SEK",
+   "dl": "rolling",
+   "u": "https://utvecklanorrbotten.se/projektstod/ansok-om-projektstod/",
+   "as": "2026-10-05"
+  },
+  {
+   "n": "Tillväxtverket strong innovation environments in the North",
+   "r": "Sweden Norrbotten Västerbotten",
+   "t": "EU structural funds call",
+   "amt": "programme pot cited about 30000000",
+   "ccy": "EUR",
+   "dl": "open through 2029-09-30; check live call windows",
+   "u": "https://tillvaxtverket.se/",
+   "as": "2026-10-05"
+  },
+  {
+   "n": "CanNor Northern Indigenous Economic Opportunities Program",
+   "r": "Canada Yukon NWT Nunavut",
+   "t": "federal contribution",
+   "amt": "varies by stream",
+   "ccy": "CAD",
+   "dl": "rolling / EOI for 2026-27 fiscal",
+   "u": "https://www.cannor.gc.ca/eng/1385486556734/1385486648146",
+   "as": "2026-10-05"
+  },
+  {
+   "n": "NVIDIA Inception",
+   "r": "Global",
+   "t": "startup membership plus partner credits",
+   "amt": "unpublished; partner cloud and hardware offers gated in portal",
+   "ccy": "mixed",
+   "dl": "rolling",
+   "u": "https://www.nvidia.com/en-us/startups/",
+   "as": "2026-10-05"
+  },
+  {
+   "n": "DigitalOcean Startups (replaces Hatch)",
+   "r": "Global",
+   "t": "cloud credits",
+   "amt": "generally up to about 10000 per month for 12 months; GPU products excluded from core credits",
+   "ccy": "USD",
+   "dl": "rolling",
+   "u": "https://www.digitalocean.com/startups",
+   "as": "2026-10-05"
+  },
+  {
+   "n": "Scaleway Startup Program",
+   "r": "Europe France",
+   "t": "cloud credits",
+   "amt": "1000 EUR for 12 months founders; later stages 1500/month for 6 months or 3000/month for 12 months",
+   "ccy": "EUR",
+   "dl": "rolling",
+   "u": "https://www.scaleway.com/en/startup-program/",
+   "as": "2026-10-05"
+  },
+  {
+   "n": "Oracle for Startups",
+   "r": "Global",
+   "t": "cloud credits",
+   "amt": "about 500 OCI credits plus 70% OCI discount; Free Tier separately 300 for 30 days",
+   "ccy": "USD",
+   "dl": "rolling",
+   "u": "https://www.oracle.com/startups/",
+   "as": "2026-10-05"
+  },
+  {
+   "n": "Fireworks AI for Startups",
+   "r": "Global",
+   "t": "inference credits",
+   "amt": "unpublished; ABI partner tier lists 5000 for accepted teams",
+   "ccy": "USD",
+   "dl": "rolling",
+   "u": "https://fireworks.ai/startups",
+   "as": "2026-10-05"
+  }
+ ],
+ "stocks": [
+  {
+   "n": "Nokia",
+   "c": "FI",
+   "s": "tech",
+   "x": "New York Stock Exchange, Frankfurt Stock Exchange",
+   "u": "https://www.wikidata.org/wiki/Q1418",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Finnair",
+   "c": "FI",
+   "s": "transport",
+   "x": "Nasdaq Helsinki Ltd",
+   "u": "https://www.wikidata.org/wiki/Q201821",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Nordea",
+   "c": "FI",
+   "s": "finance",
+   "x": "Nasdaq Stockholm AB, Nasdaq Copenhagen A/S",
+   "u": "https://www.wikidata.org/wiki/Q1123823",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Kone",
+   "c": "FI",
+   "s": "construction",
+   "x": "Nasdaq Helsinki Ltd",
+   "u": "https://www.wikidata.org/wiki/Q1146592",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Nokian Tyres",
+   "c": "FI",
+   "s": "transport",
+   "x": "Nasdaq Helsinki Ltd",
+   "u": "https://www.wikidata.org/wiki/Q1481634",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Remedy Entertainment",
+   "c": "FI",
+   "s": "tech",
+   "x": "Nasdaq Helsinki Ltd",
+   "u": "https://www.wikidata.org/wiki/Q830947",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Stora Enso",
+   "c": "FI",
+   "s": "forestry",
+   "x": "Nasdaq Helsinki Ltd",
+   "u": "https://www.wikidata.org/wiki/Q747265",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Wärtsilä",
+   "c": "FI",
+   "s": "energy",
+   "x": "OTC Markets Group, Nasdaq Helsinki Ltd",
+   "u": "https://www.wikidata.org/wiki/Q327429",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "ALROSA",
+   "c": "RU",
+   "s": "mining",
+   "x": "Moscow Exchange",
+   "u": "https://www.wikidata.org/wiki/Q294508",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Fortum",
+   "c": "FI",
+   "s": "energy",
+   "x": "OTC Markets Group",
+   "u": "https://www.wikidata.org/wiki/Q1439075",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Qt Group Plc",
+   "c": "FI",
+   "s": "tech",
+   "x": "Nasdaq Helsinki Ltd",
+   "u": "https://www.wikidata.org/wiki/Q946607",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "F-Secure",
+   "c": "FI",
+   "s": "tech",
+   "x": "Nasdaq Helsinki Ltd",
+   "u": "https://www.wikidata.org/wiki/Q522016",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Surgutneftegas",
+   "c": "RU",
+   "s": "energy",
+   "x": "Moscow Exchange, London Stock Exchange",
+   "u": "https://www.wikidata.org/wiki/Q680776",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Neste",
+   "c": "FI",
+   "s": "energy",
+   "x": "OTC Markets Group",
+   "u": "https://www.wikidata.org/wiki/Q616376",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Amer Sports",
+   "c": "FI",
+   "s": "retail",
+   "x": "Nasdaq Helsinki Ltd, New York Stock Exchange",
+   "u": "https://www.wikidata.org/wiki/Q152695",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Elisa",
+   "c": "FI",
+   "s": "tech",
+   "x": "Nasdaq Helsinki Ltd",
+   "u": "https://www.wikidata.org/wiki/Q965268",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Fiskars",
+   "c": "FI",
+   "s": "retail",
+   "x": "Nasdaq Helsinki Ltd",
+   "u": "https://www.wikidata.org/wiki/Q1241369",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Kesko",
+   "c": "FI",
+   "s": "retail",
+   "x": "Nasdaq Helsinki Ltd",
+   "u": "https://www.wikidata.org/wiki/Q1739782",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Novatek",
+   "c": "RU",
+   "s": "energy",
+   "x": "Moscow Exchange",
+   "u": "https://www.wikidata.org/wiki/Q251546",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Tietoevry",
+   "c": "FI",
+   "s": "tech",
+   "x": "Nasdaq Helsinki Ltd, Oslo Stock Exchange",
+   "u": "https://www.wikidata.org/wiki/Q1423707",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Nordic Investment Bank",
+   "c": "FI",
+   "s": "finance",
+   "x": "Australian Securities Exchange",
+   "u": "https://www.wikidata.org/wiki/Q2020649",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Outokumpu",
+   "c": "FI",
+   "s": "mining",
+   "x": "OMX AB",
+   "u": "https://www.wikidata.org/wiki/Q26694",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Sanoma Corporation",
+   "c": "FI",
+   "s": "media",
+   "x": "Nasdaq Helsinki Ltd",
+   "u": "https://www.wikidata.org/wiki/Q1540297",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "UPM",
+   "c": "FI",
+   "s": "forestry",
+   "x": "Nasdaq Helsinki Ltd",
+   "u": "https://www.wikidata.org/wiki/Q1890664",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "SCA",
+   "c": "SE",
+   "s": "forestry",
+   "x": "Nasdaq Stockholm AB",
+   "u": "https://www.wikidata.org/wiki/Q52601",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Kemira",
+   "c": "FI",
+   "s": "industry",
+   "x": "Nasdaq Helsinki Ltd",
+   "u": "https://www.wikidata.org/wiki/Q905801",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Konecranes",
+   "c": "US",
+   "s": "construction",
+   "x": "OTC Markets Group",
+   "u": "https://www.wikidata.org/wiki/Q1781308",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Lindex Group",
+   "c": "FI",
+   "s": "retail",
+   "x": "Nasdaq Helsinki Ltd",
+   "u": "https://www.wikidata.org/wiki/Q1543093",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Mowi",
+   "c": "NO",
+   "s": "seafood",
+   "x": "Oslo Stock Exchange",
+   "u": "https://www.wikidata.org/wiki/Q776750",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "YIT",
+   "c": "FI",
+   "s": "construction",
+   "x": "Nasdaq Helsinki Ltd",
+   "u": "https://www.wikidata.org/wiki/Q2300228",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Orion Corporation",
+   "c": "FI",
+   "s": "industry",
+   "x": "Nasdaq Helsinki Ltd",
+   "u": "https://www.wikidata.org/wiki/Q903328",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Sampo Group",
+   "c": "FI",
+   "s": "finance",
+   "x": "Nasdaq Helsinki Ltd, OTC Markets Group",
+   "u": "https://www.wikidata.org/wiki/Q1640495",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Nordic Semiconductor",
+   "c": "NO",
+   "s": "tech",
+   "x": "Oslo Stock Exchange",
+   "u": "https://www.wikidata.org/wiki/Q3425637",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Huhtamäki",
+   "c": "FI",
+   "s": "industry",
+   "x": "Nasdaq Helsinki Ltd",
+   "u": "https://www.wikidata.org/wiki/Q1433279",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Uponor",
+   "c": "FI",
+   "s": "construction",
+   "x": "Nasdaq Helsinki Ltd",
+   "u": "https://www.wikidata.org/wiki/Q1536068",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Atlantic Petroleum",
+   "c": "FO",
+   "s": "energy",
+   "x": "Oslo Stock Exchange, Nasdaq Copenhagen A/S",
+   "u": "https://www.wikidata.org/wiki/Q780380",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Ponsse Corporation",
+   "c": "FI",
+   "s": "industry",
+   "x": "Nasdaq Helsinki Ltd",
+   "u": "https://www.wikidata.org/wiki/Q4047232",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Ahlstrom-Munksjö",
+   "c": "FI",
+   "s": "industry",
+   "x": "Nasdaq Helsinki Ltd",
+   "u": "https://www.wikidata.org/wiki/Q400563",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Bank of Greenland",
+   "c": "GL",
+   "s": "finance",
+   "x": "Nasdaq Copenhagen A/S",
+   "u": "https://www.wikidata.org/wiki/Q2883389",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Clas Ohlson",
+   "c": "SE",
+   "s": "retail",
+   "x": "Nasdaq Stockholm AB",
+   "u": "https://www.wikidata.org/wiki/Q3356220",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Tikkurila",
+   "c": "FI",
+   "s": "industry",
+   "x": "Nasdaq Helsinki Ltd",
+   "u": "https://www.wikidata.org/wiki/Q6111534",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Bakkafrost",
+   "c": "FO",
+   "s": "seafood",
+   "x": "Oslo Stock Exchange",
+   "u": "https://www.wikidata.org/wiki/Q10948835",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Lerøy",
+   "c": "NO",
+   "s": "seafood",
+   "x": "Oslo Stock Exchange",
+   "u": "https://www.wikidata.org/wiki/Q19379243",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Odfjell SE",
+   "c": "NO",
+   "s": "shipping",
+   "x": "Oslo Stock Exchange",
+   "u": "https://www.wikidata.org/wiki/Q1060378",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Össur",
+   "c": "IS",
+   "s": "other",
+   "x": "Nasdaq Copenhagen A/S",
+   "u": "https://www.wikidata.org/wiki/Q1646597",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Alma Media",
+   "c": "FI",
+   "s": "media",
+   "x": "Nasdaq Helsinki Ltd",
+   "u": "https://www.wikidata.org/wiki/Q1053610",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "DNA",
+   "c": "FI",
+   "s": "tech",
+   "x": "Nasdaq Helsinki Ltd",
+   "u": "https://www.wikidata.org/wiki/Q8061",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Metsä Board",
+   "c": "FI",
+   "s": "forestry",
+   "x": "Nasdaq Helsinki Ltd",
+   "u": "https://www.wikidata.org/wiki/Q1675427",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Teleste",
+   "c": "FI",
+   "s": "other",
+   "x": "Nasdaq Helsinki Ltd",
+   "u": "https://www.wikidata.org/wiki/Q1548090",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "deCODE genetics",
+   "c": "IS",
+   "s": "industry",
+   "x": "Nasdaq",
+   "u": "https://www.wikidata.org/wiki/Q493712",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "DOF Group",
+   "c": "NO",
+   "s": "shipping",
+   "x": "Oslo Stock Exchange",
+   "u": "https://www.wikidata.org/wiki/Q5205861",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Ekornes",
+   "c": "NO",
+   "s": "retail",
+   "x": "Oslo Stock Exchange",
+   "u": "https://www.wikidata.org/wiki/Q1291362",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Marel",
+   "c": "IS",
+   "s": "food",
+   "x": "Nasdaq Iceland Hf., Amsterdam Stock Exchange",
+   "u": "https://www.wikidata.org/wiki/Q2937983",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Martela",
+   "c": "FI",
+   "s": "retail",
+   "x": "Nasdaq Helsinki Ltd",
+   "u": "https://www.wikidata.org/wiki/Q2605555",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Neles",
+   "c": "FI",
+   "s": "other",
+   "x": "Nasdaq Helsinki Ltd",
+   "u": "https://www.wikidata.org/wiki/Q18688994",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "SalMar",
+   "c": "NO",
+   "s": "seafood",
+   "x": "Oslo Stock Exchange, Oslo Stock Exchange",
+   "u": "https://www.wikidata.org/wiki/Q7403259",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Unipro",
+   "c": "IN",
+   "s": "other",
+   "x": "Moscow Exchange",
+   "u": "https://www.wikidata.org/wiki/Q188087",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Aktia Bank",
+   "c": "FI",
+   "s": "finance",
+   "x": "Nasdaq Helsinki Ltd",
+   "u": "https://www.wikidata.org/wiki/Q4353753",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Føroya Banki",
+   "c": "FO",
+   "s": "finance",
+   "x": "Nasdaq Copenhagen A/S",
+   "u": "https://www.wikidata.org/wiki/Q722928",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Havila Shipping",
+   "c": "NO",
+   "s": "shipping",
+   "x": "Oslo Stock Exchange",
+   "u": "https://www.wikidata.org/wiki/Q5683927",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "HKScan",
+   "c": "SE",
+   "s": "other",
+   "x": "Nasdaq Helsinki Ltd",
+   "u": "https://www.wikidata.org/wiki/Q5491900",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Raisio Group",
+   "c": "FI",
+   "s": "food",
+   "x": "Nasdaq Helsinki Ltd",
+   "u": "https://www.wikidata.org/wiki/Q7285181",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Atria Group",
+   "c": "FI",
+   "s": "food",
+   "x": "Nasdaq Helsinki Ltd",
+   "u": "https://www.wikidata.org/wiki/Q11853290",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Biotie Therapies",
+   "c": "FI",
+   "s": "tech",
+   "x": "Nasdaq",
+   "u": "https://www.wikidata.org/wiki/Q4915361",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Grieg Seafood",
+   "c": "NO",
+   "s": "seafood",
+   "x": "Oslo Stock Exchange",
+   "u": "https://www.wikidata.org/wiki/Q5608696",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Oriola",
+   "c": "FI",
+   "s": "industry",
+   "x": "Nasdaq Helsinki Ltd",
+   "u": "https://www.wikidata.org/wiki/Q4045984",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Polaris Media",
+   "c": "NO",
+   "s": "media",
+   "x": "Oslo Stock Exchange",
+   "u": "https://www.wikidata.org/wiki/Q9014504",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Rocksource",
+   "c": "NO",
+   "s": "energy",
+   "x": "Oslo Stock Exchange",
+   "u": "https://www.wikidata.org/wiki/Q7355584",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "SpareBank 1 Nord-Norge",
+   "c": "NO",
+   "s": "finance",
+   "x": "Oslo Stock Exchange",
+   "u": "https://www.wikidata.org/wiki/Q7573578",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Suominen Corporation",
+   "c": "FI",
+   "s": "other",
+   "x": "Nasdaq Helsinki Ltd",
+   "u": "https://www.wikidata.org/wiki/Q7641848",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Tokmanni",
+   "c": "FI",
+   "s": "retail",
+   "x": "Nasdaq Helsinki Ltd",
+   "u": "https://www.wikidata.org/wiki/Q13423470",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Verkkokauppa.com",
+   "c": "FI",
+   "s": "retail",
+   "x": "Nasdaq Helsinki Ltd",
+   "u": "https://www.wikidata.org/wiki/Q4411944",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Vizrt",
+   "c": "NO",
+   "s": "media",
+   "x": "Oslo Stock Exchange",
+   "u": "https://www.wikidata.org/wiki/Q7938030",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Wilson",
+   "c": "NO",
+   "s": "shipping",
+   "x": "Oslo Stock Exchange",
+   "u": "https://www.wikidata.org/wiki/Q8022963",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Austevoll Seafood",
+   "c": "NO",
+   "s": "seafood",
+   "x": "Oslo Stock Exchange",
+   "u": "https://www.wikidata.org/wiki/Q11959708",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Biohit",
+   "c": "FI",
+   "s": "tech",
+   "x": "Nasdaq Helsinki Ltd",
+   "u": "https://www.wikidata.org/wiki/Q4914896",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Capman",
+   "c": "FI",
+   "s": "other",
+   "x": "Nasdaq Helsinki Ltd",
+   "u": "https://www.wikidata.org/wiki/Q11854911",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Electromagnetic Geoservices",
+   "c": "NO",
+   "s": "energy",
+   "x": "Oslo Stock Exchange",
+   "u": "https://www.wikidata.org/wiki/Q1325994",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Havila Kystruten",
+   "c": "NO",
+   "s": "shipping",
+   "x": "Euronext Growth Oslo",
+   "u": "https://www.wikidata.org/wiki/Q61832341",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Rebl Group",
+   "c": "FI",
+   "s": "forestry",
+   "x": "Nasdaq Helsinki Ltd",
+   "u": "https://www.wikidata.org/wiki/Q7259893",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Skistar",
+   "c": "SE",
+   "s": "tourism",
+   "x": "Nasdaq Stockholm AB",
+   "u": "https://www.wikidata.org/wiki/Q4573584",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "SpareBank 1 SMN",
+   "c": "NO",
+   "s": "finance",
+   "x": "Oslo Stock Exchange",
+   "u": "https://www.wikidata.org/wiki/Q7573579",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Sparebanken Møre",
+   "c": "NO",
+   "s": "finance",
+   "x": "Oslo Stock Exchange",
+   "u": "https://www.wikidata.org/wiki/Q857336",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Anora Group",
+   "c": "FI",
+   "s": "food",
+   "x": "Nasdaq Helsinki Ltd",
+   "u": "https://www.wikidata.org/wiki/Q108180696",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Apetit",
+   "c": "FI",
+   "s": "food",
+   "x": "Nasdaq Helsinki Ltd",
+   "u": "https://www.wikidata.org/wiki/Q5398274",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Componenta",
+   "c": "FI",
+   "s": "mining",
+   "x": "Nasdaq Helsinki Ltd",
+   "u": "https://www.wikidata.org/wiki/Q11855482",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Kalmar",
+   "c": "FI",
+   "s": "mining",
+   "x": "Nasdaq Helsinki Ltd",
+   "u": "https://www.wikidata.org/wiki/Q126973997",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Kamux",
+   "c": "FI",
+   "s": "other",
+   "x": "Nasdaq Helsinki Ltd",
+   "u": "https://www.wikidata.org/wiki/Q18688840",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Lassila & Tikanoja",
+   "c": "FI",
+   "s": "other",
+   "x": "Nasdaq Helsinki Ltd",
+   "u": "https://www.wikidata.org/wiki/Q11874847",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Nokian Panimo",
+   "c": "FI",
+   "s": "food",
+   "x": "First North",
+   "u": "https://www.wikidata.org/wiki/Q7048063",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Nurminen Logistics",
+   "c": "FI",
+   "s": "shipping",
+   "x": "Nasdaq Helsinki Ltd",
+   "u": "https://www.wikidata.org/wiki/Q11866755",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Odfjell Drilling",
+   "c": "NO",
+   "s": "energy",
+   "x": "Oslo Stock Exchange",
+   "u": "https://www.wikidata.org/wiki/Q7077768",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Puuilo",
+   "c": "FI",
+   "s": "retail",
+   "x": "Nasdaq Helsinki Ltd",
+   "u": "https://www.wikidata.org/wiki/Q18689102",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Q-Free",
+   "c": "NO",
+   "s": "tech",
+   "x": "Oslo Stock Exchange",
+   "u": "https://www.wikidata.org/wiki/Q7265267",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Rieber & Søn",
+   "c": "NO",
+   "s": "finance",
+   "x": "Oslo Stock Exchange",
+   "u": "https://www.wikidata.org/wiki/Q7333065",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "SpareBank 1 Nordmøre",
+   "c": "NO",
+   "s": "finance",
+   "x": "Oslo Stock Exchange",
+   "u": "https://www.wikidata.org/wiki/Q7573577",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Sparebanken Norge",
+   "c": "NO",
+   "s": "finance",
+   "x": "Oslo Stock Exchange",
+   "u": "https://www.wikidata.org/wiki/Q130475219",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Voss Veksel- og Landmandsbank",
+   "c": "NO",
+   "s": "finance",
+   "x": "Oslo Stock Exchange",
+   "u": "https://www.wikidata.org/wiki/Q7942046",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Afarak Group",
+   "c": "FI",
+   "s": "mining",
+   "x": "Nasdaq Helsinki Ltd",
+   "u": "https://www.wikidata.org/wiki/Q11891503",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Alaska Communications",
+   "c": "US",
+   "s": "tech",
+   "x": "Nasdaq",
+   "u": "https://www.wikidata.org/wiki/Q4708516",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Consti",
+   "c": "FI",
+   "s": "construction",
+   "x": "Nasdaq Helsinki Ltd",
+   "u": "https://www.wikidata.org/wiki/Q23045030",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Domstein",
+   "c": "NO",
+   "s": "seafood",
+   "x": "Oslo Stock Exchange",
+   "u": "https://www.wikidata.org/wiki/Q5291372",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "GC Rieber Shipping",
+   "c": "NO",
+   "s": "shipping",
+   "x": "Oslo Stock Exchange",
+   "u": "https://www.wikidata.org/wiki/Q5513058",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "GCI",
+   "c": "US",
+   "s": "tech",
+   "x": "Nasdaq",
+   "u": "https://www.wikidata.org/wiki/Q5512990",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Investors House",
+   "c": "FI",
+   "s": "finance",
+   "x": "Nasdaq Helsinki Ltd",
+   "u": "https://www.wikidata.org/wiki/Q20736962",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Kempower",
+   "c": "FI",
+   "s": "industry",
+   "x": "First North",
+   "u": "https://www.wikidata.org/wiki/Q112762746",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Kotipizza Group",
+   "c": "FI",
+   "s": "food",
+   "x": "Nasdaq Helsinki Ltd",
+   "u": "https://www.wikidata.org/wiki/Q53678314",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "MelhusBanken",
+   "c": "NO",
+   "s": "finance",
+   "x": "Oslo Stock Exchange",
+   "u": "https://www.wikidata.org/wiki/Q19381319",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Nitro Games",
+   "c": "FI",
+   "s": "tech",
+   "x": "Nasdaq Stockholm AB",
+   "u": "https://www.wikidata.org/wiki/Q3342214",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "NoHo Partners",
+   "c": "FI",
+   "s": "food",
+   "x": "Nasdaq Helsinki Ltd",
+   "u": "https://www.wikidata.org/wiki/Q18689122",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Oma Savings Bank",
+   "c": "FI",
+   "s": "finance",
+   "x": "Nasdaq Helsinki Ltd",
+   "u": "https://www.wikidata.org/wiki/Q18689022",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Panostaja",
+   "c": "FI",
+   "s": "finance",
+   "x": "Nasdaq Helsinki Ltd",
+   "u": "https://www.wikidata.org/wiki/Q18689050",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Skue Sparebank",
+   "c": "NO",
+   "s": "finance",
+   "x": "Oslo Stock Exchange",
+   "u": "https://www.wikidata.org/wiki/Q17081155",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Sogn Sparebank",
+   "c": "NO",
+   "s": "finance",
+   "x": "Oslo Stock Exchange",
+   "u": "https://www.wikidata.org/wiki/Q11977056",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "SpareBank 1 Helgeland",
+   "c": "NO",
+   "s": "finance",
+   "x": "Oslo Stock Exchange",
+   "u": "https://www.wikidata.org/wiki/Q11974822",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "SpareBank 1 Ringerike Hadeland",
+   "c": "NO",
+   "s": "finance",
+   "x": "Oslo Stock Exchange",
+   "u": "https://www.wikidata.org/wiki/Q12002173",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Trainers' House",
+   "c": "FI",
+   "s": "other",
+   "x": "Nasdaq Helsinki Ltd",
+   "u": "https://www.wikidata.org/wiki/Q18689243",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "WithSecure",
+   "c": "FI",
+   "s": "tech",
+   "x": "Nasdaq Helsinki Ltd",
+   "u": "https://www.wikidata.org/wiki/Q114406484",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Alisa Pankki",
+   "c": "FI",
+   "s": "finance",
+   "x": "Nasdaq Helsinki Ltd",
+   "u": "https://www.wikidata.org/wiki/Q112742719",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Asuntosalkku",
+   "c": "FI",
+   "s": "construction",
+   "x": "Nasdaq Helsinki Ltd",
+   "u": "https://www.wikidata.org/wiki/Q125387364",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Chukotenergo",
+   "c": "RU",
+   "s": "energy",
+   "x": "Russian Trading System",
+   "u": "https://www.wikidata.org/wiki/Q4517872",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Det Norske Oljeselskap ASA",
+   "c": "NO",
+   "s": "energy",
+   "x": "Oslo Stock Exchange",
+   "u": "https://www.wikidata.org/wiki/Q7170943",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Eezy",
+   "c": "FI",
+   "s": "other",
+   "x": "Nasdaq Helsinki Ltd, Nasdaq Helsinki Ltd",
+   "u": "https://www.wikidata.org/wiki/Q18689294",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Fodelia",
+   "c": "FI",
+   "s": "food",
+   "x": "Nasdaq Helsinki Ltd",
+   "u": "https://www.wikidata.org/wiki/Q97202614",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Fondia",
+   "c": "FI",
+   "s": "other",
+   "x": "Nasdaq Helsinki Ltd",
+   "u": "https://www.wikidata.org/wiki/Q11859778",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Keskisuomalainen",
+   "c": "FI",
+   "s": "media",
+   "x": "Nasdaq Helsinki Ltd",
+   "u": "https://www.wikidata.org/wiki/Q28855073",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Lifeline SPAC I",
+   "c": "FI",
+   "s": "other",
+   "x": "Nasdaq Helsinki Ltd",
+   "u": "https://www.wikidata.org/wiki/Q116045670",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Mandatum",
+   "c": "FI",
+   "s": "finance",
+   "x": "Nasdaq Helsinki Ltd",
+   "u": "https://www.wikidata.org/wiki/Q11880741",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Next Games",
+   "c": "FI",
+   "s": "tech",
+   "x": "Nasdaq Helsinki Ltd",
+   "u": "https://www.wikidata.org/wiki/Q38235328",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Nightingale Health",
+   "c": "FI",
+   "s": "other",
+   "x": "Nasdaq Helsinki Ltd",
+   "u": "https://www.wikidata.org/wiki/Q106087434",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Norway Royal Salmon",
+   "c": "NO",
+   "s": "seafood",
+   "x": "Oslo Stock Exchange",
+   "u": "https://www.wikidata.org/wiki/Q17072149",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Oral Hammaslääkärit Oyj",
+   "c": "FI",
+   "s": "other",
+   "x": "Nasdaq Helsinki Ltd",
+   "u": "https://www.wikidata.org/wiki/Q11885749",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Sponda",
+   "c": "FI",
+   "s": "construction",
+   "x": "Nasdaq Helsinki Ltd",
+   "u": "https://www.wikidata.org/wiki/Q11894327",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Takoma",
+   "c": "FI",
+   "s": "other",
+   "x": "Nasdaq Helsinki Ltd",
+   "u": "https://www.wikidata.org/wiki/Q26262557",
+   "d": "2026-10-18"
+  },
+  {
+   "n": "Wetteri",
+   "c": "FI",
+   "s": "transport",
+   "x": "Nasdaq Helsinki Ltd",
+   "u": "https://www.wikidata.org/wiki/Q141254500",
+   "d": "2026-10-18"
+  }
+ ],
+ "govbiz": [
+  {
+   "n": "CanNor (Canadian Northern Economic Development Agency)",
+   "c": "CA",
+   "k": 13
+  },
+  {
+   "n": "Business Finland",
+   "c": "FI",
+   "k": 12
+  },
+  {
+   "n": "Canadian Northern Economic Development Agency (CanNor)",
+   "c": "CA",
+   "k": 9
+  },
+  {
+   "n": "Interreg Aurora Managing Authority (County Administrative Board of Norrbotten, Luleå)",
+   "c": "SE",
+   "k": 3
+  },
+  {
+   "n": "Denali Commission",
+   "c": "US",
+   "k": 3
+  },
+  {
+   "n": "Government of Yukon Department of Economic Development",
+   "c": "CA",
+   "k": 3
+  },
+  {
+   "n": "Tillväxtverket (Swedish Agency for Economic and Regional Growth)",
+   "c": "SE",
+   "k": 3
+  },
+  {
+   "n": "Business Development Bank of Canada (BDC, federal Crown corporation)",
+   "c": "CA",
+   "k": 2
+  },
+  {
+   "n": "Rosatom / Glavsevmorput (Main Directorate of the Northern Sea Route)",
+   "c": "RU",
+   "k": 2
+  },
+  {
+   "n": "Business Finland (Finnish government agency)",
+   "c": "FI",
+   "k": 2
+  },
+  {
+   "n": "Rosatom",
+   "c": "RU",
+   "k": 2
+  },
+  {
+   "n": "European Investment Bank (EIB) + Arion Bank",
+   "c": "EU",
+   "k": 2
+  },
+  {
+   "n": "Canadian Northern Economic Development Agency (CanNor) / Minister of Northern & Arctic Affairs",
+   "c": "CA",
+   "k": 2
+  },
+  {
+   "n": "Tillvaxterket",
+   "c": "SE",
+   "k": 2
+  },
+  {
+   "n": "Tillvaxtverket (Swedish Agency for Economic & Regional Growth) with Region Norrbotten / Region Vasterbotten",
+   "c": "SE",
+   "k": 2
+  },
+  {
+   "n": "Nordic Innovation (Nordic Council of Ministers body)",
+   "c": "EU",
+   "k": 2
+  },
+  {
+   "n": "Interreg Aurora (EU ERDF + Norwegian Interreg; Managing Authority Länsstyrelsen Norrbotten)",
+   "c": "EU",
+   "k": 2
+  }
+ ],
+ "locations": [
+  {
+   "c": "NO",
+   "n": "Norway",
+   "p": "Finnmark Troms og Finnmark Nordland Svalbard Jan Mayen",
+   "e": "Norwegian (Bokmål, Nynorsk)",
+   "r": "https://brreg.no"
+  },
+  {
+   "c": "RU",
+   "n": "Russia",
+   "p": "Arctic Zone RF (AZRF): Murmansk Arkhangelsk Nenets AO Yamalo-Nenets AO Krasnoyarsk north Chukotka Yakutia north",
+   "e": "Russian",
+   "r": "https://egrul.nalog.ru"
+  },
+  {
+   "c": "US",
+   "n": "United States",
+   "p": "Alaska above 66.56N",
+   "e": "English (de facto)",
+   "r": "https://sam.gov"
+  },
+  {
+   "c": "CA",
+   "n": "Canada",
+   "p": "Yukon NWT Nunavut northern Quebec Nunavik northern Labrador Nunatsiavut",
+   "e": "English French",
+   "r": "https://ised-isde.canada.ca/corporations-canada"
+  },
+  {
+   "c": "DK",
+   "n": "Denmark",
+   "p": "Greenland Faroe Islands (autonomous within Kingdom)",
+   "e": "Danish",
+   "r": "https://virk.dk/cvr"
+  },
+  {
+   "c": "IS",
+   "n": "Iceland",
+   "p": "Whole island (crosses Arctic Circle at Grimsey)",
+   "e": "Icelandic",
+   "r": "https://skra.is/fyrirtaekjaskra"
+  },
+  {
+   "c": "SE",
+   "n": "Sweden",
+   "p": "Norrbotten Västerbotten (Lapland) parts of Jämtland",
+   "e": "Swedish",
+   "r": "https://bolagsverket.se"
+  },
+  {
+   "c": "FI",
+   "n": "Finland",
+   "p": "Lapland Northern Ostrobothnia (Oulu) Kainuu",
+   "e": "Finnish Swedish",
+   "r": "https://prh.fi"
+  }
+ ]
+}

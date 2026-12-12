@@ -1,0 +1,19 @@
+{
+ "generated": "2026-11-07",
+ "counts": {
+  "brands": 1326,
+  "listed": 135,
+  "fund_rows": 58,
+  "unique_programs": 42,
+  "operators": 773,
+  "programs": 713,
+  "entities_all": 1313,
+  "homes": 8
+ },
+ "sources": {
+  "stocks": "data/arctic-brands/brands.json exchange facts",
+  "funds": "data/arctic-funding-programs-2026.csv + EXTRA",
+  "govbiz": "atlas.3996.geojson programs+industry operators",
+  "locations": "atlas.manifest.json arctic_reference"
+ }
+}
