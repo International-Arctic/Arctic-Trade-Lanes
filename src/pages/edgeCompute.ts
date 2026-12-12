@@ -394,9 +394,12 @@ ${LOCALES.map((x) => `<a href="${pre(x)}/edge" hreflang="${x}" lang="${x}"${x ==
 }
 
 export function edgeSitemap(): Response {
+  // Bump when /edge copy, tools or the contribution card change; a sitemap lastmod
+  // must mark a real change, so it is not the request date.
+  const EDGE_LAST_MOD = "2026-12-12";
   const urls = LOCALES.map((l) => {
-    const alts = LOCALES.map((x) => `    <xhtml:link rel="alternate" hreflang="${x}" href="${SITE}${pre(x)}/edge"/>`).join("\n");
-    return `  <url>\n    <loc>${SITE}${pre(l)}/edge</loc>\n${alts}\n  </url>`;
+    const alts = [...LOCALES.map((x) => `    <xhtml:link rel="alternate" hreflang="${x}" href="${SITE}${pre(x)}/edge"/>`), `    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE}/edge"/>`].join("\n");
+    return `  <url>\n    <loc>${SITE}${pre(l)}/edge</loc>\n    <lastmod>${EDGE_LAST_MOD}</lastmod>\n${alts}\n  </url>`;
   }).join("\n");
   return new Response(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls}\n</urlset>\n`, { status: 200, headers: { "content-type": "application/xml; charset=utf-8" } });
 }

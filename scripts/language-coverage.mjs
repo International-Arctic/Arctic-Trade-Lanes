@@ -60,6 +60,12 @@ function packState(lc) {
   return missing.length ? `incomplete (${missing.length} keys)` : "complete";
 }
 
+// Lower rank = preferred engine (smallest first, LLM last).
+const rankById = new Map(engines.map((e) => [e.id, e.rank ?? 99]));
+function rankOf(id) {
+  return rankById.get(id) ?? 99;
+}
+
 // en is the pivot language for pair models.
 function reach(lc) {
   if (lc === "en") return { kind: "source", engines: [], hops: 0 };
@@ -76,12 +82,18 @@ function reach(lc) {
       } else {
         indirect.push({ engine: e.id, via: e.source, why: "not a tag language" });
       }
+    } else if (e.type === "any") {
+      if (e.languages.includes(lc)) direct.push({ engine: e.id, via: "any" });
+      else indirect.push({ engine: e.id, via: "any", why: "not in language list" });
     } else if (e.type === "llm") {
       if (e.languages.includes(lc)) direct.push({ engine: e.id, via: "any" });
       else indirect.push({ engine: e.id, via: "any", why: "not in language list" });
     }
   }
-  if (direct.length) return { kind: "direct", engines: direct, hops: 1 };
+  if (direct.length) {
+    direct.sort((a, b) => rankOf(a.engine) - rankOf(b.engine));
+    return { kind: "direct", engines: direct, hops: 1 };
+  }
   if (indirect.length && catalog.pivot && catalog.pivot.supported)
     return { kind: "indirect", engines: indirect, hops: 2 };
   return { kind: "none", engines: [], hops: null };
@@ -89,7 +101,8 @@ function reach(lc) {
 
 const rows = LOCALES.map((lc) => {
   const r = reach(lc);
-  return { locale: lc, pack: packState(lc), coverage: r.kind, engines: r.engines.map((e) => e.engine), hops: r.hops };
+  const ids = r.engines.map((e) => e.engine);
+  return { locale: lc, pack: packState(lc), coverage: r.kind, engines: ids, best: ids[0] ?? null, hops: r.hops };
 });
 
 const direct = rows.filter((r) => r.coverage === "direct").length;
@@ -101,9 +114,10 @@ if (JSON_OUT) {
   console.log(JSON.stringify({ locales: LOCALES.length, direct, indirect, none, rows }, null, 2));
 } else {
   const pad = (s, n) => String(s).padEnd(n);
-  console.log(`${pad("locale", 8)}${pad("x402 pack", 26)}${pad("local NMT", 10)}engines`);
+  console.log(`${pad("locale", 8)}${pad("x402 pack", 26)}${pad("local NMT", 10)}best engine      alternatives`);
   for (const r of rows) {
-    console.log(`${pad(r.locale, 8)}${pad(r.pack, 26)}${pad(r.coverage, 10)}${r.engines.join(", ")}`);
+    const alternatives = r.coverage === "direct" ? r.engines.slice(1).join(", ") || "-" : "pivot via en";
+    console.log(`${pad(r.locale, 8)}${pad(r.pack, 26)}${pad(r.coverage, 10)}${pad(r.coverage === "direct" ? r.best ?? "-" : "-", 17)}${alternatives}`);
   }
   console.log(`\n${LOCALES.length} served locales: ${direct} direct, ${indirect} indirect (pivot), ${none} unsupported`);
   if (gaps.length) console.log(`no direct engine: ${gaps.join(" ")}`);

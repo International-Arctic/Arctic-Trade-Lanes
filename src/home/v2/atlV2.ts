@@ -255,7 +255,7 @@ function sitemapLang(lang: string): string {
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `<url><loc>${u}</loc><lastmod>${BUILD_DATE}</lastmod></url>`).join("\n")}\n</urlset>\n`;
 }
 function sitemapIndex(): string {
-  const maps = ["/sitemap.xml", "/sitemap-people.xml", "/sitemap-greece-people.xml", "/sitemap-join.xml", "/sitemap-contribute.xml", "/sitemap-arctic-capital.xml", "/sitemap-edge.xml", ...factShards(), ...V2_LOCALES.map((l) => `/sitemaps/atl-v2-${l}.xml`)];
+  const maps = ["/sitemap.xml", "/sitemap-people.xml", "/sitemap-greece-people.xml", "/sitemap-join.xml", "/sitemap-contribute.xml", "/sitemap-arctic-capital.xml", "/sitemap-edge.xml", "/rss.xml", "/atom.xml", "/mrss.xml", ...factShards(), ...V2_LOCALES.map((l) => `/sitemaps/atl-v2-${l}.xml`)];
   return `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${maps.map((m) => `<sitemap><loc>${SITE}${m}</loc><lastmod>${BUILD_DATE}</lastmod></sitemap>`).join("\n")}\n</sitemapindex>\n`;
 }
 

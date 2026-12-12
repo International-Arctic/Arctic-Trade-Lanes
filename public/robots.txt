@@ -5,6 +5,9 @@ Disallow: /api/
 Sitemap: https://arctictradelanes.com/sitemap.xml
 Sitemap: https://arctictradelanes.com/sitemap-people.xml
 Sitemap: https://arctictradelanes.com/sitemap-index.xml
+Sitemap: https://arctictradelanes.com/rss.xml
+Sitemap: https://arctictradelanes.com/atom.xml
+Sitemap: https://arctictradelanes.com/mrss.xml
 
 # AI agents & crawlers: public pages are open to read. Bot identity (Web Bot Auth key):
 # https://arctictradelanes.com/bots.json  |  https://arctictradelanes.com/.well-known/http-message-signatures-directory
