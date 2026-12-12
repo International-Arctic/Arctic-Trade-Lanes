@@ -21,7 +21,7 @@ import { capitalLinkGreecePage, capitalLinkGreeceGeoJSON } from "./src/pages/cap
 import { greecePersonPage, greecePeopleSitemap } from "./src/pages/greecePerson";
 import { capitalLinkShippingPage, capitalLinkShippingGeoJSON } from "./src/pages/capitalLinkShipping";
 import { arcticCapitalPage, arcticCapitalSitemap, arcticCapitalGeoJSON } from "./src/pages/arcticCapital";
-import { proofOfTalkAbuDhabiPage, proofOfTalkAbuDhabiGeoJSON } from "./src/pages/proofOfTalkAbuDhabi";
+import { proofOfTalkAbuDhabiPage, proofOfTalkAbuDhabiGeoJSON } from "./src/pages/proofOfTalkAbuDhabi";import { arcUaePage, arcUaeGeoJSON } from "./src/pages/arcUae";
 import {
   getGovernor,
   governorMiddleware,
@@ -257,7 +257,10 @@ app.get("/sitemap-edge.xml", async (c) =>
 );
 // DP-WORLD-20261207: DP World global network layer over public/dpworld/ (data served from the public vault).
 app.get("/radar/proof-of-talk-abu-dhabi-2026", () => proofOfTalkAbuDhabiPage());
-app.get("/api/proof-of-talk-abu-dhabi-2026.geojson", () => proofOfTalkAbuDhabiGeoJSON());
+app.get("/api/proof-of-talk-abu-dhabi-2026.geojson", () => proofOfTalkAbuDhabiGeoJSON());// ARC-UAE-2026 (2026-12-12): Arc UAE Community Conference, DMCC Dubai, 11 Dec 2026. Additive route; the $UM-Radar node is the single source of facts.
+app.get("/radar/arc-uae-community-conference-2026", () => arcUaePage());
+app.get("/ar/radar/arc-uae-community-conference-2026", () => arcUaePage("ar"));
+app.get("/api/arc-uae-community-conference-2026.geojson", () => arcUaeGeoJSON());
 app.post("/api/intel/request", async (c) => {
   const body = await c.req.text();
   const r = await fetch("https://unicornsmap.com/api/intel/request", {
