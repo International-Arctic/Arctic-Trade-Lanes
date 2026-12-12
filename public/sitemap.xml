@@ -595,7 +595,7 @@
     <xhtml:link rel="alternate" hreflang="is" href="https://arctictradelanes.com/is"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://arctictradelanes.com/"/>
   </url>
-  <url>
+    <url>
     <loc>https://arctictradelanes.com/collaborate</loc>
     <lastmod>2026-10-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://arctictradelanes.com/collaborate"/>
@@ -603,9 +603,11 @@
     <xhtml:link rel="alternate" hreflang="zh" href="https://arctictradelanes.com/zh/collaborate"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://arctictradelanes.com/ja/collaborate"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://arctictradelanes.com/ko/collaborate"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://arctictradelanes.com/el/collaborate"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://arctictradelanes.com/de/collaborate"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://arctictradelanes.com/collaborate"/>
   </url>
-  <url>
+    <url>
     <loc>https://arctictradelanes.com/ru/collaborate</loc>
     <lastmod>2026-10-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://arctictradelanes.com/collaborate"/>
@@ -613,9 +615,11 @@
     <xhtml:link rel="alternate" hreflang="zh" href="https://arctictradelanes.com/zh/collaborate"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://arctictradelanes.com/ja/collaborate"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://arctictradelanes.com/ko/collaborate"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://arctictradelanes.com/el/collaborate"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://arctictradelanes.com/de/collaborate"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://arctictradelanes.com/collaborate"/>
   </url>
-  <url>
+    <url>
     <loc>https://arctictradelanes.com/zh/collaborate</loc>
     <lastmod>2026-10-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://arctictradelanes.com/collaborate"/>
@@ -623,9 +627,11 @@
     <xhtml:link rel="alternate" hreflang="zh" href="https://arctictradelanes.com/zh/collaborate"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://arctictradelanes.com/ja/collaborate"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://arctictradelanes.com/ko/collaborate"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://arctictradelanes.com/el/collaborate"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://arctictradelanes.com/de/collaborate"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://arctictradelanes.com/collaborate"/>
   </url>
-  <url>
+    <url>
     <loc>https://arctictradelanes.com/ja/collaborate</loc>
     <lastmod>2026-10-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://arctictradelanes.com/collaborate"/>
@@ -633,9 +639,11 @@
     <xhtml:link rel="alternate" hreflang="zh" href="https://arctictradelanes.com/zh/collaborate"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://arctictradelanes.com/ja/collaborate"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://arctictradelanes.com/ko/collaborate"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://arctictradelanes.com/el/collaborate"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://arctictradelanes.com/de/collaborate"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://arctictradelanes.com/collaborate"/>
   </url>
-  <url>
+    <url>
     <loc>https://arctictradelanes.com/ko/collaborate</loc>
     <lastmod>2026-10-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://arctictradelanes.com/collaborate"/>
@@ -643,6 +651,8 @@
     <xhtml:link rel="alternate" hreflang="zh" href="https://arctictradelanes.com/zh/collaborate"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://arctictradelanes.com/ja/collaborate"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://arctictradelanes.com/ko/collaborate"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://arctictradelanes.com/el/collaborate"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://arctictradelanes.com/de/collaborate"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://arctictradelanes.com/collaborate"/>
   </url>
     <url>

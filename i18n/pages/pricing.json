@@ -1,0 +1,101 @@
+{
+ "source": "public/pricing.html",
+ "snips": [
+  {
+   "key": "nav",
+   "match": "<nav><a href=\"/collaborate\">Collaborate</a><a href=\"/pricing\">Pricing</a><a href=\"/atlas/atlas.geojson\">Atlas GeoJSON</a>"
+  },
+  {
+   "key": "h1",
+   "match": "<h1>Pricing — x402 USDC settlement</h1>"
+  },
+  {
+   "key": "lede",
+   "match": "<p class=\"lede\">Free atlas access stays free. Corridor route intelligence is sold per run over x402, with an enterprise feed for continuous coverage.</p>"
+  },
+  {
+   "key": "thead",
+   "match": "<th>Tier</th><th>Price</th><th>Scope</th>"
+  },
+  {
+   "key": "r1",
+   "match": "<td><strong>Atlas access</strong></td><td>0</td><td>GeoJSON layers, manifest, ports and facilities CSV, polar map</td>"
+  },
+  {
+   "key": "r2",
+   "match": "<td><strong>Route intelligence</strong></td><td>5 USDC</td><td>NSR window, lane waypoints, CNY/KRW/RUB FX, free tier of 10 runs/day/IP</td>"
+  },
+  {
+   "key": "r3",
+   "match": "<td><strong>Enterprise corridor feed</strong></td><td>49 USD / mo</td><td>Season windows, custom CRS, white-label corridor pages, priority support</td>"
+  },
+  {
+   "key": "h2pay",
+   "match": "<h2>Settlement today via x402 USDC</h2>"
+  },
+  {
+   "key": "payp",
+   "match": "One paid rail, shared with UnicornsMap.com $UM-Radar. A well-formed x402-payment request header unlocks the route-intelligence payload; on-chain settlement proof is not yet wired, so treat a paid response as an alpha contract, not a cryptographic receipt."
+  },
+  {
+   "key": "asset",
+   "match": "<tr><td>Asset</td><td>"
+  },
+  {
+   "key": "rails",
+   "match": "Base USDC · Tron USDT-TRC20 · BNB USDT · Base $ATL <em>planned</em>"
+  },
+  {
+   "key": "disc",
+   "match": "<tr><td>Discovery</td><td>"
+  },
+  {
+   "key": "note",
+   "match": "The $ATL token is NOT minted yet. There is no contract address to buy. Payment today is 5 USDC on Base."
+  },
+  {
+   "key": "h2res",
+   "match": "<h2>Research, institutions and contributors</h2>"
+  },
+  {
+   "key": "utag",
+   "match": "<span class=\"tag\">University</span><h3>Research &amp; teaching</h3><p style=\"margin:.35rem 0 0;font-size:.92rem\">Atlas and API access for courses, theses and labs on request. No fee for non-commercial research.</p>"
+  },
+  {
+   "key": "itag",
+   "match": "<span class=\"tag\">Institution</span><h3>Data licence / SLA</h3><p style=\"margin:.35rem 0 0;font-size:.92rem\">Bulk exports, custom CRS, archival snapshots and a named contact for agencies and enterprises.</p>"
+  },
+  {
+   "key": "ctag",
+   "match": "<span class=\"tag\">Contributor</span><h3>Contribute data</h3><p style=\"margin:.35rem 0 0;font-size:.92rem\">Send a source-linked correction. Accepted rows are published with your handle; ask about credit toward paid runs.</p>"
+  },
+  {
+   "key": "issue",
+   "match": ">Open an issue</a>"
+  },
+  {
+   "key": "act1",
+   "match": "<a class=\"btn\" href=\"/collaborate\">Discuss a partnership</a>"
+  },
+  {
+   "key": "h2contact",
+   "match": "<h2>Contact</h2>"
+  },
+  {
+   "key": "oss",
+   "match": "<p>Open source: "
+  },
+  {
+   "key": "livemap",
+   "match": "<a href=\"/\">Live map</a>"
+  },
+  {
+   "key": "foot",
+   "match": "<span>ArcticTradeLanes.com · Pricing · x402 USDC on Base</span>"
+  }
+ ],
+ "localize": [
+  "/",
+  "/collaborate"
+ ]
+}

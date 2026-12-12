@@ -1,0 +1,137 @@
+{
+ "source": "public/collaborate.html",
+ "localize": [
+  "/",
+  "/pricing"
+ ],
+ "snips": [
+  {
+   "key": "nav",
+   "match": "<nav><a href=\"/collaborate\">Collaborate</a><a href=\"/pricing\">Pricing</a><a href=\"/atlas/atlas.geojson\">Atlas GeoJSON</a><a href=\"https://github.com/International-Arctic/Arctic-Trade-Lanes\">GitHub</a></nav>"
+  },
+  {
+   "key": "h1",
+   "match": "<h1>Partner on Arctic trade corridors — open GIS OSINT, machine-payable APIs</h1>"
+  },
+  {
+   "key": "lede",
+   "match": "<p class=\"lede\">ArcticTradeLanes.com publishes a live Arctic atlas and machine-payable corridor intelligence for the Northern Sea Route and the Polar Silk Road. The layers are built from public records, published as GeoJSON on an EPSG:3996 polar projection, and reachable by both humans and agents.</p>"
+  },
+  {
+   "key": "h2pri",
+   "match": "<h2>Priority corridors</h2>"
+  },
+  {
+   "key": "c1h",
+   "match": "<h3>Russia · Northern Sea Route</h3>"
+  },
+  {
+   "key": "c2h",
+   "match": "<h3>Canada–Alaska · Northwest Passage</h3>"
+  },
+  {
+   "key": "c3h",
+   "match": "<h3>Korea–Japan–China · Polar Silk Road</h3>"
+  },
+  {
+   "key": "h2get",
+   "match": "<h2>What partners get</h2>"
+  },
+  {
+   "key": "pget",
+   "match": "<p>Shared corridor research on RU, CA–AK and KR–JP–CN lanes, co-authored dataset expansion, and white-label or enterprise access to the route API. We work from open sources only — no classified material, no scraped credentials.</p>"
+  },
+  {
+   "key": "h2oss",
+   "match": "<h2>Open source first</h2>"
+  },
+  {
+   "key": "poss",
+   "match": "<p>The code, the dataset and the issue tracker are public: <a href=\"https://github.com/International-Arctic/Arctic-Trade-Lanes\" rel=\"noopener\">Arctic-Trade-Lanes</a>, <a href=\"https://github.com/International-Arctic/ArcticTradeLanes-Dataset\" rel=\"noopener\">ArcticTradeLanes-Dataset</a>, <a href=\"https://github.com/International-Arctic/Arctic-Trade-Lanes/discussions\" rel=\"noopener\">Discussions</a>. Universities and institutions can request research access; enterprises can license the corridor feed; individuals can contribute source-linked corrections. Every contribution is additive and byte-budgeted.</p>"
+  },
+  {
+   "key": "h2live",
+   "match": "<h2>Live layers</h2>"
+  },
+  {
+   "key": "thead",
+   "match": "<th>Layer</th><th>Records</th>"
+  },
+  {
+   "key": "l_ports",
+   "match": "<td>ports</td>"
+  },
+  {
+   "key": "l_cities",
+   "match": "<td>cities</td>"
+  },
+  {
+   "key": "l_shipyards",
+   "match": "<td>shipyards</td>"
+  },
+  {
+   "key": "l_programs",
+   "match": "<td>programs</td>"
+  },
+  {
+   "key": "l_industry",
+   "match": "<td>industry</td>"
+  },
+  {
+   "key": "l_rail",
+   "match": "<td>rail</td>"
+  },
+  {
+   "key": "l_lanes",
+   "match": "<td>lanes</td>"
+  },
+  {
+   "key": "l_tankers",
+   "match": "<td>tankers</td>"
+  },
+  {
+   "key": "l_icebreakers",
+   "match": "<td>icebreakers</td>"
+  },
+  {
+   "key": "l_airports",
+   "match": "<td>airports</td>"
+  },
+  {
+   "key": "l_rescue",
+   "match": "<td>rescue</td>"
+  },
+  {
+   "key": "h2pay",
+   "match": "<h2>Settlement today via x402 USDC</h2>"
+  },
+  {
+   "key": "ppay",
+   "match": "<p>One paid rail, shared with UnicornsMap.com $UM-Radar. A well-formed x402-payment request header unlocks the route-intelligence payload; on-chain settlement proof is not yet wired, so treat a paid response as an alpha contract, not a cryptographic receipt.</p>"
+  },
+  {
+   "key": "rails",
+   "match": "<tr><td>Rails</td><td>Base USDC · Tron USDT-TRC20 · BNB USDT · Base $ATL <em>planned</em></td></tr>"
+  },
+  {
+   "key": "note",
+   "match": "<p class=\"note\">The $ATL token is NOT minted yet. There is no contract address to buy. Payment today is 5 USDC on Base.</p>"
+  },
+  {
+   "key": "act1",
+   "match": "<a class=\"btn\" href=\"/pricing\">See pricing · x402 USDC</a>"
+  },
+  {
+   "key": "h2contact",
+   "match": "<h2>Contact</h2>"
+  },
+  {
+   "key": "livemap",
+   "match": "<a href=\"/\">Live map</a>"
+  },
+  {
+   "key": "foot",
+   "match": "<span>ArcticTradeLanes.com · Collaborate · corridor horizon 2036+</span>"
+  }
+ ]
+}
