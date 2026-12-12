@@ -549,6 +549,41 @@ export function i18nTaskId(lc, bucket) {
   return `i18n-leak|${lc}|${bucket}`;
 }
 
+/* pin-bbox: count the point features of a public GeoJSON inside a box.
+ * bbox = [minLon, minLat, maxLon, maxLat]; bounds are inclusive. */
+export function pinTaskId(bbox, bucket) {
+  return `pin-bbox|${bbox.join(",")}|${bucket}`;
+}
+
+export function parsePinBbox(text) {
+  const parts = String(text ?? "").split(",");
+  if (parts.length !== 4) return null;
+  const n = parts.map(Number);
+  if (!n.every(Number.isFinite)) return null;
+  const [a, b, c, d] = n;
+  if (a < -180 || c > 180 || b < -90 || d > 90 || !(a < c) || !(b < d)) return null;
+  return n.map((v) => Math.round(v * 1e4) / 1e4);
+}
+
+/** Deterministic answer: how many point features fall in the box, and which
+ *  countries (iso2) they belong to. Both sides compute this identically. */
+export function pinBboxAnswer(features, bbox) {
+  const [minLon, minLat, maxLon, maxLat] = bbox;
+  const countries = new Set();
+  let count = 0;
+  for (const f of Array.isArray(features) ? features : []) {
+    const g = f && f.geometry;
+    if (!g || g.type !== "Point" || !Array.isArray(g.coordinates)) continue;
+    const [lon, lat] = g.coordinates;
+    if (!Number.isFinite(lon) || !Number.isFinite(lat)) continue;
+    if (lon < minLon || lon > maxLon || lat < minLat || lat > maxLat) continue;
+    count += 1;
+    const p = f.properties || {};
+    countries.add(String(p.iso2 || p.country || "??").toUpperCase().slice(0, 3));
+  }
+  return { count, countries: [...countries].sort() };
+}
+
 export function parseEdgeTaskId(id) {
   if (typeof id !== "string" || id.length > 200) return null;
   const parts = id.split("|");
@@ -567,6 +602,12 @@ export function parseEdgeTaskId(id) {
     if (!/^[a-z]{2,3}$/.test(parts[1])) return null;
     if (!Number.isInteger(bucket)) return null;
     return { kind: "i18n-leak", lc: parts[1], bucket };
+  }
+  if (parts[0] === "pin-bbox" && parts.length === 3) {
+    const bbox = parsePinBbox(parts[1]);
+    const bucket = Number(parts[2]);
+    if (!bbox || !Number.isInteger(bucket)) return null;
+    return { kind: "pin-bbox", bbox, bucket };
   }
   return null;
 }

@@ -22,7 +22,9 @@ import {
 } from "node:fs";
 import { fileURLToPath } from "node:url";
 // @ts-ignore -- plain shared ESM, also loaded by the browser
-import { assetTaskId, edgeTaskBucket, edgeTaskFresh, i18nLeakKeys, i18nTaskId, parseEdgeTaskId } from "../../public/edge/edge-core.mjs";
+import {
+  assetTaskId, edgeTaskBucket, edgeTaskFresh, i18nLeakKeys, i18nTaskId, parseEdgeTaskId, parsePinBbox, pinBboxAnswer, pinTaskId,
+} from "../../public/edge/edge-core.mjs";
 
 const DIR = process.env.ATL_EDGE_POOL_DIR || "/home/workspace/ArcticTradeLanes.com/_private-intake";
 const LEDGER = `${DIR}/edge-pool.ndjson`;
@@ -35,7 +37,7 @@ const CHUNK = 64 * 1024;
 const WINDOW_MS = 24 * 3600 * 1000;
 const HOUR_MS = 3600 * 1000;
 
-export const CREDITS = { "asset-hash": 2, "i18n-leak": 5 } as const;
+export const CREDITS = { "asset-hash": 2, "i18n-leak": 5, "pin-bbox": 3 } as const;
 export const HOURLY_CREDIT_CAP = 300;
 
 /** Public assets small enough to hand out chunk by chunk. */
@@ -59,9 +61,54 @@ const I18N_LOCALES: string[] = (() => {
   }
 })();
 
+/** Integrity findings: a chunk the edge served does not match the origin file.
+ *  Kept apart from the credit ledger -- a mismatch is never a credit, and a
+ *  single worker's claim is only a report until a second worker agrees. */
+const FINDINGS = `${DIR}/edge-pool-findings.ndjson`;
+const MAX_FINDINGS = 1024 * 1024;
+
+/** Public GeoJSON the pin-bbox jobs are computed over. */
+const PIN_ASSET = "/dpworld/dpworld.geojson";
+/** Grid cell for pin-bbox tasks: every cell that holds at least one pin. */
+const PIN_CELL = { lon: 30, lat: 20 };
+
+let pinCache: { key: string; features: unknown[]; boxes: number[][] } | null = null;
+
+function pinData(): { features: unknown[]; boxes: number[][] } {
+  const file = fileURLToPath(new URL("." + PIN_ASSET, PUB));
+  const st = statSync(file);
+  const key = `${st.size}:${st.mtimeMs}`;
+  if (pinCache && pinCache.key === key) return pinCache;
+  const geojson = JSON.parse(readFileSync(file, "utf8"));
+  const features: unknown[] = Array.isArray(geojson.features) ? geojson.features : [];
+  const seen = new Map<string, number[]>();
+  for (const f of features as { geometry?: { type?: string; coordinates?: number[] } }[]) {
+    const g = f?.geometry;
+    if (!g || g.type !== "Point" || !Array.isArray(g.coordinates)) continue;
+    const [lon, lat] = g.coordinates;
+    if (!Number.isFinite(lon) || !Number.isFinite(lat)) continue;
+    const minLon = Math.floor(lon / PIN_CELL.lon) * PIN_CELL.lon;
+    const minLat = Math.floor(lat / PIN_CELL.lat) * PIN_CELL.lat;
+    const box = [minLon, minLat, minLon + PIN_CELL.lon, minLat + PIN_CELL.lat];
+    seen.set(box.join(","), box);
+  }
+  const boxes = [...seen.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([, b]) => b);
+  pinCache = { key, features, boxes };
+  return pinCache;
+}
+
+export function pinBboxes(): number[][] {
+  try {
+    return pinData().boxes;
+  } catch {
+    return [];
+  }
+}
+
 export type Task =
   | { id: string; kind: "asset-hash"; path: string; offset: number; length: number; credits: number }
-  | { id: string; kind: "i18n-leak"; lc: string; credits: number };
+  | { id: string; kind: "i18n-leak"; lc: string; credits: number }
+  | { id: string; kind: "pin-bbox"; bbox: number[]; credits: number };
 
 export type PoolSnapshot = {
   updated: string;
@@ -124,14 +171,13 @@ export function taskList(now = Date.now()): Task[] {
   for (const lc of I18N_LOCALES) {
     i18nTasks.push({ id: i18nTaskId(lc, bucket), kind: "i18n-leak", lc, credits: CREDITS["i18n-leak"] });
   }
+  const pinTasks: Task[] = pinBboxes().map((bbox) => ({ id: pinTaskId(bbox, bucket), kind: "pin-bbox", bbox, credits: CREDITS["pin-bbox"] }));
   /* Interleave kinds so one worker does not see only language packs (or only
      chunks) for a whole session: the picker walks this list by index. */
-  const assets = assetTasks;
-  const packs = i18nTasks;
+  const lists = [assetTasks, i18nTasks, pinTasks];
   const mixed: Task[] = [];
-  for (let i = 0; i < Math.max(assets.length, packs.length); i++) {
-    if (i < assets.length) mixed.push(assets[i]);
-    if (i < packs.length) mixed.push(packs[i]);
+  for (let i = 0; i < Math.max(...lists.map((l) => l.length)); i++) {
+    for (const l of lists) if (i < l.length) mixed.push(l[i]);
   }
   return mixed;
 }
@@ -165,9 +211,29 @@ export function verifyTask(taskId: string, output: unknown, now = Date.now()): V
     }
     const sha = createHash("sha256").update(bytes).digest("hex");
     const got = typeof out.sha256 === "string" ? out.sha256.toLowerCase() : "";
-    if (!/^[a-f0-9]{64}$/.test(got) || got !== sha) return { ok: false, reason: "hash_mismatch" };
+    if (!/^[a-f0-9]{64}$/.test(got) || got !== sha) {
+      appendFinding({ t: Date.now(), id: taskId, reason: "hash_mismatch", got, want: sha });
+      return { ok: false, reason: "hash_mismatch" };
+    }
     if (Number(out.bytes) !== bytes.length) return { ok: false, reason: "length_mismatch" };
     return { ok: true, kind: parsed.kind, credits: CREDITS["asset-hash"], bytes: bytes.length };
+  }
+
+  if (parsed.kind === "pin-bbox") {
+    let features: unknown[];
+    try {
+      const gj = JSON.parse(readFileSync(fileURLToPath(new URL("." + PIN_ASSET, PUB)), "utf8"));
+      features = Array.isArray(gj.features) ? gj.features : [];
+    } catch {
+      return { ok: false, reason: "asset_missing" };
+    }
+    const expected = pinBboxAnswer(features, parsed.bbox);
+    if (Number(out.count) !== expected.count) return { ok: false, reason: "count_mismatch" };
+    const got = Array.isArray(out.countries)
+      ? [...new Set(out.countries.filter((c): c is string => typeof c === "string").map((c) => c.toUpperCase()))].sort()
+      : null;
+    if (!got || JSON.stringify(got) !== JSON.stringify(expected.countries)) return { ok: false, reason: "country_set_mismatch" };
+    return { ok: true, kind: parsed.kind, credits: CREDITS["pin-bbox"], bytes: 0 };
   }
 
   if (!I18N_LOCALES.includes(parsed.lc)) return { ok: false, reason: "unknown_locale" };
@@ -240,6 +306,21 @@ function appendRow(row: Row): void {
     /* no ledger yet */
   }
   appendFileSync(LEDGER, JSON.stringify(row) + "\n", { mode: 0o600 });
+}
+
+function appendFinding(f: Record<string, unknown>): void {
+  getSalt();
+  if (!existsSync(DIR)) mkdirSync(DIR, { recursive: true, mode: 0o700 });
+  try {
+    if (statSync(FINDINGS).size > MAX_FINDINGS) renameSync(FINDINGS, `${FINDINGS}.1`);
+  } catch {
+    /* no findings yet */
+  }
+  try {
+    appendFileSync(FINDINGS, JSON.stringify(f) + "\n", { mode: 0o600 });
+  } catch {
+    /* a finding is a report, never a credit */
+  }
 }
 
 export function poolSnapshot(now = Date.now()): PoolSnapshot {

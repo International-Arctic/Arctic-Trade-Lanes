@@ -4,7 +4,7 @@ import { mkdtempSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import {
-  assetTaskId, edgeTaskBucket, i18nLeakKeys, i18nTaskId,
+  assetTaskId, edgeTaskBucket, i18nLeakKeys, i18nTaskId, pinBboxAnswer, pinTaskId,
 } from "../../public/edge/edge-core.mjs";
 
 process.env.ATL_EDGE_POOL_DIR = mkdtempSync(join(tmpdir(), "atl-pool-"));
@@ -20,6 +20,7 @@ describe("task catalog", () => {
     expect(new Set(tasks.map((t) => t.id)).size).toBe(tasks.length);
     expect(tasks.some((t) => t.kind === "asset-hash")).toBe(true);
     expect(tasks.some((t) => t.kind === "i18n-leak")).toBe(true);
+    expect(tasks.some((t) => t.kind === "pin-bbox")).toBe(true);
     expect(tasks[0].kind).not.toBe(tasks[1].kind);
   });
 
@@ -49,6 +50,24 @@ describe("verification", () => {
     expect(pool.verifyTask(assetTaskId("/../server.ts", 0, 8, bucket), {}).ok).toBe(false);
     expect(pool.verifyTask(assetTaskId("/llms.txt", 0, 8, bucket - 5), {}).reason).toBe("task_expired");
     expect(pool.verifyTask("i18n-leak|zz|" + bucket, { keys: [] }).reason).toBe("unknown_locale");
+  });
+
+  test("accepts exactly the pin count and country set of a bbox", () => {
+    const bbox = pool.pinBboxes()[0];
+    const features = JSON.parse(readFileSync(new URL("dpworld/dpworld.geojson", PUB), "utf8")).features;
+    const expected = pinBboxAnswer(features, bbox);
+    const id = pinTaskId(bbox, edgeTaskBucket());
+    expect(pool.verifyTask(id, expected)).toEqual({ ok: true, kind: "pin-bbox", credits: 3, bytes: 0 });
+    expect(pool.verifyTask(id, { ...expected, count: expected.count + 1 }).reason).toBe("count_mismatch");
+    expect(pool.verifyTask(id, { ...expected, countries: [...expected.countries, "ZZZ"] }).reason).toBe("country_set_mismatch");
+    expect(pool.verifyTask(pinTaskId(bbox, edgeTaskBucket() - 5), expected).reason).toBe("task_expired");
+  });
+
+  test("records a finding, never a credit, when a chunk hash does not match", () => {
+    const path = "/llms.txt";
+    const bytes = readFileSync(new URL("." + path, PUB));
+    const id = assetTaskId(path, 0, Math.min(64, bytes.length), edgeTaskBucket());
+    expect(pool.verifyTask(id, { sha256: "0".repeat(64), bytes: Math.min(64, bytes.length) }).ok).toBe(false);
   });
 
   test("accepts exactly the leaked key set of a language pack", () => {

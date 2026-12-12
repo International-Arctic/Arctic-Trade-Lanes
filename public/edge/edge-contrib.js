@@ -7,7 +7,7 @@
  * only entered from the Start button, and the worker id lives in localStorage.
  */
 const CORE_V = document.querySelector('meta[name="ec-core-v"]')?.content || "1";
-const { i18nLeakKeys, formatBytes } = await import(`/edge/edge-core.mjs?v=${CORE_V}`);
+const { i18nLeakKeys, formatBytes, pinBboxAnswer } = await import(`/edge/edge-core.mjs?v=${CORE_V}`);
 
 const $ = (id) => document.getElementById(id);
 const STORE = "atl-edge-contrib";
@@ -85,6 +85,12 @@ async function runTask(task) {
     const pack = (p) => fetch(p + NOCACHE, { cache: "no-store" }).then((r) => (r.ok ? r.json() : {}));
     const [en, lc] = await Promise.all([pack("/x402/i18n/en.json"), pack(`/x402/i18n/${task.lc}.json`)]);
     return { keys: i18nLeakKeys(en, lc) };
+  }
+  if (task.kind === "pin-bbox") {
+    const r = await fetch("/dpworld/dpworld.geojson" + NOCACHE, { cache: "no-store" });
+    if (!r.ok) throw new Error(`fetch pins: HTTP ${r.status}`);
+    const gj = await r.json();
+    return pinBboxAnswer(gj.features, task.bbox);
   }
   throw new Error(`unknown task kind ${task.kind}`);
 }
