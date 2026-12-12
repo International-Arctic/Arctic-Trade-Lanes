@@ -13,7 +13,13 @@
  *   - engine user-agent probes: the locale page serves localized SSR content to
  *     Baiduspider (/zh), YandexBot (/ru), Googlebot (/ja), Yeti (/ko), SeznamBot
  *   - JSON-LD on the homepage parses and is schema.org
- *   - sampled locale sitemap URLs resolve 200 and stay canonical
+ *   - sampled locale sitemap URLs resolve 200, stay canonical, and their
+ *     JSON-LD parses; sitemap hygiene (https only, one host, no duplicates,
+ *     <= 50k URLs, lastmod freshness)
+ *   - host canonicalisation: http -> https and www -> apex redirects
+ *   - soft-404 probe: an unknown path must not answer 200
+ *   - social/search card meta on the homepage (og:title/og:image/twitter:card,
+ *     og:image actually resolves to an image)
  *
  * Usage: node scripts/intl-seo-qa.mjs [--domain NAME] [--json] [--md PATH]
  *        [--sample N] [--strict] [--no-sitemap]
@@ -77,7 +83,7 @@ const DOMAINS = [
       { bot: 'Googlebot', path: '/ar', lang: 'ar', scripts: ['arabic'] },
     ],
     sitemapIndex: '/sitemap-index.xml',
-    sitemapFiles: ['/sitemap-en.xml', '/sitemap-zh.xml', '/sitemap-el.xml'],
+    sitemapFiles: ['/sitemap.xml', '/sitemap-en.xml', '/sitemap-zh.xml', '/sitemap-el.xml'],
     sitemapSample: SAMPLE,
   },
   {
@@ -145,7 +151,25 @@ const titleOf = (b) => first(/<title[^>]*>([\s\S]*?)<\/title>/i, b).replace(/\s+
 const hreflangs = (b) => tagsOf(b, /<link\b[^>]*>/gi)
   .filter((t) => attr(t, 'rel').toLowerCase() === 'alternate' && attr(t, 'hreflang'))
   .map((t) => ({ lang: attr(t, 'hreflang').toLowerCase(), href: attr(t, 'href') }));
-const locsOf = (xml) => [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+const locsOf = (xml) => [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);const metaByName = (b, name) => {
+  const t = tagsOf(b, /<meta\b[^>]*>/gi).find((t) => attr(t, 'name').toLowerCase() === name);
+  return t ? attr(t, 'content') : '';
+};
+const metaByProp = (b, prop) => {
+  const t = tagsOf(b, /<meta\b[^>]*>/gi).find((t) => attr(t, 'property').toLowerCase() === prop);
+  return t ? attr(t, 'content') : '';
+};
+async function headOk(url) {
+  try {
+    const res = await fetch(url, { headers: { 'user-agent': UA_DEFAULT }, redirect: 'follow', signal: AbortSignal.timeout(30000) });
+    const ct = res.headers.get('content-type') || '';
+    const ok = res.ok && /^image\//.test(ct);
+    if (res.body) await res.body.cancel().catch(() => {});
+    return { ok, status: res.status, ct };
+  } catch (e) {
+    return { ok: false, status: 0, ct: '', error: String((e && e.message) || e) };
+  }
+}
 
 function parseRobots(txt) {
   const groups = [];
@@ -329,6 +353,54 @@ async function checkJsonLd(d) {
   record(d, 'json-ld', bad.length ? 'FAIL' : 'PASS', `${valid}/${blocks.length} blocks parse${bad.length ? ': ' + bad.join('; ') : ''}`);
 }
 
+async function checkHostRedirects(d) {
+  for (const [from, expect] of [['http://' + d.name + '/', d.base], ['https://www.' + d.name + '/', d.base]]) {
+    let res;
+    try {
+      res = await fetch(from, { redirect: 'manual', headers: { 'user-agent': UA_DEFAULT }, signal: AbortSignal.timeout(30000) });
+    } catch (e) {
+      record(d, 'redirects', 'WARN', `${from} does not resolve (${String((e && e.message) || e).slice(0, 80)})`);
+      continue;
+    }
+    const loc = res.headers.get('location') || '';
+    if ([301, 302, 307, 308].includes(res.status) && loc.startsWith(expect)) {
+      record(d, 'redirects', 'PASS', `${from} -> ${loc} ${res.status}`);
+    } else if (res.status === 200) {
+      record(d, 'redirects', 'WARN', `${from} answers 200 instead of redirecting to ${expect}`);
+    } else {
+      record(d, 'redirects', 'WARN', `${from} answers ${res.status}${loc ? ' -> ' + loc : ''}`);
+    }
+  }
+}
+
+async function checkSoft404(d) {
+  const path = '/__qa_does_not_exist_' + Date.now().toString(36);
+  const r = await fetchText(d.base + path);
+  if (r.status === 404 || r.status === 410) record(d, 'soft-404', 'PASS', `unknown path answers ${r.status}`);
+  else if (r.status === 200) record(d, 'soft-404', 'WARN', 'unknown path answers 200 (soft-404 shell)');
+  else record(d, 'soft-404', 'WARN', `unknown path answers ${r.status || r.error}`);
+}
+
+async function checkSocialMeta(d) {
+  const r = await fetchText(d.base + '/');
+  const title = metaByProp(r.body, 'og:title');
+  const desc = metaByProp(r.body, 'og:description');
+  const image = metaByProp(r.body, 'og:image') || metaByName(r.body, 'twitter:image');
+  const card = metaByName(r.body, 'twitter:card');
+  const missing = [];
+  if (!title) missing.push('og:title');
+  if (!desc) missing.push('og:description');
+  if (!image) missing.push('og:image');
+  if (!card) missing.push('twitter:card');
+  if (missing.length) record(d, 'social-meta', 'WARN', `homepage missing ${missing.join(', ')}`);
+  else record(d, 'social-meta', 'PASS', 'og:title/description/image + twitter:card present');
+  if (!image) return;
+  if (!/^https?:\/\//.test(image)) return record(d, 'social-meta', 'FAIL', `og:image is not an absolute URL: ${image}`);
+  const h = await headOk(image);
+  if (h.ok) record(d, 'social-meta', 'PASS', `og:image ${h.status} ${h.ct}`);
+  else record(d, 'social-meta', 'FAIL', `og:image does not resolve to an image: ${image} ${h.status || h.error} ${h.ct}`);
+}
+
 async function checkSitemapSample(d) {
   for (const file of d.sitemapFiles) {
     const key = file.replace(/^.*\//, '').replace(/\.xml$/, '');
@@ -336,6 +408,18 @@ async function checkSitemapSample(d) {
     if (r.status !== 200) { record(d, `sitemap:${key}`, 'FAIL', `${file} is ${r.status || r.error}`); continue; }
     const urls = locsOf(r.body);
     if (!urls.length) { record(d, `sitemap:${key}`, 'FAIL', 'empty sitemap'); continue; }
+    if (urls.length > 50000) record(d, `sitemap:${key}`, 'FAIL', `${urls.length} URLs exceeds the 50,000 per-sitemap limit`);
+    const dup = urls.length - new Set(urls).size;
+    if (dup) record(d, `sitemap:${key}`, 'WARN', `${dup} duplicate URLs`);
+    const foreign = urls.filter((u) => !u.startsWith(d.base + '/') && u !== d.base);
+    if (foreign.length) record(d, `sitemap:${key}`, 'FAIL', `${foreign.length} URLs off-host or not https: ${foreign[0]}`);
+    const lastmods = [...r.body.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map((m) => Date.parse(m[1])).filter((t) => !Number.isNaN(t));
+    if (lastmods.length) {
+      const newest = Math.max(...lastmods);
+      const ageDays = Math.floor((Date.now() - newest) / 86400000);
+      if (ageDays > 45) record(d, `sitemap:${key}`, 'WARN', `newest lastmod is ${ageDays} days old`);
+      else record(d, `sitemap:${key}`, 'PASS', `lastmod fresh (${ageDays}d)`);
+    }
     const step = Math.max(1, Math.floor(urls.length / d.sitemapSample));
     const picked = urls.filter((_, i) => i % step === 0).slice(0, d.sitemapSample);
     const bad = [];
@@ -347,6 +431,9 @@ async function checkSitemapSample(d) {
       const canonical = canonicalOf(p.body);
       if (/noindex/i.test(robots)) bad.push(`${u} noindex`);
       else if (canonical && canonical !== u && canonical !== u.replace(/\/$/, '')) nonCanonical.push(`${u} -> ${canonical}`);
+      const ld = [...p.body.matchAll(/<script[^>]+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)].map((m) => m[1]);
+      const ldBad = ld.filter((b) => { try { JSON.parse(b.trim()); return false; } catch { return true; } });
+      if (ldBad.length) bad.push(`${u} ${ldBad.length}/${ld.length} JSON-LD blocks do not parse`);
     }
     if (bad.length) record(d, `sitemap:${key}`, 'FAIL', `${bad.length}/${picked.length} sampled URLs bad: ${bad.slice(0, 2).join('; ')}`);
     else record(d, `sitemap:${key}`, 'PASS', `${picked.length}/${urls.length} sampled URLs 200 and indexable`);
@@ -363,6 +450,9 @@ for (const d of DOMAINS) {
   await checkHreflang(d, homes);
   await checkEngineProbes(d);
   await checkJsonLd(d);
+  await checkHostRedirects(d);
+  await checkSoft404(d);
+  await checkSocialMeta(d);
   if (!SKIP_SITEMAP) await checkSitemapSample(d);
   results.push({ domain: d.name, check: 'duration', level: 'INFO', message: `${((Date.now() - t0) / 1000).toFixed(1)}s` });
 }
