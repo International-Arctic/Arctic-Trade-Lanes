@@ -149,3 +149,31 @@ describe("x402 header", () => {
     expect(parseX402Header("nope")).toBe(null);
   });
 });
+
+describe("hardware pool task contract", () => {
+  test("round-trips task ids and rejects malformed ones", async () => {
+    const { assetTaskId, i18nTaskId, parseEdgeTaskId, edgeTaskFresh, edgeTaskBucket } = await import("../../public/edge/edge-core.mjs");
+    const bucket = edgeTaskBucket();
+    expect(edgeTaskFresh(bucket)).toBe(true);
+    expect(edgeTaskFresh(bucket - 5)).toBe(false);
+    const a = parseEdgeTaskId(assetTaskId("/llms.txt", 65536, 1024, bucket));
+    expect(a).toMatchObject({ kind: "asset-hash", path: "/llms.txt", offset: 65536, length: 1024 });
+    expect(parseEdgeTaskId(i18nTaskId("ja", bucket))).toMatchObject({ kind: "i18n-leak", lc: "ja" });
+    expect(parseEdgeTaskId("asset-hash|/../../etc/passwd|0|10|1")).toBeNull();
+    expect(parseEdgeTaskId("asset-hash|/llms.txt|-1|10|1")).toBeNull();
+    expect(parseEdgeTaskId("i18n-leak|EN|1")).toBeNull();
+    expect(parseEdgeTaskId("")).toBeNull();
+  });
+
+  test("counts only real prose leaks, never tokens or placeholders", async () => {
+    const { i18nLeakKeys, i18nProse } = await import("../../public/edge/edge-core.mjs");
+    expect(i18nProse("Pay 5 USDC via Bankr")).toBe(true);
+    expect(i18nProse("x402")).toBe(false);
+    expect(i18nProse("{n} USDC")).toBe(false);
+    expect(i18nLeakKeys(
+      { a: "Route intelligence", b: "x402", c: "{n} USDC", d: "ATL" },
+      { a: "Route intelligence", b: "x402", c: "{n} USDC", d: "ATL" },
+    )).toEqual(["a"]);
+    expect(i18nLeakKeys({ a: "Route intelligence" }, { a: "Разведка маршрутов" })).toEqual([]);
+  });
+});

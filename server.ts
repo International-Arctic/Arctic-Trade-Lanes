@@ -33,6 +33,8 @@ import { isKnownRoutePath, seoHtml } from "./src/api/seoMiddleware";
 // ATL-HOME-EXTRAS-HOOK (2026-10-18): additive homepage sections + private intake queues.
 import { injectHomeExtras, HOME_LOCALES } from "./src/home/homeExtras";
 import atlIntakeRoutes from "./src/home/intakeRoutes";
+// EDGE-POOL-20261212: opt-in hardware contribution pool (verified micro-jobs, public ledger).
+import { edgePoolRoutes } from "./src/edge/hardwarePool";
 // PEOPLE-MAP (2026-11-08): the money layer for the atlas. Server-rendered page +
 // same-origin proxy to the $UM-Radar people feed and its two paid intents.
 import { peopleMapJson, peopleMapPage } from "./src/pages/peopleMap";
@@ -184,6 +186,7 @@ app.get("/.well-known/security.txt", (c) =>
  */
 app.route("/", atlIntakeRoutes);
 app.route("/", atlV2Routes);
+app.route("/api/edge", edgePoolRoutes);
 app.route("/api", apiRoutes);
 
 startAisIngestion();

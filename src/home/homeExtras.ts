@@ -469,7 +469,7 @@ ${past.length ? `<h3 class="x-sub">${esc(s.ev_past)}</h3><ul class="x-ev">${past
 </div></section>`;
   const contribute = `<section id="atlx-contribute" aria-labelledby="atlx-contribute-h"><div class="x-wrap">
 <h2 id="atlx-contribute-h">${esc(s.con_h)}</h2><p class="x-lede">${esc(s.con_lede)}</p>${fieldNotesBlock(s)}
-<p><a href="${p}/contribute">${esc(s.nav_contrib)} →</a></p>
+<p><a href="${p}/contribute">${esc(s.nav_contrib)} →</a></p><p style="margin-top:-6px"><a href="${p}/edge">Edge compute: search offline, run a local model, lend this tab's spare cycles →</a></p>
 <div class="x-card"><form method="post" action="/api/contributions" data-atlx="contribution" ${msgAttrs} novalidate>
 <input type="hidden" name="lang" value="${L}">
 <div class="x-row"><label>${esc(s.f_type)}<select name="type"><option value="business">${esc(s.type_business)}</option><option value="event">${esc(s.type_event)}</option><option value="port">${esc(s.type_port)}</option><option value="correction">${esc(s.type_correction)}</option></select></label>

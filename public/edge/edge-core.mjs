@@ -521,3 +521,77 @@ export function formatBytes(bytes) {
   if (n < 1024 ** 3) return `${(n / 1024 / 1024).toFixed(1)} MB`;
   return `${(n / 1024 ** 3).toFixed(2)} GB`;
 }
+
+/* ---------------- hardware pool task contract (2026-12-12) ----------------
+ * Small, deterministic jobs a browser tab can finish and the server can
+ * re-compute before crediting. The id is self-describing: kind|payload|bucket,
+ * where the bucket rotates every TTL so an old answer cannot be replayed.
+ * Shared by the edge client and the platform server so both compute the exact
+ * same thing -- see src/edge/poolCore.ts and docs/EDGE-HARDWARE-POOL-2026.md. */
+
+export const EDGE_TASK_TTL_MS = 10 * 60 * 1000;
+
+export function edgeTaskBucket(nowMs = Date.now()) {
+  return Math.floor(nowMs / EDGE_TASK_TTL_MS);
+}
+
+/** A task is fresh for its own bucket plus one on either side (clock skew). */
+export function edgeTaskFresh(bucket, nowMs = Date.now()) {
+  const cur = edgeTaskBucket(nowMs);
+  return Number.isInteger(bucket) && Math.abs(cur - bucket) <= 1;
+}
+
+export function assetTaskId(path, offset, length, bucket) {
+  return `asset-hash|${path}|${offset}|${length}|${bucket}`;
+}
+
+export function i18nTaskId(lc, bucket) {
+  return `i18n-leak|${lc}|${bucket}`;
+}
+
+export function parseEdgeTaskId(id) {
+  if (typeof id !== "string" || id.length > 200) return null;
+  const parts = id.split("|");
+  if (parts[0] === "asset-hash" && parts.length === 5) {
+    const offset = Number(parts[2]);
+    const length = Number(parts[3]);
+    const bucket = Number(parts[4]);
+    if (!/^\/[\w./-]{1,120}$/.test(parts[1]) || parts[1].split("/").includes("..")) return null;
+    if (!Number.isInteger(offset) || offset < 0) return null;
+    if (!Number.isInteger(length) || length <= 0 || length > 1 << 20) return null;
+    if (!Number.isInteger(bucket)) return null;
+    return { kind: "asset-hash", path: parts[1], offset, length, bucket };
+  }
+  if (parts[0] === "i18n-leak" && parts.length === 3) {
+    const bucket = Number(parts[2]);
+    if (!/^[a-z]{2,3}$/.test(parts[1])) return null;
+    if (!Number.isInteger(bucket)) return null;
+    return { kind: "i18n-leak", lc: parts[1], bucket };
+  }
+  return null;
+}
+
+/** True when a string carries translatable prose: placeholders ({n}) and
+ *  product/currency tokens (USDC, ATL, 5.00, x402) are stripped first. */
+export function i18nProse(value) {
+  const rest = String(value ?? "")
+    .replace(/\{[^}]*\}/g, " ")
+    .replace(/\b[A-Z0-9]{2,8}\b/g, " ");
+  return /[a-z]{3}/i.test(rest);
+}
+
+/** Keys whose localized value is identical to English while the English value
+ *  is real prose. Tokens such as "x402", "USDC" or "{n} USDC" are not leaks. */
+export function i18nLeakKeys(enPack, lcPack) {
+  if (!enPack || typeof enPack !== "object" || !lcPack || typeof lcPack !== "object") return [];
+  const out = [];
+  for (const key of Object.keys(enPack)) {
+    const a = enPack[key];
+    const b = lcPack[key];
+    if (typeof a !== "string" || typeof b !== "string") continue;
+    if (a.trim() !== b.trim()) continue;
+    if (!i18nProse(a)) continue;
+    out.push(key);
+  }
+  return out.sort();
+}

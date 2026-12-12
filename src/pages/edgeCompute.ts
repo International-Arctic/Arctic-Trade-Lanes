@@ -16,15 +16,16 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { EDGE_BOOT, EDGE_HEAD } from "../components/edgeApp";
 import { PAY_WALLET } from "../api/x402Routes";
+import { poolSnapshot } from "../edge/poolCore";
 
 const SITE = "https://arctictradelanes.com";
 /** Content hashes so a changed edge module is never served from a browser cache. */
 const EDGE_ASSET_V = (() => {
   const h = (rel: string) => createHash("sha256").update(readFileSync(new URL(rel, import.meta.url))).digest("hex").slice(0, 10);
   try {
-    return { client: h("../../public/edge/edge-client.js"), core: h("../../public/edge/edge-core.mjs") };
+    return { client: h("../../public/edge/edge-client.js"), core: h("../../public/edge/edge-core.mjs"), contrib: h("../../public/edge/edge-contrib.js") };
   } catch {
-    return { client: "1", core: "1" };
+    return { client: "1", core: "1", contrib: "1" };
   }
 })();
 const LOCALES = [
@@ -215,6 +216,9 @@ textarea{min-height:78px;resize:vertical;margin-top:8px}
 #ec-status{font-size:.85rem;margin-top:6px}
 #ec-status[data-kind=ok]{color:var(--ok)}
 #ec-status[data-kind=warn]{color:var(--warn)}
+#ec-contrib-status[data-kind=ok]{color:var(--ok)}
+#ec-contrib-status[data-kind=warn]{color:var(--warn)}
+#ec-contrib-log li{border-bottom:1px dashed var(--line);padding-bottom:6px}
 code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:rgba(4,18,28,.7);border:1px solid var(--line);border-radius:6px;padding:2px 6px;font-size:.82em;word-break:break-all}
 table.ladder{width:100%;border-collapse:collapse;font-size:.84rem;margin-top:8px}
 table.ladder th,table.ladder td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}
@@ -273,6 +277,13 @@ export function edgeComputePage(lang = "en"): Response {
   const docs = [...PAGES, ...fieldNoteDocs()];
   const corpus = JSON.stringify({ v: 1, docs }).replace(/</g, "\\u003c");
   const header = `x402:${PAY_WALLET}:5`;
+  const pool = poolSnapshot();
+  const poolChips = [
+    `${pool.workers} workers / 24 h`,
+    `${pool.tasks} verified jobs`,
+    `${pool.credits} credits`,
+    `${(pool.bytes / 1048576).toFixed(1)} MiB checked`,
+  ].map((x) => `<span class="chip">${esc(x)}</span>`).join("");
   const ladderRows = LADDER.map((row) => `<tr><td>${esc(row.tier)}</td><td>${esc(row.minMemoryGB)}+ GB</td><td>${esc(row.model?.family || "")} ${esc(row.model?.size || "")}${row.model?.note ? `<br><span class="mut small">${esc(row.model.note)}</span>` : ""}</td></tr>`).join("");
 
   return new Response(`${head(l, c)}
@@ -343,10 +354,18 @@ ${EDGE_BOOT}
   <p class="small mut" lang="en">No third-party script, font or tracker is loaded by this page. Searches stay in IndexedDB. Chat text goes only to the engine URL you type. You can clear the local index from your browser's site-data settings at any time.</p>
 </section>
 
-<section class="card" aria-labelledby="h-contrib">
+<section class="card" aria-labelledby="h-contrib" id="atlx-hw">
   <h2 id="h-contrib">Contribute hardware <span class="badge">opt-in</span></h2>
-  <p class="small mut" lang="en">Spare capacity can serve open-weight inference from browser tabs, apps, QVAC nodes or DePIN workers, coordinated by the platform's workers. Contribution is off by default, capability-aware, and revocable by closing the tab or node. This page does not start a worker on its own.</p>
-  <p style="margin-top:8px"><a href="${p}/contribute">${esc(c.search_h === "Offline search" ? "Contribute a source" : "Contribute a source")}</a> · <a href="https://github.com/International-Arctic" rel="noopener">github.com/International-Arctic</a></p>
+  <p class="small mut" lang="en">Lend this tab's spare cycles to the platform. Jobs are tiny and deterministic: hashing chunks of public ATL assets for the integrity audit, and scanning language packs for strings that are still English. The server re-computes every answer before crediting it, and each verified job returns a receipt.</p>
+  <div class="chips" aria-label="Pool in the last 24 hours">${poolChips}</div>
+  <div class="row" style="margin-top:12px">
+    <button id="ec-contrib-start" type="button">Start contributing</button>
+    <button id="ec-contrib-stop" type="button" disabled>Stop</button>
+  </div>
+  <p id="ec-contrib-status" class="small" data-kind="info" lang="en">Idle. Nothing runs until you press Start.</p>
+  <p id="ec-contrib-counts" class="small mut" lang="en">This browser: 0 verified jobs · 0 B checked · 0 credits · not joined yet</p>
+  <ol id="ec-contrib-log" class="small mut" style="list-style:none;display:grid;gap:6px;margin-top:8px"></ol>
+  <p class="small mut" lang="en" style="margin-top:10px">Credits are recognition on the public ledger, not money (2 per asset chunk, 5 per language pack, capped at 300 per worker per hour). Paid work stays on the x402 rail. <a href="${p}/contribute">Contribute a source</a> · <a href="https://github.com/International-Arctic" rel="noopener">github.com/International-Arctic</a></p>
 </section>
 
 <section class="card" aria-labelledby="h-pay">
@@ -368,6 +387,7 @@ ${LOCALES.map((x) => `<a href="${pre(x)}/edge" hreflang="${x}" lang="${x}"${x ==
 <script type="application/json" id="ec-corpus">${corpus}</script>
 <script type="application/json" id="ec-strings">${JSON.stringify(u(l)).replace(/</g, "\\u003c")}</script>
 <script type="module" src="/edge/edge-client.js?v=${EDGE_ASSET_V.client}"></script>
+<script type="module" src="/edge/edge-contrib.js?v=${EDGE_ASSET_V.contrib}"></script>
 </body>
 </html>`, { status: 200, headers: { "content-type": "text/html; charset=utf-8" } });
 }
