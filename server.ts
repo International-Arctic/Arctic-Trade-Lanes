@@ -221,11 +221,11 @@ app.get("/radar/capital-link-shipping-webinar-series-2026", () => capitalLinkShi
 app.get("/el/radar/capital-link-shipping-webinar-series-2026", () => capitalLinkShippingPage("el"));
 app.get("/nb/radar/capital-link-shipping-webinar-series-2026", () => capitalLinkShippingPage("nb"));
 app.get("/api/capital-link-shipping-2026.geojson", () => capitalLinkShippingGeoJSON());
-// ARCTIC-CAPITAL-20261211: sourced Arctic commercial roster (EN/RU/ZH/KO/JA) + ports GeoJSON + sitemap.
+// ARCTIC-CAPITAL-20261211: sourced Arctic commercial roster (EN/RU/ZH/KO/JA/EL) + ports GeoJSON + sitemap.
 app.get("/arctic-capital", () => arcticCapitalPage());
 app.get("/:lc/arctic-capital", (c) => {
   const lc = String(c.req.param("lc") || "").toLowerCase();
-  return (["ru", "zh", "ko", "ja"] as string[]).includes(lc) ? arcticCapitalPage(lc as any) : c.notFound();
+  return (["ru", "zh", "ko", "ja", "el"] as string[]).includes(lc) ? arcticCapitalPage(lc as any) : c.notFound();
 });
 app.get("/sitemap-arctic-capital.xml", () => arcticCapitalSitemap());
 app.get("/api/arctic-capital-2026.geojson", () => arcticCapitalGeoJSON());
