@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { EDGE_HEAD, EDGE_BOOT } from "../components/edgeApp";
 import { PAY_WALLET } from "../api/x402Routes";
 
@@ -16,6 +17,47 @@ export const LP_WALLET = "0xd0987eba98af128a51fb908dcb6a2bf7bc2f6bb0";
 const AERO_FACTORY = "0x420DD381b31aEf6683db6B902084cB0FFECe40Da";
 const AERO_ROUTER = "0xcF77a3Ba9A5CA399B7c97c74d54e5b1Beb874E43";
 const BANKR = "https://bankr.bot?ref=um-radar";
+const CMC = "https://coinmarketcap.com/community/profile/alexdolbun/";
+
+type ChainRow = {
+  rank: number;
+  name: string;
+  slug: string;
+  cmcId: string | null;
+  tvlUsd: number;
+  dexVolume24hUsd: number;
+  turnover24h: number;
+  tier: number;
+  flowTier: number;
+  topVenues: { name: string; volume24hUsd: number }[];
+};
+type ChainSnapshot = {
+  schema: string;
+  updated: string;
+  fetchedAt?: string;
+  sources: { name: string; url: string }[];
+  join?: string;
+  tiers: Record<string, string>;
+  totals: Record<string, number>;
+  chains: ChainRow[];
+};
+
+function loadChains(): ChainSnapshot {
+  try {
+    return JSON.parse(readFileSync(new URL("../../data/chain-liquidity.json", import.meta.url), "utf8"));
+  } catch {
+    return { schema: "", updated: "", sources: [], tiers: {}, totals: {}, chains: [] };
+  }
+}
+const CHAINS = loadChains();
+
+function usd(n: number): string {
+  if (!Number.isFinite(n) || n <= 0) return "$0";
+  if (n >= 1e9) return `$${(n / 1e9).toFixed(n >= 1e10 ? 1 : 2)}B`;
+  if (n >= 1e6) return `$${(n / 1e6).toFixed(n >= 1e8 ? 0 : 1)}M`;
+  if (n >= 1e3) return `$${(n / 1e3).toFixed(0)}K`;
+  return `$${n.toFixed(0)}`;
+}
 
 export const ONCHAIN_LOCALES = ["en", "ru", "zh", "ja"] as const;
 type Lang = (typeof ONCHAIN_LOCALES)[number];
@@ -34,6 +76,16 @@ const EN: Dict = {
   secRails: "Settlement rails",
   secAddr: "Published addresses",
   secLiq: "Liquidity today",
+  secChains: "Chain liquidity map",
+  chainsIntro:
+    "Every chain with measurable DeFi liquidity, ranked by TVL and joined to its CoinMarketCap id where one exists. The venue column is the chain's top three DEXs by 24h volume, so a pool target is chosen from depth and flow, not from a claim.",
+  colChain: "Chain",
+  colTvl: "TVL",
+  colDex: "DEX 24h",
+  colVenues: "Top venues (24h)",
+  flowTier: "Flow tier",
+  chainsCaveat:
+    "Data: DefiLlama chain TVL and DEX volume, fetched at build time; a chain without a CMC id simply has no native coin entry. TVL is deposits, not our liquidity: no pool here is ours except the Base $UM pools above. High turnover (DEX 24h / TVL) means fast money, not safety; thin chains can show extreme ratios. Not an offer or advice.",
   secEarn: "Earning paths for agents and people",
   secMandate: "Agent-army mandate",
   secExpand: "Multichain expansion",
@@ -70,6 +122,7 @@ const EN: Dict = {
   lGhUm: "github.com/UnicornsMap-com",
   lGhArctic: "github.com/International-Arctic",
   lBankr: "Bankr (affiliate)",
+  lCmc: "CoinMarketCap community (@alexdolbun)",
   updated: "Updated",
   jsonAlt: "Machine-readable registry",
 };
@@ -86,6 +139,16 @@ const RU: Dict = {
   secRails: "Расчётные рельсы",
   secAddr: "Опубликованные адреса",
   secLiq: "Ликвидность сегодня",
+  secChains: "Карта ликвидности сетей",
+  chainsIntro:
+    "Все сети с измеримой DeFi-ликвидностью, отсортированные по TVL и сопоставленные с id CoinMarketCap там, где он есть. В колонке площадок — три крупнейших DEX сети по объёму за 24 ч, поэтому цель для пула выбирается по глубине и потоку, а не по заявлению.",
+  colChain: "Сеть",
+  colTvl: "TVL",
+  colDex: "DEX 24ч",
+  colVenues: "Топ площадок (24ч)",
+  flowTier: "Класс потока",
+  chainsCaveat:
+    "Данные: TVL сетей и объём DEX из DefiLlama на момент сборки; у сети без CMC id просто нет записи о родной монете. TVL — это депозиты, а не наша ликвидность: из пулов здесь наши только $UM на Base выше. Высокая оборачиваемость (DEX 24ч / TVL) означает быстрое движение денег, а не безопасность; у тонких сетей бывают крайние значения. Это не оферта и не совет.",
   secEarn: "Пути заработка для агентов и людей",
   secMandate: "Мандат армии агентов",
   secExpand: "Мультичейн-расширение",
@@ -122,6 +185,7 @@ const RU: Dict = {
   lGhUm: "github.com/UnicornsMap-com",
   lGhArctic: "github.com/International-Arctic",
   lBankr: "Bankr (партнёрская ссылка)",
+  lCmc: "Сообщество CoinMarketCap (@alexdolbun)",
   updated: "Обновлено",
   jsonAlt: "Машиночитаемый реестр",
 };
@@ -138,6 +202,16 @@ const ZH: Dict = {
   secRails: "结算轨道",
   secAddr: "公开地址",
   secLiq: "当前流动性",
+  secChains: "公链流动性地图",
+  chainsIntro:
+    "所有可测量 DeFi 流动性的公链，按 TVL 排序，并在存在时关联 CoinMarketCap id。场所列是该链 24 小时成交额前三的 DEX，因此池子目标由深度和流量决定，而不是口号。",
+  colChain: "公链",
+  colTvl: "TVL",
+  colDex: "DEX 24小时",
+  colVenues: "主要交易场所（24小时）",
+  flowTier: "流量分级",
+  chainsCaveat:
+    "数据：构建时抓取的 DefiLlama 公链 TVL 与 DEX 成交额；没有 CMC id 的公链只是没有原生代币条目。TVL 是存款，不是我们的流动性：除上方 Base 上的 $UM 池外，这里没有我们的池子。高换手率（DEX 24小时 / TVL）代表资金流快，不代表安全；薄弱公链可能出现极端比值。不构成要约或建议。",
   secEarn: "智能体与人的收益路径",
   secMandate: "智能体军团准则",
   secExpand: "多链扩展",
@@ -174,6 +248,7 @@ const ZH: Dict = {
   lGhUm: "github.com/UnicornsMap-com",
   lGhArctic: "github.com/International-Arctic",
   lBankr: "Bankr（推广链接）",
+  lCmc: "CoinMarketCap 社区（@alexdolbun）",
   updated: "更新于",
   jsonAlt: "机器可读登记表",
 };
@@ -190,6 +265,16 @@ const JA: Dict = {
   secRails: "決済レール",
   secAddr: "公開アドレス",
   secLiq: "現在の流動性",
+  secChains: "チェーン流動性マップ",
+  chainsIntro:
+    "測定可能な DeFi 流動性を持つ全チェーンを TVL 順に並べ、CoinMarketCap の id がある場合は結合した。会場列は 24 時間出来高上位 3 の DEX で、プールの対象は主張ではなく深さと流れから選ぶ。",
+  colChain: "チェーン",
+  colTvl: "TVL",
+  colDex: "DEX 24時間",
+  colVenues: "主要会場（24時間）",
+  flowTier: "フロー階層",
+  chainsCaveat:
+    "データ: ビルド時に取得した DefiLlama のチェーン TVL と DEX 出来高。CMC id のないチェーンはネイティブコインの項目がないだけ。TVL は預金であり、我々の流動性ではない: 上の Base の $UM プール以外は我々のものではない。高い回転率（DEX 24時間 / TVL）は資金の速さであり安全ではない。薄いチェーンでは極端な値も出る。申込みでも助言でもない。",
   secEarn: "エージェントと人の収益経路",
   secMandate: "エージェント軍団の規約",
   secExpand: "マルチチェーン拡張",
@@ -226,6 +311,7 @@ const JA: Dict = {
   lGhUm: "github.com/UnicornsMap-com",
   lGhArctic: "github.com/International-Arctic",
   lBankr: "Bankr（アフィリエイト）",
+  lCmc: "CoinMarketCap コミュニティ（@alexdolbun）",
   updated: "更新",
   jsonAlt: "機械可読の台帳",
 };
@@ -320,13 +406,30 @@ export function onchainRegistry() {
     pools: POOLS,
     earn: EARN,
     mandate: MANDATE,
-    expansion: EXPAND,
+    expansion: EXPAND,    chainLiquidity: {
+      page: `${ORIGIN}/onchain#chains`,
+      document: `${ORIGIN}/api/chain-liquidity.json`,
+      cmcProfile: CMC,
+      updated: CHAINS.updated,
+      tiers: CHAINS.tiers,
+      totals: CHAINS.totals,
+    },
     risk: "Not an offer, solicitation, investment advice or a promise of profit. Crypto assets are volatile and you can lose everything.",
   };
 }
 
 export function onchainJson(): Response {
   return new Response(JSON.stringify(onchainRegistry(), null, 2), {
+    headers: {
+      "content-type": "application/json; charset=utf-8",
+      "cache-control": "public, max-age=300",
+      "access-control-allow-origin": "*",
+    },
+  });
+}
+
+export function chainLiquidityJson(): Response {
+  return new Response(JSON.stringify(CHAINS, null, 2), {
     headers: {
       "content-type": "application/json; charset=utf-8",
       "cache-control": "public, max-age=300",
@@ -368,6 +471,19 @@ export function onchainPage(lang: Lang = "en"): Response {
   const expandRows = EXPAND.map(
     (e) => `<tr><td><strong>${esc(e.chain)}</strong></td><td>${statusPill(t, e.status)}</td><td>${esc(e.detail)}</td></tr>`,
   ).join("\n");
+
+  const chainRows = CHAINS.chains
+    .filter((c) => c.tier <= 3)
+    .sort((a, b) => a.rank - b.rank)
+    .map((c) => {
+      const venues = c.topVenues
+        .slice(0, 3)
+        .map((v) => `${esc(v.name)} <span class="mut">${usd(v.volume24hUsd)}</span>`)
+        .join(" · ") || '<span class="mut">—</span>';
+      const flow = `F${c.flowTier}`;
+      return `<tr><td>${c.rank}</td><td><strong>${esc(c.name)}</strong> <span class="pill lv">T${c.tier}</span>${c.cmcId ? ` <span class="mut">CMC #${esc(c.cmcId)}</span>` : ""}</td><td>${usd(c.tvlUsd)}</td><td>${usd(c.dexVolume24hUsd)}</td><td>${flow}</td><td>${venues}</td></tr>`;
+    })
+    .join("\n");
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -468,6 +584,13 @@ ${mandateList}
 ${expandRows}
 </tbody></table>
 <p class="mut">${esc(t.expandNote)}</p>
+
+<h2 id="chains">${esc(t.secChains)}</h2>
+<p class="intro">${esc(t.chainsIntro)}</p>
+<table><thead><tr><th>#</th><th>${esc(t.colChain)}</th><th>${esc(t.colTvl)}</th><th>${esc(t.colDex)}</th><th>${esc(t.flowTier)}</th><th>${esc(t.colVenues)}</th></tr></thead><tbody>
+${chainRows}
+</tbody></table>
+<p class="mut">${esc(t.chainsCaveat)} <a href="/api/chain-liquidity.json">/api/chain-liquidity.json</a> · ${CHAINS.chains.length} chains · ${esc(CHAINS.updated)}</p>
 
 <h2 id="atl">${esc(t.secAtl)}</h2>
 <p>${esc(t.atlNote)}</p>
