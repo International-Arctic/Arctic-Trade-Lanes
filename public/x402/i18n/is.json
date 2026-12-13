@@ -18,7 +18,7 @@
   "settle_local_format": "≈ {amount} {currency} (vísbending)",
   "local_currency": "ISK",
   "local_symbol": "kr",
-  "local_per_usd": 138,
+  "local_per_usd": 126.4325,
   "currency_warn": "Aðeins vísbendingargengi. Þú greiðir 5.00 USDC á Base, aldrei upphæð í staðbundnum gjaldmiðli.",
   "payto_label": "payTo",
   "bankr_label": "Bankr",

@@ -77,12 +77,12 @@ def post(path, headers, body):
 
 
 def money(lang, value):
-    """Mirror the page builder: integers stay integers, fractional quotes keep 2 dp."""
+    """Mirror the browser refresh: 0 dp at 100+, 2 dp below, trailing zeros trimmed."""
     thou, dec = SEP.get(lang, (",", "."))
-    if abs(value - round(value)) < 1e-9:
-        whole, frac = str(int(round(value))), ""
-    else:
-        whole, frac = f"{value:.2f}".split(".")
+    digits = 0 if value >= 100 else 2
+    q = round(value, digits)
+    whole = str(int(q))
+    frac = f"{q - int(q):.{digits}f}".split(".")[1].rstrip("0") if digits else ""
     grouped = ""
     while len(whole) > 3:
         grouped = thou + whole[-3:] + grouped
@@ -98,7 +98,7 @@ def body_text(html):
 
 
 langs = sorted(f[:-5] for f in os.listdir(PACKS) if f.endswith(".json") and not f.startswith("_"))
-check(len(langs) == 22, f"expected 22 locale packs, found {len(langs)}")
+check(len(langs) == 23, f"expected 23 locale packs, found {len(langs)}")
 
 for lang in langs:
     with open(os.path.join(PACKS, f"{lang}.json"), encoding="utf-8") as fh:
@@ -113,7 +113,7 @@ for lang in langs:
     check(('dir="rtl"' in html) == (lang == "ar"), f"{path}: dir mismatch")
     check(f'href="https://arctictradelanes.com{path}"' in html, f"{path}: canonical wrong")
     check("noindex" not in html, f"{path}: noindex on a shipped translation")
-    check(html.count("hreflang=") == 23, f"{path}: hreflang count {html.count('hreflang=')}")
+    check(html.count("hreflang=") == len(langs) + 1, f"{path}: hreflang count {html.count('hreflang=')}")
     check('hreflang="x-default"' in html, f"{path}: no x-default")
     title = re.search(r"<title>(.*?)</title>", html, re.S)
     check(bool(title) and p["h1"] in title.group(1), f"{path}: title not localized")

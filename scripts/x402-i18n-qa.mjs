@@ -74,9 +74,12 @@ function checkLocale(lc) {
     if (m) {
       const raw = m[1].trim().replace(/[^\d.,]/g, "");
       const readings = [raw.replace(/\./g, "").replace(/,/g, "."), raw.replace(/,/g, "")];
+      // The page shows 0 dp at 100+ and 2 dp below (same rule as the browser
+      // refresh), so compare at the displayed precision, not at cent precision.
+      const tol = (want >= 100 ? 0.5 : 0.005) + 1e-6;
       for (const r of readings) {
         const v = parseFloat(r);
-        if (Number.isFinite(v) && Math.abs(v - want) < 0.01) { shownNum = v; break; }
+        if (Number.isFinite(v) && Math.abs(v - want) <= tol) { shownNum = v; break; }
       }
     }
     if (!Number.isFinite(shownNum)) problems.push(`${lc}: pay page does not show ${expect}${m ? ` (rendered ${m[1].trim()})` : " (no ≈ figure next to the currency code)"}`);

@@ -18,7 +18,7 @@
   "settle_local_format": "≈ {amount} {currency} (orientační)",
   "local_currency": "CZK",
   "local_symbol": "Kč",
-  "local_per_usd": 22.64,
+  "local_per_usd": 22.6386,
   "currency_warn": "Pouze orientační FX. Účtujeme vám 5.00 USDC na Base, nikdy částku v místní měně.",
   "payto_label": "payTo",
   "bankr_label": "Bankr",

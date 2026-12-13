@@ -33,6 +33,11 @@ const BANKR_REF = "RN982CZZ-BNKR";
 
 const pack = (code) => JSON.parse(readFileSync(join(PACK_DIR, `${code}.json`), "utf8"));
 
+// Pack strings are plain text written for display: `<payTo>` in header_note is a
+// literal placeholder, so it must reach the browser escaped or it parses as an
+// unknown element and vanishes (the ja page rendered "形式は x402:: です").
+const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
 function styles() {
   return `    :root { color-scheme:dark; --ink:#e8eef4; --mut:#90a4ae; --line:rgba(100,181,246,.22); }
     * { box-sizing:border-box; margin:0; padding:0; }
@@ -111,7 +116,7 @@ ${styles()}
     <p class="warn">${p.currency_warn}</p>
 
     <h2>${p.header_label}</h2>
-    <p>${p.header_note}</p>
+    <p>${esc(p.header_note)}</p>
     <table><tbody><tr><td><code data-header>${p.header_label}: x402:${PAY_TO}:${AMOUNT}</code></td></tr></tbody></table>
 
     <h2>${p.step4_t}</h2>

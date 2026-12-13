@@ -18,7 +18,7 @@
   "settle_local_format": "≈ {amount} {currency} (استرشادي)",
   "local_currency": "AED",
   "local_symbol": "د.إ",
-  "local_per_usd": 3.67,
+  "local_per_usd": 3.6844,
   "currency_warn": "سعر صرف استرشادي فقط. يُخصم منك 5.00 USDC على Base، وليس أبدًا مبلغ بعملتك المحلية.",
   "payto_label": "payTo",
   "bankr_label": "Bankr",

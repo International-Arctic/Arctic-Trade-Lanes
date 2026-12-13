@@ -18,7 +18,7 @@
   "settle_local_format": "≈ {amount} {currency} (참고값)",
   "local_currency": "KRW",
   "local_symbol": "₩",
-  "local_per_usd": 1390,
+  "local_per_usd": 1325.4991,
   "currency_warn": "참고 환율일 뿐입니다. 청구되는 금액은 Base의 5.00 USDC이며, 현지 통화 금액이 청구되는 일은 없습니다.",
   "payto_label": "payTo",
   "bankr_label": "Bankr",

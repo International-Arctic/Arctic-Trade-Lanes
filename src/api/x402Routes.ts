@@ -162,7 +162,7 @@ const receiptPacks = new Map<string, Record<string, string> | null>();
 
 export const RECEIPT_LOCALES = [
   "en", "ru", "zh", "ja", "ko", "el", "de", "nl", "fr", "es", "it",
-  "pt", "tr", "ar", "hi", "vi", "id", "da", "fi", "sv", "nb", "is",
+  "pt", "tr", "ar", "hi", "vi", "id", "da", "fi", "sv", "nb", "is", "cs",
 ] as const;
 
 function loadReceiptPack(lang: string): Record<string, string> | null {
@@ -300,7 +300,9 @@ function fulfillPayload(slug: string, paymentHeader: string, fx: typeof PANSTAR_
       wellFormed: true,
       verifiedOnchain: false,
       note: "Accepted well-formed x402-payment header (site alpha/atlas pattern). Live Bankr on-chain settlement proof is not wired yet — do not treat as a cryptographic receipt.",
-      headerPreview: paymentHeader.slice(0, 48),
+      // The full header, never a slice: x402:<payTo>:<amount> is only 49 chars
+      // and `slice(0, 48)` used to cut the amount off (0x…Cea: without the 5).
+      headerPreview: paymentHeader,
     },
     rails: RAILS,
   };

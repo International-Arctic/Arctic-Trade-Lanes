@@ -18,7 +18,7 @@
   "settle_local_format": "≈ {amount} {currency}（参考値）",
   "local_currency": "JPY",
   "local_symbol": "¥",
-  "local_per_usd": 152,
+  "local_per_usd": 161.2015,
   "currency_warn": "参考為替です。お支払いは Base 上の 5.00 USDC で、現地通貨での請求は発生しません。",
   "payto_label": "payTo",
   "bankr_label": "Bankr",
