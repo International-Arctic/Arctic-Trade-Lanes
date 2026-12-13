@@ -53,15 +53,16 @@ function gh(path) {
   );
 }
 
-function projectLine(p, i) {
+function projectLine(p, i = 0) {
   const stats = p.repo ? `${p.stars ?? "-"}★` : "product";
   return `${String(i + 1).padStart(2)}. [T${p.tier}] ${p.name.padEnd(24)} ${String(stats).padStart(9)}  ${(p.repo || p.org).padEnd(42)} ${p.status}`;
 }
 
 function cmdList() {
   const j = load();
-  for (const p of [...j.projects].sort((a, b) => a.tier - b.tier || (b.stars || 0) - (a.stars || 0)))
-    console.log(projectLine(p));
+  [...j.projects]
+    .sort((a, b) => a.tier - b.tier || (b.stars || 0) - (a.stars || 0))
+    .forEach((p, i) => console.log(projectLine(p, i)));
 }
 
 function cmdStats() {

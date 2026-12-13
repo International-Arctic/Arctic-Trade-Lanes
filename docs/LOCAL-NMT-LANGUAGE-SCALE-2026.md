@@ -50,6 +50,7 @@ catalog in `data/qvac-nmt-catalog.json`:
 AfriSLM 20, EuroNano 10, Bergamot 9, AfriNano 8), so the 100+ target is met by
 the NLLB-200 path while the smaller engines stay the preferred fast path for
 their languages.
+The catalog enumerates the ISO 639-1 subset of FLORES-200 (115 codes) as NLLB-200's declared languages, so `language-expansion.mjs` currently sees 105 unserved candidates -- 22 served + 78 is already 100, and the remaining work is packs, not models.
 
 IndicTrans2 is catalogued for the whole `hi` family (hi bn mr ta te gu kn ml pa
 ur or as ne si + more), which is how the served count grows past 22 without a new
@@ -64,7 +65,7 @@ then the gate lists it as direct or pivot.
 - `.github/workflows/language-packs.yml` runs all three on every PR, plus
   `x402-i18n-qa.mjs --strict-leak`, validates `data/qvac-nmt-catalog.json`, and
   writes both the coverage table and the engine plan to the job summary.
-- `scripts/language-expansion.mjs` ranks every catalog language ATL does not serve yet by engine depth (how many engines can reach it) and drafts a per-locale issue (`--markdown`): pack, pay/receipt pages, `LOCALES` row, home-extras copy, coverage check. `--require 10` keeps the expansion path from silently shrinking.
+- `scripts/language-expansion.mjs` ranks every catalog language ATL does not serve yet by engine depth (how many engines can reach it) and drafts a per-locale issue (`--markdown`): pack, pay/receipt pages, `LOCALES` row, home-extras copy, coverage check. `--require 78` keeps the expansion path from silently shrinking below the 100+ reachable set.
 - Noble-language issues are generated from the catalog's gaps (`--gaps`).
 
 ## Contribution invitation (OSS)

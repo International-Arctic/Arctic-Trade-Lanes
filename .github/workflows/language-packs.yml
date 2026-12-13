@@ -1,7 +1,9 @@
 # Local NMT language packs: coverage gate + money-path i18n QA.
 # Read-only, no secrets, no model downloads, no third-party actions.
-# Fails if a served locale loses its direct NMT engine (--min) or an x402
-# locale pack stops being a complete edition of the pay/receipt path.
+# Fails if a served locale loses its direct NMT engine (--min), an x402
+# locale pack stops being a complete edition of the pay/receipt path, or the
+# known expansion set cannot reach 100 served locales (22 + 78).
+# The expansion floor (--require 78) keeps 22 served + 78 candidates >= 100 servable.
 name: language-packs
 on:
   pull_request:
@@ -27,8 +29,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with:
           node-version: "22"
       - name: Catalog is valid JSON
@@ -37,8 +39,8 @@ jobs:
         run: node scripts/language-coverage.mjs --min 21
       - name: 100+ language capacity (declared by the catalog)
         run: node scripts/language-coverage.mjs --target 100
-      - name: Expansion path (at least 10 candidate locales remain)
-        run: node scripts/language-expansion.mjs --require 10
+      - name: Expansion path (at least 78 candidate locales remain, i.e. 100+ servable)
+        run: node scripts/language-expansion.mjs --require 78
       - name: x402 money-path i18n QA (22 locales, strict leak check)
         run: node scripts/x402-i18n-qa.mjs --strict-leak
       - name: Coverage summary
