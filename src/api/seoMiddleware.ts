@@ -85,6 +85,12 @@ const ROUTE_SEO: Record<string, RouteSeo> = {
       "The agent invitation for ArcticTradeLanes.com: discovery endpoints, earn paths, the local-first edge pool, and the open contribution repos of the Arctic agentic network.",
     jsonLdType: "WebPage",
   },
+  "/onchain": {
+    title: "Onchain rails: settle, provide liquidity, earn · ArcticTradeLanes.com",
+    description:
+      "The public on-chain register of ArcticTradeLanes.com and the UnicornsMap network: Base, Tron and BNB settlement rails, published addresses, $UM pools on Base, multichain expansion and the non-custodial agent-army mandate.",
+    jsonLdType: "WebPage",
+  },
   "/x402/pay": {
     title: "Pay 5.00 USDC via x402 — Arctic route intelligence · ArcticTradeLanes.com",
     description:

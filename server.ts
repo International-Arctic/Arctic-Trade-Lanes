@@ -44,6 +44,8 @@ import { contributePage, contributeSitemap } from "./src/pages/contribute";
 import { edgeComputePage, edgeSitemap } from "./src/pages/edgeCompute";
 // AGENTS-20261213: invitation surface for the agentic network (registry data/agentic-projects.json).
 import { agentsPage } from "./src/pages/agents";
+// ONCHAIN-20261213: public on-chain register -- settlement rails, published addresses, liquidity, contributor earn paths.
+import { onchainPage, onchainJson, onchainSitemap, ONCHAIN_LOCALES } from "./src/pages/onchain";
 import { dpWorldPage } from "./src/pages/dpWorld";
 // ATL-V2-HOOK (2026-10-18): hubs, companies registry, sitemaps, hero/flags/logos/sprint, FX endpoint. Kill switch ATL_V2=0.
 import { v2HomeInject, v2Match, v2PageInject } from "./src/home/v2/atlV2";
@@ -286,6 +288,14 @@ app.get("/sitemap-edge.xml", async (c) =>
 );
 // AGENTS-20261213: agent invitation surface -- discovery, earn paths, contributions, registry table.
 app.get("/agents", () => agentsPage());
+// ONCHAIN-20261213: the on-chain register page, its machine-readable twin and sitemap.
+app.get("/onchain", () => onchainPage());
+app.get("/:lc/onchain", (c) => {
+  const lc = String(c.req.param("lc") || "").toLowerCase();
+  return (ONCHAIN_LOCALES as readonly string[]).includes(lc) ? onchainPage(lc as any) : c.notFound();
+});
+app.get("/api/onchain.json", () => onchainJson());
+app.get("/sitemap-onchain.xml", () => onchainSitemap());
 // AGENTS-20261213: the living registry as JSON for peer agents and community leaders.
 app.get("/api/agentic-network.json", (c) => {
   try {
