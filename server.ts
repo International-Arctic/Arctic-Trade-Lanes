@@ -3,7 +3,7 @@ import type { ViteDevServer } from "vite";
 import { createServer as createViteServer } from "vite";
 import { Hono, type Context } from "hono";
 import apiRoutes from "./src/api/routes";
-import { x402DiscoveryDocument } from "./src/api/x402Routes";
+import { x402DiscoveryDocument } from "./src/api/x402Routes";import { cachedJson } from "./src/api/byteCache";
 import { agentCardDocument } from "./src/api/discoveryRoutes";
 import {
   atlCompress,
@@ -243,17 +243,17 @@ app.get("/people-map", () => peopleMapPage());
 // DP-WORLD-20261207: DP World global port network layer (public/dpworld/* data).
 app.get("/dp-world", (c) => c.html(dpWorldPage()));
 app.get("/map/people", () => peopleMapPage());
-app.get("/api/people-map.json", () => peopleMapJson());
+app.get("/api/people-map.json", (c) => cachedJson(c, "people-map", peopleMapJson));
 app.get("/radar/capital-link-invest-in-greece-forum-2026", () => capitalLinkGreecePage());
 app.get("/el/radar/capital-link-invest-in-greece-forum-2026", () => capitalLinkGreecePage("el"));
 app.get("/p/:slug", (c) => greecePersonPage(c.req.param("slug")));
 app.get("/sitemap-greece-people.xml", () => greecePeopleSitemap());
 app.get("/sitemap-join.xml", () => joinSitemap());
-app.get("/api/capital-link-invest-in-greece-forum-2026.geojson", () => capitalLinkGreeceGeoJSON());
+app.get("/api/capital-link-invest-in-greece-forum-2026.geojson", (c) => cachedJson(c, "greece-geo", capitalLinkGreeceGeoJSON));
 app.get("/radar/capital-link-shipping-webinar-series-2026", () => capitalLinkShippingPage());
 app.get("/el/radar/capital-link-shipping-webinar-series-2026", () => capitalLinkShippingPage("el"));
 app.get("/nb/radar/capital-link-shipping-webinar-series-2026", () => capitalLinkShippingPage("nb"));
-app.get("/api/capital-link-shipping-2026.geojson", () => capitalLinkShippingGeoJSON());
+app.get("/api/capital-link-shipping-2026.geojson", (c) => cachedJson(c, "shipping-geo", capitalLinkShippingGeoJSON));
 // ARCTIC-CAPITAL-20261211: sourced Arctic commercial roster (EN/RU/ZH/KO/JA/EL) + ports GeoJSON + sitemap.
 app.get("/arctic-capital", () => arcticCapitalPage());
 app.get("/:lc/arctic-capital", (c) => {
@@ -261,7 +261,7 @@ app.get("/:lc/arctic-capital", (c) => {
   return (["ru", "zh", "ko", "ja", "el"] as string[]).includes(lc) ? arcticCapitalPage(lc as any) : c.notFound();
 });
 app.get("/sitemap-arctic-capital.xml", () => arcticCapitalSitemap());
-app.get("/api/arctic-capital-2026.geojson", () => arcticCapitalGeoJSON());
+app.get("/api/arctic-capital-2026.geojson", (c) => cachedJson(c, "arctic-capital-geo", arcticCapitalGeoJSON));
 
 // JOIN-20261207: commercial entry point, one edition per supported language (22).
 app.get("/join", () => joinPage());
@@ -309,10 +309,10 @@ app.get("/api/agentic-network.json", (c) => {
 });
 // DP-WORLD-20261207: DP World global network layer over public/dpworld/ (data served from the public vault).
 app.get("/radar/proof-of-talk-abu-dhabi-2026", () => proofOfTalkAbuDhabiPage());
-app.get("/api/proof-of-talk-abu-dhabi-2026.geojson", () => proofOfTalkAbuDhabiGeoJSON());// ARC-UAE-2026 (2026-12-12): Arc UAE Community Conference, DMCC Dubai, 11 Dec 2026. Additive route; the $UM-Radar node is the single source of facts.
+app.get("/api/proof-of-talk-abu-dhabi-2026.geojson", (c) => cachedJson(c, "pot-geo", proofOfTalkAbuDhabiGeoJSON));// ARC-UAE-2026 (2026-12-12): Arc UAE Community Conference, DMCC Dubai, 11 Dec 2026. Additive route; the $UM-Radar node is the single source of facts.
 app.get("/radar/arc-uae-community-conference-2026", () => arcUaePage());
 app.get("/ar/radar/arc-uae-community-conference-2026", () => arcUaePage("ar"));
-app.get("/api/arc-uae-community-conference-2026.geojson", () => arcUaeGeoJSON());
+app.get("/api/arc-uae-community-conference-2026.geojson", (c) => cachedJson(c, "arcuae-geo", arcUaeGeoJSON));
 app.post("/api/intel/request", async (c) => {
   const body = await c.req.text();
   const r = await fetch("https://unicornsmap.com/api/intel/request", {
