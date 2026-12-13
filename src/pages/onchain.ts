@@ -53,6 +53,14 @@ function loadChains(): ChainSnapshot {
   }
 }
 const CHAINS = loadChains();
+function loadLpMmPlan(): Record<string, unknown> {
+  try {
+    return JSON.parse(readFileSync(new URL("../../data/lp-mm-plan.json", import.meta.url), "utf8"));
+  } catch {
+    return { schema: "", chains: [], totals: {} };
+  }
+}
+const LP_MM_PLAN = loadLpMmPlan();
 
 function usd(n: number): string {
   if (!Number.isFinite(n) || n <= 0) return "$0";
@@ -457,6 +465,15 @@ export function chainLiquidityJson(): Response {
     },
   });
 }
+export function lpMmPlanJson(): Response {
+  return new Response(JSON.stringify(LP_MM_PLAN, null, 2), {
+    headers: {
+      "content-type": "application/json; charset=utf-8",
+      "cache-control": "public, max-age=300",
+      "access-control-allow-origin": "*",
+    },
+  });
+}
 
 export function onchainSitemap(): Response {
   const urls = ONCHAIN_LOCALES.map(
@@ -619,7 +636,7 @@ ${expandRows}
 ${chainRows}
 </tbody></table>
 <p class="mut"><strong>${esc(t.shortlistH)}</strong> ${esc(t.shortlistIntro)} ${shortlist}</p>
-<p class="mut">${esc(t.chainsCaveat)} <a href="/api/chain-liquidity.json">/api/chain-liquidity.json</a> · ${CHAINS.chains.length} chains · ${esc(CHAINS.updated)}</p>
+<p class="mut">${esc(t.chainsCaveat)} <a href="/api/chain-liquidity.json">/api/chain-liquidity.json</a> · ${CHAINS.chains.length} chains · ${esc(CHAINS.updated)} · LP/MM mandate <a href="/api/lp-mm-plan.json">/api/lp-mm-plan.json</a></p>
 
 <h2 id="atl">${esc(t.secAtl)}</h2>
 <p>${esc(t.atlNote)}</p>
