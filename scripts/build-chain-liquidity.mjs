@@ -60,6 +60,24 @@ function tierOf(tvl, vol) {
   return 4;
 }
 
+// LP deployment score: a stated heuristic that ranks where an LP/MM position
+// has depth to sit in, flow to earn from, and more than one venue to route to.
+// It is our ranking, not a measurement and not advice: 45% depth, 35% flow,
+// 20% venue breadth, each normalised on a log scale.
+function lpScoreOf(tvl, vol, venueCount) {
+  const depth = Math.min(1, Math.log10(1 + tvl / 1e6) / 4);
+  const flow = Math.min(1, Math.log10(1 + vol / 1e5) / 4);
+  const breadth = Math.min(1, venueCount / 3);
+  return Math.round(100 * (0.45 * depth + 0.35 * flow + 0.2 * breadth));
+}
+
+function lpGradeOf(score) {
+  if (score >= 75) return "A";
+  if (score >= 60) return "B";
+  if (score >= 45) return "C";
+  return "D";
+}
+
 function round(n, d = 2) {
   const f = 10 ** d;
   return Math.round(n * f) / f;
@@ -95,11 +113,12 @@ async function build() {
     if (tvl <= 0) continue;
     const key = ALIAS[norm(c.name)] || norm(c.name);
     const vol = volume.get(key) || 0;
-    const top = [...(venues.get(key) || new Map()).entries()]
-      .filter(([, v]) => v > 0)
+    const liveVenues = [...(venues.get(key) || new Map()).entries()].filter(([, v]) => v > 0);
+    const top = liveVenues
       .sort((a, b) => b[1] - a[1])
       .slice(0, 3)
       .map(([name, v]) => ({ name, volume24hUsd: round(v) }));
+    const lpScore = lpScoreOf(tvl, vol, liveVenues.length);
     rows.push({
       name: c.name,
       slug: key,
@@ -109,6 +128,8 @@ async function build() {
       turnover24h: tvl > 0 ? round(vol / tvl, 3) : 0,
       tier: tierOf(tvl, vol),
       flowTier: flowTierOf(vol),
+      lpScore,
+      lpGrade: lpGradeOf(lpScore),
       topVenues: top,
     });
   }
@@ -131,12 +152,18 @@ async function build() {
       "3": "watch: TVL >= $50M or >= $5M 24h volume",
       "4": "long tail",
     },
+    lp: {
+      score: "0-100 heuristic: 45% log TVL depth, 35% log 24h DEX flow, 20% venue breadth. Our ranking, not a measurement and not advice.",
+      grades: { A: ">= 75", B: "60-74", C: "45-59", D: "< 45" },
+    },
     totals: {
       chains: rows.length,
       tier1: rows.filter((r) => r.tier === 1).length,
       tier2: rows.filter((r) => r.tier === 2).length,
       tier3: rows.filter((r) => r.tier === 3).length,
       tier4: rows.filter((r) => r.tier === 4).length,
+      gradeA: rows.filter((r) => r.lpGrade === "A").length,
+      gradeB: rows.filter((r) => r.lpGrade === "B").length,
       tvlUsd: round(rows.reduce((s, r) => s + r.tvlUsd, 0)),
       dexVolume24hUsd: round(rows.reduce((s, r) => s + r.dexVolume24hUsd, 0)),
     },
@@ -167,11 +194,15 @@ function check() {
     prev = r.tvlUsd;
     if (![1, 2, 3, 4].includes(r.tier)) fail(`row ${i} tier ${r.tier}`);
     if (![1, 2, 3, 4].includes(r.flowTier)) fail(`row ${i} flowTier ${r.flowTier}`);
+    if (!Number.isInteger(r.lpScore) || r.lpScore < 0 || r.lpScore > 100) fail(`row ${i} lpScore ${r.lpScore}`);
+    if (!["A", "B", "C", "D"].includes(r.lpGrade)) fail(`row ${i} lpGrade ${r.lpGrade}`);
     if (!Array.isArray(r.topVenues)) fail(`row ${i} topVenues`);
   }
   const t = j.totals || {};
   const count = (n) => (j.chains || []).filter((r) => r.tier === n).length;
   for (const n of [1, 2, 3, 4]) if (t[`tier${n}`] !== count(n)) fail(`totals.tier${n} != counted ${count(n)}`);
+  if (t.gradeA !== (j.chains || []).filter((r) => r.lpGrade === "A").length) fail("totals.gradeA mismatch");
+  if (t.gradeB !== (j.chains || []).filter((r) => r.lpGrade === "B").length) fail("totals.gradeB mismatch");
   if (!process.exitCode) console.log(`OK ${j.chains.length} chains · tiers ${t.tier1}/${t.tier2}/${t.tier3}/${t.tier4} · updated ${j.updated}`);
 }
 
@@ -179,7 +210,7 @@ function print() {
   const j = JSON.parse(readFileSync(OUT, "utf8"));
   console.log(`chain liquidity ${j.updated} · ${j.chains.length} chains`);
   for (const r of j.chains.slice(0, 30)) {
-    console.log(`#${String(r.rank).padStart(2)} T${r.tier} ${r.name.padEnd(20)} TVL $${(r.tvlUsd / 1e6).toFixed(1)}M  24h $${(r.dexVolume24hUsd / 1e6).toFixed(1)}M  ${r.topVenues.map((v) => v.name).join(", ")}`);
+    console.log(`#${String(r.rank).padStart(2)} T${r.tier} LP${String(r.lpScore).padStart(3)}${r.lpGrade} ${r.name.padEnd(20)} TVL $${(r.tvlUsd / 1e6).toFixed(1)}M  24h $${(r.dexVolume24hUsd / 1e6).toFixed(1)}M  ${r.topVenues.map((v) => v.name).join(", ")}`);
   }
 }
 

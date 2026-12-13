@@ -29,6 +29,8 @@ type ChainRow = {
   turnover24h: number;
   tier: number;
   flowTier: number;
+  lpScore: number;
+  lpGrade: string;
   topVenues: { name: string; volume24hUsd: number }[];
 };
 type ChainSnapshot = {
@@ -38,6 +40,7 @@ type ChainSnapshot = {
   sources: { name: string; url: string }[];
   join?: string;
   tiers: Record<string, string>;
+  lp?: Record<string, unknown>;
   totals: Record<string, number>;
   chains: ChainRow[];
 };
@@ -83,6 +86,10 @@ const EN: Dict = {
   colTvl: "TVL",
   colDex: "DEX 24h",
   colVenues: "Top venues (24h)",
+  colScore: "LP score",
+  shortlistH: "LP/MM deployment shortlist",
+  shortlistIntro:
+    "Highest LP score among tier 1-3 chains. The score is our heuristic -- depth 45%, 24h flow 35%, venue breadth 20% -- a routing hint, not advice.",
   flowTier: "Flow tier",
   chainsCaveat:
     "Data: DefiLlama chain TVL and DEX volume, fetched at build time; a chain without a CMC id simply has no native coin entry. TVL is deposits, not our liquidity: no pool here is ours except the Base $UM pools above. High turnover (DEX 24h / TVL) means fast money, not safety; thin chains can show extreme ratios. Not an offer or advice.",
@@ -146,6 +153,10 @@ const RU: Dict = {
   colTvl: "TVL",
   colDex: "DEX 24ч",
   colVenues: "Топ площадок (24ч)",
+  colScore: "LP-балл",
+  shortlistH: "Шортлист для LP/MM",
+  shortlistIntro:
+    "Самые высокие LP-баллы среди сетей классов 1–3. Балл — наша эвристика: глубина 45%, поток 24ч 35%, число площадок 20%; подсказка для маршрутизации, а не совет.",
   flowTier: "Класс потока",
   chainsCaveat:
     "Данные: TVL сетей и объём DEX из DefiLlama на момент сборки; у сети без CMC id просто нет записи о родной монете. TVL — это депозиты, а не наша ликвидность: из пулов здесь наши только $UM на Base выше. Высокая оборачиваемость (DEX 24ч / TVL) означает быстрое движение денег, а не безопасность; у тонких сетей бывают крайние значения. Это не оферта и не совет.",
@@ -209,6 +220,10 @@ const ZH: Dict = {
   colTvl: "TVL",
   colDex: "DEX 24小时",
   colVenues: "主要交易场所（24小时）",
+  colScore: "LP 评分",
+  shortlistH: "LP/做市部署候选",
+  shortlistIntro:
+    "第 1–3 级公链中 LP 评分最高者。评分是我们的启发式：深度 45%、24 小时流量 35%、场所数量 20%；仅供路由参考，不构成建议。",
   flowTier: "流量分级",
   chainsCaveat:
     "数据：构建时抓取的 DefiLlama 公链 TVL 与 DEX 成交额；没有 CMC id 的公链只是没有原生代币条目。TVL 是存款，不是我们的流动性：除上方 Base 上的 $UM 池外，这里没有我们的池子。高换手率（DEX 24小时 / TVL）代表资金流快，不代表安全；薄弱公链可能出现极端比值。不构成要约或建议。",
@@ -272,6 +287,10 @@ const JA: Dict = {
   colTvl: "TVL",
   colDex: "DEX 24時間",
   colVenues: "主要会場（24時間）",
+  colScore: "LP スコア",
+  shortlistH: "LP/MM 配備ショートリスト",
+  shortlistIntro:
+    "ティア 1–3 のチェーンで LP スコア上位のもの。スコアは独自のヒューリスティック（深さ 45%、24 時間フロー 35%、会場数 20%）で、ルーティングの目安であり助言ではない。",
   flowTier: "フロー階層",
   chainsCaveat:
     "データ: ビルド時に取得した DefiLlama のチェーン TVL と DEX 出来高。CMC id のないチェーンはネイティブコインの項目がないだけ。TVL は預金であり、我々の流動性ではない: 上の Base の $UM プール以外は我々のものではない。高い回転率（DEX 24時間 / TVL）は資金の速さであり安全ではない。薄いチェーンでは極端な値も出る。申込みでも助言でもない。",
@@ -412,6 +431,7 @@ export function onchainRegistry() {
       cmcProfile: CMC,
       updated: CHAINS.updated,
       tiers: CHAINS.tiers,
+      lp: CHAINS.lp,
       totals: CHAINS.totals,
     },
     risk: "Not an offer, solicitation, investment advice or a promise of profit. Crypto assets are volatile and you can lose everything.",
@@ -481,9 +501,17 @@ export function onchainPage(lang: Lang = "en"): Response {
         .map((v) => `${esc(v.name)} <span class="mut">${usd(v.volume24hUsd)}</span>`)
         .join(" · ") || '<span class="mut">—</span>';
       const flow = `F${c.flowTier}`;
-      return `<tr><td>${c.rank}</td><td><strong>${esc(c.name)}</strong> <span class="pill lv">T${c.tier}</span>${c.cmcId ? ` <span class="mut">CMC #${esc(c.cmcId)}</span>` : ""}</td><td>${usd(c.tvlUsd)}</td><td>${usd(c.dexVolume24hUsd)}</td><td>${flow}</td><td>${venues}</td></tr>`;
+      const score = Number.isFinite(c.lpScore) ? `<span class="pill lv">${c.lpScore}${esc(c.lpGrade || "")}</span>` : "—";
+      return `<tr><td>${c.rank}</td><td><strong>${esc(c.name)}</strong> <span class="pill lv">T${c.tier}</span>${c.cmcId ? ` <span class="mut">CMC #${esc(c.cmcId)}</span>` : ""}</td><td>${usd(c.tvlUsd)}</td><td>${usd(c.dexVolume24hUsd)}</td><td>${flow}</td><td>${score}</td><td>${venues}</td></tr>`;
     })
     .join("\n");
+
+  const shortlist = CHAINS.chains
+    .filter((c) => c.tier <= 3 && Number.isFinite(c.lpScore))
+    .sort((a, b) => b.lpScore - a.lpScore || b.dexVolume24hUsd - a.dexVolume24hUsd)
+    .slice(0, 6)
+    .map((c) => `<strong>${esc(c.name)}</strong> <span class="mut">${c.lpScore}${esc(c.lpGrade || "")} · ${esc(c.topVenues[0]?.name || "no venue")}</span>`)
+    .join(" · ");
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -587,9 +615,10 @@ ${expandRows}
 
 <h2 id="chains">${esc(t.secChains)}</h2>
 <p class="intro">${esc(t.chainsIntro)}</p>
-<table><thead><tr><th>#</th><th>${esc(t.colChain)}</th><th>${esc(t.colTvl)}</th><th>${esc(t.colDex)}</th><th>${esc(t.flowTier)}</th><th>${esc(t.colVenues)}</th></tr></thead><tbody>
+<table><thead><tr><th>#</th><th>${esc(t.colChain)}</th><th>${esc(t.colTvl)}</th><th>${esc(t.colDex)}</th><th>${esc(t.flowTier)}</th><th>${esc(t.colScore)}</th><th>${esc(t.colVenues)}</th></tr></thead><tbody>
 ${chainRows}
 </tbody></table>
+<p class="mut"><strong>${esc(t.shortlistH)}</strong> ${esc(t.shortlistIntro)} ${shortlist}</p>
 <p class="mut">${esc(t.chainsCaveat)} <a href="/api/chain-liquidity.json">/api/chain-liquidity.json</a> · ${CHAINS.chains.length} chains · ${esc(CHAINS.updated)}</p>
 
 <h2 id="atl">${esc(t.secAtl)}</h2>
