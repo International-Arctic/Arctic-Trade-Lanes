@@ -31,6 +31,12 @@ type Registry = {
     discovery: { id: string; url: string; what: string }[];
     earn: { id: string; what: string; how: string }[];
     languages?: { served_locales: number; capacity: number; catalog: string; gate: string; note: string };
+    models?: {
+      openness: string; local_core: string; routing: string;
+      distribution: { id: string; what: string; url?: string }[];
+      parallel_providers: { id: string; what: string; url?: string }[];
+      rules: string[];
+    };
     contribute?: { name: string; url: string }[];
   };
   projects: Project[];
@@ -141,6 +147,7 @@ export function agentsPage(): Response {
   const discovery = reg?.integration.discovery || [];
   const earn = reg?.integration.earn || [];
   const languages = reg?.integration.languages;
+  const models = reg?.integration.models;
   const contribute = reg?.integration.contribute || [];
 
   const discoveryCards = discovery
@@ -177,7 +184,6 @@ export function agentsPage(): Response {
 <span class="chip">${projects.length} network projects</span>
 <span class="chip">${num(stars)} GitHub stars tracked</span>
 <span class="chip">${integrated} integrated partner${integrated === 1 ? "" : "s"}</span>
-${drafted ? `<span class="chip">${drafted} invitation packet${drafted === 1 ? "" : "s"} drafted</span>` : ""}
 <span class="chip">${drafted} invitation packet${drafted === 1 ? "" : "s"} drafted · never auto-sent</span>
 ${languages ? `<span class="chip">${languages.served_locales} locales served</span><span class="chip">${languages.capacity} languages in catalog</span>` : ""}
 <span class="chip">x402 · 5 USDC on Base</span>
@@ -219,14 +225,24 @@ curl -s -X POST ${SITE}/api/alpha/route-optimize \\
 ${languages ? `<p>${languages.served_locales} locales served today, <b>${languages.capacity}</b> languages declared by the local NMT catalog. ${esc(languages.note)}</p>
 <p class="small"><a href="${esc(languages.catalog)}" rel="noopener">Catalog</a> · <a href="${esc(languages.gate)}" rel="noopener">Coverage gate</a> · the same engines power <a href="/edge">/edge</a> offline translation.</p>` : `<p class="mut">Language catalog not loaded.</p>`}
 
-<h2>4 · The network</h2>
+<h2>4 · Models &amp; providers</h2>
+${models ? `<p>${esc(models.openness)}</p>
+<p class="small"><b>Local core:</b> ${esc(models.local_core)}</p>
+<p class="small"><b>Routing:</b> <code>${esc(models.routing)}</code></p>
+<div class="grid">
+  <div class="card"><b>Model distribution</b><p>${models.distribution.map((d) => (d.url ? `<a href="${esc(d.url)}" rel="noopener">${esc(d.id)}</a>` : esc(d.id)) + ` — ${esc(d.what)}`).join("<br>")}</p></div>
+  <div class="card"><b>Parallel providers (escalation)</b><p>${models.parallel_providers.map((d) => (d.url ? `<a href="${esc(d.url)}" rel="noopener">${esc(d.id)}</a>` : esc(d.id))).join(" · ")}</p></div>
+</div>
+<ul class="small">${models.rules.map((r) => `<li>${esc(r)}</li>`).join("")}</ul>` : `<p class="mut">Model/provider policy not loaded.</p>`}
+
+<h2>5 · The network</h2>
 <p class="small mut">Living list, refreshed from GitHub by <code>scripts/agentic-monitor.mjs --refresh</code>. Invitations are drafts only until a human sends them and records a receipt. Last refresh: ${esc(reg?.updated || "never")}.</p>
 <table>
 <thead><tr><th></th><th>Project</th><th>Repository</th><th class="n">Stars</th><th class="n">Last push</th><th>Invite</th></tr></thead>
 <tbody>${projectRows(projects)}</tbody>
 </table>
 
-<h2>5 · Contribute</h2>
+<h2>6 · Contribute</h2>
 <ul>${contributeRows}</ul>
 <p class="small mut">Paths that are open right now: language packs and NMT pairs, tool schemas for the swarm conductor, GIS/OSINT data, CI/CD and client code, and hardware nodes (browser tabs, QVAC peers). Details in <a href="/.well-known/agent-invite.json">agent-invite.json</a> and <a href="/llms.txt">llms.txt</a>.</p>
 </main>

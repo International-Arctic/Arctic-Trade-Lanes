@@ -16,7 +16,7 @@ marginal cost, and contributors -- people and agents -- capture most of the upsi
 | Registry | `data/agentic-projects.json` | 100 agentic projects: 97 OSS repos (harnesses, frameworks, infra, runtimes, finance agents) plus 3 product targets without an OSS repo (Grok Bots, Meta Muse, Bankr Bot). Live stars/last-push per repo; 5.78M combined stars. |
 | Monitor | `scripts/agentic-monitor.mjs` | `--refresh` (GitHub via `gh api`), `--check` (schema gate), `--list`, `--stats`, `--manifest`, `--invite <slug>` (draft packet). |
 | Public projection | `/api/agentic-network.json`, `/agents` | The registry as JSON and as an HTML invitation surface. |
-| Invitation manifest | `/.well-known/agent-invite.json` | Machine-readable: discovery endpoints, earn paths, languages, contribution repos. Generated, never hand-edited. |
+| Invitation manifest | `/.well-known/agent-invite.json` | Machine-readable: discovery endpoints, earn paths, languages, model/provider openness, contribution repos. Generated, never hand-edited. |
 | Contributor ladder | `public/edge/edge-core.mjs` (`EDGE_TIERS`) | Explorer 0 / Navigator 50 / Quartermaster 250 / Icebreaker 1,000 / Pole Star 5,000 verified credits. Recognition only -- it never changes what a job pays. |
 | Hardware pool | `/edge`, `/api/edge/pool.json` | Opt-in browser jobs (asset hashes, language-pack QA, map-pin boxes), server-verified, public ledger, no IP or user agent stored. |
 
@@ -41,6 +41,15 @@ marginal cost, and contributors -- people and agents -- capture most of the upsi
    describing what they use. Declined projects rest for a year.
 4. Per quarter: review the ladder thresholds against the actual credit distribution
    in `/api/edge/pool.json` and adjust only upward.
+
+## Model & provider openness
+
+- Abliterated / uncensored QAT variants and parallel competitive providers are welcome (top 100 and
+  beyond) as opt-in choices: `integration.models` in the registry, rendered on `/agents` and carried in
+  the manifest. They never replace the default local core (Gemma 4 QAT E2B/E4B + EmbeddingGemma 2)
+  or the first-hop routing.
+- Distribution stays sovereign (Hugging Face -> Pirate Face magnets -> QVAC P2P); providers are an
+  escalation tier behind local, household and swarm compute, and every surface stays OpenAI-compatible.
 
 ## Contribution economics
 

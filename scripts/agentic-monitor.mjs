@@ -100,6 +100,18 @@ function cmdCheck() {
   if (j.integration && !Array.isArray(j.integration.earn)) errs.push("integration.earn must be an array");
   if (j.integration && !j.integration.languages) errs.push("integration.languages is required");
   if (j.integration && !Array.isArray(j.integration.contribute)) errs.push("integration.contribute must be an array");
+  const models = j.integration && j.integration.models;
+  if (j.integration && !models) errs.push("integration.models is required");
+  if (models) {
+    if (!models.openness) errs.push("integration.models.openness is required");
+    if (!Array.isArray(models.parallel_providers) || models.parallel_providers.length === 0)
+      errs.push("integration.models.parallel_providers must be a non-empty array");
+    for (const pr of models.parallel_providers || []) {
+      if (!pr.id) errs.push("integration.models.parallel_providers: id is required");
+      if (pr.url && !/^https:\/\//.test(pr.url)) errs.push(`integration.models.parallel_providers ${pr.id}: url must be https`);
+    }
+    if (!Array.isArray(models.rules)) errs.push("integration.models.rules must be an array");
+  }
   if (errs.length) {
     for (const e of errs) console.error(`FAIL ${e}`);
     process.exit(1);
@@ -145,6 +157,7 @@ function cmdManifest() {
     discovery: j.integration.discovery,
     earn: j.integration.earn,
     languages: j.integration.languages,
+    models: j.integration.models,
     contribute: j.integration.contribute,
     policy: { drafts_only: true, no_scraped_emails: true, opt_in_contribution: true, credits_are_not_money: true },
     network: {
