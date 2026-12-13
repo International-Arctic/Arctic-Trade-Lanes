@@ -441,7 +441,7 @@ const PAGE_HEADERS: Record<string, string> = { "Cache-Control": "public, max-age
 
 /** Neutral people pages + homepage extras (2026-10-18). */
 const ATL_PEOPLE_RE = /^\/(?:(ru|zh|ja|ko|el|de|nl|fr|es|it|pt|tr|ar|hi|vi|id|da|fi|sv|nb|is)\/)?people(?:\/([a-z0-9-]+))?\/?$/;
-const ATL_HOME_RE = /^\/(?:(ru|zh|ja|ko|el|de|nl|fr|es|it|pt|tr|ar|hi|vi|id|da|fi|sv|nb|is)\/?)?$/;
+const ATL_HOME_RE = new RegExp(`^/(?:(${HOME_LOCALES.filter((l) => l !== "en").join("|")})/?)?$`);
 const HOME_X_HEADERS: Record<string, string> = { "X-ATL-Home": "extras", "Cache-Control": "public, max-age=120, s-maxage=600, stale-while-revalidate=600" };
 const V2_HEADERS: Record<string, string> = { "Cache-Control": "public, max-age=600, s-maxage=3600, stale-while-revalidate=86400", "X-ATL-V2": "page" };
 const V2_TYPES: Record<string, string> = { xml: "application/xml; charset=UTF-8", webp: "image/webp", json: "application/json; charset=UTF-8" };
