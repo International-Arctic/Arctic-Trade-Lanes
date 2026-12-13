@@ -608,7 +608,7 @@ ${link("/contribute", t.lContribute)}
 ${link(UM_ORIGIN, "$UM Radar")}
 ${link("https://github.com/UnicornsMap-com", t.lGhUm)}
 ${link("https://github.com/International-Arctic", t.lGhArctic)}
-${link(BANKR, t.lBankr)}
+${link(BANKR, t.lBankr)}${link(CMC, t.lCmc)}
 </div>
 
 <footer>Arctic Trade Lanes · ${esc(t.updated)} ${UPDATED} · <a href="${ORIGIN}/">arctictradelanes.com</a> · <a href="/api/onchain.json">JSON</a></footer>
