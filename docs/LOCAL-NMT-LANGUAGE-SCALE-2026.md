@@ -58,7 +58,7 @@ then the gate lists it as direct or pivot.
 
 ## CI/CD contract
 
-- `scripts/language-coverage.mjs` is the gate. `--min 13` enforces today's count of
+- `scripts/language-coverage.mjs` is the gate. `--min 21` enforces today's count of
   directly served locales; `--target 100` enforces the declared 100+ language
   capacity; `--gaps` turns red when a served locale loses every direct engine.
 - `.github/workflows/language-packs.yml` runs all three on every PR, plus

@@ -34,7 +34,7 @@ jobs:
       - name: Catalog is valid JSON
         run: jq -e '.engines[] | .id' data/qvac-nmt-catalog.json > /dev/null
       - name: Locale coverage (direct NMT engines >= 13)
-        run: node scripts/language-coverage.mjs --min 13
+        run: node scripts/language-coverage.mjs --min 21
       - name: 100+ language capacity (declared by the catalog)
         run: node scripts/language-coverage.mjs --target 100
       - name: Expansion path (at least 10 candidate locales remain)
