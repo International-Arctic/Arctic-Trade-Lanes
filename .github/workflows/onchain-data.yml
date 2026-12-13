@@ -1,0 +1,42 @@
+# Onchain data gates: the chain liquidity snapshot and the LP/MM plan must
+# stay internally consistent and fresh.
+# Read-only, no secrets, no network, no third-party actions.
+# Fails if the snapshot is older than 45 days, a row breaks its own sort or
+# score invariants, or the LP/MM plan drifts from the snapshot it was built on.
+name: onchain-data
+on:
+  pull_request:
+    paths:
+      - "data/chain-liquidity.json"
+      - "data/lp-mm-plan.json"
+      - "scripts/build-chain-liquidity.mjs"
+      - "scripts/lp-mm-plan.mjs"
+      - ".github/workflows/onchain-data.yml"
+  push:
+    branches: [main]
+    paths:
+      - "data/chain-liquidity.json"
+      - "data/lp-mm-plan.json"
+      - "scripts/build-chain-liquidity.mjs"
+      - "scripts/lp-mm-plan.mjs"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  gates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+      - name: Chain liquidity snapshot is valid and fresh
+        run: node scripts/build-chain-liquidity.mjs --check
+      - name: LP/MM plan matches the snapshot
+        run: node scripts/lp-mm-plan.mjs --check
+      - name: Summary
+        if: always()
+        run: |
+          node scripts/build-chain-liquidity.mjs --print | head -15
+          node scripts/lp-mm-plan.mjs --print | head -15
