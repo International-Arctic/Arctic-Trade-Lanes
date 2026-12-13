@@ -173,6 +173,7 @@ export function agentsPage(): Response {
     <a href="/contribute">Contribute</a>
     <a href="/pricing">Pricing</a>
     <a href="/llms.txt">llms.txt</a>
+    <a href="https://coinmarketcap.com/community/profile/alexdolbun/" rel="noopener">CMC community</a>
     <a href="https://github.com/International-Arctic" rel="noopener">GitHub</a>
   </nav>
 </header>
