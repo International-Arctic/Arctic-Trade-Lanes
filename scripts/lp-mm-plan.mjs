@@ -38,10 +38,12 @@ const MAX_CHAINS = 12;
 const SLEEVE = Math.max(0, Number(opt("--sleeve", "0")) || 0);
 const CAP = { A: 20, B: 10 };
 const STABLE_MIN = 50;
+const YIELD_MIN = 0.5;
+const YIELD_MAX = 2;
 const EPS = 0.005;
-
 const read = (p) => JSON.parse(readFileSync(p, "utf8"));
 const round2 = (n) => Math.round(n * 100) / 100;
+const round3 = (n) => Math.round(n * 1000) / 1000;
 const isNum = (n) => typeof n === "number" && Number.isFinite(n);
 
 function pairMix(grade) {
@@ -64,16 +66,16 @@ function pairMix(grade) {
   ];
 }
 
-function allocate(eligible) {
+function allocate(eligible, weight = (c) => c.lpScore) {
   const all = eligible.map((c) => ({ c, cap: CAP[c.lpGrade], got: 0 }));
   let open = all.slice();
   let remaining = 100;
   while (remaining > EPS && open.length) {
-    const total = open.reduce((s, o) => s + o.c.lpScore, 0);
+    const total = open.reduce((s, o) => s + weight(o.c), 0);
     if (!total) break;
     let moved = 0;
     for (const o of open) {
-      const share = remaining * (o.c.lpScore / total);
+      const share = remaining * (weight(o.c) / total);
       const give = Math.min(share, o.cap - o.got);
       o.got += give;
       moved += give;
@@ -92,15 +94,46 @@ function allocate(eligible) {
   return rows;
 }
 
-function build(src, sleeve) {
+function median(nums) {
+  if (!nums.length) return 0;
+  const s = [...nums].sort((a, b) => a - b);
+  const m = s.length >> 1;
+  return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+}
+
+// Fee-yield tilt: turnover = 24h DEX volume / DeFi TVL, i.e. the fee income a
+// dollar of depth actually sees (fees = volume x fee rate, so yield per dollar
+// is proportional to turnover). It separates a busy chain from a merely deep
+// one. The tilt is bounded around the eligible median -- depth stays the gate,
+// yield only reorders inside the per-chain caps.
+function yieldIndexOf(c, med) {
+  const t = Number(c.turnover24h) || 0;
+  if (!(med > 0)) return 1;
+  if (t <= 0) return YIELD_MIN;
+  return Math.min(YIELD_MAX, Math.max(YIELD_MIN, t / med));
+}
+
+const weightOf = (c) => c.lpScore * Math.sqrt(c.feeYieldIndex || 1);
+
+function eligiblePool(src) {
   const eligible = src.chains
     .filter((c) => (c.lpGrade === "A" || c.lpGrade === "B") && c.tier <= 3 && (c.topVenues || []).length)
     .sort((a, b) => b.lpScore - a.lpScore || b.dexVolume24hUsd - a.dexVolume24hUsd)
     .slice(0, MAX_CHAINS);
+  const med = median(eligible.map((c) => Number(c.turnover24h) || 0));
+  return { pool: eligible.map((c) => ({ ...c, feeYieldIndex: yieldIndexOf(c, med) })), med };
+}
 
-  const rows = allocate(eligible);
-  const chains = rows.map(({ c, pct }, i) => {
+function build(src, sleeve) {
+  const { pool: eligible, med } = eligiblePool(src);
+  const rows = allocate(eligible, weightOf);
+  const scoreOnly = new Map(allocate(eligible, (c) => c.lpScore).map(({ c, pct }) => [c.slug, pct]));
+  const chains = rows
+    .map(({ c, pct }) => ({ c, pct }))
+    .sort((a, b) => b.pct - a.pct || b.c.lpScore - a.c.lpScore)
+    .map(({ c, pct }, i) => {
     const mix = pairMix(c.lpGrade);
+    const base = scoreOnly.get(c.slug) || 0;
     return {
       rank: i + 1,
       name: c.name,
@@ -110,9 +143,14 @@ function build(src, sleeve) {
       lpGrade: c.lpGrade,
       tier: c.tier,
       tvlUsd: c.tvlUsd,
+      turnover24h: c.turnover24h,
       dexVolume24hUsd: c.dexVolume24hUsd,
+      feeYieldIndex: round3(c.feeYieldIndex),
+      scoreWeight: round2(weightOf(c)),
       venues: (c.topVenues || []).slice(0, 3).map((v) => ({ name: v.name, volume24hUsd: v.volume24hUsd })),
       allocationPct: pct,
+      allocationScoreOnlyPct: base,
+      yieldTiltDeltaPct: round2(pct - base),
       allocationUsd: sleeve ? round2((pct / 100) * sleeve) : null,
       pairs: mix.map((m) => ({ ...m, pctOfChain: m.pct, pctOfSleeve: round2((pct * m.pct) / 100) })),
     };
@@ -133,6 +171,7 @@ function build(src, sleeve) {
       "Planning artifact only. Not investment advice, not a yield promise. It holds no keys and submits no transaction; any executor signs its own transactions and keeps its own receipts.",
     rules: {
       eligibility: "lpGrade A or B, tier <= 3, at least one measured venue",
+      weighting: `lpScore x sqrt(feeYieldIndex); feeYieldIndex = clamp(turnover24h / median turnover of the eligible pool, ${YIELD_MIN}, ${YIELD_MAX}). Snapshot calibration: rho(score, 24h volume) ${src.calibration?.spearmanScoreVsVolume ?? "n/a"}, rho(score, turnover) ${src.calibration?.spearmanScoreVsTurnover ?? "n/a"} -- the score ranks depth+flow, yield tilts the split, depth stays the gate`,
       maxChains: MAX_CHAINS,
       perChainCapPct: CAP,
       stableShareMinPct: STABLE_MIN,
@@ -151,6 +190,7 @@ function build(src, sleeve) {
       plannedChains: chains.length,
       allocatedPct,
       allocatedUsd: sleeve ? round2((allocatedPct / 100) * sleeve) : null,
+      medianTurnover24h: round3(med),
       stablePct,
     },
     chains,
@@ -159,6 +199,8 @@ function build(src, sleeve) {
 
 function check(plan, src) {
   const fail = [];
+  const { pool } = eligiblePool(src);
+  const poolBySlug = new Map(pool.map((c) => [c.slug, c]));
   const ok = (cond, msg) => {
     if (!cond) fail.push(msg);
   };
@@ -176,6 +218,14 @@ function check(plan, src) {
     if (!live) continue;
     ok((live.lpGrade === "A" || live.lpGrade === "B") && live.tier <= 3 && (live.topVenues || []).length, `${row.slug} is not eligible`);
     ok(row.allocationPct <= CAP[live.lpGrade] + EPS, `${row.slug} over cap ${CAP[live.lpGrade]}`);
+    const pooled = poolBySlug.get(row.slug);
+    ok(!!pooled, `${row.slug} not in the eligible pool`);
+    if (pooled) {
+      ok(row.feeYieldIndex >= YIELD_MIN && row.feeYieldIndex <= YIELD_MAX, `${row.slug} feeYieldIndex ${row.feeYieldIndex} outside [${YIELD_MIN}, ${YIELD_MAX}]`);
+      ok(Math.abs(row.feeYieldIndex - round3(pooled.feeYieldIndex)) <= 0.001, `${row.slug} feeYieldIndex ${row.feeYieldIndex} != recomputed ${round3(pooled.feeYieldIndex)}`);
+      ok(Math.abs(row.scoreWeight - round2(weightOf(pooled))) <= 0.01, `${row.slug} scoreWeight ${row.scoreWeight} != recomputed ${round2(weightOf(pooled))}`);
+    }
+    ok(Math.abs(row.yieldTiltDeltaPct - round2(row.allocationPct - row.allocationScoreOnlyPct)) <= 0.011, `${row.slug} yieldTiltDeltaPct inconsistent`);
     ok(isNum(row.allocationPct) && row.allocationPct > 0, `${row.slug} bad allocation`);
     sum += row.allocationPct;
     const pairSum = row.pairs.reduce((s, p) => s + p.pctOfChain, 0);
@@ -191,11 +241,11 @@ function check(plan, src) {
 function print(plan) {
   const pad = (s, n) => String(s).padEnd(n);
   console.log(`LP/MM plan · sleeve ${plan.sleeveUsd ? "$" + plan.sleeveUsd : "100%"} · snapshot ${plan.snapshotUpdated}`);
-  console.log(`${pad("#", 3)}${pad("chain", 16)}${pad("gr", 4)}${pad("score", 6)}${pad("alloc", 8)}${pad("stable", 8)}top venue`);
+  console.log(`${pad("#", 3)}${pad("chain", 16)}${pad("gr", 4)}${pad("score", 6)}${pad("yld", 6)}${pad("alloc", 8)}${pad("d-base", 8)}${pad("stable", 8)}top venue`);
   for (const c of plan.chains) {
     const stable = c.pairs.find((p) => p.pairClass === "stable-stable")?.pctOfSleeve || 0;
     console.log(
-      `${pad(c.rank, 3)}${pad(c.name, 16)}${pad(c.lpGrade, 4)}${pad(c.lpScore, 6)}${pad(c.allocationPct + "%", 8)}${pad(stable + "%", 8)}${c.venues[0]?.name || "-"}`,
+      `${pad(c.rank, 3)}${pad(c.name, 16)}${pad(c.lpGrade, 4)}${pad(c.lpScore, 6)}${pad(c.feeYieldIndex, 6)}${pad(c.allocationPct + "%", 8)}${pad((c.yieldTiltDeltaPct > 0 ? "+" : "") + c.yieldTiltDeltaPct, 8)}${pad(stable + "%", 8)}${c.venues[0]?.name || "-"}`,
     );
   }
   console.log(`allocated ${plan.totals.allocatedPct}% · stable ${plan.totals.stablePct}% · ${plan.totals.plannedChains}/${plan.totals.eligibleChains} eligible chains`);

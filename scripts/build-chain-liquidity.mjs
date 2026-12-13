@@ -18,6 +18,7 @@
  *   node scripts/build-chain-liquidity.mjs            fetch and write the snapshot
  *   node scripts/build-chain-liquidity.mjs --check    validate the existing snapshot
  *   node scripts/build-chain-liquidity.mjs --print    print the current tiers
+ *   node scripts/build-chain-liquidity.mjs --calibrate  how well the LP score ranks volume and turnover
  * No dependencies.
  */
 import { readFileSync, writeFileSync } from "node:fs";
@@ -81,6 +82,62 @@ function lpGradeOf(score) {
 function round(n, d = 2) {
   const f = 10 ** d;
   return Math.round(n * f) / f;
+}
+
+// Tied ranks, 1-based, average rank inside a tie group.
+function ranks(vals) {
+  const order = vals.map((v, i) => [v, i]).sort((a, b) => a[0] - b[0]);
+  const out = new Array(vals.length);
+  let i = 0;
+  while (i < order.length) {
+    let j = i;
+    while (j + 1 < order.length && order[j + 1][0] === order[i][0]) j++;
+    const r = (i + j) / 2 + 1;
+    for (let k = i; k <= j; k++) out[order[k][1]] = r;
+    i = j + 1;
+  }
+  return out;
+}
+
+function spearman(xs, ys) {
+  const n = xs.length;
+  if (n < 3) return 0;
+  const rx = ranks(xs);
+  const ry = ranks(ys);
+  const mx = rx.reduce((s, v) => s + v, 0) / n;
+  const my = ry.reduce((s, v) => s + v, 0) / n;
+  let num = 0;
+  let dx = 0;
+  let dy = 0;
+  for (let i = 0; i < n; i++) {
+    const a = rx[i] - mx;
+    const b = ry[i] - my;
+    num += a * b;
+    dx += a * a;
+    dy += b * b;
+  }
+  return dx && dy ? num / Math.sqrt(dx * dy) : 0;
+}
+
+// How well the heuristic actually ranks: it is built to predict volume, so a
+// low correlation with volume would mean the weights no longer describe the
+// data. Turnover (24h volume / TVL) is the fee income per dollar of depth; the
+// score is NOT built for it, and the recorded overlap shows how far off it is.
+function calibrationOf(rows) {
+  const r3 = (n) => round(n, 3);
+  const top = (key) => new Set([...rows].sort((a, b) => b[key] - a[key]).slice(0, 10).map((r) => r.slug));
+  const overlap = (a, b) => [...a].filter((x) => b.has(x)).length;
+  const byScore = top("lpScore");
+  return {
+    n: rows.length,
+    spearmanScoreVsVolume: r3(spearman(rows.map((r) => r.lpScore), rows.map((r) => r.dexVolume24hUsd))),
+    spearmanScoreVsTurnover: r3(spearman(rows.map((r) => r.lpScore), rows.map((r) => r.turnover24h))),
+    spearmanTvlVsTurnover: r3(spearman(rows.map((r) => r.tvlUsd), rows.map((r) => r.turnover24h))),
+    top10OverlapVolume: overlap(byScore, top("dexVolume24hUsd")),
+    top10OverlapTurnover: overlap(byScore, top("turnover24h")),
+    reading:
+      "Spearman rho of the LP score against realized 24h DEX volume (what it is built to rank) and against turnover = volume/TVL (fee income per dollar). Depth does not imply turnover: lp-mm-plan tilts its allocation by turnover inside its caps.",
+  };
 }
 
 async function fetchJson(url) {
@@ -156,6 +213,7 @@ async function build() {
       score: "0-100 heuristic: 45% log TVL depth, 35% log 24h DEX flow, 20% venue breadth. Our ranking, not a measurement and not advice.",
       grades: { A: ">= 75", B: "60-74", C: "45-59", D: "< 45" },
     },
+    calibration: calibrationOf(rows),
     totals: {
       chains: rows.length,
       tier1: rows.filter((r) => r.tier === 1).length,
@@ -203,7 +261,16 @@ function check() {
   for (const n of [1, 2, 3, 4]) if (t[`tier${n}`] !== count(n)) fail(`totals.tier${n} != counted ${count(n)}`);
   if (t.gradeA !== (j.chains || []).filter((r) => r.lpGrade === "A").length) fail("totals.gradeA mismatch");
   if (t.gradeB !== (j.chains || []).filter((r) => r.lpGrade === "B").length) fail("totals.gradeB mismatch");
-  if (!process.exitCode) console.log(`OK ${j.chains.length} chains · tiers ${t.tier1}/${t.tier2}/${t.tier3}/${t.tier4} · updated ${j.updated}`);
+  const cal = calibrationOf(j.chains || []);
+  for (const k of Object.keys(cal)) {
+    if (k === "reading") continue;
+    if (j.calibration?.[k] !== cal[k]) fail(`calibration.${k} is ${j.calibration?.[k]} but recomputes to ${cal[k]} -- rerun the builder`);
+  }
+  if (!(cal.spearmanScoreVsVolume >= 0.8)) fail(`lp score no longer predicts volume (rho ${cal.spearmanScoreVsVolume} < 0.8) -- revisit the weights`);
+  if (!process.exitCode)
+    console.log(
+      `OK ${j.chains.length} chains · tiers ${t.tier1}/${t.tier2}/${t.tier3}/${t.tier4} · rho(score,vol) ${cal.spearmanScoreVsVolume} · rho(score,turnover) ${cal.spearmanScoreVsTurnover} · updated ${j.updated}`,
+    );
 }
 
 function print() {
@@ -214,7 +281,22 @@ function print() {
   }
 }
 
+function calibrate() {
+  const j = JSON.parse(readFileSync(OUT, "utf8"));
+  const c = calibrationOf(j.chains);
+  console.log(`calibration · ${c.n} chains · snapshot ${j.updated}`);
+  console.log(`rho score vs volume    ${c.spearmanScoreVsVolume}   (the score is built for this)`);
+  console.log(`rho score vs turnover  ${c.spearmanScoreVsTurnover}   (fee yield per dollar)`);
+  console.log(`rho TVL   vs turnover  ${c.spearmanTvlVsTurnover}   (depth vs yield)`);
+  console.log(`top-10 overlap: volume ${c.top10OverlapVolume}/10 · turnover ${c.top10OverlapTurnover}/10`);
+  console.log("\n  # chain              LP  turnover  24h $M");
+  for (const r of [...j.chains].sort((a, b) => b.turnover24h - a.turnover24h).slice(0, 15)) {
+    console.log(`${String(r.rank).padStart(3)} ${r.name.padEnd(18)} ${String(r.lpScore).padStart(3)} ${String(r.turnover24h).padStart(8)} ${(r.dexVolume24hUsd / 1e6).toFixed(1).padStart(9)}`);
+  }
+}
+
 if (has("--check")) check();
+else if (has("--calibrate")) calibrate();
 else if (has("--print")) print();
 else {
   const snapshot = await build();

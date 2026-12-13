@@ -1,12 +1,13 @@
 {
   "schema": "atl-lp-mm-plan/1",
-  "generatedAt": "2026-12-13T14:49:44.072Z",
+  "generatedAt": "2026-12-13T16:33:22.806Z",
   "source": "data/chain-liquidity.json",
   "snapshotUpdated": "2026-12-13",
-  "sleeveUsd": 100000,
+  "sleeveUsd": null,
   "disclaimer": "Planning artifact only. Not investment advice, not a yield promise. It holds no keys and submits no transaction; any executor signs its own transactions and keeps its own receipts.",
   "rules": {
     "eligibility": "lpGrade A or B, tier <= 3, at least one measured venue",
+    "weighting": "lpScore x sqrt(feeYieldIndex); feeYieldIndex = clamp(turnover24h / median turnover of the eligible pool, 0.5, 2). Snapshot calibration: rho(score, 24h volume) 0.869, rho(score, turnover) 0.754 -- the score ranks depth+flow, yield tilts the split, depth stays the gate",
     "maxChains": 12,
     "perChainCapPct": {
       "A": 20,
@@ -27,96 +28,24 @@
     "eligibleChains": 19,
     "plannedChains": 12,
     "allocatedPct": 100,
-    "allocatedUsd": 100000,
-    "stablePct": 51.08
+    "allocatedUsd": null,
+    "medianTurnover24h": 0.083,
+    "stablePct": 51.1
   },
   "chains": [
     {
       "rank": 1,
-      "name": "Ethereum",
-      "slug": "ethereum",
-      "cmcId": "1027",
-      "lpScore": 98,
-      "lpGrade": "A",
-      "tier": 1,
-      "tvlUsd": 32251876008,
-      "dexVolume24hUsd": 641323488.08,
-      "venues": [
-        {
-          "name": "Uniswap V4",
-          "volume24hUsd": 232218421
-        },
-        {
-          "name": "Uniswap V3",
-          "volume24hUsd": 100618284
-        },
-        {
-          "name": "Fluid DEX",
-          "volume24hUsd": 61460650
-        }
-      ],
-      "allocationPct": 9.84,
-      "allocationUsd": 9840,
-      "pairs": [
-        {
-          "pairClass": "stable-stable",
-          "examples": [
-            "USDC/USDT",
-            "USDC/DAI"
-          ],
-          "maxSlippageBps": 5,
-          "rebalanceHours": 12,
-          "pct": 50,
-          "pctOfChain": 50,
-          "pctOfSleeve": 4.92
-        },
-        {
-          "pairClass": "bluechip-stable",
-          "examples": [
-            "ETH/USDC",
-            "SOL/USDC",
-            "BTC/USDC"
-          ],
-          "maxSlippageBps": 15,
-          "rebalanceHours": 6,
-          "pct": 30,
-          "pctOfChain": 30,
-          "pctOfSleeve": 2.95
-        },
-        {
-          "pairClass": "native-stable",
-          "examples": [
-            "chain native/USDC"
-          ],
-          "maxSlippageBps": 30,
-          "rebalanceHours": 4,
-          "pct": 15,
-          "pctOfChain": 15,
-          "pctOfSleeve": 1.48
-        },
-        {
-          "pairClass": "long-tail",
-          "examples": [
-            "launch / ecosystem pairs"
-          ],
-          "maxSlippageBps": 50,
-          "rebalanceHours": 1,
-          "pct": 5,
-          "pctOfChain": 5,
-          "pctOfSleeve": 0.49
-        }
-      ]
-    },
-    {
-      "rank": 2,
       "name": "Solana",
       "slug": "solana",
       "cmcId": "5426",
       "lpScore": 95,
       "lpGrade": "A",
       "tier": 1,
-      "tvlUsd": 4039151579.91,
+      "tvlUsd": 4037068677.63,
+      "turnover24h": 0.188,
       "dexVolume24hUsd": 759932916.49,
+      "feeYieldIndex": 2,
+      "scoreWeight": 134.35,
       "venues": [
         {
           "name": "PumpSwap",
@@ -131,8 +60,10 @@
           "volume24hUsd": 88405542
         }
       ],
-      "allocationPct": 9.53,
-      "allocationUsd": 9530,
+      "allocationPct": 12.61,
+      "allocationScoreOnlyPct": 9.53,
+      "yieldTiltDeltaPct": 3.08,
+      "allocationUsd": null,
       "pairs": [
         {
           "pairClass": "stable-stable",
@@ -144,7 +75,7 @@
           "rebalanceHours": 12,
           "pct": 50,
           "pctOfChain": 50,
-          "pctOfSleeve": 4.76
+          "pctOfSleeve": 6.31
         },
         {
           "pairClass": "bluechip-stable",
@@ -157,7 +88,7 @@
           "rebalanceHours": 6,
           "pct": 30,
           "pctOfChain": 30,
-          "pctOfSleeve": 2.86
+          "pctOfSleeve": 3.78
         },
         {
           "pairClass": "native-stable",
@@ -168,7 +99,7 @@
           "rebalanceHours": 4,
           "pct": 15,
           "pctOfChain": 15,
-          "pctOfSleeve": 1.43
+          "pctOfSleeve": 1.89
         },
         {
           "pairClass": "long-tail",
@@ -179,20 +110,23 @@
           "rebalanceHours": 1,
           "pct": 5,
           "pctOfChain": 5,
-          "pctOfSleeve": 0.48
+          "pctOfSleeve": 0.63
         }
       ]
     },
     {
-      "rank": 3,
+      "rank": 2,
       "name": "Base",
       "slug": "base",
       "cmcId": null,
       "lpScore": 93,
       "lpGrade": "A",
       "tier": 1,
-      "tvlUsd": 3851855249.58,
+      "tvlUsd": 3854541225.69,
+      "turnover24h": 0.142,
       "dexVolume24hUsd": 547631320.45,
+      "feeYieldIndex": 1.701,
+      "scoreWeight": 121.28,
       "venues": [
         {
           "name": "Aero Slipstream",
@@ -207,8 +141,10 @@
           "volume24hUsd": 36765820
         }
       ],
-      "allocationPct": 9.33,
-      "allocationUsd": 9330,
+      "allocationPct": 11.39,
+      "allocationScoreOnlyPct": 9.33,
+      "yieldTiltDeltaPct": 2.06,
+      "allocationUsd": null,
       "pairs": [
         {
           "pairClass": "stable-stable",
@@ -220,7 +156,7 @@
           "rebalanceHours": 12,
           "pct": 50,
           "pctOfChain": 50,
-          "pctOfSleeve": 4.67
+          "pctOfSleeve": 5.7
         },
         {
           "pairClass": "bluechip-stable",
@@ -233,7 +169,7 @@
           "rebalanceHours": 6,
           "pct": 30,
           "pctOfChain": 30,
-          "pctOfSleeve": 2.8
+          "pctOfSleeve": 3.42
         },
         {
           "pairClass": "native-stable",
@@ -244,7 +180,7 @@
           "rebalanceHours": 4,
           "pct": 15,
           "pctOfChain": 15,
-          "pctOfSleeve": 1.4
+          "pctOfSleeve": 1.71
         },
         {
           "pairClass": "long-tail",
@@ -255,248 +191,23 @@
           "rebalanceHours": 1,
           "pct": 5,
           "pctOfChain": 5,
-          "pctOfSleeve": 0.47
+          "pctOfSleeve": 0.57
         }
       ]
     },
     {
-      "rank": 4,
-      "name": "BSC",
-      "slug": "bsc",
-      "cmcId": "1839",
-      "lpScore": 92,
-      "lpGrade": "A",
-      "tier": 1,
-      "tvlUsd": 3645460740.86,
-      "dexVolume24hUsd": 481727082.2,
-      "venues": [
-        {
-          "name": "PancakeSwap AMM V3",
-          "volume24hUsd": 185258055
-        },
-        {
-          "name": "PancakeSwap Infinity",
-          "volume24hUsd": 127677930
-        },
-        {
-          "name": "Metric V1",
-          "volume24hUsd": 33144999
-        }
-      ],
-      "allocationPct": 9.23,
-      "allocationUsd": 9230,
-      "pairs": [
-        {
-          "pairClass": "stable-stable",
-          "examples": [
-            "USDC/USDT",
-            "USDC/DAI"
-          ],
-          "maxSlippageBps": 5,
-          "rebalanceHours": 12,
-          "pct": 50,
-          "pctOfChain": 50,
-          "pctOfSleeve": 4.62
-        },
-        {
-          "pairClass": "bluechip-stable",
-          "examples": [
-            "ETH/USDC",
-            "SOL/USDC",
-            "BTC/USDC"
-          ],
-          "maxSlippageBps": 15,
-          "rebalanceHours": 6,
-          "pct": 30,
-          "pctOfChain": 30,
-          "pctOfSleeve": 2.77
-        },
-        {
-          "pairClass": "native-stable",
-          "examples": [
-            "chain native/USDC"
-          ],
-          "maxSlippageBps": 30,
-          "rebalanceHours": 4,
-          "pct": 15,
-          "pctOfChain": 15,
-          "pctOfSleeve": 1.38
-        },
-        {
-          "pairClass": "long-tail",
-          "examples": [
-            "launch / ecosystem pairs"
-          ],
-          "maxSlippageBps": 50,
-          "rebalanceHours": 1,
-          "pct": 5,
-          "pctOfChain": 5,
-          "pctOfSleeve": 0.46
-        }
-      ]
-    },
-    {
-      "rank": 5,
-      "name": "Hyperliquid L1",
-      "slug": "hyperliquid",
-      "cmcId": "32196",
-      "lpScore": 85,
-      "lpGrade": "A",
-      "tier": 1,
-      "tvlUsd": 2180034536.06,
-      "dexVolume24hUsd": 152782270.9,
-      "venues": [
-        {
-          "name": "Hyperliquid Spot Orderbook",
-          "volume24hUsd": 60890912
-        },
-        {
-          "name": "Unit",
-          "volume24hUsd": 31937010
-        },
-        {
-          "name": "Project X",
-          "volume24hUsd": 20307793
-        }
-      ],
-      "allocationPct": 8.53,
-      "allocationUsd": 8530,
-      "pairs": [
-        {
-          "pairClass": "stable-stable",
-          "examples": [
-            "USDC/USDT",
-            "USDC/DAI"
-          ],
-          "maxSlippageBps": 5,
-          "rebalanceHours": 12,
-          "pct": 50,
-          "pctOfChain": 50,
-          "pctOfSleeve": 4.26
-        },
-        {
-          "pairClass": "bluechip-stable",
-          "examples": [
-            "ETH/USDC",
-            "SOL/USDC",
-            "BTC/USDC"
-          ],
-          "maxSlippageBps": 15,
-          "rebalanceHours": 6,
-          "pct": 30,
-          "pctOfChain": 30,
-          "pctOfSleeve": 2.56
-        },
-        {
-          "pairClass": "native-stable",
-          "examples": [
-            "chain native/USDC"
-          ],
-          "maxSlippageBps": 30,
-          "rebalanceHours": 4,
-          "pct": 15,
-          "pctOfChain": 15,
-          "pctOfSleeve": 1.28
-        },
-        {
-          "pairClass": "long-tail",
-          "examples": [
-            "launch / ecosystem pairs"
-          ],
-          "maxSlippageBps": 50,
-          "rebalanceHours": 1,
-          "pct": 5,
-          "pctOfChain": 5,
-          "pctOfSleeve": 0.43
-        }
-      ]
-    },
-    {
-      "rank": 6,
-      "name": "Tron",
-      "slug": "tron",
-      "cmcId": "1958",
-      "lpScore": 83,
-      "lpGrade": "A",
-      "tier": 1,
-      "tvlUsd": 3925792945.8,
-      "dexVolume24hUsd": 40314499,
-      "venues": [
-        {
-          "name": "SunSwap V4",
-          "volume24hUsd": 20570971
-        },
-        {
-          "name": "SUNSwap V3",
-          "volume24hUsd": 13486765
-        },
-        {
-          "name": "RedotPay Card",
-          "volume24hUsd": 4654422
-        }
-      ],
-      "allocationPct": 8.32,
-      "allocationUsd": 8320,
-      "pairs": [
-        {
-          "pairClass": "stable-stable",
-          "examples": [
-            "USDC/USDT",
-            "USDC/DAI"
-          ],
-          "maxSlippageBps": 5,
-          "rebalanceHours": 12,
-          "pct": 50,
-          "pctOfChain": 50,
-          "pctOfSleeve": 4.16
-        },
-        {
-          "pairClass": "bluechip-stable",
-          "examples": [
-            "ETH/USDC",
-            "SOL/USDC",
-            "BTC/USDC"
-          ],
-          "maxSlippageBps": 15,
-          "rebalanceHours": 6,
-          "pct": 30,
-          "pctOfChain": 30,
-          "pctOfSleeve": 2.5
-        },
-        {
-          "pairClass": "native-stable",
-          "examples": [
-            "chain native/USDC"
-          ],
-          "maxSlippageBps": 30,
-          "rebalanceHours": 4,
-          "pct": 15,
-          "pctOfChain": 15,
-          "pctOfSleeve": 1.25
-        },
-        {
-          "pairClass": "long-tail",
-          "examples": [
-            "launch / ecosystem pairs"
-          ],
-          "maxSlippageBps": 50,
-          "rebalanceHours": 1,
-          "pct": 5,
-          "pctOfChain": 5,
-          "pctOfSleeve": 0.42
-        }
-      ]
-    },
-    {
-      "rank": 7,
+      "rank": 3,
       "name": "Robinhood Chain",
       "slug": "robinhood",
       "cmcId": null,
       "lpScore": 82,
       "lpGrade": "A",
       "tier": 2,
-      "tvlUsd": 948817070.33,
+      "tvlUsd": 950084765.67,
+      "turnover24h": 0.181,
       "dexVolume24hUsd": 172115246.05,
+      "feeYieldIndex": 2,
+      "scoreWeight": 115.97,
       "venues": [
         {
           "name": "Uniswap V4",
@@ -511,8 +222,10 @@
           "volume24hUsd": 33932704
         }
       ],
-      "allocationPct": 8.22,
-      "allocationUsd": 8220,
+      "allocationPct": 10.89,
+      "allocationScoreOnlyPct": 8.22,
+      "yieldTiltDeltaPct": 2.67,
+      "allocationUsd": null,
       "pairs": [
         {
           "pairClass": "stable-stable",
@@ -524,7 +237,7 @@
           "rebalanceHours": 12,
           "pct": 50,
           "pctOfChain": 50,
-          "pctOfSleeve": 4.11
+          "pctOfSleeve": 5.45
         },
         {
           "pairClass": "bluechip-stable",
@@ -537,7 +250,7 @@
           "rebalanceHours": 6,
           "pct": 30,
           "pctOfChain": 30,
-          "pctOfSleeve": 2.47
+          "pctOfSleeve": 3.27
         },
         {
           "pairClass": "native-stable",
@@ -548,7 +261,7 @@
           "rebalanceHours": 4,
           "pct": 15,
           "pctOfChain": 15,
-          "pctOfSleeve": 1.23
+          "pctOfSleeve": 1.63
         },
         {
           "pairClass": "long-tail",
@@ -559,112 +272,41 @@
           "rebalanceHours": 1,
           "pct": 5,
           "pctOfChain": 5,
-          "pctOfSleeve": 0.41
+          "pctOfSleeve": 0.54
         }
       ]
     },
     {
-      "rank": 8,
-      "name": "Arbitrum",
-      "slug": "arbitrum",
-      "cmcId": "11841",
-      "lpScore": 79,
+      "rank": 4,
+      "name": "BSC",
+      "slug": "bsc",
+      "cmcId": "1839",
+      "lpScore": 92,
       "lpGrade": "A",
-      "tier": 2,
-      "tvlUsd": 1068683986.63,
-      "dexVolume24hUsd": 65684272.57,
+      "tier": 1,
+      "tvlUsd": 3652277263.36,
+      "turnover24h": 0.132,
+      "dexVolume24hUsd": 481727082.2,
+      "feeYieldIndex": 1.581,
+      "scoreWeight": 115.67,
       "venues": [
         {
-          "name": "Uniswap V3",
-          "volume24hUsd": 21496382
+          "name": "PancakeSwap AMM V3",
+          "volume24hUsd": 185258055
         },
         {
-          "name": "Aero Slipstream",
-          "volume24hUsd": 14986549
-        },
-        {
-          "name": "Uniswap V4",
-          "volume24hUsd": 7413808
-        }
-      ],
-      "allocationPct": 7.92,
-      "allocationUsd": 7920,
-      "pairs": [
-        {
-          "pairClass": "stable-stable",
-          "examples": [
-            "USDC/USDT",
-            "USDC/DAI"
-          ],
-          "maxSlippageBps": 5,
-          "rebalanceHours": 12,
-          "pct": 50,
-          "pctOfChain": 50,
-          "pctOfSleeve": 3.96
-        },
-        {
-          "pairClass": "bluechip-stable",
-          "examples": [
-            "ETH/USDC",
-            "SOL/USDC",
-            "BTC/USDC"
-          ],
-          "maxSlippageBps": 15,
-          "rebalanceHours": 6,
-          "pct": 30,
-          "pctOfChain": 30,
-          "pctOfSleeve": 2.38
-        },
-        {
-          "pairClass": "native-stable",
-          "examples": [
-            "chain native/USDC"
-          ],
-          "maxSlippageBps": 30,
-          "rebalanceHours": 4,
-          "pct": 15,
-          "pctOfChain": 15,
-          "pctOfSleeve": 1.19
-        },
-        {
-          "pairClass": "long-tail",
-          "examples": [
-            "launch / ecosystem pairs"
-          ],
-          "maxSlippageBps": 50,
-          "rebalanceHours": 1,
-          "pct": 5,
-          "pctOfChain": 5,
-          "pctOfSleeve": 0.4
-        }
-      ]
-    },
-    {
-      "rank": 9,
-      "name": "Polygon",
-      "slug": "polygon",
-      "cmcId": "28321",
-      "lpScore": 75,
-      "lpGrade": "A",
-      "tier": 2,
-      "tvlUsd": 591244520.39,
-      "dexVolume24hUsd": 50787547.09,
-      "venues": [
-        {
-          "name": "Polymarket International",
-          "volume24hUsd": 14424147
-        },
-        {
-          "name": "Uniswap V4",
-          "volume24hUsd": 10431789
+          "name": "PancakeSwap Infinity",
+          "volume24hUsd": 127677930
         },
         {
           "name": "Metric V1",
-          "volume24hUsd": 7635009
+          "volume24hUsd": 33144999
         }
       ],
-      "allocationPct": 7.52,
-      "allocationUsd": 7520,
+      "allocationPct": 10.86,
+      "allocationScoreOnlyPct": 9.23,
+      "yieldTiltDeltaPct": 1.63,
+      "allocationUsd": null,
       "pairs": [
         {
           "pairClass": "stable-stable",
@@ -676,7 +318,7 @@
           "rebalanceHours": 12,
           "pct": 50,
           "pctOfChain": 50,
-          "pctOfSleeve": 3.76
+          "pctOfSleeve": 5.43
         },
         {
           "pairClass": "bluechip-stable",
@@ -689,7 +331,7 @@
           "rebalanceHours": 6,
           "pct": 30,
           "pctOfChain": 30,
-          "pctOfSleeve": 2.26
+          "pctOfSleeve": 3.26
         },
         {
           "pairClass": "native-stable",
@@ -700,7 +342,7 @@
           "rebalanceHours": 4,
           "pct": 15,
           "pctOfChain": 15,
-          "pctOfSleeve": 1.13
+          "pctOfSleeve": 1.63
         },
         {
           "pairClass": "long-tail",
@@ -711,150 +353,23 @@
           "rebalanceHours": 1,
           "pct": 5,
           "pctOfChain": 5,
-          "pctOfSleeve": 0.38
+          "pctOfSleeve": 0.54
         }
       ]
     },
     {
-      "rank": 10,
-      "name": "Ink",
-      "slug": "ink",
-      "cmcId": null,
-      "lpScore": 74,
-      "lpGrade": "B",
-      "tier": 2,
-      "tvlUsd": 688786954.85,
-      "dexVolume24hUsd": 37421637.59,
-      "venues": [
-        {
-          "name": "Uniswap V4",
-          "volume24hUsd": 36623762
-        },
-        {
-          "name": "Aero Slipstream",
-          "volume24hUsd": 608447
-        },
-        {
-          "name": "Nado Spot",
-          "volume24hUsd": 75534
-        }
-      ],
-      "allocationPct": 7.42,
-      "allocationUsd": 7420,
-      "pairs": [
-        {
-          "pairClass": "stable-stable",
-          "examples": [
-            "USDC/USDT",
-            "USDC/DAI"
-          ],
-          "maxSlippageBps": 5,
-          "rebalanceHours": 12,
-          "pct": 55,
-          "pctOfChain": 55,
-          "pctOfSleeve": 4.08
-        },
-        {
-          "pairClass": "bluechip-stable",
-          "examples": [
-            "ETH/USDC",
-            "SOL/USDC",
-            "BTC/USDC"
-          ],
-          "maxSlippageBps": 15,
-          "rebalanceHours": 6,
-          "pct": 30,
-          "pctOfChain": 30,
-          "pctOfSleeve": 2.23
-        },
-        {
-          "pairClass": "native-stable",
-          "examples": [
-            "chain native/USDC"
-          ],
-          "maxSlippageBps": 30,
-          "rebalanceHours": 4,
-          "pct": 15,
-          "pctOfChain": 15,
-          "pctOfSleeve": 1.11
-        }
-      ]
-    },
-    {
-      "rank": 11,
-      "name": "Avalanche",
-      "slug": "avax",
-      "cmcId": "5805",
-      "lpScore": 71,
-      "lpGrade": "B",
-      "tier": 2,
-      "tvlUsd": 406308276.95,
-      "dexVolume24hUsd": 33261138.54,
-      "venues": [
-        {
-          "name": "Pharaoh V3",
-          "volume24hUsd": 18999957
-        },
-        {
-          "name": "Pharaoh DLMM",
-          "volume24hUsd": 5141159
-        },
-        {
-          "name": "Uniswap V3",
-          "volume24hUsd": 2821721
-        }
-      ],
-      "allocationPct": 7.12,
-      "allocationUsd": 7120,
-      "pairs": [
-        {
-          "pairClass": "stable-stable",
-          "examples": [
-            "USDC/USDT",
-            "USDC/DAI"
-          ],
-          "maxSlippageBps": 5,
-          "rebalanceHours": 12,
-          "pct": 55,
-          "pctOfChain": 55,
-          "pctOfSleeve": 3.92
-        },
-        {
-          "pairClass": "bluechip-stable",
-          "examples": [
-            "ETH/USDC",
-            "SOL/USDC",
-            "BTC/USDC"
-          ],
-          "maxSlippageBps": 15,
-          "rebalanceHours": 6,
-          "pct": 30,
-          "pctOfChain": 30,
-          "pctOfSleeve": 2.14
-        },
-        {
-          "pairClass": "native-stable",
-          "examples": [
-            "chain native/USDC"
-          ],
-          "maxSlippageBps": 30,
-          "rebalanceHours": 4,
-          "pct": 15,
-          "pctOfChain": 15,
-          "pctOfSleeve": 1.07
-        }
-      ]
-    },
-    {
-      "rank": 12,
+      "rank": 5,
       "name": "Near",
       "slug": "near",
       "cmcId": "6535",
       "lpScore": 70,
       "lpGrade": "B",
       "tier": 2,
-      "tvlUsd": 117768578.99,
+      "tvlUsd": 118047330,
+      "turnover24h": 0.927,
       "dexVolume24hUsd": 109457842,
+      "feeYieldIndex": 2,
+      "scoreWeight": 98.99,
       "venues": [
         {
           "name": "NEAR Intents",
@@ -869,8 +384,10 @@
           "volume24hUsd": 18869
         }
       ],
-      "allocationPct": 7.02,
-      "allocationUsd": 7020,
+      "allocationPct": 9.29,
+      "allocationScoreOnlyPct": 7.02,
+      "yieldTiltDeltaPct": 2.27,
+      "allocationUsd": null,
       "pairs": [
         {
           "pairClass": "stable-stable",
@@ -882,7 +399,7 @@
           "rebalanceHours": 12,
           "pct": 55,
           "pctOfChain": 55,
-          "pctOfSleeve": 3.86
+          "pctOfSleeve": 5.11
         },
         {
           "pairClass": "bluechip-stable",
@@ -895,7 +412,7 @@
           "rebalanceHours": 6,
           "pct": 30,
           "pctOfChain": 30,
-          "pctOfSleeve": 2.11
+          "pctOfSleeve": 2.79
         },
         {
           "pairClass": "native-stable",
@@ -906,7 +423,552 @@
           "rebalanceHours": 4,
           "pct": 15,
           "pctOfChain": 15,
-          "pctOfSleeve": 1.05
+          "pctOfSleeve": 1.39
+        }
+      ]
+    },
+    {
+      "rank": 6,
+      "name": "Hyperliquid L1",
+      "slug": "hyperliquid",
+      "cmcId": "32196",
+      "lpScore": 85,
+      "lpGrade": "A",
+      "tier": 1,
+      "tvlUsd": 2198294288.12,
+      "turnover24h": 0.07,
+      "dexVolume24hUsd": 152782270.9,
+      "feeYieldIndex": 0.838,
+      "scoreWeight": 77.83,
+      "venues": [
+        {
+          "name": "Hyperliquid Spot Orderbook",
+          "volume24hUsd": 60890912
+        },
+        {
+          "name": "Unit",
+          "volume24hUsd": 31937010
+        },
+        {
+          "name": "Project X",
+          "volume24hUsd": 20307793
+        }
+      ],
+      "allocationPct": 7.31,
+      "allocationScoreOnlyPct": 8.53,
+      "yieldTiltDeltaPct": -1.22,
+      "allocationUsd": null,
+      "pairs": [
+        {
+          "pairClass": "stable-stable",
+          "examples": [
+            "USDC/USDT",
+            "USDC/DAI"
+          ],
+          "maxSlippageBps": 5,
+          "rebalanceHours": 12,
+          "pct": 50,
+          "pctOfChain": 50,
+          "pctOfSleeve": 3.66
+        },
+        {
+          "pairClass": "bluechip-stable",
+          "examples": [
+            "ETH/USDC",
+            "SOL/USDC",
+            "BTC/USDC"
+          ],
+          "maxSlippageBps": 15,
+          "rebalanceHours": 6,
+          "pct": 30,
+          "pctOfChain": 30,
+          "pctOfSleeve": 2.19
+        },
+        {
+          "pairClass": "native-stable",
+          "examples": [
+            "chain native/USDC"
+          ],
+          "maxSlippageBps": 30,
+          "rebalanceHours": 4,
+          "pct": 15,
+          "pctOfChain": 15,
+          "pctOfSleeve": 1.1
+        },
+        {
+          "pairClass": "long-tail",
+          "examples": [
+            "launch / ecosystem pairs"
+          ],
+          "maxSlippageBps": 50,
+          "rebalanceHours": 1,
+          "pct": 5,
+          "pctOfChain": 5,
+          "pctOfSleeve": 0.37
+        }
+      ]
+    },
+    {
+      "rank": 7,
+      "name": "Polygon",
+      "slug": "polygon",
+      "cmcId": "28321",
+      "lpScore": 75,
+      "lpGrade": "A",
+      "tier": 2,
+      "tvlUsd": 593442531.47,
+      "turnover24h": 0.086,
+      "dexVolume24hUsd": 50787547.09,
+      "feeYieldIndex": 1.03,
+      "scoreWeight": 76.11,
+      "venues": [
+        {
+          "name": "Polymarket International",
+          "volume24hUsd": 14424147
+        },
+        {
+          "name": "Uniswap V4",
+          "volume24hUsd": 10431789
+        },
+        {
+          "name": "Metric V1",
+          "volume24hUsd": 7635009
+        }
+      ],
+      "allocationPct": 7.15,
+      "allocationScoreOnlyPct": 7.52,
+      "yieldTiltDeltaPct": -0.37,
+      "allocationUsd": null,
+      "pairs": [
+        {
+          "pairClass": "stable-stable",
+          "examples": [
+            "USDC/USDT",
+            "USDC/DAI"
+          ],
+          "maxSlippageBps": 5,
+          "rebalanceHours": 12,
+          "pct": 50,
+          "pctOfChain": 50,
+          "pctOfSleeve": 3.58
+        },
+        {
+          "pairClass": "bluechip-stable",
+          "examples": [
+            "ETH/USDC",
+            "SOL/USDC",
+            "BTC/USDC"
+          ],
+          "maxSlippageBps": 15,
+          "rebalanceHours": 6,
+          "pct": 30,
+          "pctOfChain": 30,
+          "pctOfSleeve": 2.15
+        },
+        {
+          "pairClass": "native-stable",
+          "examples": [
+            "chain native/USDC"
+          ],
+          "maxSlippageBps": 30,
+          "rebalanceHours": 4,
+          "pct": 15,
+          "pctOfChain": 15,
+          "pctOfSleeve": 1.07
+        },
+        {
+          "pairClass": "long-tail",
+          "examples": [
+            "launch / ecosystem pairs"
+          ],
+          "maxSlippageBps": 50,
+          "rebalanceHours": 1,
+          "pct": 5,
+          "pctOfChain": 5,
+          "pctOfSleeve": 0.36
+        }
+      ]
+    },
+    {
+      "rank": 8,
+      "name": "Avalanche",
+      "slug": "avax",
+      "cmcId": "5805",
+      "lpScore": 71,
+      "lpGrade": "B",
+      "tier": 2,
+      "tvlUsd": 409152721.38,
+      "turnover24h": 0.081,
+      "dexVolume24hUsd": 33261138.54,
+      "feeYieldIndex": 0.97,
+      "scoreWeight": 69.93,
+      "venues": [
+        {
+          "name": "Pharaoh V3",
+          "volume24hUsd": 18999957
+        },
+        {
+          "name": "Pharaoh DLMM",
+          "volume24hUsd": 5141159
+        },
+        {
+          "name": "Uniswap V3",
+          "volume24hUsd": 2821721
+        }
+      ],
+      "allocationPct": 6.57,
+      "allocationScoreOnlyPct": 7.12,
+      "yieldTiltDeltaPct": -0.55,
+      "allocationUsd": null,
+      "pairs": [
+        {
+          "pairClass": "stable-stable",
+          "examples": [
+            "USDC/USDT",
+            "USDC/DAI"
+          ],
+          "maxSlippageBps": 5,
+          "rebalanceHours": 12,
+          "pct": 55,
+          "pctOfChain": 55,
+          "pctOfSleeve": 3.61
+        },
+        {
+          "pairClass": "bluechip-stable",
+          "examples": [
+            "ETH/USDC",
+            "SOL/USDC",
+            "BTC/USDC"
+          ],
+          "maxSlippageBps": 15,
+          "rebalanceHours": 6,
+          "pct": 30,
+          "pctOfChain": 30,
+          "pctOfSleeve": 1.97
+        },
+        {
+          "pairClass": "native-stable",
+          "examples": [
+            "chain native/USDC"
+          ],
+          "maxSlippageBps": 30,
+          "rebalanceHours": 4,
+          "pct": 15,
+          "pctOfChain": 15,
+          "pctOfSleeve": 0.99
+        }
+      ]
+    },
+    {
+      "rank": 9,
+      "name": "Ethereum",
+      "slug": "ethereum",
+      "cmcId": "1027",
+      "lpScore": 98,
+      "lpGrade": "A",
+      "tier": 1,
+      "tvlUsd": 32398763454.89,
+      "turnover24h": 0.02,
+      "dexVolume24hUsd": 641323488.08,
+      "feeYieldIndex": 0.5,
+      "scoreWeight": 69.3,
+      "venues": [
+        {
+          "name": "Uniswap V4",
+          "volume24hUsd": 232218421
+        },
+        {
+          "name": "Uniswap V3",
+          "volume24hUsd": 100618284
+        },
+        {
+          "name": "Fluid DEX",
+          "volume24hUsd": 61460650
+        }
+      ],
+      "allocationPct": 6.49,
+      "allocationScoreOnlyPct": 9.84,
+      "yieldTiltDeltaPct": -3.35,
+      "allocationUsd": null,
+      "pairs": [
+        {
+          "pairClass": "stable-stable",
+          "examples": [
+            "USDC/USDT",
+            "USDC/DAI"
+          ],
+          "maxSlippageBps": 5,
+          "rebalanceHours": 12,
+          "pct": 50,
+          "pctOfChain": 50,
+          "pctOfSleeve": 3.25
+        },
+        {
+          "pairClass": "bluechip-stable",
+          "examples": [
+            "ETH/USDC",
+            "SOL/USDC",
+            "BTC/USDC"
+          ],
+          "maxSlippageBps": 15,
+          "rebalanceHours": 6,
+          "pct": 30,
+          "pctOfChain": 30,
+          "pctOfSleeve": 1.95
+        },
+        {
+          "pairClass": "native-stable",
+          "examples": [
+            "chain native/USDC"
+          ],
+          "maxSlippageBps": 30,
+          "rebalanceHours": 4,
+          "pct": 15,
+          "pctOfChain": 15,
+          "pctOfSleeve": 0.97
+        },
+        {
+          "pairClass": "long-tail",
+          "examples": [
+            "launch / ecosystem pairs"
+          ],
+          "maxSlippageBps": 50,
+          "rebalanceHours": 1,
+          "pct": 5,
+          "pctOfChain": 5,
+          "pctOfSleeve": 0.32
+        }
+      ]
+    },
+    {
+      "rank": 10,
+      "name": "Arbitrum",
+      "slug": "arbitrum",
+      "cmcId": "11841",
+      "lpScore": 79,
+      "lpGrade": "A",
+      "tier": 2,
+      "tvlUsd": 1071706028.92,
+      "turnover24h": 0.061,
+      "dexVolume24hUsd": 65684272.57,
+      "feeYieldIndex": 0.731,
+      "scoreWeight": 67.52,
+      "venues": [
+        {
+          "name": "Uniswap V3",
+          "volume24hUsd": 21496382
+        },
+        {
+          "name": "Aero Slipstream",
+          "volume24hUsd": 14986549
+        },
+        {
+          "name": "Uniswap V4",
+          "volume24hUsd": 7413808
+        }
+      ],
+      "allocationPct": 6.34,
+      "allocationScoreOnlyPct": 7.92,
+      "yieldTiltDeltaPct": -1.58,
+      "allocationUsd": null,
+      "pairs": [
+        {
+          "pairClass": "stable-stable",
+          "examples": [
+            "USDC/USDT",
+            "USDC/DAI"
+          ],
+          "maxSlippageBps": 5,
+          "rebalanceHours": 12,
+          "pct": 50,
+          "pctOfChain": 50,
+          "pctOfSleeve": 3.17
+        },
+        {
+          "pairClass": "bluechip-stable",
+          "examples": [
+            "ETH/USDC",
+            "SOL/USDC",
+            "BTC/USDC"
+          ],
+          "maxSlippageBps": 15,
+          "rebalanceHours": 6,
+          "pct": 30,
+          "pctOfChain": 30,
+          "pctOfSleeve": 1.9
+        },
+        {
+          "pairClass": "native-stable",
+          "examples": [
+            "chain native/USDC"
+          ],
+          "maxSlippageBps": 30,
+          "rebalanceHours": 4,
+          "pct": 15,
+          "pctOfChain": 15,
+          "pctOfSleeve": 0.95
+        },
+        {
+          "pairClass": "long-tail",
+          "examples": [
+            "launch / ecosystem pairs"
+          ],
+          "maxSlippageBps": 50,
+          "rebalanceHours": 1,
+          "pct": 5,
+          "pctOfChain": 5,
+          "pctOfSleeve": 0.32
+        }
+      ]
+    },
+    {
+      "rank": 11,
+      "name": "Ink",
+      "slug": "ink",
+      "cmcId": null,
+      "lpScore": 74,
+      "lpGrade": "B",
+      "tier": 2,
+      "tvlUsd": 689125481.71,
+      "turnover24h": 0.054,
+      "dexVolume24hUsd": 37421637.59,
+      "feeYieldIndex": 0.647,
+      "scoreWeight": 59.51,
+      "venues": [
+        {
+          "name": "Uniswap V4",
+          "volume24hUsd": 36623762
+        },
+        {
+          "name": "Aero Slipstream",
+          "volume24hUsd": 608447
+        },
+        {
+          "name": "Nado Spot",
+          "volume24hUsd": 75534
+        }
+      ],
+      "allocationPct": 5.59,
+      "allocationScoreOnlyPct": 7.42,
+      "yieldTiltDeltaPct": -1.83,
+      "allocationUsd": null,
+      "pairs": [
+        {
+          "pairClass": "stable-stable",
+          "examples": [
+            "USDC/USDT",
+            "USDC/DAI"
+          ],
+          "maxSlippageBps": 5,
+          "rebalanceHours": 12,
+          "pct": 55,
+          "pctOfChain": 55,
+          "pctOfSleeve": 3.07
+        },
+        {
+          "pairClass": "bluechip-stable",
+          "examples": [
+            "ETH/USDC",
+            "SOL/USDC",
+            "BTC/USDC"
+          ],
+          "maxSlippageBps": 15,
+          "rebalanceHours": 6,
+          "pct": 30,
+          "pctOfChain": 30,
+          "pctOfSleeve": 1.68
+        },
+        {
+          "pairClass": "native-stable",
+          "examples": [
+            "chain native/USDC"
+          ],
+          "maxSlippageBps": 30,
+          "rebalanceHours": 4,
+          "pct": 15,
+          "pctOfChain": 15,
+          "pctOfSleeve": 0.84
+        }
+      ]
+    },
+    {
+      "rank": 12,
+      "name": "Tron",
+      "slug": "tron",
+      "cmcId": "1958",
+      "lpScore": 83,
+      "lpGrade": "A",
+      "tier": 1,
+      "tvlUsd": 3932189096.26,
+      "turnover24h": 0.01,
+      "dexVolume24hUsd": 40314499,
+      "feeYieldIndex": 0.5,
+      "scoreWeight": 58.69,
+      "venues": [
+        {
+          "name": "SunSwap V4",
+          "volume24hUsd": 20570971
+        },
+        {
+          "name": "SUNSwap V3",
+          "volume24hUsd": 13486765
+        },
+        {
+          "name": "RedotPay Card",
+          "volume24hUsd": 4654422
+        }
+      ],
+      "allocationPct": 5.51,
+      "allocationScoreOnlyPct": 8.32,
+      "yieldTiltDeltaPct": -2.81,
+      "allocationUsd": null,
+      "pairs": [
+        {
+          "pairClass": "stable-stable",
+          "examples": [
+            "USDC/USDT",
+            "USDC/DAI"
+          ],
+          "maxSlippageBps": 5,
+          "rebalanceHours": 12,
+          "pct": 50,
+          "pctOfChain": 50,
+          "pctOfSleeve": 2.76
+        },
+        {
+          "pairClass": "bluechip-stable",
+          "examples": [
+            "ETH/USDC",
+            "SOL/USDC",
+            "BTC/USDC"
+          ],
+          "maxSlippageBps": 15,
+          "rebalanceHours": 6,
+          "pct": 30,
+          "pctOfChain": 30,
+          "pctOfSleeve": 1.65
+        },
+        {
+          "pairClass": "native-stable",
+          "examples": [
+            "chain native/USDC"
+          ],
+          "maxSlippageBps": 30,
+          "rebalanceHours": 4,
+          "pct": 15,
+          "pctOfChain": 15,
+          "pctOfSleeve": 0.83
+        },
+        {
+          "pairClass": "long-tail",
+          "examples": [
+            "launch / ecosystem pairs"
+          ],
+          "maxSlippageBps": 50,
+          "rebalanceHours": 1,
+          "pct": 5,
+          "pctOfChain": 5,
+          "pctOfSleeve": 0.28
         }
       ]
     }
