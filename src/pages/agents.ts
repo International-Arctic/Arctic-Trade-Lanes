@@ -137,6 +137,7 @@ export function agentsPage(): Response {
   const projects = reg?.projects || [];
   const stars = projects.reduce((s, p) => s + (p.stars || 0), 0);
   const integrated = projects.filter((p) => p.status === "integrated").length;
+  const drafted = projects.filter((p) => p.status === "packet_drafted").length;
   const discovery = reg?.integration.discovery || [];
   const earn = reg?.integration.earn || [];
   const languages = reg?.integration.languages;
@@ -176,6 +177,8 @@ export function agentsPage(): Response {
 <span class="chip">${projects.length} network projects</span>
 <span class="chip">${num(stars)} GitHub stars tracked</span>
 <span class="chip">${integrated} integrated partner${integrated === 1 ? "" : "s"}</span>
+${drafted ? `<span class="chip">${drafted} invitation packet${drafted === 1 ? "" : "s"} drafted</span>` : ""}
+<span class="chip">${drafted} invitation packet${drafted === 1 ? "" : "s"} drafted · never auto-sent</span>
 ${languages ? `<span class="chip">${languages.served_locales} locales served</span><span class="chip">${languages.capacity} languages in catalog</span>` : ""}
 <span class="chip">x402 · 5 USDC on Base</span>
 </p>
