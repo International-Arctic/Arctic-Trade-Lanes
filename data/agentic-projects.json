@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-13T09:59:07.686Z",
+  "updated": "2026-12-13T12:17:30.614Z",
   "policy": {
     "outreach": "drafts-only",
     "never": "No message is sent by tooling. No scraped personal email is stored. Invitations go out through the project's own public channel (GitHub issue/discussion, Hugging Face discussion, X), written by a human.",
@@ -181,6 +181,25 @@
       "notes": "Product surface; track public agent endpoints and community leads, no repo stats.",
       "draft": "/home/workspace/ArcticTradeLanes.com/outreach/agents/meta-muse.md",
       "drafted_at": "2026-12-13T09:14:34.141Z"
+    },
+    {
+      "slug": "coinmarketcap-agent-hub",
+      "name": "CoinMarketCap Agent Hub",
+      "org": "CoinMarketCap",
+      "repo": null,
+      "kind": "product",
+      "tier": 1,
+      "focus": "agent hub, CMC MCP server and x402 surface on the largest token-discovery site",
+      "channel": "cmc-community",
+      "status": "packet_drafted",
+      "integration": [
+        "x402",
+        "agent-card",
+        "mcp"
+      ],
+      "notes": "Product surface (Agent Hub / Skills Marketplace / CMC MCP / x402 shown on coinmarketcap.com). Bridge for the 11K-follower CMC profile alexdolbun: invite community leaders and list our agent endpoints where traders already look. No repo stats.",
+      "draft": "/home/workspace/ArcticTradeLanes.com/outreach/agents/coinmarketcap-agent-hub.md",
+      "drafted_at": "2026-12-13T12:17:30.552Z"
     },
     {
       "slug": "bankr-bot",
@@ -1809,7 +1828,7 @@
       "tier": 1,
       "focus": "in-browser LLM inference on WebGPU",
       "channel": "github-discussions",
-      "status": "not_invited",
+      "status": "packet_drafted",
       "integration": [
         "x402",
         "edge-pool",
@@ -1820,7 +1839,9 @@
       "stars": 19462,
       "pushed_at": "2026-12-12T07:36:43Z",
       "archived": false,
-      "checked_at": "2026-12-13T09:54:51.691682Z"
+      "checked_at": "2026-12-13T09:54:51.691682Z",
+      "draft": "/home/workspace/ArcticTradeLanes.com/outreach/agents/web-llm.md",
+      "drafted_at": "2026-12-13T12:17:30.614Z"
     },
     {
       "slug": "mlc-llm",
