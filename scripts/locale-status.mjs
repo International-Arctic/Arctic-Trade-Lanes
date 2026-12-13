@@ -67,7 +67,7 @@ const rows = LOCALES.map((lc) => {
     locale: lc,
     pack: packOk,
     pay: lc === "en" || existsSync(join(ROOT, `pages/${lc}/x402/pay.html`)),
-    receipt: existsSync(join(ROOT, `public/${lc}/receipt.html`)),
+    receipt: existsSync(join(ROOT, lc === "en" ? "pages/receipt.html" : `pages/${lc}/receipt.html`)),
     home: Boolean(homeI18n[lc]),
     offers: hasLocaleKey(offersBlock, lc),
     trust: hasLocaleKey(trustBlock, lc),
@@ -76,19 +76,20 @@ const rows = LOCALES.map((lc) => {
     nmt: nmtCovers(lc),
     missingKeys,
   };
-  row.complete = ["pack", "pay", "receipt", "home", "offers", "trust", "prices", "collab", "nmt"].every((k) => row[k]);
+  // prices/collab are optional surfaces: a locale without a real translation falls back to English on purpose.
+  row.complete = ["pack", "pay", "receipt", "home", "offers", "trust", "nmt"].every((k) => row[k]);
   return row;
 });
 
 if (JSON_OUT) {
   console.log(JSON.stringify({ locales: LOCALES.length, rows }, null, 2));
 } else if (MARKDOWN) {
-  const cols = ["locale", "complete", "pack", "pay", "receipt", "home", "offers", "trust", "prices", "collab", "nmt"];
+  const cols = ["locale", "complete", "pack", "pay", "receipt", "home", "offers", "trust", "prices*", "collab*", "nmt"];
   console.log(`| ${cols.join(" | ")} |`);
   console.log(`|${cols.map(() => "---").join("|")}|`);
   for (const r of rows) console.log(`| ${cols.map((c) => (typeof r[c] === "boolean" ? (r[c] ? "yes" : "NO") : r[c])).join(" | ")} |`);
 } else {
-  console.log("locale complete pack pay receipt home offers trust prices collab nmt");
+  console.log("locale complete pack pay receipt home offers trust prices* collab* nmt   (* = optional surface, English fallback)");
   for (const r of rows) {
     const f = (v) => (v ? "  ok" : " MISS");
     console.log(
