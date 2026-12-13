@@ -19,7 +19,7 @@ export const SITE_ORIGIN = "https://arctictradelanes.com";
 
 export const LOCALES = [
   "en", "ru", "zh", "ja", "ko", "el", "de", "nl", "fr", "es", "it",
-  "pt", "tr", "ar", "hi", "vi", "id", "da", "fi", "sv", "nb", "is",
+  "pt", "tr", "ar", "hi", "vi", "id", "da", "fi", "sv", "nb", "is", "cs",
 ] as const;
 
 const RTL = new Set(["ar", "he", "fa", "ur"]);

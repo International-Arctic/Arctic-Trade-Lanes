@@ -8,11 +8,10 @@
  * Templates only: every visible string comes from home-extras.i18n.json (22 locales) or from the
  * neutral data file home-extras.data.json. No per-page prose. Kill switch: ATL_HOME_EXTRAS=0.
  */
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { joinBand } from "../pages/join";
 import { DEF_CUR } from "./currency";
 import { readFieldNotes } from "./intakeRoutes";
-import { DEF_CUR } from "./currency";
 
 type Dict = Record<string, string>;
 type Tri = { en: string; ru?: string; zh?: string };
@@ -24,8 +23,8 @@ interface Data { um_banner: { href: string; copy: string }; fact_indexes: string
 const I18N: Record<string, Dict> = JSON.parse(readFileSync(new URL("./home-extras.i18n.json", import.meta.url), "utf8"));
 const DATA: Data = JSON.parse(readFileSync(new URL("./home-extras.data.json", import.meta.url), "utf8"));
 
-export const HOME_LOCALES = ["en", "ru", "zh", "ja", "ko", "el", "de", "nl", "fr", "es", "it", "pt", "tr", "ar", "hi", "vi", "id", "da", "fi", "sv", "nb", "is"] as const;
-const LOCALE_NAMES: Dict = { en: "English", ru: "Русский", zh: "中文", ja: "日本語", ko: "한국어", el: "Ελληνικά", de: "Deutsch", nl: "Nederlands", fr: "Français", es: "Español", it: "Italiano", pt: "Português", tr: "Türkçe", ar: "العربية", hi: "हिन्दी", vi: "Tiếng Việt", id: "Bahasa Indonesia", da: "Dansk", fi: "Suomi", sv: "Svenska", nb: "Norsk bokmål", is: "Íslenska" };
+export const HOME_LOCALES = ["en", "ru", "zh", "ja", "ko", "el", "de", "nl", "fr", "es", "it", "pt", "tr", "ar", "hi", "vi", "id", "da", "fi", "sv", "nb", "is", "cs"] as const;
+const LOCALE_NAMES: Dict = { en: "English", ru: "Русский", zh: "中文", ja: "日本語", ko: "한국어", el: "Ελληνικά", de: "Deutsch", nl: "Nederlands", fr: "Français", es: "Español", it: "Italiano", pt: "Português", tr: "Türkçe", ar: "العربية", hi: "हिन्दी", vi: "Tiếng Việt", id: "Bahasa Indonesia", da: "Dansk", fi: "Suomi", sv: "Svenska", nb: "Norsk bokmål", is: "Íslenska", cs: "Čeština" };
 const ORIGIN = "https://arctictradelanes.com";
 const UM_LANGS = new Set(["ru", "zh"]); // UM radar person pages verified live for these prefixes
 
@@ -267,6 +266,7 @@ const OFFERS: Record<string, OfferText> = {
   sv: { h: "Arktisk intelligens till öppna priser", l: "Betala per körning i USDC via x402, sponsra en korridor eller prenumerera på flödet. Varje produkt leder till en sida med källor.", a_h: "Rutt-intel-körning", a_p: "Ett svar om rutt, hamn eller program från atlasen, avräknas per förfrågan.", b_h: "Korridorssponsring", b_p: "Ditt varumärke på ett arktiskt korridorlager i 30 dagar.", c_h: "Enterprise-flöde", c_p: "Atlas-JSON och larm maskinellt, faktureras månadsvis.", cta: "Detaljer", nav: "Erbjudanden" },
   nb: { h: "Arktisk etterretning til åpne priser", l: "Betal per kjøring i USDC via x402, spons en korridor eller abonnér på feeden. Hvert produkt fører til en side med kilder.", a_h: "Rute-intel-kjøring", a_p: "Ett svar om rute, havn eller program fra atlaset, gjort opp per forespørsel.", b_h: "Korridorsponsing", b_p: "Merkevaren din på ett arktisk korridorslag i 30 dager.", c_h: "Enterprise-feed", c_p: "Atlas-JSON og varsler maskinelt, faktureres månedlig.", cta: "Detaljer", nav: "Tilbud" },
   is: { h: "Norðurslóðaupplýsingar á opnum verðum", l: "Greiddu fyrir hverja beiðni í USDC í gegnum x402, styrktu gang eða gerðu áskrift að straumnum. Hver vara leiðir á síðu með heimildum.", a_h: "Leiðaupplýsingabeiðni", a_p: "Eitt svar um leið, höfn eða áætlun úr atlasinu, gert upp fyrir hverja beiðni.", b_h: "Styrking gangs", b_p: "Vörumerkið þitt á einu norðurslóðagangs lagi í 30 daga.", c_h: "Fyrirtækjastraumur", c_p: "Atlas-JSON og viðvaranir fyrir vélar, mánaðarleg innheimta.", cta: "Nánar", nav: "Tilboð" },
+  cs: { h: "Arktická inteligence s otevřenými cenami", l: "Plaťte za běh v USDC přes x402, sponzorujte koridor nebo si předplaťte feed. Každý produkt vede na stránku se zdroji.", a_h: "Běh trasové inteligence", a_p: "Jedna trasa, přístav nebo program zodpovězený z atlasu, účtováno za požadavek.", b_h: "Sponzorství koridoru", b_p: "Vaše značka na jedné vrstvě arktického koridoru po 30 dní.", c_h: "Podnikový feed", c_p: "Atlas JSON a upozornění pro stroje, měsíční fakturace.", cta: "Podrobnosti", nav: "Nabídky" },
 };
 const TRUST: Record<string, string> = {
   en: "155 ports · 27 lanes · 714 programs · 22 languages · x402 · USDC · Base",
@@ -291,7 +291,16 @@ const TRUST: Record<string, string> = {
   sv: "155 hamnar · 27 rutter · 714 program · 22 språk · x402 · USDC · Base",
   nb: "155 havner · 27 ruter · 714 programmer · 22 språk · x402 · USDC · Base",
   is: "155 hafnir · 27 leiðir · 714 áætlanir · 22 tungumál · x402 · USDC · Base",
-};
+  cs: "155 přístavů · 27 tras · 714 programů · 22 jazyků · x402 · USDC · Base",
+};const LANG_COUNT = (() => {
+  try {
+    return readdirSync(new URL("../../public/x402/i18n/", import.meta.url)).filter((f) => f.endsWith(".json")).length;
+  } catch { return 0; }
+})();
+function trustLine(lang: string): string {
+  const line = TRUST[lang] || TRUST.en;
+  return LANG_COUNT > 0 ? line.replace(/\b22\b/, String(LANG_COUNT)) : line;
+}
 function offersBand(lang: string): string {
   const o = OFFERS[lang] || OFFERS.en;
   const p = pre(lang);
@@ -302,7 +311,7 @@ function offersBand(lang: string): string {
 <div class="x-card x-offer"><p class="x-price" dir="ltr">149 <span>USDC / 30d</span><span class="x-loc" data-usd="149" style="font-size:12px;font-weight:600;color:var(--x-mute);margin-inline-start:6px"></span></p><h3>${esc(o.b_h)}</h3><p>${esc(o.b_p)}</p><p class="x-small"><a href="${p}/pricing">${esc(o.cta)} →</a></p></div>
 <div class="x-card x-offer"><p class="x-price" dir="ltr">49 <span>USD / mo</span><span class="x-loc" data-usd="49" style="font-size:12px;font-weight:600;color:var(--x-mute);margin-inline-start:6px"></span></p><h3>${esc(o.c_h)}</h3><p>${esc(o.c_p)}</p><p class="x-small"><a href="${p}/pricing">${esc(o.cta)} →</a></p></div>
 </div>
-<p class="x-small x-trust" dir="auto">${esc(TRUST[lang] || TRUST.en)}</p>
+<p class="x-small x-trust" dir="auto">${esc(trustLine(lang))}</p>
 </div></section>`;
 }
 export function homeExtrasHtml(lang: string, now = Date.now()): string {

@@ -18,7 +18,7 @@ const ROOT = process.cwd();
 const DIRS = [join(ROOT, "public/x402/i18n")];
 const PAGES = [join(ROOT, "pages")];
 const EN = JSON.parse(readFileSync(join(DIRS[0], "en.json"), "utf8"));
-const LOCALES = ["ar", "da", "de", "el", "es", "fi", "fr", "hi", "id", "is", "it", "ja", "ko", "nb", "nl", "pt", "ru", "sv", "tr", "vi", "zh"];
+const LOCALES = ["ar", "da", "de", "el", "es", "fi", "fr", "hi", "id", "is", "it", "ja", "ko", "nb", "nl", "pt", "ru", "sv", "tr", "vi", "zh", "cs"];
 const RTL = new Set(["ar", "fa", "he", "ur"]);
 // Strings that are legitimately identical to English in any locale.
 const BRAND_KEYS = new Set(["nav_github", "bankr_label", "payto_label", "refcode_label", "discovery_label", "local_symbol", "contact_line", "nav_atlas"]);
