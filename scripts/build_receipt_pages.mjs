@@ -3,8 +3,10 @@
  *
  *   bun scripts/build_receipt_pages.mjs
  *
- * Writes public/<lang>/receipt.html for en + the 21 locale packs in
- * public/x402/i18n/*.json. The SEO middleware serves the same file at
+ * Writes pages/<lang>/receipt.html (en at pages/receipt.html) for every pack in
+ * public/x402/i18n/*.json. That is where the served copies live: seoMiddleware
+ * resolves ./dist, ./pages, ./public in that order, so a copy under public/ would
+ * be shadowed silently. The SEO middleware serves the same file at
  * /<lang>/receipt and injects title/canonical/hreflang from the locale pack, so
  * this script only owns the body.
  *
@@ -22,7 +24,7 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const PACK_DIR = join(ROOT, "public", "x402", "i18n");
-const OUT_ROOT = join(ROOT, "public");
+const OUT_ROOT = join(ROOT, "pages");
 
 const PAY_TO = "0x211D91beD006f7bB3Eaf97496260a8F905298Cea";
 const AMOUNT = 5;
@@ -141,6 +143,10 @@ ${styles()}
   <script type="application/json" id="pack">${JSON.stringify(p).replace(/</g, "\\u003c")}</script>
   <script>
   (function () {
+    if (location.hash && location.hash.indexOf("/x402/pay") === -1) {
+      location.replace("${code === "en" ? "" : "/" + code}/x402/pay");
+      return;
+    }
     var pack = JSON.parse(document.getElementById("pack").textContent);
     var PAY_TO = ${JSON.stringify(PAY_TO)};
     var AMOUNT = ${AMOUNT};
@@ -241,4 +247,4 @@ for (const code of codes) {
   writeFileSync(join(dir, "receipt.html"), page(code, p));
   written += 1;
 }
-console.log(`[receipt] wrote ${written} locale receipt page(s) to public/<lang>/receipt.html`);
+console.log(`[receipt] wrote ${written} locale receipt page(s) to pages/<lang>/receipt.html`);

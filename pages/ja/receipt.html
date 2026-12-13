@@ -1,85 +1,192 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<!--ATL-SEO-->
-<style>
-:root{color-scheme:dark;--bg:#071018;--bg2:#0f2740;--ink:#e8eef4;--mut:#9fb3c8;--line:rgba(120,170,220,.22);--acc:#64b5f6;--ok:#81c784;--warn:#ffb74d}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans',sans-serif;background:linear-gradient(160deg,var(--bg) 0%,var(--bg2) 45%,var(--bg) 100%);color:var(--ink);min-height:100vh;line-height:1.6}
-a{color:var(--acc)}
-.wrap{max-width:820px;margin:0 auto;padding:28px 20px 64px}
-header.top{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:28px}
-.brand{font-weight:700;font-size:1.05rem;letter-spacing:.2px;color:var(--ink);text-decoration:none}
-nav{display:flex;gap:16px;font-size:.9rem;flex-wrap:wrap}
-h1{font-size:clamp(1.6rem,4vw,2.2rem);line-height:1.25;margin-bottom:12px;background:linear-gradient(90deg,#64b5f6,#81c784);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.lede{color:var(--mut);max-width:66ch;margin-bottom:26px}
-.card{background:rgba(12,28,44,.72);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:22px}
-.card h2{font-size:1.05rem;margin-bottom:14px;color:var(--ink)}
-dl.rows{display:grid;grid-template-columns:max-content 1fr;gap:10px 18px;font-size:.95rem}
-dl.rows dt{color:var(--mut)}dl.rows dd{font-weight:600;unicode-bidi:plaintext}
-.local{color:var(--mut);font-size:.9rem;margin-top:12px}
-.warn{margin-top:12px;padding:12px 14px;border-left:3px solid var(--warn);background:rgba(255,183,77,.08);border-radius:8px;font-size:.88rem;color:#ffe0b2}
-.payto{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.82rem;word-break:break-all;color:var(--ink)}
-.cta{display:inline-block;margin-top:16px;background:linear-gradient(90deg,#1e88e5,#43a047);color:#fff;text-decoration:none;font-weight:650;padding:12px 20px;border-radius:10px}
-.meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:14px;font-size:.85rem;color:var(--mut)}
-.meta>span{display:inline-flex;gap:.4em;align-items:baseline}
-.meta bdi{unicode-bidi:isolate}
-ol.steps{list-style:none;counter-reset:s}
-ol.steps li{padding:16px 0;border-top:1px solid var(--line)}
-ol.steps li:first-child{border-top:0;padding-top:0}
-ol.steps h3{font-size:.98rem;margin-bottom:6px}
-ol.steps p{color:var(--mut);font-size:.92rem}
-pre{background:#040b12;border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font-size:.82rem;margin-top:12px;direction:ltr;text-align:left}
-code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
-.hint{color:var(--mut);font-size:.85rem;margin-top:8px}
-button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:13px 22px;font-weight:650;color:#04121c;background:linear-gradient(90deg,#81c784,#64b5f6)}
-button[disabled]{opacity:.6;cursor:progress}
-#receipt{margin-top:18px}
-#receipt .rline{font-size:.92rem;padding:6px 0;border-bottom:1px dashed var(--line);direction:inherit}
-#receipt .rline:last-of-type{border-bottom:0}
-#r-err{color:#ff8a80;font-size:.9rem;margin-top:12px}
-.foot{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);color:var(--mut);font-size:.82rem;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!--ATL-SEO-->
+  <style>
+    :root { color-scheme:dark; --ink:#e8eef4; --mut:#90a4ae; --line:rgba(100,181,246,.22); }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Oxygen,Ubuntu,sans-serif;
+           background:linear-gradient(160deg,#071018 0%,#0f2740 45%,#071018 100%);
+           color:var(--ink); min-height:100vh; display:flex; flex-direction:column; line-height:1.55; }
+    a { color:#90caf9; }
+    header { padding:1.1rem 1.5rem; border-bottom:1px solid var(--line); display:flex;
+             align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap; }
+    header .brand { font-size:1.15rem; font-weight:650;
+             background:linear-gradient(90deg,#64b5f6,#81c784); -webkit-background-clip:text;
+             background-clip:text; -webkit-text-fill-color:transparent; text-decoration:none; }
+    nav a { margin-inline-start:1rem; font-size:.92rem; text-decoration:none; }
+    nav a:hover { text-decoration:underline; }
+    main { flex:1; width:100%; max-width:960px; margin:0 auto; padding:2.25rem 1.5rem 3rem; }
+    h1 { font-size:1.9rem; line-height:1.2; margin-bottom:.85rem; }
+    h2 { font-size:1.2rem; margin:2rem 0 .75rem; }
+    p { color:#c3ced8; margin-bottom:1rem; max-width:70ch; }
+    .lede { font-size:1.05rem; }
+    table { width:100%; border-collapse:collapse; margin:.5rem 0 1rem; font-size:.93rem; }
+    th, td { text-align:start; padding:.55rem .6rem; border-bottom:1px solid var(--line); vertical-align:top; }
+    th { color:var(--mut); font-weight:600; }
+    code { background:rgba(0,0,0,.4); padding:.12rem .35rem; border-radius:5px; font-size:.87em;
+           word-break:break-all; }
+    .note { border-inline-start:3px solid #81c784; padding:.5rem 0 .5rem .9rem; color:var(--mut);
+            font-size:.92rem; }
+    .warn { border-inline-start:3px solid #ffb74d; padding:.5rem 0 .5rem .9rem; color:#ffcc80;
+            font-size:.92rem; }
+    .actions { display:flex; flex-wrap:wrap; gap:.7rem; margin:1.25rem 0 .4rem; align-items:center; }
+    .btn { display:inline-block; padding:.62rem 1rem; border-radius:9px; background:#1976d2; color:#fff;
+           text-decoration:none; font-weight:600; font-size:.94rem; border:0; cursor:pointer; }
+    .btn.sec { background:transparent; border:1px solid rgba(144,202,249,.5); color:#90caf9; }
+    .btn[disabled] { opacity:.6; cursor:progress; }
+    input[type=text] { width:100%; max-width:34rem; padding:.55rem .7rem; border-radius:8px;
+           border:1px solid var(--line); background:rgba(0,0,0,.35); color:var(--ink); font-size:.92rem; }
+    label { display:block; font-size:.86rem; color:var(--mut); margin:.6rem 0 .3rem; }
+    #receipt { margin-top:1.25rem; background:rgba(15,39,64,.62); border:1px solid var(--line);
+           border-radius:14px; padding:1.15rem 1.25rem; }
+    #receipt[hidden] { display:none; }
+    #receipt dl { display:grid; grid-template-columns:auto 1fr; gap:.35rem .9rem; font-size:.93rem; }
+    #receipt dt { color:var(--mut); }
+    #receipt dd { word-break:break-all; }
+    footer { padding:1rem 1.5rem; font-size:.8rem; color:#78909c; border-top:1px solid rgba(100,181,246,.15);
+             display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap; }
+  </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="top">
-    <a class="brand" href="/ja">ArcticTradeLanes.com</a>
-    <nav>
-      <a href="/ja/x402/pay">x402</a>
-      <a href="/ja/collaborate">協業</a>
-      <a href="/ja/pricing">料金</a>
-    </nav>
+  <header>
+    <a class="brand" href="/ja">Arctic Trade Lanes</a>
+    <nav><a href="/ja/">ライブマップに戻る</a></nav>
   </header>
-
   <main>
     <h1>領収書</h1>
     <p class="lede">解除ボタンを押します。航路インテリジェンスのペイロードが解放され、金額、ネットワーク、payTo アドレス、トランザクションハッシュを含む領収書がここに表示されます。</p>
 
-    <section class="card">
-      <div id="r-lines" dir="auto"></div>
-      <button id="copy" type="button" style="margin-top:16px">領収書を JSON でコピー</button>
-      <noscript><p class="hint"><a href="/ja/x402/pay">ペイロードを解除する</a></p></noscript>
+    <h2>支払う内容</h2>
+    <table><tbody>
+      <tr><td>金額</td><td><strong>5.00 USDC</strong></td></tr>
+      <tr><td>ネットワーク</td><td>Base · chainId 8453</td></tr>
+      <tr><td>payTo</td><td><code>0x211D91beD006f7bB3Eaf97496260a8F905298Cea</code></td></tr>
+      <tr><td>Bankr</td><td><a href="https://bankr.bankr.bot" rel="noopener">https://bankr.bankr.bot</a> · 紹介コード <code>RN982CZZ-BNKR</code></td></tr>
+    </tbody></table>
+    <p class="note"><span data-local-ref></span></p>
+    <p class="warn">参考為替です。お支払いは Base 上の 5.00 USDC で、現地通貨での請求は発生しません。</p>
+
+    <h2>リクエストヘッダー</h2>
+    <p>形式は x402:<payTo>:<amount> です。このページでは解除ボタンを押すと自動で送信します。エージェントは /api/x402/fulfill に直接送信できます。</p>
+    <table><tbody><tr><td><code data-header>リクエストヘッダー: x402:0x211D91beD006f7bB3Eaf97496260a8F905298Cea:5</code></td></tr></tbody></table>
+
+    <h2>4 · 5.00 USDC を送金しヘッダーを付ける</h2>
+    <p>Base 上で payTo アドレスへ 5.00 USDC を送金し、以下に示すリクエストヘッダーを付けます。このヘッダーが、スクリプトとこのページのペイロードを解除します。</p>
+    <label for="tx">トランザクションハッシュ: </label>
+    <input id="tx" type="text" autocomplete="off" placeholder="0x…" />
+    <div class="actions">
+      <button class="btn" id="unlock" type="button">ペイロードを解除する</button>
+      <span class="note" data-hint>回廊のペイロードを解放し、下に領収書を表示します。</span>
+    </div>
+
+    <section id="receipt" hidden aria-live="polite">
+      <h2 style="margin-top:0">領収書</h2>
+      <dl data-receipt></dl>
+      <div class="actions">
+        <button class="btn sec" id="copy" type="button">領収書を JSON でコピー</button>
+        <span class="note" id="copied" hidden>領収書をコピーしました</span>
+      </div>
     </section>
 
     <p class="warn">$ATL トークンはまだミントされていません。購入できるコントラクトアドレスもトークン販売もありません。本日の支払いは Base 上の 5.00 USDC です。</p>
-    <p><a href="/ja">ライブマップに戻る</a></p>
+    <h2>お問い合わせ</h2>
+    <p>collaborate@arctictradelanes.com · partners@arctictradelanes.com</p>
   </main>
-
-  <footer class="foot">
+  <footer>
     <span>ArcticTradeLanes.com · x402 チェックアウト · Base 上の 5.00 USDC</span>
-    <span>Base · USDC · x402</span>
+    <span>EPSG:3996 · Base · chainId 8453</span>
   </footer>
-</div>
-<script>
-(function () {
-  var ok = /[?&]tx=0x[0-9a-fA-F]{16,}/.test(window.location.search);
-  if (!ok) window.location.replace("/ja/x402/pay");
-})();
-</script>
-<script>window.__ATL_X402__ = {"locale": "ja", "dir": "ltr", "endpoint": "/api/x402/fulfill", "header": "x402:0x211D91beD006f7bB3Eaf97496260a8F905298Cea:5", "payTo": "0x211D91beD006f7bB3Eaf97496260a8F905298Cea", "bankr": "https://bankr.bot?ref=um-radar", "t": {"amount": "5.00 USDC", "network": "Base · chainId 8453", "receiptHeading": "領収書", "receiptAmount": "支払金額: {amount}", "receiptNetwork": "ネットワーク: {network}", "receiptPayto": "支払先: {payto}", "receiptTxhash": "トランザクションハッシュ: {tx}", "receiptTxhashNone": "トランザクションハッシュ: 未提供", "receiptStatus": "ステータス: {status}", "receiptStatusAlpha": "alpha 契約 — オンチェーンの証明はまだ接続されていません", "receiptTime": "記録日時 {time}", "receiptCopy": "領収書を JSON でコピー", "receiptCopied": "領収書をコピーしました", "unlockCta": "ペイロードを解除する", "busy": "解除中…", "errHeader": "支払ヘッダーがないか、形式が正しくありません。ステップ 4 のコードブロックにあるとおり、x402:<payTo>:5 と正確に記載する必要があります。", "errNetwork": "リクエストが決済エンドポイントに到達しませんでした。接続を確認し、もう一度解除してください。"}};</script>
-<script src="/x402/x402-receipt.js?v=20261208b" defer></script>
+  <script type="application/json" id="pack">{"locale":"ja","lang_name":"日本語","dir":"ltr","nav_collaborate":"協業","nav_pricing":"料金","nav_atlas":"アトラス GeoJSON","nav_github":"GitHub","h1":"x402 で 5.00 USDC を支払う","lede":"5 つのステップ、1 つの決済レール。購入内容を確認し、Bankr を開き、金額とネットワークを確認して Base で支払い、回廊の航路インテリジェンスを解除して領収書を受け取ります。","settle_heading":"支払う内容","settle_amount_label":"金額","settle_amount_value":"5.00 USDC","settle_network_label":"ネットワーク","settle_network_value":"Base · chainId 8453","settle_local_label":"現地通貨の参考値","settle_local_note":"現地通貨の金額は為替の参考値にすぎません。支払いは常に Base 上の 5.00 USDC で行われます。カードも銀行振込も現地通貨での決済手段もありません。","settle_local_format":"≈ {amount} {currency}（参考値）","local_currency":"JPY","local_symbol":"¥","local_per_usd":152,"currency_warn":"参考為替です。お支払いは Base 上の 5.00 USDC で、現地通貨での請求は発生しません。","payto_label":"payTo","bankr_label":"Bankr","bankr_cta":"Bankr を開いて 5.00 USDC を支払う","refcode_label":"紹介コード","discovery_label":"ディスカバリ","steps_heading":"ステップごとの手順","steps_intro":"以下のすべてのステップは Base 上の 5.00 USDC で行われます。このページが現地通貨で請求することはありません。","step1_t":"1 · 購入内容を確認する","step1_b":"回廊の航路インテリジェンス 1 回分です。NSR の夏季ウィンドウ、Korea Panstar 航路のウェイポイント、CNY/KRW/RUB の為替ブロックが含まれます。アトラスと GeoJSON は無料のままです。","step2_t":"2 · Bankr を開く","step2_b":"@bankrbot が支払いを処理します。下のボタンから Bankr を開くか、Base 上の USDC を持つウォレットから送金してください。","step3_t":"3 · 金額とネットワークを確認する","step3_b":"確定する前に、金額が正確に 5.00 USDC、ネットワークが Base（chainId 8453）と表示されていることを確認してください。現地通貨の金額を確定しないでください。","step4_t":"4 · 5.00 USDC を送金しヘッダーを付ける","step4_b":"Base 上で payTo アドレスへ 5.00 USDC を送金し、以下に示すリクエストヘッダーを付けます。このヘッダーが、スクリプトとこのページのペイロードを解除します。","step5_t":"5 · ペイロードを解除し領収書を保管する","step5_b":"解除ボタンを押します。航路インテリジェンスのペイロードが解放され、金額、ネットワーク、payTo アドレス、トランザクションハッシュを含む領収書がここに表示されます。","header_label":"リクエストヘッダー","header_note":"形式は x402:\u003cpayTo>:\u003camount> です。このページでは解除ボタンを押すと自動で送信します。エージェントは /api/x402/fulfill に直接送信できます。","unlock_cta":"ペイロードを解除する","unlock_busy":"解除中…","unlock_hint":"回廊のペイロードを解放し、下に領収書を表示します。","receipt_heading":"領収書","receipt_amount":"支払金額: {amount}","receipt_network":"ネットワーク: {network}","receipt_payto":"支払先: {payto}","receipt_txhash":"トランザクションハッシュ: {tx}","receipt_txhash_none":"トランザクションハッシュ: 未提供","receipt_status":"ステータス: {status}","receipt_status_alpha":"alpha 契約 — オンチェーンの証明はまだ接続されていません","receipt_time":"記録日時 {time}","receipt_copy":"領収書を JSON でコピー","receipt_copied":"領収書をコピーしました","err_need_header":"支払ヘッダーがないか、形式が正しくありません。ステップ 4 のコードブロックにあるとおり、x402:\u003cpayTo>:5 と正確に記載する必要があります。","err_network":"リクエストが決済エンドポイントに到達しませんでした。接続を確認し、もう一度解除してください。","token_warn":"$ATL トークンはまだミントされていません。購入できるコントラクトアドレスもトークン販売もありません。本日の支払いは Base 上の 5.00 USDC です。","contact_heading":"お問い合わせ","contact_line":"collaborate@arctictradelanes.com · partners@arctictradelanes.com","back_map":"ライブマップに戻る","footer_tag":"ArcticTradeLanes.com · x402 チェックアウト · Base 上の 5.00 USDC"}</script>
+  <script>
+  (function () {
+    if (location.hash && location.hash.indexOf("/x402/pay") === -1) {
+      location.replace("/ja/x402/pay");
+      return;
+    }
+    var pack = JSON.parse(document.getElementById("pack").textContent);
+    var PAY_TO = "0x211D91beD006f7bB3Eaf97496260a8F905298Cea";
+    var AMOUNT = 5;
+    var header = "x402:" + PAY_TO + ":" + AMOUNT;
+    document.querySelector("[data-header]").textContent = pack.header_label + ": " + header;
+
+    var local = pack.settle_local_format
+      .replace("{amount}", String(Math.round(AMOUNT * pack.local_per_usd * 100) / 100))
+      .replace("{currency}", pack.local_currency);
+    document.querySelector("[data-local-ref]").textContent =
+      pack.settle_local_label + ": " + local + " — " + pack.settle_local_note;
+
+    var render = function (r) {
+      var rows = [
+        [pack.receipt_amount.replace("{amount}", r.amount), ""],
+        [pack.receipt_network.replace("{network}", r.network), ""],
+        [pack.receipt_payto.replace("{payto}", r.payTo), ""],
+        [r.txHash ? pack.receipt_txhash.replace("{tx}", r.txHash) : pack.receipt_txhash_none, ""],
+        [pack.receipt_status.replace("{status}", pack.receipt_status_alpha), ""],
+        [pack.receipt_time.replace("{time}", r.issuedAt), ""]
+      ];
+      var dl = document.querySelector("[data-receipt]");
+      dl.textContent = "";
+      rows.forEach(function (row) {
+        var dt = document.createElement("dt");
+        var dd = document.createElement("dd");
+        dt.textContent = row[0];
+        dd.textContent = row[1];
+        dl.appendChild(dt);
+        dl.appendChild(dd);
+      });
+      return {
+        ok: true, amount: r.amount, currency: "USDC", network: r.network,
+        chainId: 8453, payTo: r.payTo, txHash: r.txHash || null,
+        status: "alpha", issuedAt: r.issuedAt, locale: pack.locale
+      };
+    };
+
+    var btn = document.getElementById("unlock");
+    var out = document.getElementById("receipt");
+    var hint = document.querySelector("[data-hint]");
+    var last = null;
+
+    btn.addEventListener("click", function () {
+      btn.disabled = true;
+      hint.textContent = pack.unlock_busy;
+      var body = { slug: "receipt", txHash: document.getElementById("tx").value.trim() || null };
+      fetch("/api/x402/fulfill", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json", "x402-payment": header, "Accept-Language": pack.locale },
+        body: JSON.stringify(body)
+      }).then(function (res) {
+        return res.json().then(function (data) { return { ok: res.ok, data: data }; });
+      }).then(function (r) {
+        if (!r.ok) { hint.textContent = pack.err_need_header; return; }
+        var receipt = r.data.receipt || {};
+        last = render({
+          amount: receipt.amountText || "5.00 USDC",
+          network: receipt.network || pack.settle_network_value,
+          payTo: receipt.payTo || PAY_TO,
+          txHash: receipt.txHash || body.txHash,
+          issuedAt: receipt.issuedAt || new Date().toISOString()
+        });
+        out.hidden = false;
+        hint.textContent = r.data.receiptText || pack.unlock_hint;
+      }).catch(function () {
+        hint.textContent = pack.err_network;
+      }).finally(function () {
+        btn.disabled = false;
+      });
+    });
+
+    document.getElementById("copy").addEventListener("click", function () {
+      if (!last) return;
+      navigator.clipboard.writeText(JSON.stringify(last, null, 2)).then(function () {
+        var c = document.getElementById("copied");
+        c.hidden = false;
+        setTimeout(function () { c.hidden = true; }, 1800);
+      });
+    });
+  })();
+  </script>
 </body>
 </html>
