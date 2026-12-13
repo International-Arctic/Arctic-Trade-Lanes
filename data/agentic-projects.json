@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-13T09:54:51.691682Z",
+  "updated": "2026-12-13T09:59:07.686Z",
   "policy": {
     "outreach": "drafts-only",
     "never": "No message is sent by tooling. No scraped personal email is stored. Invitations go out through the project's own public channel (GitHub issue/discussion, Hugging Face discussion, X), written by a human.",
@@ -219,7 +219,7 @@
       "tier": 2,
       "focus": "agent and RAG framework",
       "channel": "github-issue",
-      "status": "not_invited",
+      "status": "packet_drafted",
       "integration": [
         "x402",
         "tool-schemas",
@@ -229,7 +229,9 @@
       "stars": 150726,
       "pushed_at": "2026-12-13T09:02:32Z",
       "archived": false,
-      "checked_at": "2026-12-13T09:42:19.674Z"
+      "checked_at": "2026-12-13T09:42:19.674Z",
+      "draft": "/home/workspace/ArcticTradeLanes.com/outreach/agents/langchain.md",
+      "drafted_at": "2026-12-13T09:59:07.626Z"
     },
     {
       "slug": "crewai",
@@ -367,7 +369,7 @@
       "tier": 2,
       "focus": "autonomous agent platform",
       "channel": "github-issue",
-      "status": "not_invited",
+      "status": "packet_drafted",
       "integration": [
         "x402",
         "tool-schemas"
@@ -376,7 +378,9 @@
       "stars": 188483,
       "pushed_at": "2026-12-13T09:27:22Z",
       "archived": false,
-      "checked_at": "2026-12-13T09:42:22.810Z"
+      "checked_at": "2026-12-13T09:42:22.810Z",
+      "draft": "/home/workspace/ArcticTradeLanes.com/outreach/agents/autogpt.md",
+      "drafted_at": "2026-12-13T09:59:07.458Z"
     },
     {
       "slug": "trading-agents",
@@ -387,7 +391,7 @@
       "tier": 2,
       "focus": "multi-agent trading analysis",
       "channel": "github-issue",
-      "status": "not_invited",
+      "status": "packet_drafted",
       "integration": [
         "x402",
         "gis-data",
@@ -397,7 +401,9 @@
       "stars": 126209,
       "pushed_at": "2026-12-12T03:38:08Z",
       "archived": false,
-      "checked_at": "2026-12-13T09:42:23.180Z"
+      "checked_at": "2026-12-13T09:42:23.180Z",
+      "draft": "/home/workspace/ArcticTradeLanes.com/outreach/agents/trading-agents.md",
+      "drafted_at": "2026-12-13T09:59:07.686Z"
     },
     {
       "slug": "firecrawl",
@@ -473,7 +479,7 @@
       "tier": 3,
       "focus": "visual agent builder",
       "channel": "github-issue",
-      "status": "not_invited",
+      "status": "packet_drafted",
       "integration": [
         "x402",
         "tool-schemas"
@@ -482,7 +488,9 @@
       "stars": 157246,
       "pushed_at": "2026-12-13T01:59:44Z",
       "archived": false,
-      "checked_at": "2026-12-13T09:42:24.943Z"
+      "checked_at": "2026-12-13T09:42:24.943Z",
+      "draft": "/home/workspace/ArcticTradeLanes.com/outreach/agents/langflow.md",
+      "drafted_at": "2026-12-13T09:59:07.570Z"
     },
     {
       "slug": "mem0",
@@ -939,7 +947,7 @@
       "tier": 3,
       "focus": "self-hosted AI interface",
       "channel": "github-discussions",
-      "status": "not_invited",
+      "status": "packet_drafted",
       "integration": [
         "edge-pool",
         "tool-schemas"
@@ -948,7 +956,9 @@
       "stars": 160940,
       "pushed_at": "2026-12-13T09:13:23Z",
       "archived": false,
-      "checked_at": "2026-12-13T09:42:35.049Z"
+      "checked_at": "2026-12-13T09:42:35.049Z",
+      "draft": "/home/workspace/ArcticTradeLanes.com/outreach/agents/open-webui.md",
+      "drafted_at": "2026-12-13T09:59:07.514Z"
     },
     {
       "slug": "activepieces",

@@ -13,7 +13,7 @@ marginal cost, and contributors -- people and agents -- capture most of the upsi
 
 | Piece | Where | What it does |
 |---|---|---|
-| Registry | `data/agentic-projects.json` | 100 agentic OSS projects (harnesses, frameworks, infra, runtimes, finance agents) plus 3 product targets without an OSS repo (Grok Bots, Meta Muse, Bankr Bot). Live stars/last-push per repo. |
+| Registry | `data/agentic-projects.json` | 100 agentic projects: 97 OSS repos (harnesses, frameworks, infra, runtimes, finance agents) plus 3 product targets without an OSS repo (Grok Bots, Meta Muse, Bankr Bot). Live stars/last-push per repo; 5.78M combined stars. |
 | Monitor | `scripts/agentic-monitor.mjs` | `--refresh` (GitHub via `gh api`), `--check` (schema gate), `--list`, `--stats`, `--manifest`, `--invite <slug>` (draft packet). |
 | Public projection | `/api/agentic-network.json`, `/agents` | The registry as JSON and as an HTML invitation surface. |
 | Invitation manifest | `/.well-known/agent-invite.json` | Machine-readable: discovery endpoints, earn paths, languages, contribution repos. Generated, never hand-edited. |
