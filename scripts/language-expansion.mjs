@@ -68,6 +68,7 @@ if (JSON_OUT) {
   for (const r of rows) {
     console.log(`## \`${r.locale}\` locale pack\n`);
     console.log(`Engines: ${r.engines.join(", ")} (depth ${r.depth})\n`);
+    console.log(`- [ ] \`node scripts/locale-pack-draft.mjs --locale ${r.locale}\` scaffolds both packs`);
     console.log(`- [ ] \`public/x402/i18n/${r.locale}.json\` - complete edition of \`en.json\``);
     console.log(`- [ ] \`pages/${r.locale}/x402/pay.html\` + \`pages/${r.locale}/receipt.html\``);
     console.log(`- [ ] \`${r.locale}\` in \`LOCALES\` (\`src/api/seoMiddleware.ts\`)`);
