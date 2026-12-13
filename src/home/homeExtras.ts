@@ -10,7 +10,9 @@
  */
 import { existsSync, readFileSync } from "node:fs";
 import { joinBand } from "../pages/join";
+import { DEF_CUR } from "./currency";
 import { readFieldNotes } from "./intakeRoutes";
+import { DEF_CUR } from "./currency";
 
 type Dict = Record<string, string>;
 type Tri = { en: string; ru?: string; zh?: string };
@@ -296,9 +298,9 @@ function offersBand(lang: string): string {
   return `<section id="atlx-offers" aria-labelledby="atlx-offers-h"><div class="x-wrap">
 <h2 id="atlx-offers-h">${esc(o.h)}</h2><p class="x-lede">${esc(o.l)}</p>
 <div class="x-grid x-offers">
-<div class="x-card x-offer"><p class="x-price" dir="ltr">5 <span>USDC</span></p><h3>${esc(o.a_h)}</h3><p>${esc(o.a_p)}</p><p class="x-small"><a href="${p}/x402/pay">${esc(o.cta)} →</a></p></div>
-<div class="x-card x-offer"><p class="x-price" dir="ltr">149 <span>USDC / 30d</span></p><h3>${esc(o.b_h)}</h3><p>${esc(o.b_p)}</p><p class="x-small"><a href="${p}/pricing">${esc(o.cta)} →</a></p></div>
-<div class="x-card x-offer"><p class="x-price" dir="ltr">49 <span>USD / mo</span></p><h3>${esc(o.c_h)}</h3><p>${esc(o.c_p)}</p><p class="x-small"><a href="${p}/pricing">${esc(o.cta)} →</a></p></div>
+<div class="x-card x-offer"><p class="x-price" dir="ltr">5 <span>USDC</span><span class="x-loc" data-usd="5" style="font-size:12px;font-weight:600;color:var(--x-mute);margin-inline-start:6px"></span></p><h3>${esc(o.a_h)}</h3><p>${esc(o.a_p)}</p><p class="x-small"><a href="${p}/x402/pay">${esc(o.cta)} →</a></p></div>
+<div class="x-card x-offer"><p class="x-price" dir="ltr">149 <span>USDC / 30d</span><span class="x-loc" data-usd="149" style="font-size:12px;font-weight:600;color:var(--x-mute);margin-inline-start:6px"></span></p><h3>${esc(o.b_h)}</h3><p>${esc(o.b_p)}</p><p class="x-small"><a href="${p}/pricing">${esc(o.cta)} →</a></p></div>
+<div class="x-card x-offer"><p class="x-price" dir="ltr">49 <span>USD / mo</span><span class="x-loc" data-usd="49" style="font-size:12px;font-weight:600;color:var(--x-mute);margin-inline-start:6px"></span></p><h3>${esc(o.c_h)}</h3><p>${esc(o.c_p)}</p><p class="x-small"><a href="${p}/pricing">${esc(o.cta)} →</a></p></div>
 </div>
 <p class="x-small x-trust" dir="auto">${esc(TRUST[lang] || TRUST.en)}</p>
 </div></section>`;
@@ -501,7 +503,42 @@ ${past.length ? `<h3 class="x-sub">${esc(s.ev_past)}</h3><ul class="x-ev">${past
     ],
   };
 
-  const js = `(function(){var r=document.getElementById('atl-x');if(!r||!window.fetch)return;r.querySelectorAll('form[data-atlx]').forEach(function(F){F.addEventListener('submit',function(e){e.preventDefault();var o={};new FormData(F).forEach(function(v,k){o[k]=v});var m=F.querySelector('.x-msg'),b=F.querySelector('button');m.textContent='…';b.disabled=true;fetch(F.action,{method:'POST',headers:{'content-type':'application/json','accept':'application/json'},body:JSON.stringify(o)}).then(function(x){m.textContent=x.status===200?F.getAttribute('data-ok'):(x.status===429?F.getAttribute('data-rate'):F.getAttribute('data-err'));if(x.status===200)F.reset();}).catch(function(){m.textContent=F.getAttribute('data-err')}).then(function(){b.disabled=false})})})})();`;
+  const js = `(function(){
+  var r=document.getElementById('atl-x');
+  if(!r||!window.fetch)return;
+  r.querySelectorAll('form[data-atlx]').forEach(function(F){
+    F.addEventListener('submit',function(e){
+      e.preventDefault();
+      var o={};new FormData(F).forEach(function(v,k){o[k]=v});
+      var m=F.querySelector('.x-msg'),b=F.querySelector('button');
+      m.textContent='…';b.disabled=true;
+      fetch(F.action,{method:'POST',headers:{'content-type':'application/json','accept':'application/json'},body:JSON.stringify(o)})
+        .then(function(x){m.textContent=x.status===200?F.getAttribute('data-ok'):(x.status===429?F.getAttribute('data-rate'):F.getAttribute('data-err'));if(x.status===200)F.reset();})
+        .catch(function(){m.textContent=F.getAttribute('data-err')})
+        .then(function(){b.disabled=false});
+    });
+  });
+  var S=r.querySelectorAll('[data-usd]');
+  if(!S.length||!window.Intl)return;
+  var L=r.getAttribute('lang')||'en';
+  var HINT=${JSON.stringify(DEF_CUR)};
+  var CUR='USD';
+  try{CUR=(localStorage.getItem('atlx-cur')||HINT[L]||'USD').toUpperCase()}catch(e){CUR=HINT[L]||'USD'}
+  if(CUR==='USD')return;
+  fetch('/api/atl-fx',{headers:{accept:'application/json'}})
+    .then(function(x){return x.ok?x.json():null})
+    .then(function(fx){
+      if(!fx||!fx.rates||!fx.rates.USD||!fx.rates[CUR])return;
+      for(var i=0;i<S.length;i++){
+        var el=S[i],usd=+el.getAttribute('data-usd');
+        if(!usd)continue;
+        var v=usd*fx.rates[CUR]/fx.rates.USD;
+        try{el.textContent='≈ '+new Intl.NumberFormat(L,{style:'currency',currency:CUR,maximumFractionDigits:0}).format(v)}
+        catch(e){el.textContent='≈ '+Math.round(v)+' '+CUR}
+      }
+    })
+    .catch(function(){});
+})();`;
 
   return `<!-- ATL-HOME-EXTRAS 2026-10-18 -->
 <style id="atlx-css">${CSS}</style>
