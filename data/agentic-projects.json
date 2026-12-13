@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-13T08:14:01.539Z",
+  "updated": "2026-12-13T09:14:49.852020+00:00",
   "policy": {
     "outreach": "drafts-only",
     "never": "No message is sent by tooling. No scraped personal email is stored. Invitations go out through the project's own public channel (GitHub issue/discussion, Hugging Face discussion, X), written by a human.",
@@ -22,6 +22,11 @@
         "id": "agent-invite",
         "url": "https://arctictradelanes.com/.well-known/agent-invite.json",
         "what": "Machine-readable invitation: discovery, earn paths, languages, contribution repos."
+      },
+      {
+        "id": "agentic-network",
+        "url": "https://arctictradelanes.com/api/agentic-network.json",
+        "what": "The living registry of invited agentic projects (tier, repo, stars, status) as JSON."
       },
       {
         "id": "llms-txt",
@@ -92,7 +97,7 @@
       "tier": 1,
       "focus": "persistent-memory personal agent harness",
       "channel": "github-discussions",
-      "status": "not_invited",
+      "status": "packet_drafted",
       "integration": [
         "x402",
         "edge-pool",
@@ -103,7 +108,9 @@
       "stars": 271282,
       "pushed_at": "2026-12-13T08:13:30Z",
       "archived": false,
-      "checked_at": "2026-12-13T08:13:42.767Z"
+      "checked_at": "2026-12-13T08:13:42.767Z",
+      "draft": "/home/workspace/ArcticTradeLanes.com/outreach/agents/hermes-agent.md",
+      "drafted_at": "2026-12-13T09:14:49.852020+00:00"
     },
     {
       "slug": "openclaw",
@@ -114,7 +121,7 @@
       "tier": 1,
       "focus": "open personal agent",
       "channel": "github-discussions",
-      "status": "not_invited",
+      "status": "packet_drafted",
       "integration": [
         "x402",
         "edge-pool",
@@ -125,7 +132,9 @@
       "stars": 396084,
       "pushed_at": "2026-12-13T08:13:19Z",
       "archived": false,
-      "checked_at": "2026-12-13T08:13:43.158Z"
+      "checked_at": "2026-12-13T08:13:43.158Z",
+      "draft": "/home/workspace/ArcticTradeLanes.com/outreach/agents/openclaw.md",
+      "drafted_at": "2026-12-13T09:14:49.852020+00:00"
     },
     {
       "slug": "grok-bots",
@@ -136,12 +145,14 @@
       "tier": 1,
       "focus": "agent bots on X",
       "channel": "x-dm",
-      "status": "not_invited",
+      "status": "packet_drafted",
       "integration": [
         "x402",
         "agent-card"
       ],
-      "notes": "Product, not an OSS repo: invite community leaders via X; no repo stats."
+      "notes": "Product, not an OSS repo: invite community leaders via X; no repo stats.",
+      "draft": "/home/workspace/ArcticTradeLanes.com/outreach/agents/grok-bots.md",
+      "drafted_at": "2026-12-13T09:14:34.099Z"
     },
     {
       "slug": "meta-muse",
@@ -152,12 +163,14 @@
       "tier": 1,
       "focus": "agentic assistant ecosystem",
       "channel": "product-form",
-      "status": "not_invited",
+      "status": "packet_drafted",
       "integration": [
         "x402",
         "agent-card"
       ],
-      "notes": "Product surface; track public agent endpoints and community leads, no repo stats."
+      "notes": "Product surface; track public agent endpoints and community leads, no repo stats.",
+      "draft": "/home/workspace/ArcticTradeLanes.com/outreach/agents/meta-muse.md",
+      "drafted_at": "2026-12-13T09:14:34.141Z"
     },
     {
       "slug": "bankr-bot",
@@ -183,7 +196,7 @@
       "tier": 2,
       "focus": "stateful agent graphs",
       "channel": "github-issue",
-      "status": "not_invited",
+      "status": "packet_drafted",
       "integration": [
         "x402",
         "tool-schemas",
@@ -193,7 +206,9 @@
       "stars": 46255,
       "pushed_at": "2026-12-13T00:37:50Z",
       "archived": false,
-      "checked_at": "2026-12-13T08:13:43.591Z"
+      "checked_at": "2026-12-13T08:13:43.591Z",
+      "draft": "/home/workspace/ArcticTradeLanes.com/outreach/agents/langgraph.md",
+      "drafted_at": "2026-12-13T09:14:34.196Z"
     },
     {
       "slug": "langchain",
@@ -225,7 +240,7 @@
       "tier": 2,
       "focus": "multi-agent crews",
       "channel": "github-issue",
-      "status": "not_invited",
+      "status": "packet_drafted",
       "integration": [
         "x402",
         "tool-schemas"
@@ -234,7 +249,9 @@
       "stars": 61811,
       "pushed_at": "2026-12-12T07:39:15Z",
       "archived": false,
-      "checked_at": "2026-12-13T08:13:44.526Z"
+      "checked_at": "2026-12-13T08:13:44.526Z",
+      "draft": "/home/workspace/ArcticTradeLanes.com/outreach/agents/crewai.md",
+      "drafted_at": "2026-12-13T09:14:34.253Z"
     },
     {
       "slug": "openai-agents-sdk",
@@ -245,7 +262,7 @@
       "tier": 2,
       "focus": "agents, handoffs, tools",
       "channel": "github-issue",
-      "status": "not_invited",
+      "status": "packet_drafted",
       "integration": [
         "x402",
         "tool-schemas"
@@ -254,7 +271,9 @@
       "stars": 31188,
       "pushed_at": "2026-12-13T06:21:18Z",
       "archived": false,
-      "checked_at": "2026-12-13T08:13:45.013Z"
+      "checked_at": "2026-12-13T08:13:45.013Z",
+      "draft": "/home/workspace/ArcticTradeLanes.com/outreach/agents/openai-agents-sdk.md",
+      "drafted_at": "2026-12-13T09:14:34.316Z"
     },
     {
       "slug": "mastra",
@@ -265,7 +284,7 @@
       "tier": 2,
       "focus": "TypeScript agent framework",
       "channel": "github-issue",
-      "status": "not_invited",
+      "status": "packet_drafted",
       "integration": [
         "x402",
         "edge-pool",
@@ -275,7 +294,9 @@
       "stars": 30165,
       "pushed_at": "2026-12-13T06:44:37Z",
       "archived": false,
-      "checked_at": "2026-12-13T08:13:45.475Z"
+      "checked_at": "2026-12-13T08:13:45.475Z",
+      "draft": "/home/workspace/ArcticTradeLanes.com/outreach/agents/mastra.md",
+      "drafted_at": "2026-12-13T09:14:34.376Z"
     },
     {
       "slug": "pydantic-ai",
@@ -387,7 +408,7 @@
       "tier": 3,
       "focus": "web data for agents",
       "channel": "github-issue",
-      "status": "not_invited",
+      "status": "packet_drafted",
       "integration": [
         "tool-schemas"
       ],
@@ -395,7 +416,9 @@
       "stars": 219863,
       "pushed_at": "2026-12-13T07:31:12Z",
       "archived": false,
-      "checked_at": "2026-12-13T08:13:48.044Z"
+      "checked_at": "2026-12-13T08:13:48.044Z",
+      "draft": "/home/workspace/ArcticTradeLanes.com/outreach/agents/firecrawl.md",
+      "drafted_at": "2026-12-13T09:14:34.789Z"
     },
     {
       "slug": "n8n",
@@ -406,7 +429,7 @@
       "tier": 3,
       "focus": "workflow automation",
       "channel": "github-issue",
-      "status": "not_invited",
+      "status": "packet_drafted",
       "integration": [
         "x402",
         "edge-pool"
@@ -415,7 +438,9 @@
       "stars": 213998,
       "pushed_at": "2026-12-13T03:42:49Z",
       "archived": false,
-      "checked_at": "2026-12-13T08:13:48.456Z"
+      "checked_at": "2026-12-13T08:13:48.456Z",
+      "draft": "/home/workspace/ArcticTradeLanes.com/outreach/agents/n8n.md",
+      "drafted_at": "2026-12-13T09:14:34.849Z"
     },
     {
       "slug": "dify",
@@ -426,7 +451,7 @@
       "tier": 3,
       "focus": "LLM app platform",
       "channel": "github-issue",
-      "status": "not_invited",
+      "status": "packet_drafted",
       "integration": [
         "x402",
         "tool-schemas"
@@ -435,7 +460,9 @@
       "stars": 162948,
       "pushed_at": "2026-12-13T04:45:42Z",
       "archived": false,
-      "checked_at": "2026-12-13T08:13:48.831Z"
+      "checked_at": "2026-12-13T08:13:48.831Z",
+      "draft": "/home/workspace/ArcticTradeLanes.com/outreach/agents/dify.md",
+      "drafted_at": "2026-12-13T09:14:34.906Z"
     },
     {
       "slug": "langflow",
@@ -466,7 +493,7 @@
       "tier": 3,
       "focus": "agent memory",
       "channel": "github-issue",
-      "status": "not_invited",
+      "status": "packet_drafted",
       "integration": [
         "tool-schemas"
       ],
@@ -474,7 +501,9 @@
       "stars": 70422,
       "pushed_at": "2026-12-11T12:50:25Z",
       "archived": false,
-      "checked_at": "2026-12-13T08:13:49.707Z"
+      "checked_at": "2026-12-13T08:13:49.707Z",
+      "draft": "/home/workspace/ArcticTradeLanes.com/outreach/agents/mem0.md",
+      "drafted_at": "2026-12-13T09:14:34.968Z"
     },
     {
       "slug": "graphiti",
@@ -525,7 +554,7 @@
       "tier": 3,
       "focus": "local model runtime",
       "channel": "github-issue",
-      "status": "not_invited",
+      "status": "packet_drafted",
       "integration": [
         "language-packs",
         "tool-schemas"
@@ -534,7 +563,9 @@
       "stars": 190036,
       "pushed_at": "2026-12-13T04:29:02Z",
       "archived": false,
-      "checked_at": "2026-12-13T08:13:50.922Z"
+      "checked_at": "2026-12-13T08:13:50.922Z",
+      "draft": "/home/workspace/ArcticTradeLanes.com/outreach/agents/ollama.md",
+      "drafted_at": "2026-12-13T09:14:34.437Z"
     },
     {
       "slug": "llama-cpp",
@@ -545,7 +576,7 @@
       "tier": 3,
       "focus": "GGUF inference",
       "channel": "github-issue",
-      "status": "not_invited",
+      "status": "packet_drafted",
       "integration": [
         "language-packs"
       ],
@@ -553,7 +584,9 @@
       "stars": 139045,
       "pushed_at": "2026-12-13T06:58:47Z",
       "archived": false,
-      "checked_at": "2026-12-13T08:13:51.327Z"
+      "checked_at": "2026-12-13T08:13:51.327Z",
+      "draft": "/home/workspace/ArcticTradeLanes.com/outreach/agents/llama-cpp.md",
+      "drafted_at": "2026-12-13T09:14:34.499Z"
     },
     {
       "slug": "localai",
@@ -564,7 +597,7 @@
       "tier": 3,
       "focus": "OpenAI-compatible local stack",
       "channel": "github-issue",
-      "status": "not_invited",
+      "status": "packet_drafted",
       "integration": [
         "language-packs",
         "edge-pool"
@@ -573,7 +606,9 @@
       "stars": 50841,
       "pushed_at": "2026-12-13T02:24:25Z",
       "archived": false,
-      "checked_at": "2026-12-13T08:13:51.599Z"
+      "checked_at": "2026-12-13T08:13:51.599Z",
+      "draft": "/home/workspace/ArcticTradeLanes.com/outreach/agents/localai.md",
+      "drafted_at": "2026-12-13T09:14:34.558Z"
     },
     {
       "slug": "exo",
@@ -603,7 +638,7 @@
       "tier": 3,
       "focus": "serving engine",
       "channel": "github-issue",
-      "status": "not_invited",
+      "status": "packet_drafted",
       "integration": [
         "language-packs"
       ],
@@ -611,7 +646,9 @@
       "stars": 98762,
       "pushed_at": "2026-12-13T08:04:56Z",
       "archived": false,
-      "checked_at": "2026-12-13T08:13:52.444Z"
+      "checked_at": "2026-12-13T08:13:52.444Z",
+      "draft": "/home/workspace/ArcticTradeLanes.com/outreach/agents/vllm.md",
+      "drafted_at": "2026-12-13T09:14:34.621Z"
     },
     {
       "slug": "transformers-js",
@@ -622,7 +659,7 @@
       "tier": 3,
       "focus": "ONNX in the browser",
       "channel": "github-issue",
-      "status": "not_invited",
+      "status": "packet_drafted",
       "integration": [
         "language-packs",
         "edge-pool"
@@ -631,7 +668,9 @@
       "stars": 16498,
       "pushed_at": "2026-12-11T11:15:22Z",
       "archived": false,
-      "checked_at": "2026-12-13T08:13:52.930Z"
+      "checked_at": "2026-12-13T08:13:52.930Z",
+      "draft": "/home/workspace/ArcticTradeLanes.com/outreach/agents/transformers-js.md",
+      "drafted_at": "2026-12-13T09:14:34.678Z"
     },
     {
       "slug": "qvac",
@@ -642,7 +681,7 @@
       "tier": 3,
       "focus": "local-first P2P AI SDK and NMT packs",
       "channel": "github-issue",
-      "status": "not_invited",
+      "status": "packet_drafted",
       "integration": [
         "language-packs",
         "edge-pool"
@@ -651,7 +690,9 @@
       "stars": 923,
       "pushed_at": "2026-12-13T02:29:28Z",
       "archived": false,
-      "checked_at": "2026-12-13T08:13:53.371Z"
+      "checked_at": "2026-12-13T08:13:53.371Z",
+      "draft": "/home/workspace/ArcticTradeLanes.com/outreach/agents/qvac.md",
+      "drafted_at": "2026-12-13T09:14:34.733Z"
     },
     {
       "slug": "camel",

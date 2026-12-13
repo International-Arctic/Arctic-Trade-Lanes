@@ -26,6 +26,7 @@
 ## APIs and agents
 - x402 discovery (v1): https://arctictradelanes.com/.well-known/x402.json
 - Agent invitation manifest: https://arctictradelanes.com/.well-known/agent-invite.json
+- Agentic network registry (JSON): https://arctictradelanes.com/api/agentic-network.json (the invited OSS agentic projects with tier, repo, stars, last push and invite status; source data/agentic-projects.json)
 - Edge hardware pool: https://arctictradelanes.com/api/edge/pool.json (opt-in browser contributions; verified asset-integrity and language-pack jobs, append-only public snapshot)
 - A2A agent card: https://arctictradelanes.com/.well-known/agent-card.json
 - Alpha status: https://arctictradelanes.com/api/alpha/status

@@ -286,6 +286,15 @@ app.get("/sitemap-edge.xml", async (c) =>
 );
 // AGENTS-20261213: agent invitation surface -- discovery, earn paths, contributions, registry table.
 app.get("/agents", () => agentsPage());
+// AGENTS-20261213: the living registry as JSON for peer agents and community leaders.
+app.get("/api/agentic-network.json", (c) => {
+  try {
+    const body = readFileSync(new URL("./data/agentic-projects.json", import.meta.url), "utf8");
+    return c.body(body, 200, { "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=300" });
+  } catch {
+    return c.json({ error: "registry unavailable" }, 503);
+  }
+});
 // DP-WORLD-20261207: DP World global network layer over public/dpworld/ (data served from the public vault).
 app.get("/radar/proof-of-talk-abu-dhabi-2026", () => proofOfTalkAbuDhabiPage());
 app.get("/api/proof-of-talk-abu-dhabi-2026.geojson", () => proofOfTalkAbuDhabiGeoJSON());// ARC-UAE-2026 (2026-12-12): Arc UAE Community Conference, DMCC Dubai, 11 Dec 2026. Additive route; the $UM-Radar node is the single source of facts.
