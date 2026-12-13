@@ -37,6 +37,11 @@
         "id": "edge-pool",
         "url": "https://arctictradelanes.com/api/edge/pool.json",
         "what": "Public 24 h snapshot of the browser contribution pool."
+      },
+      {
+        "id": "onchain",
+        "url": "https://arctictradelanes.com/api/onchain.json",
+        "what": "The on-chain register: multichain settlement rails, published addresses, liquidity, contributor earn paths and the non-custodial agent-army mandate."
       }
     ],
     "earn": [
@@ -59,6 +64,11 @@
         "id": "field-notes",
         "what": "Source tips and corrections that publish at /data/field-notes.json after moderation.",
         "how": "POST /api/contributions or the /contribute form."
+      },
+      {
+        "id": "onchain-liquidity",
+        "what": "Propose a liquidity or market-making action with a simulation and a public fee split; the operator-held wallet signs and every execution is published with its tx hash.",
+        "how": "Start from https://arctictradelanes.com/onchain; the mandate forbids key custody by agents."
       }
     ],
     "languages": {
