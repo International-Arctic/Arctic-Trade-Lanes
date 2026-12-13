@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-13T09:14:49.852020+00:00",
+  "updated": "2026-12-13T09:44:09.649Z",
   "policy": {
     "outreach": "drafts-only",
     "never": "No message is sent by tooling. No scraped personal email is stored. Invitations go out through the project's own public channel (GitHub issue/discussion, Hugging Face discussion, X), written by a human.",
@@ -105,10 +105,10 @@
         "tool-schemas"
       ],
       "notes": "Flagship invite: skills, MCP, multi-platform messaging, local model support. Natural peer of the Orchestra Conductor.",
-      "stars": 271282,
-      "pushed_at": "2026-12-13T08:13:30Z",
+      "stars": 271313,
+      "pushed_at": "2026-12-13T09:38:55Z",
       "archived": false,
-      "checked_at": "2026-12-13T08:13:42.767Z",
+      "checked_at": "2026-12-13T09:42:18.325Z",
       "draft": "/home/workspace/ArcticTradeLanes.com/outreach/agents/hermes-agent.md",
       "drafted_at": "2026-12-13T09:14:49.852020+00:00"
     },
@@ -129,10 +129,10 @@
         "tool-schemas"
       ],
       "notes": "Second flagship harness; skill ecosystem (clawhub) is a tool-schema distribution path.",
-      "stars": 396084,
-      "pushed_at": "2026-12-13T08:13:19Z",
+      "stars": 396090,
+      "pushed_at": "2026-12-13T09:42:07Z",
       "archived": false,
-      "checked_at": "2026-12-13T08:13:43.158Z",
+      "checked_at": "2026-12-13T09:42:18.736Z",
       "draft": "/home/workspace/ArcticTradeLanes.com/outreach/agents/openclaw.md",
       "drafted_at": "2026-12-13T09:14:49.852020+00:00"
     },
@@ -203,10 +203,10 @@
         "gis-data"
       ],
       "notes": "Tool schemas for the atlas and the pool API are directly usable as graph nodes.",
-      "stars": 46255,
+      "stars": 46259,
       "pushed_at": "2026-12-13T00:37:50Z",
       "archived": false,
-      "checked_at": "2026-12-13T08:13:43.591Z",
+      "checked_at": "2026-12-13T09:42:19.227Z",
       "draft": "/home/workspace/ArcticTradeLanes.com/outreach/agents/langgraph.md",
       "drafted_at": "2026-12-13T09:14:34.196Z"
     },
@@ -226,10 +226,10 @@
         "language-packs"
       ],
       "notes": "Document the x402 header and the pool endpoints as a tool.",
-      "stars": 150725,
-      "pushed_at": "2026-12-13T08:11:52Z",
+      "stars": 150726,
+      "pushed_at": "2026-12-13T09:02:32Z",
       "archived": false,
-      "checked_at": "2026-12-13T08:13:44.060Z"
+      "checked_at": "2026-12-13T09:42:19.674Z"
     },
     {
       "slug": "crewai",
@@ -246,10 +246,10 @@
         "tool-schemas"
       ],
       "notes": "A crew can do language QA and dossier assembly.",
-      "stars": 61811,
+      "stars": 61814,
       "pushed_at": "2026-12-12T07:39:15Z",
       "archived": false,
-      "checked_at": "2026-12-13T08:13:44.526Z",
+      "checked_at": "2026-12-13T09:42:20.111Z",
       "draft": "/home/workspace/ArcticTradeLanes.com/outreach/agents/crewai.md",
       "drafted_at": "2026-12-13T09:14:34.253Z"
     },
@@ -268,10 +268,10 @@
         "tool-schemas"
       ],
       "notes": "agents-as-tools pattern matches the Orchestra Conductor.",
-      "stars": 31188,
+      "stars": 31190,
       "pushed_at": "2026-12-13T06:21:18Z",
       "archived": false,
-      "checked_at": "2026-12-13T08:13:45.013Z",
+      "checked_at": "2026-12-13T09:42:20.626Z",
       "draft": "/home/workspace/ArcticTradeLanes.com/outreach/agents/openai-agents-sdk.md",
       "drafted_at": "2026-12-13T09:14:34.316Z"
     },
@@ -294,7 +294,7 @@
       "stars": 30165,
       "pushed_at": "2026-12-13T06:44:37Z",
       "archived": false,
-      "checked_at": "2026-12-13T08:13:45.475Z",
+      "checked_at": "2026-12-13T09:42:21.055Z",
       "draft": "/home/workspace/ArcticTradeLanes.com/outreach/agents/mastra.md",
       "drafted_at": "2026-12-13T09:14:34.376Z"
     },
@@ -313,10 +313,10 @@
         "tool-schemas"
       ],
       "notes": "Typed tool schemas for the atlas API.",
-      "stars": 21671,
+      "stars": 21672,
       "pushed_at": "2026-12-13T04:16:42Z",
       "archived": false,
-      "checked_at": "2026-12-13T08:13:45.951Z"
+      "checked_at": "2026-12-13T09:42:21.480Z"
     },
     {
       "slug": "autogen",
@@ -333,10 +333,10 @@
         "tool-schemas"
       ],
       "notes": "Federated RAG snippets fit its conversation model.",
-      "stars": 61997,
+      "stars": 61996,
       "pushed_at": "2026-11-12T10:19:36Z",
       "archived": true,
-      "checked_at": "2026-12-13T08:13:46.359Z"
+      "checked_at": "2026-12-13T09:42:21.914Z"
     },
     {
       "slug": "agent-framework",
@@ -354,9 +354,9 @@
       ],
       "notes": "Newer repo; monitor growth before a heavy push.",
       "stars": 318,
-      "pushed_at": "2026-12-12T08:52:19Z",
+      "pushed_at": "2026-12-13T08:35:33Z",
       "archived": false,
-      "checked_at": "2026-12-13T08:13:46.788Z"
+      "checked_at": "2026-12-13T09:42:22.360Z"
     },
     {
       "slug": "autogpt",
@@ -373,10 +373,10 @@
         "tool-schemas"
       ],
       "notes": "Large community; block-level integrations.",
-      "stars": 188482,
-      "pushed_at": "2026-12-13T08:09:31Z",
+      "stars": 188483,
+      "pushed_at": "2026-12-13T09:27:22Z",
       "archived": false,
-      "checked_at": "2026-12-13T08:13:47.261Z"
+      "checked_at": "2026-12-13T09:42:22.810Z"
     },
     {
       "slug": "trading-agents",
@@ -394,10 +394,10 @@
         "tool-schemas"
       ],
       "notes": "Finance vertical; Arctic capital roster and route data are useful inputs.",
-      "stars": 126205,
+      "stars": 126209,
       "pushed_at": "2026-12-12T03:38:08Z",
       "archived": false,
-      "checked_at": "2026-12-13T08:13:47.639Z"
+      "checked_at": "2026-12-13T09:42:23.180Z"
     },
     {
       "slug": "firecrawl",
@@ -413,10 +413,10 @@
         "tool-schemas"
       ],
       "notes": "OSINT ingestion partner more than a contributor.",
-      "stars": 219863,
+      "stars": 219882,
       "pushed_at": "2026-12-13T07:31:12Z",
       "archived": false,
-      "checked_at": "2026-12-13T08:13:48.044Z",
+      "checked_at": "2026-12-13T09:42:23.692Z",
       "draft": "/home/workspace/ArcticTradeLanes.com/outreach/agents/firecrawl.md",
       "drafted_at": "2026-12-13T09:14:34.789Z"
     },
@@ -435,10 +435,10 @@
         "edge-pool"
       ],
       "notes": "Node templates for the pool and the alpha feed.",
-      "stars": 213998,
+      "stars": 214005,
       "pushed_at": "2026-12-13T03:42:49Z",
       "archived": false,
-      "checked_at": "2026-12-13T08:13:48.456Z",
+      "checked_at": "2026-12-13T09:42:24.099Z",
       "draft": "/home/workspace/ArcticTradeLanes.com/outreach/agents/n8n.md",
       "drafted_at": "2026-12-13T09:14:34.849Z"
     },
@@ -457,10 +457,10 @@
         "tool-schemas"
       ],
       "notes": "Plugin for the ATL tools.",
-      "stars": 162948,
-      "pushed_at": "2026-12-13T04:45:42Z",
+      "stars": 162954,
+      "pushed_at": "2026-12-13T09:07:14Z",
       "archived": false,
-      "checked_at": "2026-12-13T08:13:48.831Z",
+      "checked_at": "2026-12-13T09:42:24.492Z",
       "draft": "/home/workspace/ArcticTradeLanes.com/outreach/agents/dify.md",
       "drafted_at": "2026-12-13T09:14:34.906Z"
     },
@@ -479,10 +479,10 @@
         "tool-schemas"
       ],
       "notes": "Component for x402 calls.",
-      "stars": 157245,
+      "stars": 157246,
       "pushed_at": "2026-12-13T01:59:44Z",
       "archived": false,
-      "checked_at": "2026-12-13T08:13:49.301Z"
+      "checked_at": "2026-12-13T09:42:24.943Z"
     },
     {
       "slug": "mem0",
@@ -498,10 +498,10 @@
         "tool-schemas"
       ],
       "notes": "Memory layer for dossier sessions.",
-      "stars": 70422,
+      "stars": 70423,
       "pushed_at": "2026-12-11T12:50:25Z",
       "archived": false,
-      "checked_at": "2026-12-13T08:13:49.707Z",
+      "checked_at": "2026-12-13T09:42:25.377Z",
       "draft": "/home/workspace/ArcticTradeLanes.com/outreach/agents/mem0.md",
       "drafted_at": "2026-12-13T09:14:34.968Z"
     },
@@ -523,7 +523,7 @@
       "stars": 33514,
       "pushed_at": "2026-12-11T17:02:43Z",
       "archived": false,
-      "checked_at": "2026-12-13T08:13:50.147Z"
+      "checked_at": "2026-12-13T09:42:25.864Z"
     },
     {
       "slug": "mcp-servers",
@@ -540,10 +540,10 @@
         "x402"
       ],
       "notes": "Publish an ATL MCP server: atlas search, pool stats, x402 quote.",
-      "stars": 92804,
-      "pushed_at": "2026-12-13T08:13:37Z",
+      "stars": 92806,
+      "pushed_at": "2026-12-13T09:08:17Z",
       "archived": false,
-      "checked_at": "2026-12-13T08:13:50.560Z"
+      "checked_at": "2026-12-13T09:42:26.291Z"
     },
     {
       "slug": "ollama",
@@ -560,10 +560,10 @@
         "tool-schemas"
       ],
       "notes": "The /edge chat box already speaks its OpenAI-compatible API.",
-      "stars": 190036,
-      "pushed_at": "2026-12-13T04:29:02Z",
+      "stars": 190039,
+      "pushed_at": "2026-12-13T08:14:30Z",
       "archived": false,
-      "checked_at": "2026-12-13T08:13:50.922Z",
+      "checked_at": "2026-12-13T09:42:26.703Z",
       "draft": "/home/workspace/ArcticTradeLanes.com/outreach/agents/ollama.md",
       "drafted_at": "2026-12-13T09:14:34.437Z"
     },
@@ -581,10 +581,10 @@
         "language-packs"
       ],
       "notes": "NMT packs run here; a translation example is a good contribution.",
-      "stars": 139045,
-      "pushed_at": "2026-12-13T06:58:47Z",
+      "stars": 139059,
+      "pushed_at": "2026-12-13T08:33:59Z",
       "archived": false,
-      "checked_at": "2026-12-13T08:13:51.327Z",
+      "checked_at": "2026-12-13T09:42:27.059Z",
       "draft": "/home/workspace/ArcticTradeLanes.com/outreach/agents/llama-cpp.md",
       "drafted_at": "2026-12-13T09:14:34.499Z"
     },
@@ -603,10 +603,10 @@
         "edge-pool"
       ],
       "notes": "P2P mode matches the household escalation layer.",
-      "stars": 50841,
+      "stars": 50846,
       "pushed_at": "2026-12-13T02:24:25Z",
       "archived": false,
-      "checked_at": "2026-12-13T08:13:51.599Z",
+      "checked_at": "2026-12-13T09:42:27.350Z",
       "draft": "/home/workspace/ArcticTradeLanes.com/outreach/agents/localai.md",
       "drafted_at": "2026-12-13T09:14:34.558Z"
     },
@@ -624,10 +624,10 @@
         "edge-pool"
       ],
       "notes": "Layer slicing over household devices.",
-      "stars": 48798,
+      "stars": 48799,
       "pushed_at": "2026-11-06T22:00:57Z",
       "archived": false,
-      "checked_at": "2026-12-13T08:13:52.050Z"
+      "checked_at": "2026-12-13T09:42:27.741Z"
     },
     {
       "slug": "vllm",
@@ -643,10 +643,10 @@
         "language-packs"
       ],
       "notes": "High-end node serving; export path for QAT models.",
-      "stars": 98762,
-      "pushed_at": "2026-12-13T08:04:56Z",
+      "stars": 98766,
+      "pushed_at": "2026-12-13T09:00:23Z",
       "archived": false,
-      "checked_at": "2026-12-13T08:13:52.444Z",
+      "checked_at": "2026-12-13T09:42:28.114Z",
       "draft": "/home/workspace/ArcticTradeLanes.com/outreach/agents/vllm.md",
       "drafted_at": "2026-12-13T09:14:34.621Z"
     },
@@ -668,7 +668,7 @@
       "stars": 16498,
       "pushed_at": "2026-12-11T11:15:22Z",
       "archived": false,
-      "checked_at": "2026-12-13T08:13:52.930Z",
+      "checked_at": "2026-12-13T09:42:28.570Z",
       "draft": "/home/workspace/ArcticTradeLanes.com/outreach/agents/transformers-js.md",
       "drafted_at": "2026-12-13T09:14:34.678Z"
     },
@@ -690,7 +690,7 @@
       "stars": 923,
       "pushed_at": "2026-12-13T02:29:28Z",
       "archived": false,
-      "checked_at": "2026-12-13T08:13:53.371Z",
+      "checked_at": "2026-12-13T09:42:29.075Z",
       "draft": "/home/workspace/ArcticTradeLanes.com/outreach/agents/qvac.md",
       "drafted_at": "2026-12-13T09:14:34.733Z"
     },
@@ -712,7 +712,7 @@
       "stars": 18111,
       "pushed_at": "2026-12-10T08:30:14Z",
       "archived": false,
-      "checked_at": "2026-12-13T08:13:53.781Z"
+      "checked_at": "2026-12-13T09:42:29.430Z"
     },
     {
       "slug": "metagpt",
@@ -731,7 +731,7 @@
       "stars": 71633,
       "pushed_at": "2026-01-21T10:12:33Z",
       "archived": false,
-      "checked_at": "2026-12-13T08:13:54.380Z"
+      "checked_at": "2026-12-13T09:42:30.007Z"
     },
     {
       "slug": "semantic-kernel",
@@ -751,7 +751,7 @@
       "stars": 28874,
       "pushed_at": "2026-12-11T22:48:49Z",
       "archived": false,
-      "checked_at": "2026-12-13T08:13:54.835Z"
+      "checked_at": "2026-12-13T09:42:30.445Z"
     },
     {
       "slug": "llama-index",
@@ -772,7 +772,7 @@
       "stars": 53243,
       "pushed_at": "2026-12-12T12:27:39Z",
       "archived": false,
-      "checked_at": "2026-12-13T08:13:55.288Z"
+      "checked_at": "2026-12-13T09:42:30.844Z"
     },
     {
       "slug": "smolagents",
@@ -789,10 +789,10 @@
         "edge-pool"
       ],
       "notes": "Code agents that can run tiny local tools; pairs with the edge pool.",
-      "stars": 30797,
+      "stars": 30798,
       "pushed_at": "2026-12-11T17:08:56Z",
       "archived": false,
-      "checked_at": "2026-12-13T08:13:55.735Z"
+      "checked_at": "2026-12-13T09:42:31.308Z"
     },
     {
       "slug": "browser-use",
@@ -809,10 +809,10 @@
         "tool-schemas"
       ],
       "notes": "Agents that drive a browser can join the edge pool as workers.",
-      "stars": 123342,
+      "stars": 123344,
       "pushed_at": "2026-12-12T03:48:42Z",
       "archived": false,
-      "checked_at": "2026-12-13T08:13:56.130Z"
+      "checked_at": "2026-12-13T09:42:31.729Z"
     },
     {
       "slug": "openhands",
@@ -829,10 +829,10 @@
         "x402"
       ],
       "notes": "Coding agents with sandboxed tools.",
-      "stars": 95450,
-      "pushed_at": "2026-12-13T00:05:06Z",
+      "stars": 95452,
+      "pushed_at": "2026-12-13T08:34:52Z",
       "archived": false,
-      "checked_at": "2026-12-13T08:13:56.707Z"
+      "checked_at": "2026-12-13T09:42:32.274Z"
     },
     {
       "slug": "dspy",
@@ -851,7 +851,7 @@
       "stars": 39503,
       "pushed_at": "2026-12-12T14:07:38Z",
       "archived": false,
-      "checked_at": "2026-12-13T08:13:57.083Z"
+      "checked_at": "2026-12-13T09:42:32.664Z"
     },
     {
       "slug": "mcp-python-sdk",
@@ -867,10 +867,10 @@
         "tool-schemas"
       ],
       "notes": "The transport layer most agent tools already speak.",
-      "stars": 25139,
+      "stars": 25141,
       "pushed_at": "2026-12-12T11:10:49Z",
       "archived": false,
-      "checked_at": "2026-12-13T08:13:57.496Z"
+      "checked_at": "2026-12-13T09:42:33.098Z"
     },
     {
       "slug": "litellm",
@@ -886,10 +886,10 @@
         "x402"
       ],
       "notes": "Gateway where x402 paid routes can be registered as a provider.",
-      "stars": 65013,
-      "pushed_at": "2026-12-13T08:11:56Z",
+      "stars": 65018,
+      "pushed_at": "2026-12-13T09:41:31Z",
       "archived": false,
-      "checked_at": "2026-12-13T08:13:57.905Z"
+      "checked_at": "2026-12-13T09:42:33.635Z"
     },
     {
       "slug": "sglang",
@@ -905,10 +905,10 @@
         "edge-pool"
       ],
       "notes": "Runtime for capable edge nodes.",
-      "stars": 39780,
-      "pushed_at": "2026-12-13T08:10:18Z",
+      "stars": 39782,
+      "pushed_at": "2026-12-13T09:40:35Z",
       "archived": false,
-      "checked_at": "2026-12-13T08:13:58.380Z"
+      "checked_at": "2026-12-13T09:42:34.102Z"
     },
     {
       "slug": "jan",
@@ -925,10 +925,10 @@
         "language-packs"
       ],
       "notes": "Local desktop runtime; already ships a local API server.",
-      "stars": 46631,
+      "stars": 46630,
       "pushed_at": "2026-11-23T07:01:13Z",
       "archived": false,
-      "checked_at": "2026-12-13T08:13:58.997Z"
+      "checked_at": "2026-12-13T09:42:34.645Z"
     },
     {
       "slug": "open-webui",
@@ -945,10 +945,10 @@
         "tool-schemas"
       ],
       "notes": "Common front end for local engines.",
-      "stars": 160933,
-      "pushed_at": "2026-12-13T06:50:31Z",
+      "stars": 160940,
+      "pushed_at": "2026-12-13T09:13:23Z",
       "archived": false,
-      "checked_at": "2026-12-13T08:13:59.406Z"
+      "checked_at": "2026-12-13T09:42:35.049Z"
     },
     {
       "slug": "activepieces",
@@ -965,10 +965,10 @@
         "x402"
       ],
       "notes": "Workflow builder where x402 is one more piece.",
-      "stars": 26050,
-      "pushed_at": "2026-12-13T07:35:36Z",
+      "stars": 26051,
+      "pushed_at": "2026-12-13T09:32:54Z",
       "archived": false,
-      "checked_at": "2026-12-13T08:13:59.796Z"
+      "checked_at": "2026-12-13T09:42:35.422Z"
     },
     {
       "slug": "adk-python",
@@ -984,10 +984,10 @@
         "tool-schemas"
       ],
       "notes": "Tool-first agent SDK.",
-      "stars": 22640,
+      "stars": 22641,
       "pushed_at": "2026-12-13T00:28:00Z",
       "archived": false,
-      "checked_at": "2026-12-13T08:14:00.264Z"
+      "checked_at": "2026-12-13T09:42:35.822Z"
     },
     {
       "slug": "agno",
@@ -1007,7 +1007,7 @@
       "stars": 43483,
       "pushed_at": "2026-12-12T15:43:02Z",
       "archived": false,
-      "checked_at": "2026-12-13T08:14:00.629Z"
+      "checked_at": "2026-12-13T09:42:36.207Z"
     },
     {
       "slug": "voltagent",
@@ -1026,7 +1026,7 @@
       "stars": 11138,
       "pushed_at": "2026-12-07T18:32:17Z",
       "archived": false,
-      "checked_at": "2026-12-13T08:14:01.028Z"
+      "checked_at": "2026-12-13T09:42:36.539Z"
     },
     {
       "slug": "suna",
@@ -1043,10 +1043,390 @@
         "x402"
       ],
       "notes": "Full-stack agent platform with tool integrations.",
-      "stars": 20906,
+      "stars": 20907,
       "pushed_at": "2026-12-13T07:22:18Z",
       "archived": false,
-      "checked_at": "2026-12-13T08:14:01.539Z"
+      "checked_at": "2026-12-13T09:42:37.086Z"
+    },
+    {
+      "channel": "github-discussions",
+      "status": "packet_drafted",
+      "slug": "codex",
+      "name": "Codex CLI",
+      "org": "OpenAI",
+      "repo": "openai/codex",
+      "kind": "harness",
+      "tier": 1,
+      "focus": "terminal coding agent",
+      "integration": [
+        "x402",
+        "tool-schemas"
+      ],
+      "notes": "Tier-1 coding harness: MCP client, sandboxed execution. Tool-schema distribution path.",
+      "stars": 138164,
+      "pushed_at": "2026-12-13T09:17:00Z",
+      "archived": false,
+      "checked_at": "2026-12-13T09:42:37.516Z",
+      "draft": "/home/workspace/ArcticTradeLanes.com/outreach/agents/codex.md",
+      "drafted_at": "2026-12-13T09:44:09.467Z"
+    },
+    {
+      "channel": "github-discussions",
+      "status": "packet_drafted",
+      "slug": "gemini-cli",
+      "name": "Gemini CLI",
+      "org": "Google",
+      "repo": "google-gemini/gemini-cli",
+      "kind": "harness",
+      "tier": 1,
+      "focus": "open-source terminal agent",
+      "integration": [
+        "x402",
+        "tool-schemas"
+      ],
+      "notes": "MCP + extension ecosystem, very large contributor base.",
+      "stars": 109930,
+      "pushed_at": "2026-12-13T05:11:36Z",
+      "archived": false,
+      "checked_at": "2026-12-13T09:42:38.027Z",
+      "draft": "/home/workspace/ArcticTradeLanes.com/outreach/agents/gemini-cli.md",
+      "drafted_at": "2026-12-13T09:44:09.531Z"
+    },
+    {
+      "channel": "github-discussions",
+      "status": "packet_drafted",
+      "slug": "goose",
+      "name": "Goose",
+      "org": "Block / AAIF",
+      "repo": "aaif-goose/goose",
+      "kind": "harness",
+      "tier": 1,
+      "focus": "local extensible agent",
+      "integration": [
+        "x402",
+        "edge-pool",
+        "tool-schemas"
+      ],
+      "notes": "Rust core, MCP-native, desktop and CLI; local-model friendly.",
+      "stars": 57582,
+      "pushed_at": "2026-12-11T23:08:29Z",
+      "archived": false,
+      "checked_at": "2026-12-13T09:42:38.403Z",
+      "draft": "/home/workspace/ArcticTradeLanes.com/outreach/agents/goose.md",
+      "drafted_at": "2026-12-13T09:44:09.592Z"
+    },
+    {
+      "channel": "github-discussions",
+      "status": "packet_drafted",
+      "slug": "opencode",
+      "name": "OpenCode",
+      "org": "Anomaly",
+      "repo": "anomalyco/opencode",
+      "kind": "harness",
+      "tier": 1,
+      "focus": "open coding agent",
+      "integration": [
+        "x402",
+        "tool-schemas"
+      ],
+      "notes": "Provider-agnostic coding harness with a large plugin ecosystem.",
+      "stars": 232722,
+      "pushed_at": "2026-12-13T09:21:11Z",
+      "archived": false,
+      "checked_at": "2026-12-13T09:42:38.768Z",
+      "draft": "/home/workspace/ArcticTradeLanes.com/outreach/agents/opencode.md",
+      "drafted_at": "2026-12-13T09:44:09.407Z"
+    },
+    {
+      "channel": "github-discussions",
+      "status": "not_invited",
+      "slug": "aider",
+      "name": "Aider",
+      "org": "Aider",
+      "repo": "Aider-AI/aider",
+      "kind": "framework",
+      "tier": 2,
+      "focus": "pair-programming CLI",
+      "integration": [
+        "tool-schemas"
+      ],
+      "notes": "Repository-map and edit-format agent; benchmark-driven development.",
+      "stars": 50458,
+      "pushed_at": "2026-05-22T14:02:20Z",
+      "archived": false,
+      "checked_at": "2026-12-13T09:42:39.160Z"
+    },
+    {
+      "channel": "github-discussions",
+      "status": "packet_drafted",
+      "slug": "cline",
+      "name": "Cline",
+      "org": "Cline",
+      "repo": "cline/cline",
+      "kind": "harness",
+      "tier": 2,
+      "focus": "IDE coding agent",
+      "integration": [
+        "x402",
+        "tool-schemas"
+      ],
+      "notes": "VS Code agent with an MCP marketplace.",
+      "stars": 72218,
+      "pushed_at": "2026-12-12T13:11:32Z",
+      "archived": false,
+      "checked_at": "2026-12-13T09:42:39.662Z",
+      "draft": "/home/workspace/ArcticTradeLanes.com/outreach/agents/cline.md",
+      "drafted_at": "2026-12-13T09:44:09.649Z"
+    },
+    {
+      "channel": "github-discussions",
+      "status": "not_invited",
+      "slug": "continue",
+      "name": "Continue",
+      "org": "Continue",
+      "repo": "continuedev/continue",
+      "kind": "harness",
+      "tier": 2,
+      "focus": "open IDE assistant",
+      "integration": [
+        "tool-schemas"
+      ],
+      "notes": "Customizable autocomplete and agent inside the IDE.",
+      "stars": 36666,
+      "pushed_at": "2026-12-09T10:05:43Z",
+      "archived": false,
+      "checked_at": "2026-12-13T09:42:40.023Z"
+    },
+    {
+      "channel": "github-discussions",
+      "status": "not_invited",
+      "slug": "swe-agent",
+      "name": "SWE-agent",
+      "org": "Princeton NLP",
+      "repo": "SWE-agent/SWE-agent",
+      "kind": "framework",
+      "tier": 2,
+      "focus": "research software-engineering agent",
+      "integration": [
+        "tool-schemas"
+      ],
+      "notes": "SWE-bench harness; valuable published agent traces.",
+      "stars": 20972,
+      "pushed_at": "2026-12-08T00:01:24Z",
+      "archived": false,
+      "checked_at": "2026-12-13T09:42:40.418Z"
+    },
+    {
+      "channel": "github-discussions",
+      "status": "not_invited",
+      "slug": "letta",
+      "name": "Letta (MemGPT)",
+      "org": "Letta",
+      "repo": "letta-ai/letta",
+      "kind": "framework",
+      "tier": 2,
+      "focus": "stateful memory agents",
+      "integration": [
+        "tool-schemas"
+      ],
+      "notes": "Memory hierarchy and persistent agent state.",
+      "stars": 25730,
+      "pushed_at": "2026-10-18T22:28:04Z",
+      "archived": false,
+      "checked_at": "2026-12-13T09:42:40.808Z"
+    },
+    {
+      "channel": "github-discussions",
+      "status": "not_invited",
+      "slug": "fastmcp",
+      "name": "FastMCP",
+      "org": "Prefect",
+      "repo": "PrefectHQ/fastmcp",
+      "kind": "infra",
+      "tier": 3,
+      "focus": "MCP server framework",
+      "integration": [
+        "tool-schemas"
+      ],
+      "notes": "Pythonic MCP servers; the tool-schema distribution layer.",
+      "stars": 28968,
+      "pushed_at": "2026-12-13T09:42:32Z",
+      "archived": false,
+      "checked_at": "2026-12-13T09:42:41.285Z"
+    },
+    {
+      "channel": "github-discussions",
+      "status": "not_invited",
+      "slug": "mcp-agent",
+      "name": "MCP Agent",
+      "org": "Lastmile",
+      "repo": "lastmile-ai/mcp-agent",
+      "kind": "infra",
+      "tier": 3,
+      "focus": "MCP-native agent patterns",
+      "integration": [
+        "tool-schemas"
+      ],
+      "notes": "Composable agent workflows built on MCP.",
+      "stars": 8606,
+      "pushed_at": "2026-01-25T16:35:16Z",
+      "archived": false,
+      "checked_at": "2026-12-13T09:42:41.700Z"
+    },
+    {
+      "channel": "github-discussions",
+      "status": "not_invited",
+      "slug": "stagehand",
+      "name": "Stagehand",
+      "org": "Browserbase",
+      "repo": "browserbase/stagehand",
+      "kind": "infra",
+      "tier": 3,
+      "focus": "browser automation for agents",
+      "integration": [
+        "edge-pool",
+        "tool-schemas"
+      ],
+      "notes": "Natural-language web actions; pairs with the /edge browser pool.",
+      "stars": 26308,
+      "pushed_at": "2026-12-12T01:22:10Z",
+      "archived": false,
+      "checked_at": "2026-12-13T09:42:42.094Z"
+    },
+    {
+      "channel": "github-discussions",
+      "status": "not_invited",
+      "slug": "skyvern",
+      "name": "Skyvern",
+      "org": "Skyvern",
+      "repo": "Skyvern-AI/skyvern",
+      "kind": "infra",
+      "tier": 3,
+      "focus": "LLM browser workflows",
+      "integration": [
+        "edge-pool",
+        "tool-schemas"
+      ],
+      "notes": "Vision-based browser automation.",
+      "stars": 23662,
+      "pushed_at": "2026-12-13T08:04:29Z",
+      "archived": false,
+      "checked_at": "2026-12-13T09:42:42.548Z"
+    },
+    {
+      "channel": "github-discussions",
+      "status": "not_invited",
+      "slug": "e2b",
+      "name": "E2B",
+      "org": "E2B",
+      "repo": "e2b-dev/E2B",
+      "kind": "infra",
+      "tier": 3,
+      "focus": "agent sandboxes",
+      "integration": [
+        "tool-schemas"
+      ],
+      "notes": "Firecracker microVM sandboxes for code-executing agents.",
+      "stars": 15220,
+      "pushed_at": "2026-12-09T15:04:42Z",
+      "archived": false,
+      "checked_at": "2026-12-13T09:42:43.002Z"
+    },
+    {
+      "channel": "github-discussions",
+      "status": "not_invited",
+      "slug": "livekit-agents",
+      "name": "LiveKit Agents",
+      "org": "LiveKit",
+      "repo": "livekit/agents",
+      "kind": "framework",
+      "tier": 2,
+      "focus": "realtime voice agents",
+      "integration": [
+        "tool-schemas"
+      ],
+      "notes": "Voice pipeline on realtime transport.",
+      "stars": 15581,
+      "pushed_at": "2026-12-12T23:42:13Z",
+      "archived": false,
+      "checked_at": "2026-12-13T09:42:43.396Z"
+    },
+    {
+      "channel": "github-discussions",
+      "status": "not_invited",
+      "slug": "pipecat",
+      "name": "Pipecat",
+      "org": "Daily",
+      "repo": "pipecat-ai/pipecat",
+      "kind": "framework",
+      "tier": 2,
+      "focus": "voice and multimodal agents",
+      "integration": [
+        "tool-schemas"
+      ],
+      "notes": "Composable voice pipeline framework.",
+      "stars": 17767,
+      "pushed_at": "2026-12-12T17:11:06Z",
+      "archived": false,
+      "checked_at": "2026-12-13T09:42:43.793Z"
+    },
+    {
+      "channel": "github-discussions",
+      "status": "not_invited",
+      "slug": "vercel-ai-sdk",
+      "name": "AI SDK",
+      "org": "Vercel",
+      "repo": "vercel/ai",
+      "kind": "framework",
+      "tier": 2,
+      "focus": "agent and model SDK",
+      "integration": [
+        "x402",
+        "tool-schemas"
+      ],
+      "notes": "Provider-agnostic model and tool calling; common in web agents.",
+      "stars": 28530,
+      "pushed_at": "2026-12-12T18:51:16Z",
+      "archived": false,
+      "checked_at": "2026-12-13T09:42:44.236Z"
+    },
+    {
+      "channel": "github-discussions",
+      "status": "not_invited",
+      "slug": "open-interpreter",
+      "name": "Open Interpreter",
+      "org": "Open Interpreter",
+      "repo": "openinterpreter/openinterpreter",
+      "kind": "framework",
+      "tier": 2,
+      "focus": "local code-executing agent",
+      "integration": [
+        "tool-schemas"
+      ],
+      "notes": "Natural-language computer control on local models.",
+      "stars": 69065,
+      "pushed_at": "2026-12-13T08:06:50Z",
+      "archived": false,
+      "checked_at": "2026-12-13T09:42:44.686Z"
+    },
+    {
+      "channel": "github-discussions",
+      "status": "not_invited",
+      "slug": "qwen-agent",
+      "name": "Qwen-Agent",
+      "org": "Alibaba Qwen",
+      "repo": "QwenLM/Qwen-Agent",
+      "kind": "framework",
+      "tier": 2,
+      "focus": "tool-use agent framework",
+      "integration": [
+        "tool-schemas"
+      ],
+      "notes": "Function calling, RAG and code interpreter on Qwen models.",
+      "stars": 17331,
+      "pushed_at": "2026-03-04T08:15:07Z",
+      "archived": false,
+      "checked_at": "2026-12-13T09:42:45.047Z"
     }
   ]
 }
