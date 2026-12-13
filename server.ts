@@ -436,7 +436,7 @@ const SSR_HEADERS: Record<string, string> = {
 };
 
 /** Restored static pages (2026-10-18): /[lc/]funding and /[lc/]advertise. */
-const ATL_PAGE_RE = /^\/(?:(ru|zh|ja|ko|el|de|nl|fr|es|it|pt|tr|ar|hi|vi|id|da|fi|sv|nb|is)\/)?(funding|advertise|receipt)\/?$/;
+const ATL_PAGE_RE = /^\/(?:(ru|zh|ja|ko|el|de|nl|fr|es|it|pt|tr|ar|hi|vi|id|da|fi|sv|nb|is)\/)?(funding|advertise)\/?$/;
 const PAGE_HEADERS: Record<string, string> = { "Cache-Control": "public, max-age=300, s-maxage=3600, stale-while-revalidate=600" };
 
 /** Neutral people pages + homepage extras (2026-10-18). */
