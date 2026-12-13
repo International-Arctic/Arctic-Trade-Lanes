@@ -29,7 +29,7 @@ import {
   shedResponse,
 } from "./src/api/loadGovernor";
 import { factNotFound, factResponse, factStats } from "./src/api/factRoutes";
-import { isKnownRoutePath, seoHtml } from "./src/api/seoMiddleware";
+import { isKnownRoutePath, LOCALES, seoHtml } from "./src/api/seoMiddleware";
 // ATL-HOME-EXTRAS-HOOK (2026-10-18): additive homepage sections + private intake queues.
 import { injectHomeExtras, HOME_LOCALES } from "./src/home/homeExtras";
 import atlIntakeRoutes from "./src/home/intakeRoutes";
@@ -42,6 +42,8 @@ import { joinPage, joinSitemap, JOIN_LOCALES } from "./src/pages/join";
 import { contributePage, contributeSitemap } from "./src/pages/contribute";
 // EDGE-20261212: local-first intelligence surface (capability probe, offline BM25 search, local OpenAI-compatible chat).
 import { edgeComputePage, edgeSitemap } from "./src/pages/edgeCompute";
+// AGENTS-20261213: invitation surface for the agentic network (registry data/agentic-projects.json).
+import { agentsPage } from "./src/pages/agents";
 import { dpWorldPage } from "./src/pages/dpWorld";
 // ATL-V2-HOOK (2026-10-18): hubs, companies registry, sitemaps, hero/flags/logos/sprint, FX endpoint. Kill switch ATL_V2=0.
 import { v2HomeInject, v2Match, v2PageInject } from "./src/home/v2/atlV2";
@@ -142,6 +144,20 @@ app.get("/v1/.well-known/x402.json", (c) => c.json(x402DiscoveryDocument()));
  */
 app.get("/.well-known/agent-card.json", (c) => c.json(agentCardDocument()));
 app.get("/.well-known/agent.json", (c) => c.json(agentCardDocument()));
+/**
+ * Agent invitation (2026-12-13): machine-readable manifest generated from
+ * data/agentic-projects.json by scripts/agentic-monitor.mjs --manifest.
+ * Read per request so a regenerated manifest is served without a restart.
+ */
+app.get("/.well-known/agent-invite.json", (c) => {
+  try {
+    const body = readFileSync(new URL("./public/.well-known/agent-invite.json", import.meta.url), "utf8");
+    return c.body(body, 200, { "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=300" });
+  } catch {
+    return c.json({ error: "agent invitation manifest not generated" }, 404);
+  }
+});
+
 
 /**
  * Web Bot Auth (RFC 9421) public key directory + our bot identity card.
@@ -189,6 +205,19 @@ app.get("/.well-known/security.txt", (c) =>
 app.route("/", atlIntakeRoutes);
 app.route("/", atlV2Routes);
 app.route("/api/edge", edgePoolRoutes);
+/**
+ * Vessel alias redirects (2026-12-12): country hub pages linked tankers and
+ * icebreakers at /tanker/<slug> and /icebreaker/<slug>, but the fact pages are
+ * generated under /vessel/<slug>. A 301 keeps every shared or crawled URL alive.
+ */
+app.get("/:kind{tanker|icebreaker}/:slug", (c) =>
+  c.redirect(`/vessel/${encodeURIComponent(c.req.param("slug"))}`, 301),
+);
+app.get("/:lang/:kind{tanker|icebreaker}/:slug", (c) => {
+  const lang = c.req.param("lang");
+  if (!(LOCALES as readonly string[]).includes(lang)) return c.notFound();
+  return c.redirect(`/${lang}/vessel/${encodeURIComponent(c.req.param("slug"))}`, 301);
+});
 app.route("/api", apiRoutes);
 
 startAisIngestion();
@@ -255,6 +284,8 @@ app.get("/:lc/edge", (c) => {
 app.get("/sitemap-edge.xml", async (c) =>
   xmlResponse(c, await edgeSitemap().text(), { "Content-Type": "application/xml; charset=utf-8", "Cache-Control": "public, max-age=3600, s-maxage=3600" }),
 );
+// AGENTS-20261213: agent invitation surface -- discovery, earn paths, contributions, registry table.
+app.get("/agents", () => agentsPage());
 // DP-WORLD-20261207: DP World global network layer over public/dpworld/ (data served from the public vault).
 app.get("/radar/proof-of-talk-abu-dhabi-2026", () => proofOfTalkAbuDhabiPage());
 app.get("/api/proof-of-talk-abu-dhabi-2026.geojson", () => proofOfTalkAbuDhabiGeoJSON());// ARC-UAE-2026 (2026-12-12): Arc UAE Community Conference, DMCC Dubai, 11 Dec 2026. Additive route; the $UM-Radar node is the single source of facts.

@@ -7,7 +7,7 @@
  * only entered from the Start button, and the worker id lives in localStorage.
  */
 const CORE_V = document.querySelector('meta[name="ec-core-v"]')?.content || "1";
-const { i18nLeakKeys, formatBytes, pinBboxAnswer } = await import(`/edge/edge-core.mjs?v=${CORE_V}`);
+const { i18nLeakKeys, formatBytes, pinBboxAnswer, edgeTier } = await import(`/edge/edge-core.mjs?v=${CORE_V}`);
 
 const $ = (id) => document.getElementById(id);
 const STORE = "atl-edge-contrib";
@@ -42,7 +42,9 @@ const counts = () => {
   if (!el) return;
   const t = store.totals;
   const who = store.worker ? `worker ${store.worker}` : "not joined yet";
-  el.textContent = `This browser: ${t.tasks} verified jobs · ${formatBytes(t.bytes)} checked · ${t.credits} credits · ${who}`;
+  const tier = edgeTier(t.credits);
+  const goal = tier.next ? ` · next ${tier.next.label} at ${tier.next.min} (${tier.next.need} to go)` : " · top tier";
+  el.textContent = `This browser: ${t.tasks} verified jobs · ${formatBytes(t.bytes)} checked · ${t.credits} credits · ${tier.label}${goal} · ${who}`;
 };
 const log = (line, receipt) => {
   const el = $("ec-contrib-log");

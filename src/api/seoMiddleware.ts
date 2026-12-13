@@ -79,6 +79,12 @@ const ROUTE_SEO: Record<string, RouteSeo> = {
       "Polar Silk Road intelligence: Chinese Arctic shipping capacity, ice-container tonnage and NSR transit windows, mapped against public records.",
     jsonLdType: "WebPage",
   },
+  "/agents": {
+    title: "Agents — discover, earn and contribute · ArcticTradeLanes.com",
+    description:
+      "The agent invitation for ArcticTradeLanes.com: discovery endpoints, earn paths, the local-first edge pool, and the open contribution repos of the Arctic agentic network.",
+    jsonLdType: "WebPage",
+  },
   "/x402/pay": {
     title: "Pay 5.00 USDC via x402 — Arctic route intelligence · ArcticTradeLanes.com",
     description:

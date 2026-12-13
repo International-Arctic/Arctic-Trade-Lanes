@@ -13,6 +13,7 @@
 - [Arctic capital map](https://arctictradelanes.com/arctic-capital): Arctic shipping capital 2026 - container lines, energy and icebreaking infrastructure, banks, Korean shipping lenders, China P&I Club, 9 people, 14 organisations, 11 liquidity events, 4 ports. EN/RU/ZH/KO/JA, every entry labelled VERIFIED / LIKELY / UNVERIFIED with sources; each entry links to its UnicornsMap radar node.
 - [DP World network](https://arctictradelanes.com/dp-world): global port operator layer - terminals, logistics parks, rail nodes and shipping-line topology on one map.
 - [Edge compute](https://arctictradelanes.com/edge): local-first layer - device capability probe, offline BM25 search over embedded ATL pages (IndexedDB), and an OpenAI-compatible chat box that only talks to a local engine you run yourself (QVAC, WebLLM, llama.cpp, Ollama). Model ladder manifest at /slm/manifest.json; no weights bundled, nothing downloads without an explicit click. 22 locales.
+- [Agents](https://arctictradelanes.com/agents): the agent invitation - discovery endpoints, earn paths (verified edge-pool credits, x402 paid calls, language packs), quickstart snippets and the monitored registry of agentic OSS projects (data/agentic-projects.json, refreshed from GitHub).
 - Localised copies of the above: /ru, /zh, /ja, /ko
 
 ## Data
@@ -24,6 +25,7 @@
 
 ## APIs and agents
 - x402 discovery (v1): https://arctictradelanes.com/.well-known/x402.json
+- Agent invitation manifest: https://arctictradelanes.com/.well-known/agent-invite.json
 - Edge hardware pool: https://arctictradelanes.com/api/edge/pool.json (opt-in browser contributions; verified asset-integrity and language-pack jobs, append-only public snapshot)
 - A2A agent card: https://arctictradelanes.com/.well-known/agent-card.json
 - Alpha status: https://arctictradelanes.com/api/alpha/status

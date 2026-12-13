@@ -1,0 +1,1011 @@
+{
+  "version": 1,
+  "updated": "2026-12-13T08:14:01.539Z",
+  "policy": {
+    "outreach": "drafts-only",
+    "never": "No message is sent by tooling. No scraped personal email is stored. Invitations go out through the project's own public channel (GitHub issue/discussion, Hugging Face discussion, X), written by a human.",
+    "packet_dir": "ArcticTradeLanes.com/outreach/agents (outside the public repo)"
+  },
+  "integration": {
+    "discovery": [
+      {
+        "id": "agent-card",
+        "url": "https://arctictradelanes.com/.well-known/agent-card.json",
+        "what": "A2A agent card: atlas lookup, lane compare, route optimize."
+      },
+      {
+        "id": "x402",
+        "url": "https://arctictradelanes.com/.well-known/x402.json",
+        "what": "x402 v1 discovery: 5 USDC on Base per route-intelligence run."
+      },
+      {
+        "id": "agent-invite",
+        "url": "https://arctictradelanes.com/.well-known/agent-invite.json",
+        "what": "Machine-readable invitation: discovery, earn paths, languages, contribution repos."
+      },
+      {
+        "id": "llms-txt",
+        "url": "https://arctictradelanes.com/llms.txt",
+        "what": "Everything the site publishes, in one plain-text index."
+      },
+      {
+        "id": "edge-pool",
+        "url": "https://arctictradelanes.com/api/edge/pool.json",
+        "what": "Public 24 h snapshot of the browser contribution pool."
+      }
+    ],
+    "earn": [
+      {
+        "id": "edge-pool",
+        "what": "Verified micro-jobs in a browser tab: asset-integrity hashes, language-pack QA, map-pin boxes. Credits on a public ledger (recognition, not money).",
+        "how": "POST /api/edge/pool/join, then /pool/next and /pool/result."
+      },
+      {
+        "id": "x402",
+        "what": "Paid route intelligence and dossiers, settled per call.",
+        "how": "x402-payment header on /api/alpha/route-optimize; free tier stays."
+      },
+      {
+        "id": "language-packs",
+        "what": "A new served locale = its x402 pack + one catalog line; the CI gate says what is missing.",
+        "how": "data/qvac-nmt-catalog.json + scripts/language-coverage.mjs on International-Arctic/Arctic-Trade-Lanes."
+      },
+      {
+        "id": "field-notes",
+        "what": "Source tips and corrections that publish at /data/field-notes.json after moderation.",
+        "how": "POST /api/contributions or the /contribute form."
+      }
+    ],
+    "languages": {
+      "served_locales": 22,
+      "capacity": 202,
+      "catalog": "https://github.com/International-Arctic/Arctic-Trade-Lanes/blob/main/data/qvac-nmt-catalog.json",
+      "gate": "https://github.com/International-Arctic/Arctic-Trade-Lanes/blob/main/scripts/language-coverage.mjs",
+      "note": "English pivot: N-1 pairs, not N^2. A new locale is its x402 pack plus one catalog line, gated by CI."
+    },
+    "contribute": [
+      {
+        "name": "International-Arctic org",
+        "url": "https://github.com/International-Arctic"
+      },
+      {
+        "name": "Arctic-Trade-Lanes (this repo)",
+        "url": "https://github.com/International-Arctic/Arctic-Trade-Lanes"
+      },
+      {
+        "name": "UnicornsMap-com org",
+        "url": "https://github.com/UnicornsMap-com"
+      },
+      {
+        "name": "ArcticTradeLanes-Dataset",
+        "url": "https://github.com/International-Arctic/ArcticTradeLanes-Dataset"
+      }
+    ]
+  },
+  "projects": [
+    {
+      "slug": "hermes-agent",
+      "name": "Hermes Agent",
+      "org": "Nous Research",
+      "repo": "NousResearch/hermes-agent",
+      "kind": "harness",
+      "tier": 1,
+      "focus": "persistent-memory personal agent harness",
+      "channel": "github-discussions",
+      "status": "not_invited",
+      "integration": [
+        "x402",
+        "edge-pool",
+        "language-packs",
+        "tool-schemas"
+      ],
+      "notes": "Flagship invite: skills, MCP, multi-platform messaging, local model support. Natural peer of the Orchestra Conductor.",
+      "stars": 271282,
+      "pushed_at": "2026-12-13T08:13:30Z",
+      "archived": false,
+      "checked_at": "2026-12-13T08:13:42.767Z"
+    },
+    {
+      "slug": "openclaw",
+      "name": "OpenClaw",
+      "org": "OpenClaw",
+      "repo": "openclaw/openclaw",
+      "kind": "harness",
+      "tier": 1,
+      "focus": "open personal agent",
+      "channel": "github-discussions",
+      "status": "not_invited",
+      "integration": [
+        "x402",
+        "edge-pool",
+        "language-packs",
+        "tool-schemas"
+      ],
+      "notes": "Second flagship harness; skill ecosystem (clawhub) is a tool-schema distribution path.",
+      "stars": 396084,
+      "pushed_at": "2026-12-13T08:13:19Z",
+      "archived": false,
+      "checked_at": "2026-12-13T08:13:43.158Z"
+    },
+    {
+      "slug": "grok-bots",
+      "name": "Grok Bots",
+      "org": "xAI",
+      "repo": null,
+      "kind": "product",
+      "tier": 1,
+      "focus": "agent bots on X",
+      "channel": "x-dm",
+      "status": "not_invited",
+      "integration": [
+        "x402",
+        "agent-card"
+      ],
+      "notes": "Product, not an OSS repo: invite community leaders via X; no repo stats."
+    },
+    {
+      "slug": "meta-muse",
+      "name": "Meta Muse",
+      "org": "Meta",
+      "repo": null,
+      "kind": "product",
+      "tier": 1,
+      "focus": "agentic assistant ecosystem",
+      "channel": "product-form",
+      "status": "not_invited",
+      "integration": [
+        "x402",
+        "agent-card"
+      ],
+      "notes": "Product surface; track public agent endpoints and community leads, no repo stats."
+    },
+    {
+      "slug": "bankr-bot",
+      "name": "Bankr Bot",
+      "org": "Bankr",
+      "repo": null,
+      "kind": "product",
+      "tier": 1,
+      "focus": "onchain trading agent and x402 settlement",
+      "channel": "x-dm",
+      "status": "integrated",
+      "integration": [
+        "x402"
+      ],
+      "notes": "Existing payment partner (x402 settlement; affiliate rail on the sites). Keep the integration current."
+    },
+    {
+      "slug": "langgraph",
+      "name": "LangGraph",
+      "org": "LangChain",
+      "repo": "langchain-ai/langgraph",
+      "kind": "framework",
+      "tier": 2,
+      "focus": "stateful agent graphs",
+      "channel": "github-issue",
+      "status": "not_invited",
+      "integration": [
+        "x402",
+        "tool-schemas",
+        "gis-data"
+      ],
+      "notes": "Tool schemas for the atlas and the pool API are directly usable as graph nodes.",
+      "stars": 46255,
+      "pushed_at": "2026-12-13T00:37:50Z",
+      "archived": false,
+      "checked_at": "2026-12-13T08:13:43.591Z"
+    },
+    {
+      "slug": "langchain",
+      "name": "LangChain",
+      "org": "LangChain",
+      "repo": "langchain-ai/langchain",
+      "kind": "framework",
+      "tier": 2,
+      "focus": "agent and RAG framework",
+      "channel": "github-issue",
+      "status": "not_invited",
+      "integration": [
+        "x402",
+        "tool-schemas",
+        "language-packs"
+      ],
+      "notes": "Document the x402 header and the pool endpoints as a tool.",
+      "stars": 150725,
+      "pushed_at": "2026-12-13T08:11:52Z",
+      "archived": false,
+      "checked_at": "2026-12-13T08:13:44.060Z"
+    },
+    {
+      "slug": "crewai",
+      "name": "CrewAI",
+      "org": "CrewAI",
+      "repo": "crewAIInc/crewAI",
+      "kind": "framework",
+      "tier": 2,
+      "focus": "multi-agent crews",
+      "channel": "github-issue",
+      "status": "not_invited",
+      "integration": [
+        "x402",
+        "tool-schemas"
+      ],
+      "notes": "A crew can do language QA and dossier assembly.",
+      "stars": 61811,
+      "pushed_at": "2026-12-12T07:39:15Z",
+      "archived": false,
+      "checked_at": "2026-12-13T08:13:44.526Z"
+    },
+    {
+      "slug": "openai-agents-sdk",
+      "name": "OpenAI Agents SDK",
+      "org": "OpenAI",
+      "repo": "openai/openai-agents-python",
+      "kind": "framework",
+      "tier": 2,
+      "focus": "agents, handoffs, tools",
+      "channel": "github-issue",
+      "status": "not_invited",
+      "integration": [
+        "x402",
+        "tool-schemas"
+      ],
+      "notes": "agents-as-tools pattern matches the Orchestra Conductor.",
+      "stars": 31188,
+      "pushed_at": "2026-12-13T06:21:18Z",
+      "archived": false,
+      "checked_at": "2026-12-13T08:13:45.013Z"
+    },
+    {
+      "slug": "mastra",
+      "name": "Mastra",
+      "org": "Mastra",
+      "repo": "mastra-ai/mastra",
+      "kind": "framework",
+      "tier": 2,
+      "focus": "TypeScript agent framework",
+      "channel": "github-issue",
+      "status": "not_invited",
+      "integration": [
+        "x402",
+        "edge-pool",
+        "tool-schemas"
+      ],
+      "notes": "TS runtime matches the Bun/Workers stack; pool client is a ready tool.",
+      "stars": 30165,
+      "pushed_at": "2026-12-13T06:44:37Z",
+      "archived": false,
+      "checked_at": "2026-12-13T08:13:45.475Z"
+    },
+    {
+      "slug": "pydantic-ai",
+      "name": "Pydantic AI",
+      "org": "Pydantic",
+      "repo": "pydantic/pydantic-ai",
+      "kind": "framework",
+      "tier": 2,
+      "focus": "typed agents",
+      "channel": "github-issue",
+      "status": "not_invited",
+      "integration": [
+        "x402",
+        "tool-schemas"
+      ],
+      "notes": "Typed tool schemas for the atlas API.",
+      "stars": 21671,
+      "pushed_at": "2026-12-13T04:16:42Z",
+      "archived": false,
+      "checked_at": "2026-12-13T08:13:45.951Z"
+    },
+    {
+      "slug": "autogen",
+      "name": "AutoGen",
+      "org": "Microsoft",
+      "repo": "microsoft/autogen",
+      "kind": "framework",
+      "tier": 2,
+      "focus": "multi-agent conversations",
+      "channel": "github-issue",
+      "status": "not_invited",
+      "integration": [
+        "x402",
+        "tool-schemas"
+      ],
+      "notes": "Federated RAG snippets fit its conversation model.",
+      "stars": 61997,
+      "pushed_at": "2026-11-12T10:19:36Z",
+      "archived": true,
+      "checked_at": "2026-12-13T08:13:46.359Z"
+    },
+    {
+      "slug": "agent-framework",
+      "name": "Microsoft Agent Framework",
+      "org": "Microsoft",
+      "repo": "microsoft/agent-framework",
+      "kind": "framework",
+      "tier": 2,
+      "focus": "agent orchestration",
+      "channel": "github-issue",
+      "status": "not_invited",
+      "integration": [
+        "x402",
+        "tool-schemas"
+      ],
+      "notes": "Newer repo; monitor growth before a heavy push.",
+      "stars": 318,
+      "pushed_at": "2026-12-12T08:52:19Z",
+      "archived": false,
+      "checked_at": "2026-12-13T08:13:46.788Z"
+    },
+    {
+      "slug": "autogpt",
+      "name": "AutoGPT",
+      "org": "Significant Gravitas",
+      "repo": "Significant-Gravitas/AutoGPT",
+      "kind": "framework",
+      "tier": 2,
+      "focus": "autonomous agent platform",
+      "channel": "github-issue",
+      "status": "not_invited",
+      "integration": [
+        "x402",
+        "tool-schemas"
+      ],
+      "notes": "Large community; block-level integrations.",
+      "stars": 188482,
+      "pushed_at": "2026-12-13T08:09:31Z",
+      "archived": false,
+      "checked_at": "2026-12-13T08:13:47.261Z"
+    },
+    {
+      "slug": "trading-agents",
+      "name": "TradingAgents",
+      "org": "Tauric Research",
+      "repo": "TauricResearch/TradingAgents",
+      "kind": "finance",
+      "tier": 2,
+      "focus": "multi-agent trading analysis",
+      "channel": "github-issue",
+      "status": "not_invited",
+      "integration": [
+        "x402",
+        "gis-data",
+        "tool-schemas"
+      ],
+      "notes": "Finance vertical; Arctic capital roster and route data are useful inputs.",
+      "stars": 126205,
+      "pushed_at": "2026-12-12T03:38:08Z",
+      "archived": false,
+      "checked_at": "2026-12-13T08:13:47.639Z"
+    },
+    {
+      "slug": "firecrawl",
+      "name": "Firecrawl",
+      "org": "Firecrawl",
+      "repo": "firecrawl/firecrawl",
+      "kind": "infra",
+      "tier": 3,
+      "focus": "web data for agents",
+      "channel": "github-issue",
+      "status": "not_invited",
+      "integration": [
+        "tool-schemas"
+      ],
+      "notes": "OSINT ingestion partner more than a contributor.",
+      "stars": 219863,
+      "pushed_at": "2026-12-13T07:31:12Z",
+      "archived": false,
+      "checked_at": "2026-12-13T08:13:48.044Z"
+    },
+    {
+      "slug": "n8n",
+      "name": "n8n",
+      "org": "n8n",
+      "repo": "n8n-io/n8n",
+      "kind": "infra",
+      "tier": 3,
+      "focus": "workflow automation",
+      "channel": "github-issue",
+      "status": "not_invited",
+      "integration": [
+        "x402",
+        "edge-pool"
+      ],
+      "notes": "Node templates for the pool and the alpha feed.",
+      "stars": 213998,
+      "pushed_at": "2026-12-13T03:42:49Z",
+      "archived": false,
+      "checked_at": "2026-12-13T08:13:48.456Z"
+    },
+    {
+      "slug": "dify",
+      "name": "Dify",
+      "org": "LangGenius",
+      "repo": "langgenius/dify",
+      "kind": "infra",
+      "tier": 3,
+      "focus": "LLM app platform",
+      "channel": "github-issue",
+      "status": "not_invited",
+      "integration": [
+        "x402",
+        "tool-schemas"
+      ],
+      "notes": "Plugin for the ATL tools.",
+      "stars": 162948,
+      "pushed_at": "2026-12-13T04:45:42Z",
+      "archived": false,
+      "checked_at": "2026-12-13T08:13:48.831Z"
+    },
+    {
+      "slug": "langflow",
+      "name": "Langflow",
+      "org": "Langflow",
+      "repo": "langflow-ai/langflow",
+      "kind": "infra",
+      "tier": 3,
+      "focus": "visual agent builder",
+      "channel": "github-issue",
+      "status": "not_invited",
+      "integration": [
+        "x402",
+        "tool-schemas"
+      ],
+      "notes": "Component for x402 calls.",
+      "stars": 157245,
+      "pushed_at": "2026-12-13T01:59:44Z",
+      "archived": false,
+      "checked_at": "2026-12-13T08:13:49.301Z"
+    },
+    {
+      "slug": "mem0",
+      "name": "Mem0",
+      "org": "Mem0",
+      "repo": "mem0ai/mem0",
+      "kind": "infra",
+      "tier": 3,
+      "focus": "agent memory",
+      "channel": "github-issue",
+      "status": "not_invited",
+      "integration": [
+        "tool-schemas"
+      ],
+      "notes": "Memory layer for dossier sessions.",
+      "stars": 70422,
+      "pushed_at": "2026-12-11T12:50:25Z",
+      "archived": false,
+      "checked_at": "2026-12-13T08:13:49.707Z"
+    },
+    {
+      "slug": "graphiti",
+      "name": "Graphiti",
+      "org": "Zep",
+      "repo": "getzep/graphiti",
+      "kind": "infra",
+      "tier": 3,
+      "focus": "temporal knowledge graph",
+      "channel": "github-issue",
+      "status": "not_invited",
+      "integration": [
+        "tool-schemas",
+        "gis-data"
+      ],
+      "notes": "The ATL atlas is a graph; an ingest example is a good PR.",
+      "stars": 33514,
+      "pushed_at": "2026-12-11T17:02:43Z",
+      "archived": false,
+      "checked_at": "2026-12-13T08:13:50.147Z"
+    },
+    {
+      "slug": "mcp-servers",
+      "name": "MCP servers",
+      "org": "Model Context Protocol",
+      "repo": "modelcontextprotocol/servers",
+      "kind": "infra",
+      "tier": 3,
+      "focus": "tool servers",
+      "channel": "github-issue",
+      "status": "not_invited",
+      "integration": [
+        "tool-schemas",
+        "x402"
+      ],
+      "notes": "Publish an ATL MCP server: atlas search, pool stats, x402 quote.",
+      "stars": 92804,
+      "pushed_at": "2026-12-13T08:13:37Z",
+      "archived": false,
+      "checked_at": "2026-12-13T08:13:50.560Z"
+    },
+    {
+      "slug": "ollama",
+      "name": "Ollama",
+      "org": "Ollama",
+      "repo": "ollama/ollama",
+      "kind": "runtime",
+      "tier": 3,
+      "focus": "local model runtime",
+      "channel": "github-issue",
+      "status": "not_invited",
+      "integration": [
+        "language-packs",
+        "tool-schemas"
+      ],
+      "notes": "The /edge chat box already speaks its OpenAI-compatible API.",
+      "stars": 190036,
+      "pushed_at": "2026-12-13T04:29:02Z",
+      "archived": false,
+      "checked_at": "2026-12-13T08:13:50.922Z"
+    },
+    {
+      "slug": "llama-cpp",
+      "name": "llama.cpp",
+      "org": "ggml-org",
+      "repo": "ggml-org/llama.cpp",
+      "kind": "runtime",
+      "tier": 3,
+      "focus": "GGUF inference",
+      "channel": "github-issue",
+      "status": "not_invited",
+      "integration": [
+        "language-packs"
+      ],
+      "notes": "NMT packs run here; a translation example is a good contribution.",
+      "stars": 139045,
+      "pushed_at": "2026-12-13T06:58:47Z",
+      "archived": false,
+      "checked_at": "2026-12-13T08:13:51.327Z"
+    },
+    {
+      "slug": "localai",
+      "name": "LocalAI",
+      "org": "LocalAI",
+      "repo": "mudler/LocalAI",
+      "kind": "runtime",
+      "tier": 3,
+      "focus": "OpenAI-compatible local stack",
+      "channel": "github-issue",
+      "status": "not_invited",
+      "integration": [
+        "language-packs",
+        "edge-pool"
+      ],
+      "notes": "P2P mode matches the household escalation layer.",
+      "stars": 50841,
+      "pushed_at": "2026-12-13T02:24:25Z",
+      "archived": false,
+      "checked_at": "2026-12-13T08:13:51.599Z"
+    },
+    {
+      "slug": "exo",
+      "name": "exo",
+      "org": "exo-explore",
+      "repo": "exo-explore/exo",
+      "kind": "runtime",
+      "tier": 3,
+      "focus": "distributed local inference",
+      "channel": "github-issue",
+      "status": "not_invited",
+      "integration": [
+        "edge-pool"
+      ],
+      "notes": "Layer slicing over household devices.",
+      "stars": 48798,
+      "pushed_at": "2026-11-06T22:00:57Z",
+      "archived": false,
+      "checked_at": "2026-12-13T08:13:52.050Z"
+    },
+    {
+      "slug": "vllm",
+      "name": "vLLM",
+      "org": "vLLM Project",
+      "repo": "vllm-project/vllm",
+      "kind": "runtime",
+      "tier": 3,
+      "focus": "serving engine",
+      "channel": "github-issue",
+      "status": "not_invited",
+      "integration": [
+        "language-packs"
+      ],
+      "notes": "High-end node serving; export path for QAT models.",
+      "stars": 98762,
+      "pushed_at": "2026-12-13T08:04:56Z",
+      "archived": false,
+      "checked_at": "2026-12-13T08:13:52.444Z"
+    },
+    {
+      "slug": "transformers-js",
+      "name": "Transformers.js",
+      "org": "Hugging Face",
+      "repo": "huggingface/transformers.js",
+      "kind": "runtime",
+      "tier": 3,
+      "focus": "ONNX in the browser",
+      "channel": "github-issue",
+      "status": "not_invited",
+      "integration": [
+        "language-packs",
+        "edge-pool"
+      ],
+      "notes": "Browser NMT path for the 100+ language plan.",
+      "stars": 16498,
+      "pushed_at": "2026-12-11T11:15:22Z",
+      "archived": false,
+      "checked_at": "2026-12-13T08:13:52.930Z"
+    },
+    {
+      "slug": "qvac",
+      "name": "QVAC",
+      "org": "Tether",
+      "repo": "tetherto/qvac",
+      "kind": "runtime",
+      "tier": 3,
+      "focus": "local-first P2P AI SDK and NMT packs",
+      "channel": "github-issue",
+      "status": "not_invited",
+      "integration": [
+        "language-packs",
+        "edge-pool"
+      ],
+      "notes": "Primary local translation path; the catalog already cites its models.",
+      "stars": 923,
+      "pushed_at": "2026-12-13T02:29:28Z",
+      "archived": false,
+      "checked_at": "2026-12-13T08:13:53.371Z"
+    },
+    {
+      "slug": "camel",
+      "name": "CAMEL",
+      "org": "camel-ai",
+      "repo": "camel-ai/camel",
+      "kind": "framework",
+      "tier": 2,
+      "focus": "multi-agent research framework",
+      "channel": "github-discussions",
+      "status": "not_invited",
+      "integration": [
+        "x402",
+        "tool-schemas"
+      ],
+      "notes": "General multi-agent framework; good fit for cross-project tool schemas.",
+      "stars": 18111,
+      "pushed_at": "2026-12-10T08:30:14Z",
+      "archived": false,
+      "checked_at": "2026-12-13T08:13:53.781Z"
+    },
+    {
+      "slug": "metagpt",
+      "name": "MetaGPT",
+      "org": "geekan",
+      "repo": "geekan/MetaGPT",
+      "kind": "framework",
+      "tier": 3,
+      "focus": "software-company multi-agent framework",
+      "channel": "github-discussions",
+      "status": "not_invited",
+      "integration": [
+        "tool-schemas"
+      ],
+      "notes": "Low commit velocity since Jan 2026; invite only after activity resumes.",
+      "stars": 71633,
+      "pushed_at": "2026-01-21T10:12:33Z",
+      "archived": false,
+      "checked_at": "2026-12-13T08:13:54.380Z"
+    },
+    {
+      "slug": "semantic-kernel",
+      "name": "Semantic Kernel",
+      "org": "microsoft",
+      "repo": "microsoft/semantic-kernel",
+      "kind": "framework",
+      "tier": 2,
+      "focus": "enterprise agent and plugin framework",
+      "channel": "github-discussions",
+      "status": "not_invited",
+      "integration": [
+        "x402",
+        "tool-schemas"
+      ],
+      "notes": "Plugin model maps cleanly onto x402 tool calls.",
+      "stars": 28874,
+      "pushed_at": "2026-12-11T22:48:49Z",
+      "archived": false,
+      "checked_at": "2026-12-13T08:13:54.835Z"
+    },
+    {
+      "slug": "llama-index",
+      "name": "LlamaIndex",
+      "org": "run-llama",
+      "repo": "run-llama/llama_index",
+      "kind": "framework",
+      "tier": 2,
+      "focus": "data framework for LLM agents",
+      "channel": "github-discussions",
+      "status": "not_invited",
+      "integration": [
+        "x402",
+        "tool-schemas",
+        "gis-data"
+      ],
+      "notes": "Strong RAG/agent data connectors; GIS data is a natural tool.",
+      "stars": 53243,
+      "pushed_at": "2026-12-12T12:27:39Z",
+      "archived": false,
+      "checked_at": "2026-12-13T08:13:55.288Z"
+    },
+    {
+      "slug": "smolagents",
+      "name": "smolagents",
+      "org": "huggingface",
+      "repo": "huggingface/smolagents",
+      "kind": "framework",
+      "tier": 2,
+      "focus": "code-first small agent library",
+      "channel": "github-discussions",
+      "status": "not_invited",
+      "integration": [
+        "tool-schemas",
+        "edge-pool"
+      ],
+      "notes": "Code agents that can run tiny local tools; pairs with the edge pool.",
+      "stars": 30797,
+      "pushed_at": "2026-12-11T17:08:56Z",
+      "archived": false,
+      "checked_at": "2026-12-13T08:13:55.735Z"
+    },
+    {
+      "slug": "browser-use",
+      "name": "Browser Use",
+      "org": "browser-use",
+      "repo": "browser-use/browser-use",
+      "kind": "framework",
+      "tier": 2,
+      "focus": "browser automation for AI agents",
+      "channel": "github-discussions",
+      "status": "not_invited",
+      "integration": [
+        "edge-pool",
+        "tool-schemas"
+      ],
+      "notes": "Agents that drive a browser can join the edge pool as workers.",
+      "stars": 123342,
+      "pushed_at": "2026-12-12T03:48:42Z",
+      "archived": false,
+      "checked_at": "2026-12-13T08:13:56.130Z"
+    },
+    {
+      "slug": "openhands",
+      "name": "OpenHands",
+      "org": "All-Hands-AI",
+      "repo": "All-Hands-AI/OpenHands",
+      "kind": "framework",
+      "tier": 2,
+      "focus": "open software-development agent platform",
+      "channel": "github-discussions",
+      "status": "not_invited",
+      "integration": [
+        "tool-schemas",
+        "x402"
+      ],
+      "notes": "Coding agents with sandboxed tools.",
+      "stars": 95450,
+      "pushed_at": "2026-12-13T00:05:06Z",
+      "archived": false,
+      "checked_at": "2026-12-13T08:13:56.707Z"
+    },
+    {
+      "slug": "dspy",
+      "name": "DSPy",
+      "org": "stanfordnlp",
+      "repo": "stanfordnlp/dspy",
+      "kind": "framework",
+      "tier": 2,
+      "focus": "programming model pipelines",
+      "channel": "github-discussions",
+      "status": "not_invited",
+      "integration": [
+        "tool-schemas"
+      ],
+      "notes": "Declarative LM programs; tool signatures are reusable.",
+      "stars": 39503,
+      "pushed_at": "2026-12-12T14:07:38Z",
+      "archived": false,
+      "checked_at": "2026-12-13T08:13:57.083Z"
+    },
+    {
+      "slug": "mcp-python-sdk",
+      "name": "MCP Python SDK",
+      "org": "modelcontextprotocol",
+      "repo": "modelcontextprotocol/python-sdk",
+      "kind": "infra",
+      "tier": 3,
+      "focus": "reference MCP server/client SDK",
+      "channel": "github-discussions",
+      "status": "not_invited",
+      "integration": [
+        "tool-schemas"
+      ],
+      "notes": "The transport layer most agent tools already speak.",
+      "stars": 25139,
+      "pushed_at": "2026-12-12T11:10:49Z",
+      "archived": false,
+      "checked_at": "2026-12-13T08:13:57.496Z"
+    },
+    {
+      "slug": "litellm",
+      "name": "LiteLLM",
+      "org": "BerriAI",
+      "repo": "BerriAI/litellm",
+      "kind": "infra",
+      "tier": 3,
+      "focus": "OpenAI-compatible gateway for 100+ providers",
+      "channel": "github-discussions",
+      "status": "not_invited",
+      "integration": [
+        "x402"
+      ],
+      "notes": "Gateway where x402 paid routes can be registered as a provider.",
+      "stars": 65013,
+      "pushed_at": "2026-12-13T08:11:56Z",
+      "archived": false,
+      "checked_at": "2026-12-13T08:13:57.905Z"
+    },
+    {
+      "slug": "sglang",
+      "name": "SGLang",
+      "org": "sgl-project",
+      "repo": "sgl-project/sglang",
+      "kind": "runtime",
+      "tier": 3,
+      "focus": "fast serving engine for LLMs",
+      "channel": "github-discussions",
+      "status": "not_invited",
+      "integration": [
+        "edge-pool"
+      ],
+      "notes": "Runtime for capable edge nodes.",
+      "stars": 39780,
+      "pushed_at": "2026-12-13T08:10:18Z",
+      "archived": false,
+      "checked_at": "2026-12-13T08:13:58.380Z"
+    },
+    {
+      "slug": "jan",
+      "name": "Jan",
+      "org": "menloresearch",
+      "repo": "menloresearch/jan",
+      "kind": "runtime",
+      "tier": 3,
+      "focus": "local-first desktop AI client",
+      "channel": "github-discussions",
+      "status": "not_invited",
+      "integration": [
+        "edge-pool",
+        "language-packs"
+      ],
+      "notes": "Local desktop runtime; already ships a local API server.",
+      "stars": 46631,
+      "pushed_at": "2026-11-23T07:01:13Z",
+      "archived": false,
+      "checked_at": "2026-12-13T08:13:58.997Z"
+    },
+    {
+      "slug": "open-webui",
+      "name": "Open WebUI",
+      "org": "open-webui",
+      "repo": "open-webui/open-webui",
+      "kind": "infra",
+      "tier": 3,
+      "focus": "self-hosted AI interface",
+      "channel": "github-discussions",
+      "status": "not_invited",
+      "integration": [
+        "edge-pool",
+        "tool-schemas"
+      ],
+      "notes": "Common front end for local engines.",
+      "stars": 160933,
+      "pushed_at": "2026-12-13T06:50:31Z",
+      "archived": false,
+      "checked_at": "2026-12-13T08:13:59.406Z"
+    },
+    {
+      "slug": "activepieces",
+      "name": "Activepieces",
+      "org": "activepieces",
+      "repo": "activepieces/activepieces",
+      "kind": "infra",
+      "tier": 3,
+      "focus": "open automation builder with AI pieces",
+      "channel": "github-discussions",
+      "status": "not_invited",
+      "integration": [
+        "tool-schemas",
+        "x402"
+      ],
+      "notes": "Workflow builder where x402 is one more piece.",
+      "stars": 26050,
+      "pushed_at": "2026-12-13T07:35:36Z",
+      "archived": false,
+      "checked_at": "2026-12-13T08:13:59.796Z"
+    },
+    {
+      "slug": "adk-python",
+      "name": "Agent Development Kit",
+      "org": "google",
+      "repo": "google/adk-python",
+      "kind": "framework",
+      "tier": 2,
+      "focus": "Google agent development kit",
+      "channel": "github-discussions",
+      "status": "not_invited",
+      "integration": [
+        "tool-schemas"
+      ],
+      "notes": "Tool-first agent SDK.",
+      "stars": 22640,
+      "pushed_at": "2026-12-13T00:28:00Z",
+      "archived": false,
+      "checked_at": "2026-12-13T08:14:00.264Z"
+    },
+    {
+      "slug": "agno",
+      "name": "Agno",
+      "org": "agno-agi",
+      "repo": "agno-agi/agno",
+      "kind": "framework",
+      "tier": 2,
+      "focus": "lightweight multi-agent framework",
+      "channel": "github-discussions",
+      "status": "not_invited",
+      "integration": [
+        "tool-schemas",
+        "x402"
+      ],
+      "notes": "Small-footprint agents; fits edge nodes.",
+      "stars": 43483,
+      "pushed_at": "2026-12-12T15:43:02Z",
+      "archived": false,
+      "checked_at": "2026-12-13T08:14:00.629Z"
+    },
+    {
+      "slug": "voltagent",
+      "name": "VoltAgent",
+      "org": "VoltAgent",
+      "repo": "VoltAgent/voltagent",
+      "kind": "framework",
+      "tier": 3,
+      "focus": "TypeScript agent framework",
+      "channel": "github-discussions",
+      "status": "not_invited",
+      "integration": [
+        "tool-schemas"
+      ],
+      "notes": "TS-native, same runtime family as this site.",
+      "stars": 11138,
+      "pushed_at": "2026-12-07T18:32:17Z",
+      "archived": false,
+      "checked_at": "2026-12-13T08:14:01.028Z"
+    },
+    {
+      "slug": "suna",
+      "name": "Suna",
+      "org": "kortix-ai",
+      "repo": "kortix-ai/suna",
+      "kind": "framework",
+      "tier": 3,
+      "focus": "generalist open agent platform",
+      "channel": "github-discussions",
+      "status": "not_invited",
+      "integration": [
+        "tool-schemas",
+        "x402"
+      ],
+      "notes": "Full-stack agent platform with tool integrations.",
+      "stars": 20906,
+      "pushed_at": "2026-12-13T07:22:18Z",
+      "archived": false,
+      "checked_at": "2026-12-13T08:14:01.539Z"
+    }
+  ]
+}

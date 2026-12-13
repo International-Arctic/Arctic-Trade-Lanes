@@ -17,6 +17,8 @@ import { readFileSync } from "node:fs";
 import { EDGE_BOOT, EDGE_HEAD } from "../components/edgeApp";
 import { PAY_WALLET } from "../api/x402Routes";
 import { poolSnapshot } from "../edge/poolCore";
+// @ts-ignore -- plain shared ESM, also loaded by the browser
+import { EDGE_TIERS, edgeTier } from "../../public/edge/edge-core.mjs";
 
 const SITE = "https://arctictradelanes.com";
 /** Content hashes so a changed edge module is never served from a browser cache. */
@@ -305,8 +307,9 @@ export function edgeComputePage(lang = "en"): Response {
   ].map((x) => `<span class="chip">${esc(x)}</span>`).join("");
   const topRows = pool.top
     .slice(0, 5)
-    .map((w, i) => `<li><span class="mut">${i + 1}.</span> <code>${esc(w.worker.slice(0, 8))}</code> ${w.credits} credits · ${w.tasks} jobs</li>`)
+    .map((w, i) => `<li><span class="mut">${i + 1}.</span> <code>${esc(w.worker.slice(0, 8))}</code> ${w.credits} credits · ${w.tasks} jobs · ${esc(edgeTier(w.credits).label)} (24 h)</li>`)
     .join("");
+  const tierLine = EDGE_TIERS.map((t) => `${esc(t.label)} ${t.min}`).join(" · ");
   const ladderRows = LADDER.map((row) => `<tr><td>${esc(row.tier)}</td><td>${esc(row.minMemoryGB)}+ GB</td><td>${esc(row.model?.family || "")} ${esc(row.model?.size || "")}${row.model?.note ? `<br><span class="mut small">${esc(row.model.note)}</span>` : ""}</td></tr>`).join("");
   const nmtRows = NMT.engines
     .map((e) => `<tr><td>${esc(e.name)}</td><td>${esc(e.type)}</td><td>${e.languages}</td><td>${esc(e.footprint)}</td><td>${esc(e.hardware)}</td></tr>`)
@@ -391,6 +394,7 @@ ${EDGE_BOOT}
   <h2 id="h-contrib">Contribute hardware <span class="badge">opt-in</span></h2>
   <p class="small mut" lang="en">Lend this tab's spare cycles to the platform. Jobs are tiny and deterministic: hashing chunks of public ATL assets for the integrity audit, scanning language packs for strings that are still English, and counting DP World map pins inside one bounding box. A chunk that does not match the origin is reported as a drift finding, never credited. The server re-computes every answer before crediting it, and each verified job returns a receipt.</p>
   <div class="chips" aria-label="Pool in the last 24 hours">${poolChips}</div>
+${tierLine ? `  <p class="small mut" lang="en">Contributor ladder (credits per browser): ${tierLine}. Tiers are recognition only; nothing pays out.</p>` : ""}
 ${topRows ? `  <div style="margin-top:10px"><p class="small mut" lang="en">Top contributors, last 24 h (the worker id is random and local to one browser):</p><ol class="small mut" style="margin-left:18px">${topRows}</ol></div>` : ""}
   <div class="row" style="margin-top:12px">
     <button id="ec-contrib-start" type="button">Start contributing</button>

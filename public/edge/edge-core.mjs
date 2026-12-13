@@ -15,6 +15,34 @@
  */
 
 export const EDGE_CORE_VERSION = "edge-core/1";
+/* ------------------------------------------------------------------ */
+/* Contributor tiers -- recognition ladder over verified credits        */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Credits are recognition, not money; the ladder only names a level. The
+ * browser totals are lifetime-per-browser, so a tier is always a floor.
+ */
+export const EDGE_TIERS = [
+  { id: "explorer", min: 0, label: "Explorer" },
+  { id: "navigator", min: 50, label: "Navigator" },
+  { id: "quartermaster", min: 250, label: "Quartermaster" },
+  { id: "icebreaker", min: 1000, label: "Icebreaker" },
+  { id: "pole-star", min: 5000, label: "Pole Star" },
+];
+
+/** Current tier for a credit count plus the distance to the next one. */
+export function edgeTier(credits) {
+  const n = Math.max(0, Number(credits) || 0);
+  let cur = EDGE_TIERS[0];
+  for (const t of EDGE_TIERS) if (n >= t.min) cur = t;
+  const next = EDGE_TIERS.find((t) => t.min > n) || null;
+  return {
+    ...cur,
+    credits: n,
+    next: next ? { id: next.id, label: next.label, min: next.min, need: next.min - n } : null,
+  };
+}
 
 /* ------------------------------------------------------------------ */
 /* Capability detection                                                */
