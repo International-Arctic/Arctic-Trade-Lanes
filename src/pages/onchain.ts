@@ -457,7 +457,7 @@ export function onchainJson(): Response {
 }
 
 export function chainLiquidityJson(): Response {
-  return new Response(JSON.stringify(CHAINS, null, 2), {
+  return new Response(JSON.stringify(loadChains(), null, 2), {
     headers: {
       "content-type": "application/json; charset=utf-8",
       "cache-control": "public, max-age=300",
@@ -466,7 +466,7 @@ export function chainLiquidityJson(): Response {
   });
 }
 export function lpMmPlanJson(): Response {
-  return new Response(JSON.stringify(LP_MM_PLAN, null, 2), {
+  return new Response(JSON.stringify(loadLpMmPlan(), null, 2), {
     headers: {
       "content-type": "application/json; charset=utf-8",
       "cache-control": "public, max-age=300",
