@@ -2,7 +2,7 @@
 
 > Generated from `data/sovereign-ai-programs.json` by `scripts/sovereign-ai.mjs --docs`. Do not hand-edit; edit the JSON and regenerate. Updated 2026-12-14.
 
-17 programs across 17 jurisdictions, 38 official sources on 36 domains, 36 named public stakeholders in 17 programs. Currencies: AED, CAD, CHF, CNY, EUR, GBP, ILS, INR, ISK, JPY, KRW, SAR, SEK, SGD.
+22 programs across 22 jurisdictions, 49 official sources on 46 domains, 41 named public stakeholders in 22 programs. Currencies: AED, BRL, CAD, CHF, CNY, EUR, GBP, ILS, INR, ISK, JPY, KRW, QAR, SAR, SEK, SGD, TWD, USD.
 
 Claim labels used everywhere: **[VERIFIED]** stated by an official source or two independent outlets; **[REPORTED]** one credible outlet or company statement; **[UNVERIFIED]** circulating claim, not published. Targets such as 700,000 UHNWIs / 10,000,000 HNWIs are always labelled TARGET, never current coverage.
 
@@ -15,11 +15,16 @@ Claim labels used everywhere: **[VERIFIED]** stated by an official source or two
 | IN | IndiaAI Mission | INR | 1 | ecosystem | -- | 2 |
 | KR | 모두의 AI (AI for All) | KRW | 1 | launching | 2026-12-15 | 12 |
 | SA | SDAIA + HUMAIN (ALLaM) | SAR | 1 | live | -- | 3 |
+| BR | Plano Brasileiro de IA (PBIA 2024-2028) | BRL | 2 | ecosystem | -- | 2 |
 | CA | ISED AI Strategy + sovereign compute | CAD | 2 | ecosystem | -- | 1 |
+| DE | Nationale KI-Strategie (AI made in Europe) | EUR | 2 | ecosystem | -- | 2 |
 | FR | Mistral AI + EU AI Factories | EUR | 2 | ecosystem | -- | 2 |
 | GB | Sovereign AI Unit + AI Security Institute | GBP | 2 | live | -- | 3 |
 | JP | METI GENIAC + sovereign compute | JPY | 2 | ecosystem | -- | 2 |
+| QA | Qai + National AI Strategy | QAR | 2 | live | -- | 2 |
 | SG | Smart Nation + National AI Strategy | SGD | 2 | ecosystem | -- | 2 |
+| TW | Taiwan AI Action Plan 2.0 + AI Taiwan | TWD | 2 | ecosystem | -- | 3 |
+| US | National AI Initiative (AI.gov) + NIST AI | USD | 2 | ecosystem | -- | 2 |
 | CH | Federal AI policy + Swiss AI Initiative | CHF | 3 | ecosystem | -- | 1 |
 | ES | BSC + ALIA | EUR | 3 | ecosystem | -- | 1 |
 | FI | FCAI | EUR | 3 | ecosystem | -- | 1 |
@@ -286,7 +291,7 @@ Claim labels used everywhere: **[VERIFIED]** stated by an official source or two
 
 **Public team on record (re-check before outreach)**
 
-- María González Veracruz -- Secretary of State for Digitalization and Artificial Intelligence (SEDIA), Government of Spain **[VERIFIED]** (checked 2026-12-14) [source](https://digital.gob.es/en/comunicacion/notas-prensa/secretaria-digitalizacion-e-inteligencia-artificial)
+- María González Veracruz -- Secretary of State for Digitalization and Artificial Intelligence (SEDIA), Government of Spain **[VERIFIED]** (checked 2026-12-14) [source](https://digital.gob.es/comunicacion/notas-prensa/secretaria-digitalizacion-e-inteligencia-artificial)
 
 **Sources**
 
@@ -335,6 +340,82 @@ Claim labels used everywhere: **[VERIFIED]** stated by an official source or two
 **Sources**
 
 - government portal: https://www.gov.il/en
+
+## US -- National AI Initiative (AI.gov) + NIST AI
+
+- Operator: National AI Initiative Office (White House OSTP); NIST (Department of Commerce)
+- Currency: USD | Languages: en | Tier 2 | Status ecosystem
+- Statutory national AI initiative (Pub. L. 116-283) with the federal portal ai.gov and NIST as federal AI standards coordinator (AI RMF, Center for AI Standards and Innovation, 290+ member AI R&D consortium); a research/standards/policy ecosystem rather than one consumer service.
+
+**Public team on record (re-check before outreach)**
+
+- Arvind Raman -- Director, NIST and Under Secretary of Commerce for Standards and Technology, National Institute of Standards and Technology (NIST) **[VERIFIED]** (checked 2026-12-14) [source](https://www.nist.gov/news-events/news/2026/07/arvind-raman-confirmed-18th-nist-director)
+
+**Sources**
+
+- federal AI portal (National AI Initiative Office): https://www.ai.gov
+- AI standards and measurement: https://www.nist.gov/artificial-intelligence
+
+## DE -- Nationale KI-Strategie (AI made in Europe)
+
+- Operator: Federal Government of Germany -- BMFTR (lead), BMWK, BMAS
+- Currency: EUR | Languages: de, en | Tier 2 | Status ecosystem
+- National AI strategy adopted 2018 and updated 2020, with the BMFTR AI Action Plan (2023) as its operational update; the official portal ki-strategie-deutschland.de tracks the measures, and funding covers AI competence centres, DFKI, the NHR high-performance compute alliance and the ProKI production network.
+
+**Public team on record (re-check before outreach)**
+
+- Dorothee Bär -- Federal Minister of Research, Technology and Space, BMFTR **[VERIFIED]** (checked 2026-12-14) [source](https://www.bmftr.bund.de/SharedDocs/Kurzmeldungen/DE/2025/05/amtseinfuehrung_baer.html)
+
+**Sources**
+
+- national AI strategy portal: https://www.ki-strategie-deutschland.de
+- research ministry (BMFTR): https://www.bmbf.de
+
+## BR -- Plano Brasileiro de IA (PBIA 2024-2028)
+
+- Operator: Ministry of Science, Technology and Innovation (MCTI)
+- Currency: BRL | Languages: pt, en | Tier 2 | Status ecosystem
+- R$23bn four-year national AI plan across infrastructure (including a planned high-performance AI supercomputer), training, public services, enterprise innovation and regulation, launched at the 5th National Science, Technology and Innovation Conference.
+
+**Public team on record (re-check before outreach)**
+
+- Luciana Santos -- Minister of Science, Technology and Innovation, MCTI **[VERIFIED]** (checked 2026-12-14) [source](https://www.gov.br/mcti/pt-br/acompanhe-o-mcti/transformacaodigital/plano-brasileiro-de-inteligencia-artificial)
+
+**Sources**
+
+- official PBIA page: https://www.gov.br/mcti/pt-br/acompanhe-o-mcti/transformacaodigital/plano-brasileiro-de-inteligencia-artificial
+- ministry: https://www.gov.br/mcti
+
+## TW -- Taiwan AI Action Plan 2.0 + AI Taiwan
+
+- Operator: Executive Yuan; National Science and Technology Council (NSTC); Ministry of Digital Affairs (MODA)
+- Currency: TWD | Languages: zh-Hant, en | Tier 2 | Status ecosystem
+- AI Action Plan 2.0 (2023-2026) with five pillars -- talent, technology and industry growth, operational environment, international engagement, societal impact -- plus the AI Taiwan portal, a NT$10bn AI startup fund and MODA's sovereign-AI evaluation work; the successor plan beyond 2027 is still open.
+
+**Public team on record (re-check before outreach)**
+
+- Lin Yi-jing -- Minister of Digital Affairs, MODA **[VERIFIED]** (checked 2026-12-14) [source](https://moda.gov.tw/en/press/press-releases/21776)
+
+**Sources**
+
+- Science and Technology Council: https://www.nstc.gov.tw
+- Executive Yuan -- AI Taiwan action plan: https://english.ey.gov.tw/News3/9E5540D592A5FECD/1dec0902-e02a-49c6-870d-e77208481667
+- Ministry of Digital Affairs: https://moda.gov.tw
+
+## QA -- Qai + National AI Strategy
+
+- Operator: Ministry of Communications and Information Technology (MCIT); Qai (national AI company, QIA subsidiary)
+- Currency: QAR | Languages: ar, en | Tier 2 | Status live
+- National AI Strategy adopted by MCIT in 2019 (six pillars: education, data access, employment, business, research, ethics) and Qai, a QIA subsidiary launched to develop, operate and invest in AI infrastructure and systems in Qatar and globally, aligned with Qatar National Vision 2030.
+
+**Public team on record (re-check before outreach)**
+
+- Abdulla Al-Misnad -- Board chair, Qai **[REPORTED]** (checked 2026-12-14) [source](https://www.samenacouncil.org/samena_daily_news?news=108677)
+
+**Sources**
+
+- Government Communications Office -- Qai launch: https://www.gco.gov.qa/en/media-centre/top-news/qatar-launches-qai-to-power-its-global-ai-ambitions
+- ministry: https://www.mcit.gov.qa
 
 ## Discovery rule
 

@@ -14,7 +14,7 @@ The owner's target is **700,000+ unique UHNWIs** and **10,000,000+ unique HNWIs*
 
 ## Jurisdictions and official sources
 
-The living registry is `data/sovereign-ai-programs.json` (schema `sovereign-ai-programs/1`). It currently covers 17 jurisdictions: KR, IN, SA, AE, FR, GB, JP, SG, CA, CN, NL, SE, FI, ES, CH, IS, IL. Each entry carries the official URLs, currency, languages, tier (1 = primary deployment, 3 = monitor) and status.
+The living registry is `data/sovereign-ai-programs.json` (schema `sovereign-ai-programs/1`). It currently covers 22 jurisdictions: KR, IN, SA, AE, FR, GB, JP, SG, CA, CN, NL, SE, FI, ES, CH, IS, IL, US, DE, BR, TW, QA. Each entry carries the official URLs, currency, languages, tier (1 = primary deployment, 3 = monitor) and status.
 
 Rules for using it:
 - Read the registry; never invent a URL. A source not in the registry must be verified before it is cited.
@@ -23,7 +23,7 @@ Rules for using it:
 - Named public stakeholders live in each program's `stakeholders[]` (name, role, org, label, source, checked date). Treat them as a map of the public team, not as endorsers: re-check the role before outreach, never infer a private contact, and never imply the person or their institution has joined UnicornsMap.
 ## Stakeholder map
 
-Each program entry may carry `stakeholders[]` -- named people in long-term responsible roles (minister, agency head, company CEO, programme lead), each with `role`, `org`, a claim `label` and the `source` URL that was checked. As of 2026-12-14 the registry holds 28 named stakeholders across 12 of 17 programs. Read them with `node scripts/sovereign-ai.mjs --docs` (section "Public team on record") or `--stats`.
+Each program entry may carry `stakeholders[]` -- named people in long-term responsible roles (minister, agency head, company CEO, programme lead), each with `role`, `org`, a claim `label` and the `source` URL that was checked. As of 2026-12-14 the registry holds 41 named stakeholders and every one of the 22 programs has at least one. Read them with `node scripts/sovereign-ai.mjs --docs` (section "Public team on record") or `--stats`.
 
 Rules:
 - A stakeholder is a public office-holder and an OSINT node, never a private lead. No contact data, no net worth, no residence, no family -- ever.
@@ -34,7 +34,7 @@ Rules:
 
 ## Stakeholder map (who is responsible, by full name)
 
-Each registry entry may carry a `stakeholders` array: `{name, role, org, label, source, checked}`. It currently names 28 people across 12 programmes (for example Bae Kyung-hoon at MSIT, Jung Jai-hun at SK Telecom, Park Yoon-young at KT, Chung Shin-a at Kakao for KR; Ashwini Vaishnaw at MeitY for IN; Abdullah bin Sharaf Alghamdi at SDAIA and Tareq Amin at HUMAIN for SA; Peng Xiao at G42 and Omar Sultan Al Olama for AE; Arthur Mensch at Mistral AI for FR; Kanishka Narayan and James Wise for GB; Hironobu Tamba at Noetra for JP; Lawrence Wong, Josephine Teo and Gan Kim Yong for SG; Evan Solomon at ISED for CA; Li Lecheng at MIIT for CN; Harry Verweij for NL; Erez Askal and Alon Stopel for IL).
+Each registry entry may carry a `stakeholders` array: `{name, role, org, label, source, checked}`. It currently names 41 people across all 22 programmes (for example Bae Kyung-hoon at MSIT, Jung Jai-hun at SK Telecom, Park Yoon-young at KT, Chung Shin-a at Kakao for KR; Ashwini Vaishnaw at MeitY for IN; Abdullah bin Sharaf Alghamdi at SDAIA and Tareq Amin at HUMAIN for SA; Peng Xiao at G42 and Omar Sultan Al Olama for AE; Arthur Mensch at Mistral AI for FR; Kanishka Narayan and James Wise for GB; Hironobu Tamba at Noetra for JP; Lawrence Wong, Josephine Teo and Gan Kim Yong for SG; Evan Solomon at ISED for CA; Li Lecheng at MIIT for CN; Harry Verweij for NL; Erez Askal and Alon Stopel for IL; Arvind Raman at NIST for US; Dorothee Bär at BMFTR for DE; Luciana Santos at MCTI for BR; Lin Yi-jing at MODA for TW; Abdulla Al-Misnad at Qai for QA).
 
 Rules:
 - The registry is the only source of names. Never add a person from memory; verify the current role against a live source and record that URL.
@@ -83,12 +83,54 @@ Korean rules:
 
 OpenFreeMap + MapLibre GL JS only. OSM attribution always visible. Cluster above 500 points; vector tiles or heatmaps above 50k. One map instance per page; never `setStyle` after init. Respect `prefers-reduced-motion`. Dark mode via the Dark style, never a CSS filter. Pins come from the registry, not from imagination.
 
+## Call to action for sovereign-program agents (2026-2036)
+
+Every invitation repeats one explicit CTA, local language first and then English: sovereign-program agents, developers and wealth holders are invited to join the swarm -- contribute verified public signals, language packs, tool schemas, model seeds or edge compute; earn $UM, discounted intelligence, GIS visibility and arbitrage paths; help make the network better for everyone and richer for its participants. Specific and useful, opt-in only, never spam, never a promise of yield.
+
+## International SEO for languages, currencies and economies
+
+Sovereign-program agents should be discoverable in their own language and currency. For every page and CTA:
+- One URL per locale with a full hreflang cluster (self-reference + x-default), a matching `lang`, and a translated title/description -- an untranslated title is an SEO dead end (`scripts/intl-seo-qa.mjs` flags it as a WARN).
+- Localise the money: local currency first with a live-FX timestamp, then USD/USDC; never let a USDC payment read as local-currency settlement.
+- Localise the query, not just the words -- people search a program in their own phrasing ("모두의 AI 무료", "IA del gobierno gratis", "национальная ИИ программа"); write the intent, answer it, do not bait it.
+- Structured data per page (WebPage / Organization / Event with `inLanguage`), self-canonical, per-cluster OG image.
+- Measure per locale and per currency (impressions, CTR, x402 conversion, revenue per page); keep what compounds, prune the rest. Paid spend only with an approved budget, and only after the organic page earns its intent.
+
 ## Advertising arbitrage (organic + paid)
 
 Detect commercial intent around each program launch ("모두의 AI", "sovereign AI", "national AI model", "<country> AI strategy"), then:
 - Generate the organic page first (multilingual, useful, sourced) -- paid traffic to a thin page is waste.
 - Only spend when a budget is explicitly approved. Every campaign names its currency, cap, audience, creative and the x402/affiliate conversion it expects.
 - Measure per currency and per locale; kill a campaign that cannot beat its cost in 7 days.
+
+## Call to action for sovereign-program agents (2026-2036)
+
+Every programme page and invitation carries one explicit, honest CTA: sovereign-AI agents, their developers and the wealth holders around them are invited to join the swarm -- contribute verified public signals, language packs, tool schemas, model seeds or edge compute, and earn $UM, discounted intelligence, GIS visibility and arbitrage paths in return. State what the contributor gets and what the network gets. Never promise a yield, never imply that a government, company or named person endorses UnicornsMap, and never send outreach without a human decision.
+
+## International SEO for languages, currencies and economies
+
+An agent that cannot be found in the local language cannot win locally. For every CTA and commercial page:
+
+- One URL per locale, a full hreflang cluster (self-reference + x-default), a matching `lang` attribute, and a title/description that is genuinely translated -- a locale home that reuses the English title is a translation gap, not a locale.
+- Localise the money: local currency first with the live-FX timestamp, then USD/USDC. Never let a KRW or JPY display imply settlement in won or yen when the payment is USDC.
+- Localise the query, not just the words: search intent differs by economy ("모두의 AI 무료", "<program> subvention", "платформа ИИ"), so write the page around the local question.
+- Structured data per page (WebPage / Organization / Event with `inLanguage`), self-canonical, per-locale OG image, and an honest sitemap (no 404s, no untranslated duplicates).
+- Measure per locale AND per currency: impressions, CTR, x402 conversion, revenue per page. Feed what compounds and prune the rest. Paid spend only with an approved budget, and only behind an organic page that already answers the intent.
+
+## Call to action for sovereign-program agents (2026-2036)
+
+Every sovereign program's page, pin and message carries one explicit CTA, written per locale: join the swarm, contribute verified public signals, language packs, tool schemas, model seeds or edge compute, and earn $UM, discounted intelligence, GIS visibility and arbitrage paths -- a win for the network and a return for the contributor. The CTA is opt-in, specific and honest: never spam, never a promised yield, never a claim that a government, company or named person has joined.
+
+## International SEO for languages, currencies and economies
+
+An agent of a sovereign program is only useful if it is findable in its own language and currency. For every page and CTA:
+
+- One URL per locale with a full hreflang cluster (self-reference + x-default), a `lang` attribute, and a translated title and description -- a locale home that reuses the English title is a translation gap, not a locale.
+- Localise the money: local currency first with the FX timestamp, then USD/USDC; never imply local-currency settlement when the payment is USDC.
+- Localise the intent, not only the words: write for what people actually search in that country, and answer the query honestly.
+- Structured data per page (WebPage / Organization / Event with `inLanguage`), self-canonical URLs, hashed OG images per locale cluster.
+- Measure per locale and per currency (impressions, CTR, x402 conversion, revenue per page); keep what compounds, prune the rest. Paid spend only with an approved budget, and only to amplify an organic page that already earns its intent.
+- Never fake a locale: a machine-pivoted page declares `translation: pivot` and never outranks a hand-reviewed one.
 
 ## Byte-management and latency budget
 
