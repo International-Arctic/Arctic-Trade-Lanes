@@ -17,6 +17,10 @@ import {
   mmrSelect,
   packContext,
   parseX402Header,
+  extractAnswer,
+  expandQuery,
+  mcpToolManifest,
+  snippet,
   shardDocs,
   tokenize,
   withTimeout,
@@ -406,5 +410,83 @@ describe("RagPipeline", () => {
     const out = await p.query("arctic");
     expect(out.degraded).toContain("embed");
     expect(out.hits.length).toBeGreaterThan(0);
+  });
+});
+
+describe("distributed RAG v3 (sync replay, streaming, MCP tools)", () => {
+  const docs = [
+    { id: "nsr", title: "Northern Sea Route", text: "Ice class vessels transit the Northern Sea Route between Asia and Europe. The route shortens the distance to Asia substantially.", url: "https://arctictradelanes.com/route/nsr" },
+    { id: "busan", title: "Busan", text: "Korean container port serving Arctic lanes and ice-class tonnage. Busan is a major transshipment hub for the region." },
+    { id: "greek", title: "Greek fleet", text: "Greek shipowners control the largest privately held fleet. Ownership is spread across many family offices." },
+  ];
+
+  test("BM25 upserts by id instead of duplicating, and tombstones hide deleted rows", () => {
+    const idx = new BM25Index();
+    idx.add([{ id: "a", title: "cayman owner", text: "offshore vehicle" }]);
+    idx.add([{ id: "a", title: "cayman owner", text: "replaced text about a yacht" }]);
+    expect(idx.size).toBe(1);
+    expect(idx.search("yacht")[0]?.id).toBe("a");
+    expect(idx.delete(["a"])).toBe(1);
+    expect(idx.search("yacht")).toEqual([]);
+    expect(idx.size).toBe(0);
+    expect(idx.compact()).toBe(1);
+  });
+
+  test("expandQuery and snippet stay offline and deterministic", () => {
+    const expanded = expandQuery("offshore");
+    expect(expanded.map((e) => e.term)).toContain("cayman");
+    expect(expanded.every((e) => e.weight < 1)).toBe(true);
+    const long = `${'filler '.repeat(40)} the yacht owner filed a Cayman statement ${'tail '.repeat(40)}`;
+    const sn = snippet(long, "yacht cayman", { maxChars: 80 });
+    expect(sn.text.length).toBeLessThanOrEqual(82);
+    expect(sn.highlights).toContain("yacht");
+  });
+
+  test("extractAnswer cites every passage and never invents text", () => {
+    const ans = extractAnswer(docs.map((d) => ({ id: d.id, text: d.text, meta: { title: d.title } })), { query: "arctic port" });
+    expect(ans.citations.map((c) => c.id)).toContain("busan");
+    expect(docs.some((d) => d.text.includes(ans.answer.slice(0, 20)))).toBe(true);
+  });
+
+  test("remove records a delete op and applySync replays peer ops into a fresh index", async () => {
+    const source = new RagPipeline({ sync: new RagSyncLog({ deviceId: "peer-a" }) });
+    await source.ingest(docs);
+    source.remove("greek");
+    expect(source.bm25.size).toBe(2);
+    const ops = source.sync.since(0);
+    expect(ops.some((op) => op.op === "delete" && op.id === "greek")).toBe(true);
+    const replica = new RagPipeline();
+    const report = replica.applySync(ops);
+    expect(report.upserts).toBe(3);
+    expect(report.deletes).toBe(1);
+    expect(replica.bm25.size).toBe(2);
+    expect((await replica.query("korean port", { k: 2 })).hits[0].id).toBe("busan");
+  });
+
+  test("queryStream yields plan first and the full result last", async () => {
+    const p = new RagPipeline({ online: () => false });
+    await p.ingest(docs);
+    const stages = [];
+    for await (const ev of p.queryStream("arctic route", { k: 2 })) stages.push(ev);
+    expect(stages[0].stage).toBe("plan");
+    expect(stages.at(-1).stage).toBe("done");
+    expect(stages.at(-1).result.hits.length).toBeGreaterThan(0);
+    expect(stages.map((s) => s.stage)).toContain("lexical");
+  });
+
+  test("callMcpTool serves search, answer, stats and opt-in upsert", async () => {
+    const p = new RagPipeline();
+    await p.ingest(docs);
+    const manifest = mcpToolManifest();
+    expect(manifest.map((t) => t.name)).toEqual(["rag_search", "rag_answer", "rag_stats"]);
+    expect(mcpToolManifest({ includeUpsert: true }).map((t) => t.name)).toContain("rag_upsert");
+    const search = await p.callMcpTool("rag_search", { query: "korean port", k: 2 });
+    expect(search.hits[0].id).toBe("busan");
+    expect(search.hits[0].snippet.text.length).toBeGreaterThan(0);
+    const answer = await p.callMcpTool("rag_answer", { query: "northern sea route" });
+    expect(answer.citations.length).toBeGreaterThan(0);
+    expect((await p.callMcpTool("rag_stats", {})).docs).toBe(3);
+    expect((await p.callMcpTool("rag_upsert", { docs: [{ id: "new", title: "Cayman", text: "offshore trust office" }] })).added).toBe(1);
+    expect((await p.callMcpTool("rag_stats", {})).docs).toBe(4);
   });
 });

@@ -14,7 +14,7 @@
  *   - every capability is optional and degrades to a smaller local path
  */
 
-export const EDGE_CORE_VERSION = "edge-core/2";
+export const EDGE_CORE_VERSION = "edge-core/3";
 /* ------------------------------------------------------------------ */
 /* Contributor tiers -- recognition ladder over verified credits        */
 /* ------------------------------------------------------------------ */
@@ -209,29 +209,83 @@ export function chunkText(text, { maxChars = 900, overlap = 120 } = {}) {
  * persist the built index in IndexedDB and skip re-tokenising on reload.
  */
 export class BM25Index {
-  constructor({ k1 = 1.2, b = 0.75 } = {}) {
+  constructor({ k1 = 1.2, b = 0.75, titleBoost = 1.35 } = {}) {
     this.k1 = k1;
     this.b = b;
-    this.docs = []; // { id, text, meta, len, tf: Map }
+    this.titleBoost = titleBoost;
+    this.docs = []; // { id, text, meta, len, tf: Map, titleTf: Map }
     this.df = new Map();
     this.totalLen = 0;
+    this.tombstones = new Set();
   }
 
+  /** Adds documents. Re-adding an id replaces its previous row (upsert, not duplicate). */
   add(docs) {
-    for (const doc of docs) {
-      const toks = tokenize(`${doc.title || ""} ${doc.text || ""}`);
+    const list = Array.isArray(docs) ? docs : [];
+    const replace = new Set(list.map((d) => String(d?.id)).filter((id) => this.byIdHas(id)));
+    if (replace.size) {
+      const keep = [];
+      for (const d of this.docs) {
+        if (!replace.has(d.id)) { keep.push(d); continue; }
+        this.totalLen -= d.len;
+        for (const t of d.tf.keys()) {
+          const cur = (this.df.get(t) || 0) - 1;
+          if (cur <= 0) this.df.delete(t);
+          else this.df.set(t, cur);
+        }
+      }
+      this.docs = keep;
+    }
+    for (const doc of list) {
+      this.tombstones.delete(String(doc?.id));
+      const title = doc.title || "";
+      const toks = tokenize(`${title} ${doc.text || ""}`);
       if (!toks.length) continue;
       const tf = new Map();
       for (const t of toks) tf.set(t, (tf.get(t) || 0) + 1);
+      const titleTf = new Map();
+      for (const t of tokenize(title)) titleTf.set(t, (titleTf.get(t) || 0) + 1);
       for (const t of tf.keys()) this.df.set(t, (this.df.get(t) || 0) + 1);
-      this.docs.push({ id: String(doc.id), text: doc.text || "", meta: doc.meta || null, len: toks.length, tf });
+      this.docs.push({ id: String(doc.id), text: doc.text || "", meta: doc.meta || null, len: toks.length, tf, titleTf });
       this.totalLen += toks.length;
     }
     return this;
   }
 
+  byIdHas(id) {
+    return this.docs.some((d) => d.id === id);
+  }
+
+  /** Marks ids deleted: they stop scoring immediately and drop on compact(). */
+  delete(ids) {
+    let n = 0;
+    for (const id of Array.isArray(ids) ? ids : [ids]) {
+      const key = String(id);
+      if (this.tombstones.has(key) || !this.byIdHas(key)) continue;
+      this.tombstones.add(key);
+      n++;
+    }
+    return n;
+  }
+
+  /** Physically removes tombstoned rows and rebuilds df/totalLen. */
+  compact() {
+    if (!this.tombstones.size) return 0;
+    const keep = this.docs.filter((d) => !this.tombstones.has(d.id));
+    const removed = this.docs.length - keep.length;
+    this.docs = keep;
+    this.tombstones.clear();
+    this.df.clear();
+    this.totalLen = 0;
+    for (const d of keep) {
+      this.totalLen += d.len;
+      for (const t of d.tf.keys()) this.df.set(t, (this.df.get(t) || 0) + 1);
+    }
+    return removed;
+  }
+
   get size() {
-    return this.docs.length;
+    return this.docs.length - this.tombstones.size;
   }
 
   get avgdl() {
@@ -245,13 +299,15 @@ export class BM25Index {
     const avg = this.avgdl || 1;
     const scored = [];
     for (const doc of this.docs) {
+      if (this.tombstones.has(doc.id)) continue;
       let score = 0;
       for (const term of q) {
         const tf = doc.tf.get(term) || 0;
         if (!tf) continue;
         const df = this.df.get(term) || 0;
         const idf = Math.log(1 + (n - df + 0.5) / (df + 0.5));
-        score += idf * ((tf * (this.k1 + 1)) / (tf + this.k1 * (1 - this.b + this.b * (doc.len / avg))));
+        const boosted = (doc.titleTf?.get(term) || 0) > 0 ? tf * this.titleBoost : tf;
+        score += idf * ((boosted * (this.k1 + 1)) / (boosted + this.k1 * (1 - this.b + this.b * (doc.len / avg))));
       }
       if (score > 0) scored.push({ id: doc.id, score, text: doc.text, meta: doc.meta });
     }
@@ -261,19 +317,22 @@ export class BM25Index {
 
   toJSON() {
     return {
-      v: 1,
+      v: 2,
       k1: this.k1,
       b: this.b,
+      titleBoost: this.titleBoost,
       totalLen: this.totalLen,
-      docs: this.docs.map((d) => ({ id: d.id, text: d.text, meta: d.meta, len: d.len, tf: [...d.tf] })),
+      tombstones: [...this.tombstones],
+      docs: this.docs.map((d) => ({ id: d.id, text: d.text, meta: d.meta, len: d.len, tf: [...d.tf], titleTf: [...(d.titleTf || new Map())] })),
     };
   }
 
   static fromJSON(json) {
-    const idx = new BM25Index({ k1: json.k1, b: json.b });
-    idx.totalLen = json.totalLen || 0;
-    for (const d of json.docs || []) {
-      idx.docs.push({ id: d.id, text: d.text, meta: d.meta, len: d.len, tf: new Map(d.tf) });
+    const idx = new BM25Index({ k1: json?.k1, b: json?.b, titleBoost: json?.titleBoost });
+    idx.totalLen = json?.totalLen || 0;
+    idx.tombstones = new Set(json?.tombstones || []);
+    for (const d of json?.docs || []) {
+      idx.docs.push({ id: d.id, text: d.text, meta: d.meta, len: d.len, tf: new Map(d.tf), titleTf: new Map(d.titleTf || []) });
       for (const t of d.tf) idx.df.set(t[0], (idx.df.get(t[0]) || 0) + 1);
     }
     return idx;
@@ -602,6 +661,155 @@ export function packContext(hits, { maxTokens = 1200, perDocTokens = 360 } = {})
   }
   const text = parts.join("\n\n");
   return { text, used, dropped: list.length - used, tokens, chars: text.length };
+}/* ---------------- query understanding, snippets, extractive answers ---------------- */
+
+/** Small hand-kept synonym table for OSINT/wealth queries. No model needed. */
+export const QUERY_SYNONYMS = {
+  hnwi: ["high-net-worth"],
+  uhnwi: ["ultra-high-net-worth", "billionaire"],
+  billionaire: ["uhnwi", "net worth"],
+  millionaire: ["hnwi", "net worth"],
+  "family office": ["single family office", "investment office"],
+  owner: ["ownership", "beneficial owner", "controller"],
+  owns: ["ownership", "beneficial owner"],
+  yacht: ["vessel", "superyacht", "ais"],
+  jet: ["aircraft", "tail number", "faa"],
+  fund: ["fund manager", "vehicle", "lp"],
+  sanction: ["sanctions", "pep", "designated"],
+  offshore: ["bvi", "cayman", "shell company"],
+  psc: ["person with significant control", "psc"],
+  donation: ["donor", "contribution", "campaign"],
+  donor: ["donation", "contribution"],
+  property: ["real estate", "parcel", "deed"],
+  probate: ["estate", "will", "executor"],
+  aircraft: ["jet", "tail number", "faa"],
+  vessel: ["yacht", "imo", "ship"],
+};
+
+/**
+ * Weighted query expansion: original terms keep weight 1, each synonym
+ * gets 0.6 so an expansion can never outrank an exact match. Deduped.
+ */
+export function expandQuery(text, { synonyms = QUERY_SYNONYMS, maxExtra = 6, weight = 0.6 } = {}) {
+  const lower = ` ${String(text || "").toLowerCase()} `;
+  const base = [...new Set(tokenize(text))];
+  const seen = new Set(base);
+  const out = [];
+  for (const [key, alts] of Object.entries(synonyms || {})) {
+    if (!lower.includes(` ${key} `) && !lower.includes(`${key} `)) continue;
+    for (const alt of alts) {
+      for (const term of tokenize(alt)) {
+        if (seen.has(term)) continue;
+        seen.add(term);
+        out.push({ term, weight, from: key });
+        if (out.length >= maxExtra) return out;
+      }
+    }
+  }
+  return out;
+}
+
+/** One highlighted window around the best query-term cluster. */
+export function snippet(text, query, { maxChars = 220 } = {}) {
+  const src = String(text || "").replace(/\s+/g, " ").trim();
+  if (!src) return { text: "", start: 0, highlights: [] };
+  if (src.length <= maxChars) return { text: src, start: 0, highlights: [] };
+  const terms = new Set([...tokenize(query), ...expandQuery(query).map((e) => e.term)]);
+  const lower = src.toLowerCase();
+  const positions = [];
+  for (const term of terms) {
+    let at = lower.indexOf(term);
+    while (at >= 0 && positions.length < 200) {
+      positions.push(at);
+      at = lower.indexOf(term, at + term.length);
+    }
+  }
+  positions.sort((a, b) => a - b);
+  let best = 0;
+  let bestHits = -1;
+  for (const p of positions) {
+    let hits = 0;
+    for (const q of positions) if (q >= p && q <= p + maxChars) hits++;
+    if (hits > bestHits) { bestHits = hits; best = p; }
+  }
+  const start = Math.max(0, Math.min(src.length - maxChars, best - Math.floor(maxChars / 4)));
+  const windowText = src.slice(start, start + maxChars);
+  const highlights = [...terms].filter((t) => windowText.toLowerCase().includes(t)).slice(0, 8);
+  const lead = start > 0 ? "\u2026" : "";
+  const tail = start + maxChars < src.length ? "\u2026" : "";
+  return { text: lead + windowText + tail, start, highlights };
+}
+
+function sentences(text, max) {
+  const parts = String(text || "").replace(/\s+/g, " ").split(/(?<=[.!?])\s+(?=[A-Z0-9\u00c0-\u024f\u0400-\u04ff])/);
+  const out = [];
+  for (const part of parts) {
+    const s = part.trim();
+    if (s.length < 24) continue;
+    out.push(s);
+    if (out.length >= max) break;
+  }
+  return out;
+}
+
+/**
+ * Extractive answer: the best sentences from the top passages, each tied to
+ * its source id. Never invents text; the caller's LLM can rewrite it later.
+ */
+export function extractAnswer(hits, { maxSentences = 3, maxChars = 480, query = "" } = {}) {
+  const list = Array.isArray(hits) ? hits : [];
+  const citations = [];
+  const picked = [];
+  let chars = 0;
+  for (const hit of list) {
+    const id = hit?.id || "doc";
+    const title = hit?.meta?.title || id;
+    const url = hit?.meta?.url || null;
+    const sents = sentences(hit?.text || "", maxSentences);
+    if (!sents.length) continue;
+    citations.push({ id, title, url });
+    for (const s of sents) {
+      if (picked.length >= maxSentences || chars + s.length > maxChars) break;
+      picked.push(s);
+      chars += s.length;
+    }
+    if (picked.length >= maxSentences || chars >= maxChars) break;
+  }
+  const answer = picked.join(" ");
+  return { query, answer, citations, used: citations.length };
+}
+
+function schema(props, required = []) {
+  return { type: "object", properties: props, required };
+}
+
+/** MCP tools/list payload for the RAG surface. Upsert is opt-in (write path). */
+export function mcpToolManifest({ includeUpsert = false } = {}) {
+  const tools = [
+    {
+      name: "rag_search",
+      description: "Hybrid lexical+dense retrieval over the local or edge RAG index. Returns ranked passages with source ids and snippets.",
+      inputSchema: schema({ query: { type: "string" }, k: { type: "number" }, maxTokens: { type: "number" } }, ["query"]),
+    },
+    {
+      name: "rag_answer",
+      description: "Extractive, cited answer from the top passages. No text is invented; every sentence maps to a source id.",
+      inputSchema: schema({ query: { type: "string" }, k: { type: "number" }, maxSentences: { type: "number" } }, ["query"]),
+    },
+    {
+      name: "rag_stats",
+      description: "Index size, shard and sync state of this RAG node.",
+      inputSchema: schema({}),
+    },
+  ];
+  if (includeUpsert) {
+    tools.push({
+      name: "rag_upsert",
+      description: "Add or replace documents in the index and append them to the sync log.",
+      inputSchema: schema({ docs: { type: "array", items: { type: "object" } } }, ["docs"]),
+    });
+  }
+  return tools;
 }
 
 /* ---------------- distributed sharding ---------------- */
@@ -871,6 +1079,60 @@ export class RagPipeline {
     return { added: rows.length };
   }
 
+  /** Deletes ids from both indexes and records the deletion for peers. */
+  remove(ids) {
+    const list = (Array.isArray(ids) ? ids : [ids]).map(String);
+    const removed = this.bm25.delete(list);
+    if (this.vectors) for (const id of list) this.vectors.delete(id);
+    if (this.sync) for (const id of list) this.sync.append("delete", { id });
+    return { removed };
+  }
+
+  /** Replays peer sync ops (RagSyncLog#since) into this index without re-embedding. */
+  applySync(ops) {
+    let upserts = 0;
+    let deletes = 0;
+    for (const op of Array.isArray(ops) ? ops : []) {
+      if (op?.op === "upsert" && op.doc) {
+        this.bm25.add([op.doc]);
+        if (this.vectors && op.doc.vector) this.vectors.add([{ id: op.doc.id, vector: op.doc.vector, text: op.doc.text, meta: op.doc.meta }]);
+        upserts++;
+      } else if (op?.op === "delete") {
+        this.bm25.delete([op.id]);
+        if (this.vectors) this.vectors.delete(op.id);
+        deletes++;
+      }
+    }
+    return { upserts, deletes };
+  }
+
+  /** Deletes ids from both indexes and records the deletion for peers. */
+  remove(ids) {
+    const list = (Array.isArray(ids) ? ids : [ids]).map(String);
+    const removed = this.bm25.delete(list);
+    if (this.vectors) for (const id of list) this.vectors.delete(id);
+    if (this.sync) for (const id of list) this.sync.append("delete", { id });
+    return { removed };
+  }
+
+  /** Replays peer sync ops (RagSyncLog#since) into this index without re-embedding. */
+  applySync(ops) {
+    let upserts = 0;
+    let deletes = 0;
+    for (const op of Array.isArray(ops) ? ops : []) {
+      if (op?.op === "upsert" && op.doc) {
+        this.bm25.add([op.doc]);
+        if (this.vectors && op.doc.vector) this.vectors.add([{ id: op.doc.id, vector: op.doc.vector, text: op.doc.text, meta: op.doc.meta }]);
+        upserts++;
+      } else if (op?.op === "delete") {
+        this.bm25.delete([op.id]);
+        if (this.vectors) this.vectors.delete(op.id);
+        deletes++;
+      }
+    }
+    return { upserts, deletes };
+  }
+
   async query(text, { k = 8, maxTokens = 1200, shards = 0, privacy = this.privacy } = {}) {
     const started = Date.now();
     const online = this.online() !== false;
@@ -917,6 +1179,90 @@ export class RagPipeline {
     this.onEvent({ type: "rag-query", hits: selected.length, tokens: context.tokens, shards: shardReport.length, partial, degraded, ms: out.ms, online });
     if (cacheKey) this.cache.set(cacheKey, out);
     return out;
+  }
+
+  /** Streaming variant for progressive UI: every retrieval stage is yielded as it lands. */
+  async *queryStream(text, opts = {}) {
+    const started = Date.now();
+    const k = Number(opts.k) || 8;
+    yield { stage: "plan", query: text, k, online: this.online() !== false };
+    const lexical = this.bm25.search(text, { k: k * 3 });
+    if (lexical.length) yield { stage: "lexical", count: lexical.length, top: lexical.slice(0, k).map((h) => h.id) };
+    if (this.vectors) {
+      let qvec = null;
+      try { qvec = this.embed ? await this.embed(text) : hashEmbedding(text); } catch { qvec = null; }
+      if (qvec) {
+        const dense = this.vectors.search(qvec, { k: k * 3 });
+        if (dense.length) yield { stage: "dense", count: dense.length, top: dense.slice(0, k).map((h) => h.id) };
+      }
+    }
+    const result = await this.query(text, opts);
+    yield { stage: "context", tokens: result.context.tokens, chars: result.context.chars, used: result.context.used };
+    yield { stage: "done", ms: Date.now() - started, result };
+  }
+
+  /** MCP tools this pipeline can serve, in the manifest shape an MCP host expects. */
+  mcpTools({ includeUpsert = false } = {}) {
+    return mcpToolManifest({ includeUpsert });
+  }
+
+  /** Executes one MCP tool call (rag_search / rag_answer / rag_stats / rag_upsert). */
+  async callMcpTool(name, args = {}) {
+    if (name === "rag_search") {
+      const query = String(args.query || "");
+      const res = await this.query(query, { k: Number(args.k) || 8, maxTokens: Number(args.maxTokens) || 1200 });
+      return { hits: res.hits.map((h) => ({ id: h.id, score: h.score, snippet: snippet(h.text || "", query), meta: h.meta })), partial: res.partial, degraded: res.degraded, online: res.online };
+    }
+    if (name === "rag_answer") {
+      const query = String(args.query || "");
+      const res = await this.query(query, { k: Number(args.k) || 6 });
+      return extractAnswer(res.hits, { query, maxSentences: Number(args.maxSentences) || 3 });
+    }
+    if (name === "rag_stats") return { docs: this.bm25.size, vectors: this.vectors?.size || 0, syncSeq: this.sync?.latest()?.seq || 0, privacy: this.privacy };
+    if (name === "rag_upsert") return this.ingest(Array.isArray(args.docs) ? args.docs : []);
+    throw new Error(`unknown MCP tool: ${name}`);
+  }
+
+  /** Streaming variant for progressive UI: every retrieval stage is yielded as it lands. */
+  async *queryStream(text, opts = {}) {
+    const started = Date.now();
+    const k = Number(opts.k) || 8;
+    yield { stage: "plan", query: text, k, online: this.online() !== false };
+    const lexical = this.bm25.search(text, { k: k * 3 });
+    if (lexical.length) yield { stage: "lexical", count: lexical.length, top: lexical.slice(0, k).map((h) => h.id) };
+    if (this.vectors) {
+      let qvec = null;
+      try { qvec = this.embed ? await this.embed(text) : hashEmbedding(text); } catch { qvec = null; }
+      if (qvec) {
+        const dense = this.vectors.search(qvec, { k: k * 3 });
+        if (dense.length) yield { stage: "dense", count: dense.length, top: dense.slice(0, k).map((h) => h.id) };
+      }
+    }
+    const result = await this.query(text, opts);
+    yield { stage: "context", tokens: result.context.tokens, chars: result.context.chars, used: result.context.used };
+    yield { stage: "done", ms: Date.now() - started, result };
+  }
+
+  /** MCP tools this pipeline can serve, in the manifest shape an MCP host expects. */
+  mcpTools({ includeUpsert = false } = {}) {
+    return mcpToolManifest({ includeUpsert });
+  }
+
+  /** Executes one MCP tool call (rag_search / rag_answer / rag_stats / rag_upsert). */
+  async callMcpTool(name, args = {}) {
+    if (name === "rag_search") {
+      const query = String(args.query || "");
+      const res = await this.query(query, { k: Number(args.k) || 8, maxTokens: Number(args.maxTokens) || 1200 });
+      return { hits: res.hits.map((h) => ({ id: h.id, score: h.score, snippet: snippet(h.text || "", query), meta: h.meta })), partial: res.partial, degraded: res.degraded, online: res.online };
+    }
+    if (name === "rag_answer") {
+      const query = String(args.query || "");
+      const res = await this.query(query, { k: Number(args.k) || 6 });
+      return extractAnswer(res.hits, { query, maxSentences: Number(args.maxSentences) || 3 });
+    }
+    if (name === "rag_stats") return { docs: this.bm25.size, vectors: this.vectors?.size || 0, syncSeq: this.sync?.latest()?.seq || 0, privacy: this.privacy };
+    if (name === "rag_upsert") return this.ingest(Array.isArray(args.docs) ? args.docs : []);
+    throw new Error(`unknown MCP tool: ${name}`);
   }
 }
 
