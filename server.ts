@@ -37,7 +37,8 @@ import atlIntakeRoutes from "./src/home/intakeRoutes";
 import { edgePoolRoutes } from "./src/edge/hardwarePool";
 // PEOPLE-MAP (2026-11-08): the money layer for the atlas. Server-rendered page +
 // same-origin proxy to the $UM-Radar people feed and its two paid intents.
-import { peopleMapJson, peopleMapPage } from "./src/pages/peopleMap";
+import { peopleMapJson, peopleMapPage } from "./src/pages/peopleMap";// ATLAS-MAP-20261214: the all-asset icon map behind /arctic-economic-atlas (ports, ships, tankers, planes, industry, rail, rescue, lanes).
+import { atlasMapPage } from "./src/pages/atlasMap";
 import { joinPage, joinSitemap, JOIN_LOCALES } from "./src/pages/join";
 import { contributePage, contributeSitemap } from "./src/pages/contribute";
 // EDGE-20261212: local-first intelligence surface (capability probe, offline BM25 search, local OpenAI-compatible chat).
@@ -274,7 +275,7 @@ app.get("/api/health", (c) => c.json({ status: "ok" }));
  * proxies so intel requests and offer listings settle on the x402 rail the ATL
  * already advertises. All additive.
  */
-app.get("/people-map", () => peopleMapPage());
+app.get("/people-map", () => peopleMapPage());app.get("/arctic-economic-atlas", () => atlasMapPage());
 // DP-WORLD-20261207: DP World global port network layer (public/dpworld/* data).
 app.get("/dp-world", (c) => c.html(dpWorldPage()));
 app.get("/map/people", () => peopleMapPage());
