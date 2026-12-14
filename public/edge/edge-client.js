@@ -89,6 +89,37 @@ function capsChips(caps) {
     bench.textContent = `~${(r.gflops || 0).toFixed(2)} GFLOP/s local matmul (${r.ms.toFixed(1)} ms)`;
   }
 }
+/* ---------------- Device classes + install CTA ---------------- */
+/* The probe tier is a floor, so the match is labelled as the probe reading,
+   never as a positive identification of the hardware. */
+function wireDevices(caps) {
+  const tierDevice = { "phone-lite": "phone", phone: "phone", tablet: "tablet", laptop: "laptop", hub: "hub" };
+  const mine = tierDevice[caps?.tier] || null;
+  document.querySelectorAll(".dev[data-device]").forEach((el) => {
+    const on = el.dataset.device === mine;
+    el.classList.toggle("you", on);
+    const old = el.querySelector(".dev-you");
+    if (on && !old) {
+      const b = document.createElement("span");
+      b.className = "badge dev-you";
+      b.textContent = "your probe";
+      el.querySelector("h3")?.append(b);
+    } else if (!on && old) old.remove();
+  });
+  const install = $("ec-install");
+  if (install) {
+    let deferred = null;
+    addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferred = e; install.hidden = false; });
+    install.addEventListener("click", async () => {
+      if (!deferred) return;
+      deferred.prompt();
+      await (deferred.userChoice || Promise.resolve()).catch(() => null);
+      deferred = null;
+      install.hidden = true;
+    });
+    addEventListener("appinstalled", () => { install.hidden = true; });
+  }
+}
 
 /* ---------------- Offline corpus search (hybrid lexical + dense) ---------------- */
 /* Real engine embeddings when the visitor's local engine exposes
@@ -283,6 +314,7 @@ async function sendChat() {
 function boot() {
   const caps = detectCapabilities();
   capsChips(caps);
+  wireDevices(caps);
   fetch("/slm/manifest.json").then((r) => r.json()).then((manifest) => {
     const pick = chooseModel(caps, manifest.ladder || []);
     const el = $("ec-model-pick");
