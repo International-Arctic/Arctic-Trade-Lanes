@@ -327,6 +327,7 @@ export function x402DiscoveryDocument() {
       fulfill: "/api/x402/fulfill",
       upload: "/api/x402/upload",
       routeOptimize: "/api/alpha/route-optimize",
+      catalog: "/api/offers.json",
     },
     resources: [
       {
