@@ -13,7 +13,7 @@
 const CORE_V = document.querySelector('meta[name="ec-core-v"]')?.content || "1";
 const {
   BM25Index, EdgeRouter, ToolRegistry, VectorIndex, RagPipeline, QueryCache, RagSyncLog,
-  benchMatmul, chooseModel, chunkText, detectCapabilities, x402Header,
+  benchMatmul, chooseModel, chunkText, detectCapabilities, ragProfileFor, x402Header,
 } = await import(`/edge/edge-core.mjs?v=${CORE_V}`);
 
 const $ = (id) => document.getElementById(id);
@@ -74,6 +74,8 @@ function capsChips(caps) {
     ["Cores", caps.cores ?? "n/a"],
     ["Network", caps.online ? (caps.effectiveType || "online") : "offline"],
     ["Save-Data", caps.saveData ? "on" : "off"],
+    ["Form", caps.formFactor],
+    ["WebNN", caps.webnn ? "on" : "off"],
     ["Tier", caps.tier],
   ];
   wrap.replaceChildren(...rows.map(([k, v]) => {
@@ -83,7 +85,12 @@ function capsChips(caps) {
     chip.innerHTML = `<b>${k}</b> <span>${String(v)}</span>`;
     return chip;
   }));
-  const bench = $("ec-bench");
+  const bench = $("ec-bench");  const prof = ragProfileFor(caps);
+  const line = $("ec-profile");
+  if (line) {
+    line.textContent = `RAG budget: ${prof.label} -- ${prof.k} hits, ${prof.maxTokens}-token context, ${prof.maxDocs.toLocaleString()} docs, ${prof.shards} shard(s). ${prof.why.join("; ")}.`;
+  }
+
   if (bench) {
     const r = benchMatmul();
     bench.textContent = `~${(r.gflops || 0).toFixed(2)} GFLOP/s local matmul (${r.ms.toFixed(1)} ms)`;
@@ -184,14 +191,15 @@ async function buildIndex() {
   if (!docs.length) { status(tr("no_corpus"), "warn"); return null; }
 
   const embedder = await makeEmbedder();
-  const key = `rag:${hash32(JSON.stringify(docs))}:${embedder.kind}`;
+  const profile = ragProfileFor(detectCapabilities());
+  const key = `rag:${profile.class}:${hash32(JSON.stringify(docs))}:${embedder.kind}`;
   const cached = await idbGet(key);
   if (cached?.bm25) {
     return {
       pipeline: new RagPipeline({
         bm25: BM25Index.fromJSON(cached.bm25),
         vectors: cached.vectors ? VectorIndex.fromJSON(cached.vectors) : null,
-        cache: new QueryCache({ maxEntries: 64 }),
+        cache: new QueryCache({ maxEntries: profile.cacheEntries }),
         online: () => navigator.onLine,
       }),
       count: cached.count || 0,
@@ -202,10 +210,10 @@ async function buildIndex() {
   const bm25 = new BM25Index();
   const vectors = new VectorIndex();
   const sync = new RagSyncLog({ deviceId: `browser-${hash32(navigator.userAgent || "ua")}` });
-  const pipe = new RagPipeline({ bm25, vectors, embed: embedder.embed, embedBatch: embedder.embedBatch, sync, online: () => navigator.onLine });
+  const pipe = new RagPipeline({ bm25, vectors, embed: embedder.embed, embedBatch: embedder.embedBatch, sync, profile, online: () => navigator.onLine });
   const rows = [];
   for (const doc of docs) {
-    for (const chunk of chunkText(`${doc.title}\n${doc.text}`, { maxChars: 900, overlap: 120 })) {
+    for (const chunk of chunkText(`${doc.title}\n${doc.text}`, { maxChars: profile.chunkChars, overlap: profile.chunkOverlap })) {
       rows.push({ id: `${doc.id}#${chunk.id}`, title: doc.title, text: chunk.text, meta: { title: doc.title, url: doc.url || "" } });
     }
   }
@@ -221,7 +229,7 @@ async function search(query) {
   const out = $("ec-results");
   if (!out) return;
   if (!searchState) { out.replaceChildren(); return; }
-  const res = await searchState.pipeline.query(query, { k: 8, maxTokens: 900 });
+  const res = await searchState.pipeline.query(query);
   if (!res.hits.length) {
     out.innerHTML = `<li class="mut">${tr("no_match")}</li>`;
     return;

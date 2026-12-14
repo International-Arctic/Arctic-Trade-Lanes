@@ -379,6 +379,7 @@ ${EDGE_BOOT}
 <section class="card" aria-labelledby="h-caps">
   <h2 id="h-caps">${esc(c.caps_h)}</h2>
   <div class="chips" id="ec-caps"></div>
+  <p id="ec-profile" class="small mut" lang="en"></p>
   <p class="small mut" lang="en">Probed in your browser. Memory is the browser's capped hint (often 8 GB), so the tier is a floor, not the real RAM. Nothing is uploaded.</p>
 </section>
 

@@ -12,11 +12,14 @@ import {
   cosine,
   detectCapabilities,
   fuseRanked,
+  guessFormFactor,
   hashEmbedding,
   mergeShardResults,
   mmrSelect,
   packContext,
   parseX402Header,
+  ragProfileFor,
+  HARDWARE_PROFILES,
   extractAnswer,
   expandQuery,
   mcpToolManifest,
@@ -488,5 +491,91 @@ describe("distributed RAG v3 (sync replay, streaming, MCP tools)", () => {
     expect((await p.callMcpTool("rag_stats", {})).docs).toBe(3);
     expect((await p.callMcpTool("rag_upsert", { docs: [{ id: "new", title: "Cayman", text: "offshore trust office" }] })).added).toBe(1);
     expect((await p.callMcpTool("rag_stats", {})).docs).toBe(4);
+  });
+});
+
+describe("hardware-adaptive RAG profiles (edge frontier)", () => {
+  test("every device class gets a monotonically larger budget", () => {
+    const lite = ragProfileFor({ tier: "phone-lite", formFactor: "phone" });
+    const phone = ragProfileFor({ tier: "phone", formFactor: "phone" });
+    const laptop = ragProfileFor({ tier: "laptop", formFactor: "desktop" });
+    const hub = ragProfileFor({ tier: "hub", formFactor: "desktop" });
+    expect(lite.k).toBeLessThan(phone.k);
+    expect(phone.k).toBeLessThan(laptop.k);
+    expect(laptop.k).toBeLessThan(hub.k);
+    expect(lite.maxDocs).toBeLessThan(hub.maxDocs);
+    expect(lite.vectorDim).toBeLessThan(hub.vectorDim);
+    expect(lite.maxTokens).toBeLessThan(hub.maxTokens);
+  });
+
+  test("save-data shrinks the budget and battery form factors never fan out shards", () => {
+    const full = ragProfileFor({ tier: "laptop", formFactor: "desktop" });
+    const saved = ragProfileFor({ tier: "laptop", formFactor: "desktop", saveData: true });
+    expect(saved.k).toBeLessThan(full.k);
+    expect(saved.maxTokens).toBeLessThan(full.maxTokens);
+    expect(saved.shards).toBe(0);
+    expect(ragProfileFor({ tier: "hub", formFactor: "phone" }).shards).toBe(0);
+    expect(ragProfileFor({ tier: "hub", formFactor: "tablet" }).shards).toBe(1);
+  });
+
+  test("offline disables shard fan-out; an override wins and is explained", () => {
+    expect(ragProfileFor({ tier: "hub", formFactor: "desktop", online: false }).shards).toBe(0);
+    const o = ragProfileFor({ tier: "phone" }, { override: "hub" });
+    expect(o.class).toBe("hub");
+    expect(o.k).toBe(HARDWARE_PROFILES.hub.k);
+    expect(o.why[0]).toContain("override");
+  });
+
+  test("unknown capabilities fail small, never large", () => {
+    const p = ragProfileFor({});
+    expect(["phone", "phone-lite"]).toContain(p.class);
+    expect(p.maxDocs).toBeLessThanOrEqual(HARDWARE_PROFILES.phone.maxDocs);
+    expect(p.why.length).toBeGreaterThan(0);
+  });
+
+  test("guessFormFactor reads UA hints deterministically", () => {
+    expect(guessFormFactor({ ua: "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)" })).toBe("phone");
+    expect(guessFormFactor({ ua: "Mozilla/5.0 (iPad; CPU OS 18_0 like Mac OS X)" })).toBe("tablet");
+    expect(guessFormFactor({ ua: "Mozilla/5.0 (X11; Linux x86_64) Bun" })).toBe("desktop");
+    expect(guessFormFactor({ ua: "Mozilla/5.0 (Linux; Android 15; Pixel 9 Pro) Mobile Safari" })).toBe("phone");
+    expect(guessFormFactor({ ua: "Mozilla/5.0 (Linux; Android 14; SM-X710) Safari" })).toBe("tablet");
+    expect(guessFormFactor({ ua: "Mozilla/5.0 (Web0S; Linux) SmartTV" })).toBe("tv");
+    expect(guessFormFactor({})).toBe("unknown");
+  });
+});
+
+describe("RagPipeline hardware wiring", () => {
+  test("profile defaults drive k and context, and ingestText chunks by profile", async () => {
+    const p = new RagPipeline({ profile: "phone-lite" });
+    expect(p.profile.class).toBe("phone-lite");
+    await p.ingestText("Arctic ice. ".repeat(300), { id: "long", title: "Arctic" });
+    expect(p.bm25.size).toBeGreaterThan(1);
+    const out = await p.query("arctic ice");
+    expect(out.hits.length).toBeLessThanOrEqual(p.profile.k);
+    expect(out.context.tokens).toBeLessThanOrEqual(p.profile.maxTokens);
+    expect(p.profileSummary().class).toBe("phone-lite");
+  });
+
+  test("maxDocs bounds the index and records deletes for peers", async () => {
+    const sync = new RagSyncLog({ deviceId: "lite" });
+    const p = new RagPipeline({ profile: { ...HARDWARE_PROFILES["phone-lite"], maxDocs: 2 }, sync });
+    await p.ingest([
+      { id: "a", title: "A", text: "alpha" },
+      { id: "b", title: "B", text: "beta" },
+      { id: "c", title: "C", text: "gamma" },
+    ]);
+    expect(p.bm25.size).toBe(2);
+    expect(p.bm25.search("alpha")).toEqual([]);
+    expect(sync.since(0).filter((op) => op.op === "delete").map((op) => op.id)).toEqual(["a"]);
+  });
+
+  test("hash embeddings follow the vector index dimension instead of a fixed 256", async () => {
+    const vectors = new VectorIndex({ dim: 64 });
+    const p = new RagPipeline({ vectors, profile: "hub" });
+    await p.ingest([{ id: "a", title: "A", text: "arctic ice route" }]);
+    const out = await p.query("arctic route");
+    expect(out.degraded).toEqual([]);
+    expect(out.hits[0].id).toBe("a");
+    expect(vectors.dim).toBe(64);
   });
 });

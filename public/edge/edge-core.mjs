@@ -14,7 +14,7 @@
  *   - every capability is optional and degrades to a smaller local path
  */
 
-export const EDGE_CORE_VERSION = "edge-core/3";
+export const EDGE_CORE_VERSION = "edge-core/4";
 /* ------------------------------------------------------------------ */
 /* Contributor tiers -- recognition ladder over verified credits        */
 /* ------------------------------------------------------------------ */
@@ -65,6 +65,12 @@ export function detectCapabilities(env = globalThis) {
   const online = nav.onLine !== false;
   const effectiveType = conn.effectiveType || null;
 
+  const uaData = nav.userAgentData || {};
+  const platform = uaData.platform || null;
+  const mobile = typeof uaData.mobile === "boolean" ? uaData.mobile : null;
+  const webnn = !!nav.ml;
+  const formFactor = guessFormFactor({ mobile, platform, ua: nav.userAgent || "" });
+
   const reasons = [];
   let tier = "phone";
   if (mem === null) reasons.push("device-memory-unavailable");
@@ -78,6 +84,7 @@ export function detectCapabilities(env = globalThis) {
 
   return {
     webgpu,
+    webnn,
     wasm,
     memoryGB: mem,
     cores,
@@ -85,6 +92,9 @@ export function detectCapabilities(env = globalThis) {
     online,
     effectiveType,
     storageEstimate,
+    platform,
+    mobile,
+    formFactor,
     tier,
     reasons,
     probedAt: new Date().toISOString(),
@@ -111,6 +121,75 @@ export function chooseModel(caps, ladder) {
   if (!caps?.webgpu) why.push("no-webgpu: cpu/gguf path only");
   why.push(`memory-floor ${mem || "unknown"}GB -> ${chosen.tier}`);
   return { tier: chosen.tier, model: chosen.model || null, why };
+}
+
+/* ------------------------------------------------------------------ */
+/* Hardware-adaptive RAG profiles                                      */
+/* ------------------------------------------------------------------ */
+
+/**
+ * The 2026-2027 edge frontier is a spectrum, not one device: phones
+ * (iPhone Pro A19 Pro, iPhone Duo A20 Pro, Snapdragon 8 Elite, Tensor G4,
+ * Dimensity 9400, Kirin 9020), tablets and spatial computers (iPad Pro M5,
+ * PICO Space Pro), laptops (M4 Max, Ryzen AI 9 HX 370), handhelds
+ * (OneXPlayer X2 Mini Pro, GPD WIN 5, AYANEO NEXT 2), home hubs (Jetson Thor
+ * MA100), audio/wearables (Anker Thus, Watch S11), TVs (LG a8 Gen3) and
+ * routers (ASUS GT-BE19000AI). One index has to fit all of them, so a profile
+ * is a budget, not a feature list: candidate depth, context, chunking, vector
+ * width, shard fan-out and cache scale with measured capability. An unknown
+ * device gets the phone budget -- fail small, never large.
+ */
+export const HARDWARE_PROFILES = {
+  "phone-lite": { label: "Phone (2 GB class)", examples: ["older phones", "TVs (LG a8 Gen3 class)", "routers (ASUS GT-BE19000AI class)", "wearables and earbuds hosts"], k: 4, maxTokens: 500, perDocTokens: 180, chunkChars: 480, chunkOverlap: 80, vectorDim: 128, maxDocs: 1500, cacheEntries: 40, shards: 0, mmrLambda: 0.75, expandExtra: 2, streamTop: 3, poolJoin: false },
+  phone: { label: "Phone / tablet", examples: ["iPhone Pro", "iPhone Duo", "Galaxy S25 Ultra", "Pixel 9 Pro", "PICO Space Pro", "iPad Pro M5"], k: 6, maxTokens: 900, perDocTokens: 260, chunkChars: 640, chunkOverlap: 100, vectorDim: 192, maxDocs: 8000, cacheEntries: 80, shards: 0, mmrLambda: 0.72, expandExtra: 4, streamTop: 5, poolJoin: false },
+  laptop: { label: "Laptop / handheld", examples: ["MacBook Pro 16 M4 Max", "Razer Blade 16 (Ryzen AI 9 HX 370)", "OneXPlayer X2 Mini Pro", "AYANEO NEXT 2"], k: 8, maxTokens: 1400, perDocTokens: 340, chunkChars: 900, chunkOverlap: 120, vectorDim: 256, maxDocs: 40000, cacheEntries: 160, shards: 2, mmrLambda: 0.7, expandExtra: 6, streamTop: 8, poolJoin: true },
+  hub: { label: "Home hub / workstation", examples: ["UGREEN HomeAgent MA100 (Jetson Thor T5000)", "MacBook Pro 16 M4 Max", "128 GB handheld"], k: 10, maxTokens: 2200, perDocTokens: 420, chunkChars: 1100, chunkOverlap: 140, vectorDim: 384, maxDocs: 250000, cacheEntries: 320, shards: 4, mmrLambda: 0.68, expandExtra: 8, streamTop: 10, poolJoin: true },
+};
+
+const PROFILE_ORDER = ["phone-lite", "phone", "laptop", "hub"];
+const FORM_SHARD_CAP = { phone: 0, tablet: 1, wearable: 0, tv: 0 };
+
+/** Coarse form factor from whatever hints exist; never throws. */
+export function guessFormFactor({ mobile = null, platform = null, ua = "" } = {}) {
+  const s = `${platform || ""} ${ua || ""}`.toLowerCase();
+  if (/watch|wearable|watchos/.test(s)) return "wearable";
+  if (/smart-?tv|hbbtv|webos|tizen|\btv\b/.test(s)) return "tv";
+  if (/ipad|tablet/.test(s)) return "tablet";
+  if (/android/.test(s)) return /mobile/.test(s) || mobile === true ? "phone" : "tablet";
+  if (/iphone|phone/.test(s)) return "phone";
+  if (/macintosh|windows|linux|cros|chrome os/.test(s)) return "desktop";
+  return mobile === true ? "phone" : "unknown";
+}
+
+/**
+ * Turns detected capabilities into a retrieval budget. Deterministic for a
+ * given input; `override` names a profile explicitly (a user setting or a
+ * test). Reasons are returned alongside so a UI can explain the budget
+ * instead of silently degrading.
+ */
+export function ragProfileFor(caps = detectCapabilities(), { override = null } = {}) {
+  const tier = HARDWARE_PROFILES[override] ? override : HARDWARE_PROFILES[caps?.tier] ? caps.tier : "phone";
+  const why = [HARDWARE_PROFILES[override] && override ? `override -> ${tier}` : `tier ${caps?.tier || "unknown"} -> ${tier}`];
+  let p = { ...HARDWARE_PROFILES[tier], class: tier };
+  if (caps?.saveData) {
+    const down = PROFILE_ORDER[Math.max(0, PROFILE_ORDER.indexOf(tier) - 1)];
+    const d = HARDWARE_PROFILES[down];
+    p = { ...p, k: d.k, maxTokens: d.maxTokens, perDocTokens: d.perDocTokens, cacheEntries: d.cacheEntries, shards: 0, vectorDim: Math.min(p.vectorDim, d.vectorDim) };
+    why.push(`save-data: retrieval budget of ${down}`);
+  }
+  const form = caps?.formFactor || "unknown";
+  const cap = FORM_SHARD_CAP[form];
+  if (cap !== undefined && p.shards > cap) {
+    p.shards = cap;
+    why.push(`${form}: shard fan-out capped at ${cap}`);
+  }
+  if (caps?.online === false) {
+    if (p.shards) why.push("offline: shard fan-out disabled");
+    p.shards = 0;
+  }
+  why.push(caps?.webgpu ? "webgpu: dense embeddings stay on-device" : "no-webgpu: hashed embeddings only");
+  if (caps?.webnn) why.push("webnn: NPU inference path available");
+  return { ...p, why };
 }
 
 /* ------------------------------------------------------------------ */
@@ -286,6 +365,28 @@ export class BM25Index {
 
   get size() {
     return this.docs.length - this.tombstones.size;
+  }
+  /**
+   * Physically drops the oldest rows beyond maxDocs (insertion order) and
+   * rebuilds df/totalLen, so a memory-bound device keeps a bounded index.
+   * Returns the evicted ids, oldest first.
+   */
+  evictOldest(maxDocs) {
+    const max = Math.max(0, Math.floor(Number(maxDocs) || 0));
+    if (!max || this.docs.length <= max) return [];
+    const cut = this.docs.length - max;
+    const evicted = this.docs.slice(0, cut).map((d) => d.id);
+    const keep = this.docs.slice(cut);
+    const keepIds = new Set(keep.map((d) => d.id));
+    this.docs = keep;
+    this.tombstones = new Set([...this.tombstones].filter((id) => keepIds.has(id)));
+    this.df.clear();
+    this.totalLen = 0;
+    for (const d of keep) {
+      this.totalLen += d.len;
+      for (const t of d.tf.keys()) this.df.set(t, (this.df.get(t) || 0) + 1);
+    }
+    return evicted;
   }
 
   get avgdl() {
@@ -1031,7 +1132,7 @@ const defaultOnline = () => (typeof navigator !== "undefined" && typeof navigato
  * embedder degrades to lexical search instead of failing the query.
  */
 export class RagPipeline {
-  constructor({ embed = null, embedBatch = null, bm25 = new BM25Index(), vectors = null, cache = null, sync = null, shardSearch = null, online = null, privacy = "balanced", shardTimeoutMs = 800, onEvent = null } = {}) {
+  constructor({ embed = null, embedBatch = null, bm25 = new BM25Index(), vectors = null, cache = null, sync = null, shardSearch = null, online = null, privacy = "balanced", shardTimeoutMs = 800, onEvent = null, caps = null, profile = null } = {}) {
     this.embed = embed;
     this.embedBatch = embedBatch;
     this.bm25 = bm25;
@@ -1043,6 +1144,37 @@ export class RagPipeline {
     this.privacy = privacy;
     this.shardTimeoutMs = shardTimeoutMs;
     this.onEvent = onEvent || (() => {});
+    this.caps = caps || detectCapabilities();
+    this.profile = typeof profile === "object" && profile
+      ? profile
+      : HARDWARE_PROFILES[profile]
+        ? { ...HARDWARE_PROFILES[profile], class: profile, why: [`override -> ${profile}`] }
+        : ragProfileFor(this.caps);
+  }
+
+  /**
+   * Drops the oldest rows beyond the profile's maxDocs budget and records
+   * the deletes for peers, so a small device keeps a bounded index.
+   */
+  evict() {
+    const ids = this.bm25.evictOldest(this.profile.maxDocs);
+    if (!ids.length) return ids;
+    if (this.vectors) for (const id of ids) this.vectors.delete(id);
+    if (this.sync) for (const id of ids) this.sync.append("delete", { id });
+    this.onEvent({ type: "rag-evict", ids: ids.length });
+    return ids;
+  }
+
+  /** Chunks one long document with the profile's budget, then ingests it. */
+  async ingestText(text, { id = `doc-${Date.now()}`, title = "", meta = null } = {}) {
+    const chunks = chunkText(text, { maxChars: this.profile.chunkChars, overlap: this.profile.chunkOverlap });
+    return this.ingest(chunks.map((c) => ({ id: `${id}#${c.id}`, title, text: c.text, meta })));
+  }
+
+  /** The active hardware budget plus its reasons, for a UI chip or a log line. */
+  profileSummary() {
+    const { class: cls, label, k, maxTokens, vectorDim, maxDocs, shards, why } = this.profile;
+    return { class: cls, label, k, maxTokens, vectorDim, maxDocs, shards, why: [...(why || [])] };
   }
 
   async ingest(docs) {
@@ -1069,13 +1201,14 @@ export class RagPipeline {
       for (let i = 0; i < rows.length; i++) {
         let vec = batch[i] || null;
         if (!vec) {
-          try { vec = this.embed ? await this.embed(texts[i]) : hashEmbedding(texts[i]); } catch { vec = null; }
+          try { vec = this.embed ? await this.embed(texts[i]) : hashEmbedding(texts[i], { dim: this.vectors.dim || this.profile.vectorDim }); } catch { vec = null; }
         }
         if (vec) items.push({ id: rows[i].id, vector: vec, text: rows[i].text, meta: rows[i].meta });
       }
       this.vectors.add(items);
     }
     if (this.sync) for (const row of rows) this.sync.append("upsert", { id: row.id, doc: row });
+    this.evict();
     return { added: rows.length };
   }
 
@@ -1103,37 +1236,11 @@ export class RagPipeline {
         deletes++;
       }
     }
+    this.evict();
     return { upserts, deletes };
   }
 
-  /** Deletes ids from both indexes and records the deletion for peers. */
-  remove(ids) {
-    const list = (Array.isArray(ids) ? ids : [ids]).map(String);
-    const removed = this.bm25.delete(list);
-    if (this.vectors) for (const id of list) this.vectors.delete(id);
-    if (this.sync) for (const id of list) this.sync.append("delete", { id });
-    return { removed };
-  }
-
-  /** Replays peer sync ops (RagSyncLog#since) into this index without re-embedding. */
-  applySync(ops) {
-    let upserts = 0;
-    let deletes = 0;
-    for (const op of Array.isArray(ops) ? ops : []) {
-      if (op?.op === "upsert" && op.doc) {
-        this.bm25.add([op.doc]);
-        if (this.vectors && op.doc.vector) this.vectors.add([{ id: op.doc.id, vector: op.doc.vector, text: op.doc.text, meta: op.doc.meta }]);
-        upserts++;
-      } else if (op?.op === "delete") {
-        this.bm25.delete([op.id]);
-        if (this.vectors) this.vectors.delete(op.id);
-        deletes++;
-      }
-    }
-    return { upserts, deletes };
-  }
-
-  async query(text, { k = 8, maxTokens = 1200, shards = 0, privacy = this.privacy } = {}) {
+  async query(text, { k = this.profile.k, maxTokens = this.profile.maxTokens, shards = this.profile.shards, privacy = this.privacy } = {}) {
     const started = Date.now();
     const online = this.online() !== false;
     const cacheKey = this.cache ? this.cache.key(text, { k, maxTokens, shards, online, privacy }) : null;
@@ -1147,7 +1254,7 @@ export class RagPipeline {
 
     if (this.vectors) {
       let qvec = null;
-      try { qvec = this.embed ? await this.embed(text) : hashEmbedding(text); } catch { degraded.push("embed"); }
+      try { qvec = this.embed ? await this.embed(text) : hashEmbedding(text, { dim: this.vectors.dim || this.profile.vectorDim }); } catch { degraded.push("embed"); }
       if (qvec) {
         const dense = this.vectors.search(qvec, { k: k * 3 });
         if (dense.length) lists.push({ name: "dense", hits: dense });
@@ -1173,8 +1280,8 @@ export class RagPipeline {
     }
 
     const fused = fuseRanked(lists, { k: k * 2, weights: { swarm: 0.8 } });
-    const selected = mmrSelect(fused, { k, vectorOf: (hit) => this.vectors?.vectorOf(hit.id) || null });
-    const context = packContext(selected, { maxTokens });
+    const selected = mmrSelect(fused, { k, lambda: this.profile.mmrLambda, vectorOf: (hit) => this.vectors?.vectorOf(hit.id) || null });
+    const context = packContext(selected, { maxTokens, perDocTokens: this.profile.perDocTokens });
     const out = { query: text, hits: selected, context, shards: shardReport, partial, degraded, online, ms: Date.now() - started };
     this.onEvent({ type: "rag-query", hits: selected.length, tokens: context.tokens, shards: shardReport.length, partial, degraded, ms: out.ms, online });
     if (cacheKey) this.cache.set(cacheKey, out);
@@ -1184,13 +1291,13 @@ export class RagPipeline {
   /** Streaming variant for progressive UI: every retrieval stage is yielded as it lands. */
   async *queryStream(text, opts = {}) {
     const started = Date.now();
-    const k = Number(opts.k) || 8;
-    yield { stage: "plan", query: text, k, online: this.online() !== false };
+    const k = Number(opts.k) || this.profile.k;
+    yield { stage: "plan", query: text, k, online: this.online() !== false, expands: expandQuery(text, { maxExtra: this.profile.expandExtra }).map((e) => e.term) };
     const lexical = this.bm25.search(text, { k: k * 3 });
-    if (lexical.length) yield { stage: "lexical", count: lexical.length, top: lexical.slice(0, k).map((h) => h.id) };
+    if (lexical.length) yield { stage: "lexical", count: lexical.length, top: lexical.slice(0, this.profile.streamTop).map((h) => h.id) };
     if (this.vectors) {
       let qvec = null;
-      try { qvec = this.embed ? await this.embed(text) : hashEmbedding(text); } catch { qvec = null; }
+      try { qvec = this.embed ? await this.embed(text) : hashEmbedding(text, { dim: this.vectors.dim || this.profile.vectorDim }); } catch { qvec = null; }
       if (qvec) {
         const dense = this.vectors.search(qvec, { k: k * 3 });
         if (dense.length) yield { stage: "dense", count: dense.length, top: dense.slice(0, k).map((h) => h.id) };
@@ -1210,12 +1317,12 @@ export class RagPipeline {
   async callMcpTool(name, args = {}) {
     if (name === "rag_search") {
       const query = String(args.query || "");
-      const res = await this.query(query, { k: Number(args.k) || 8, maxTokens: Number(args.maxTokens) || 1200 });
+      const res = await this.query(query, { k: Number(args.k) || this.profile.k, maxTokens: Number(args.maxTokens) || this.profile.maxTokens });
       return { hits: res.hits.map((h) => ({ id: h.id, score: h.score, snippet: snippet(h.text || "", query), meta: h.meta })), partial: res.partial, degraded: res.degraded, online: res.online };
     }
     if (name === "rag_answer") {
       const query = String(args.query || "");
-      const res = await this.query(query, { k: Number(args.k) || 6 });
+      const res = await this.query(query, { k: Number(args.k) || Math.min(6, this.profile.k) });
       return extractAnswer(res.hits, { query, maxSentences: Number(args.maxSentences) || 3 });
     }
     if (name === "rag_stats") return { docs: this.bm25.size, vectors: this.vectors?.size || 0, syncSeq: this.sync?.latest()?.seq || 0, privacy: this.privacy };
@@ -1223,47 +1330,6 @@ export class RagPipeline {
     throw new Error(`unknown MCP tool: ${name}`);
   }
 
-  /** Streaming variant for progressive UI: every retrieval stage is yielded as it lands. */
-  async *queryStream(text, opts = {}) {
-    const started = Date.now();
-    const k = Number(opts.k) || 8;
-    yield { stage: "plan", query: text, k, online: this.online() !== false };
-    const lexical = this.bm25.search(text, { k: k * 3 });
-    if (lexical.length) yield { stage: "lexical", count: lexical.length, top: lexical.slice(0, k).map((h) => h.id) };
-    if (this.vectors) {
-      let qvec = null;
-      try { qvec = this.embed ? await this.embed(text) : hashEmbedding(text); } catch { qvec = null; }
-      if (qvec) {
-        const dense = this.vectors.search(qvec, { k: k * 3 });
-        if (dense.length) yield { stage: "dense", count: dense.length, top: dense.slice(0, k).map((h) => h.id) };
-      }
-    }
-    const result = await this.query(text, opts);
-    yield { stage: "context", tokens: result.context.tokens, chars: result.context.chars, used: result.context.used };
-    yield { stage: "done", ms: Date.now() - started, result };
-  }
-
-  /** MCP tools this pipeline can serve, in the manifest shape an MCP host expects. */
-  mcpTools({ includeUpsert = false } = {}) {
-    return mcpToolManifest({ includeUpsert });
-  }
-
-  /** Executes one MCP tool call (rag_search / rag_answer / rag_stats / rag_upsert). */
-  async callMcpTool(name, args = {}) {
-    if (name === "rag_search") {
-      const query = String(args.query || "");
-      const res = await this.query(query, { k: Number(args.k) || 8, maxTokens: Number(args.maxTokens) || 1200 });
-      return { hits: res.hits.map((h) => ({ id: h.id, score: h.score, snippet: snippet(h.text || "", query), meta: h.meta })), partial: res.partial, degraded: res.degraded, online: res.online };
-    }
-    if (name === "rag_answer") {
-      const query = String(args.query || "");
-      const res = await this.query(query, { k: Number(args.k) || 6 });
-      return extractAnswer(res.hits, { query, maxSentences: Number(args.maxSentences) || 3 });
-    }
-    if (name === "rag_stats") return { docs: this.bm25.size, vectors: this.vectors?.size || 0, syncSeq: this.sync?.latest()?.seq || 0, privacy: this.privacy };
-    if (name === "rag_upsert") return this.ingest(Array.isArray(args.docs) ? args.docs : []);
-    throw new Error(`unknown MCP tool: ${name}`);
-  }
 }
 
 /* ------------------------------------------------------------------ */
