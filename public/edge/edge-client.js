@@ -134,8 +134,16 @@ function wireConnectivity(caps) {
       wireConnectivity(next);
     });
   }
-  addEventListener("online", () => wireConnectivity(detectCapabilities()));
-  addEventListener("offline", () => wireConnectivity(detectCapabilities()));
+  /* A link change moves the budget too, so refresh the whole probe row -- not
+     just the connectivity line -- or the RAG budget keeps the old reading. */
+  const refresh = () => {
+    const next = detectCapabilities();
+    capsChips(next);
+    wireDevices(next);
+    wireConnectivity(next);
+  };
+  addEventListener("online", refresh);
+  addEventListener("offline", refresh);
 }
 
 /* ---------------- Cross-device handoff ---------------- */

@@ -38,3 +38,38 @@ test where the same hub probes on 5G, 3G and 2G.
 - `https://arctictradelanes.com/edge` 200 with the Connectivity and
   Across-your-devices cards; `/ru/edge`, `/ja/edge`, `/ar/edge` 200;
   `/`, `/people-map`, `/onchain`, `/contribute`, `/agents` still 200.
+
+## Contribution loop under the same links (2026-12-14, later pass)
+
+The hardware pool worker now follows the link instead of a fixed 400 ms pace:
+
+- `public/edge/edge-contrib-queue.mjs` (pure, unit-tested in
+  `src/edge/contrib-queue.test.mjs`, 10 tests): the offline result queue
+  (`pendingPush`/replace by task id, capped at 32, oldest-first flush,
+  `pendingDrop` of accepted ids), link pacing (`pacingFor`: 4G/5G 400 ms and no
+  size limit; 3G 1.2 s and skip a job above 512 KB; 2G/save-data 4 s and skip
+  above 128-256 KB; offline waits), cross-tab totals (merge by maximum, never
+  by sum) and the counts-row link label.
+- `public/edge/edge-contrib.js`: a result that cannot be sent because the link
+  dropped is queued in localStorage and flushed on reconnect (never recomputed,
+  never lost); one runner per origin via the Web Locks API (a second tab stays
+  idle instead of duplicating jobs); totals are shared across tabs over a
+  BroadcastChannel; and a job larger than the link budget is declined with a
+  logged reason.
+- `public/edge/edge-client.js`: an `online`/`offline`/connection-change event now
+  also refreshes the capability chips and the RAG budget line. Before, the
+  connectivity row updated to 3G while the budget still said "4g: network is
+  not the bottleneck".
+
+### Browser QA after this pass (Chromium)
+
+| Link override | Connectivity row | RAG budget line |
+|---|---|---|
+| 3G (1.2 Mbps, 350 ms) | `3G · 1.2 Mbps down · 350 ms RTT` | `3g: no shard fan-out, query cache first` |
+| 5G (120 Mbps, 8 ms) | `5G · 120 Mbps · 8 ms RTT` | `5g: network is not the bottleneck` |
+| Offline (`navigator.onLine=false`) | `Offline` | offline wins |
+| Offline search | index from IndexedDB | 6 hits in 1 ms with the network off |
+
+The contribution card was exercised live: Start joined the pool, ran
+pin-bbox and i18n-leak jobs, credited real receipts and advanced the tier
+(`Navigator`, 25 verified jobs, 99 credits), then Stop ended the loop.

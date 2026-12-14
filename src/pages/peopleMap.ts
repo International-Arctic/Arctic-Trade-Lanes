@@ -544,7 +544,7 @@ ${EDGE_HEAD}</head>
 <body>
 <header>
   <a class="brand" href="/">Arctic Trade Lanes</a>
-  <nav><a href="/">Map</a><a href="/people">People</a><a href="/funding">Funding</a><a href="/companies">Registry</a><a href="https://unicornsmap.com/capital" rel="noopener" target="_blank">Capital registry</a><a href="https://unicornsmap.com/v1/map/people.json" rel="noopener" target="_blank">JSON feed</a></nav>
+  <nav><a href="/">Map</a><a href="/arctic-economic-atlas">Asset map</a><a href="/people">People</a><a href="/funding">Funding</a><a href="/companies">Registry</a><a href="https://unicornsmap.com/capital" rel="noopener" target="_blank">Capital registry</a><a href="https://unicornsmap.com/v1/map/people.json" rel="noopener" target="_blank">JSON feed</a></nav>
 </header>
 <div class="bar" role="toolbar" aria-label="Filters">
   <button type="button" class="chip" id="allBtn" aria-pressed="true">All <span class="n">${total}</span></button>

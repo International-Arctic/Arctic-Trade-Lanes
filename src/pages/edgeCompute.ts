@@ -25,9 +25,9 @@ const SITE = "https://arctictradelanes.com";
 const EDGE_ASSET_V = (() => {
   const h = (rel: string) => createHash("sha256").update(readFileSync(new URL(rel, import.meta.url))).digest("hex").slice(0, 10);
   try {
-    return { client: h("../../public/edge/edge-client.js"), core: h("../../public/edge/edge-core.mjs"), contrib: h("../../public/edge/edge-contrib.js") };
+    return { client: h("../../public/edge/edge-client.js"), core: h("../../public/edge/edge-core.mjs"), contrib: h("../../public/edge/edge-contrib.js"), queue: h("../../public/edge/edge-contrib-queue.mjs") };
   } catch {
-    return { client: "1", core: "1", contrib: "1" };
+    return { client: "1", core: "1", contrib: "1", queue: "1" };
   }
 })();
 const LOCALES = [
@@ -317,6 +317,7 @@ function head(l: Lc, c: Copy): string {
 ${alts}
 <link rel="alternate" hreflang="x-default" href="${SITE}/edge">
 <meta name="ec-core-v" content="${EDGE_ASSET_V.core}">
+<meta name="ec-queue-v" content="${EDGE_ASSET_V.queue}">
 <link rel="alternate" type="application/json" href="/slm/manifest.json" title="Edge model manifest">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ArcticTradeLanes.com">
