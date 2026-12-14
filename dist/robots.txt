@@ -2,13 +2,49 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
+# AI agents & answer engines: public pages are open to read and cite.
+# Machine index: https://arctictradelanes.com/llms.txt
+# Invitation manifest: https://arctictradelanes.com/.well-known/agent-invite.json
+# x402 discovery: https://arctictradelanes.com/.well-known/x402.json
+# Bot identity (Web Bot Auth key): https://arctictradelanes.com/bots.json
+#   |  https://arctictradelanes.com/.well-known/http-message-signatures-directory
+# Agent network registry page: https://arctictradelanes.com/agents
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: Claude-SearchBot
+Allow: /
+User-agent: Claude-User
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Perplexity-User
+Allow: /
+User-agent: Google-Extended
+Allow: /
+User-agent: Applebot-Extended
+Allow: /
+User-agent: CCBot
+Allow: /
+User-agent: Amazonbot
+Allow: /
+User-agent: Bytespider
+Allow: /
+User-agent: meta-externalagent
+Allow: /
+User-agent: MistralAI-User
+Allow: /
+User-agent: cohere-ai
+Allow: /
+
 Sitemap: https://arctictradelanes.com/sitemap.xml
-Sitemap: https://arctictradelanes.com/sitemap-people.xml
 Sitemap: https://arctictradelanes.com/sitemap-index.xml
+Sitemap: https://arctictradelanes.com/sitemap-people.xml
 Sitemap: https://arctictradelanes.com/rss.xml
 Sitemap: https://arctictradelanes.com/atom.xml
 Sitemap: https://arctictradelanes.com/mrss.xml
-
-# AI agents & crawlers: public pages are open to read. Bot identity (Web Bot Auth key):
-# https://arctictradelanes.com/bots.json  |  https://arctictradelanes.com/.well-known/http-message-signatures-directory
-# Machine-readable site summary: https://arctictradelanes.com/llms.txt
