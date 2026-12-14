@@ -5,7 +5,7 @@
  * config-driven search verification meta. Templates only; data from data/arctic-brands (Wikidata +
  * ATL atlas), src/home/v2/hubs.json (atlas) and public/atl-hero/credits.json. Kill switch: ATL_V2=0.
  */
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, statSync } from "node:fs";
 import { DEF_CUR, SW_CUR } from "../currency";
 
 type Dict = Record<string, string>;
@@ -19,7 +19,25 @@ const LC = V2_LOCALES.filter((l) => l !== "en").join("|");
 const RTL = new Set(["ar"]);
 const SITE = "https://arctictradelanes.com";
 const GH = "https://github.com/International-Arctic/Arctic-Trade-Lanes/blob/main";
-const BUILD_DATE = "2026-10-18";
+/**
+ * The "last modified" an engine reads must be the date the content changed, not
+ * the day this file was first written. The v2 pages are driven by the hub atlas,
+ * the brand registry and their translations, so the newest mtime among those
+ * sources is the honest answer; it moves by itself whenever a data refresh
+ * lands. Falls back to the original build date when no source is readable.
+ */
+const BUILD_DATE = (() => {
+  let newest = 0;
+  for (const src of ["./hubs.json", "./v2.i18n.json", "../arctic-registry.json"]) {
+    try {
+      const m = statSync(new URL(src, import.meta.url)).mtimeMs;
+      if (m > newest) newest = m;
+    } catch {
+      /* unreadable source: keep the others */
+    }
+  }
+  return newest ? new Date(newest).toISOString().slice(0, 10) : "2026-10-18";
+})();
 
 interface Item { n: string; h: string }
 interface Hub { iso: string; group: "council" | "observer" | "partner"; currency: string; layers: Record<string, Item[]>; programs: Item[]; brands: string[]; brand_count: number }

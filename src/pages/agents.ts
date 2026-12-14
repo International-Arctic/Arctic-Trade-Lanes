@@ -13,6 +13,7 @@
  */
 import { readFileSync } from "node:fs";
 import { PAY_WALLET } from "../api/x402Routes";
+import { countryName } from "../home/v2/atlV2";
 
 const SITE = "https://arctictradelanes.com";
 const TITLE = "Agents — discover, earn and contribute on ArcticTradeLanes";
@@ -43,6 +44,45 @@ type Registry = {
 };
 
 const REGISTRY = new URL("../../data/agentic-projects.json", import.meta.url);
+const HUBS = new URL("../home/v2/hubs.json", import.meta.url);
+
+/**
+ * Arctic Council member hubs and the locales their people actually read.
+ * Anything not listed (Greenlandic, Sámi, Inuktitut ...) is a wanted pack, so
+ * the card says so instead of pretending the atlas already speaks it.
+ */
+const STATE_LOCALES: Record<string, string[]> = {
+  us: ["en"], ca: ["en", "fr"], dk: ["da"], gl: ["da"], is: ["is"],
+  no: ["nb"], se: ["sv"], fi: ["fi"], ru: ["ru"],
+};
+const WANTED_PACKS = "Greenlandic (kl), Northern Sámi (se), Inuktitut (iu)";
+/** Own-language packs a state's readers would want but the atlas does not serve yet. */
+const STATE_WANTED: Record<string, string[]> = { gl: ["kl"], no: ["se"], se: ["se"], fi: ["se"], ca: ["iu"] };
+
+const flag = (iso: string) => iso.toUpperCase().replace(/./g, (ch) => String.fromCodePoint(127397 + ch.charCodeAt(0)));
+
+function councilHubs(): string[] {
+  try {
+    const data = JSON.parse(readFileSync(HUBS, "utf8")) as { hubs: Record<string, { group: string }> };
+    return Object.keys(data.hubs).filter((iso) => data.hubs[iso].group === "council");
+  } catch {
+    return [];
+  }
+}
+
+function stateCards(): string {
+  const hubs = councilHubs();
+  if (!hubs.length) return "";
+  return hubs
+    .map((iso) => {
+      const links = (STATE_LOCALES[iso] || ["en"])
+        .map((l) => `<a href="${l === "en" ? "" : `/${l}`}/contribute">${l.toUpperCase()}</a>`)
+        .join(" · ");
+      const wanted = (STATE_WANTED[iso] || []).map((w) => `${w.toUpperCase()} wanted`).join(" · ");
+      return `<div class="card"><b><a href="/country/${esc(iso)}">${flag(iso)} ${esc(countryName(iso, "en"))}</a></b><p>Contribute in ${links}${wanted ? ` · <span class="mut">${wanted}</span>` : ""}</p></div>`;
+    })
+    .join("");
+}
 
 function load(): Registry | null {
   try {
@@ -243,7 +283,11 @@ ${models ? `<p>${esc(models.openness)}</p>
 <tbody>${projectRows(projects)}</tbody>
 </table>
 
-<h2>6 · Contribute</h2>
+<h2>6 · Arctic states</h2>
+<p>Every Arctic Council member is invited: agents, maintainers and institutions working in its languages. Each card links the country hub and the contribute page in the locales the atlas serves. Packs still missing -- ${esc(WANTED_PACKS)} -- are exactly the contributions wanted.</p>
+<div class="grid">${stateCards()}</div>
+
+<h2>7 · Contribute</h2>
 <ul>${contributeRows}</ul>
 <p class="small mut">Paths that are open right now: language packs and NMT pairs, tool schemas for the swarm conductor, GIS/OSINT data, CI/CD and client code, and hardware nodes (browser tabs, QVAC peers). Details in <a href="/.well-known/agent-invite.json">agent-invite.json</a> and <a href="/llms.txt">llms.txt</a>.</p>
 </main>

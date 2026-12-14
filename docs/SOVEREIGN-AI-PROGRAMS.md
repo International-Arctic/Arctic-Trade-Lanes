@@ -2,7 +2,7 @@
 
 > Generated from `data/sovereign-ai-programs.json` by `scripts/sovereign-ai.mjs --docs`. Do not hand-edit; edit the JSON and regenerate. Updated 2026-12-14.
 
-17 programs across 17 jurisdictions, 38 official sources on 36 domains, 28 named public stakeholders in 12 programs. Currencies: AED, CAD, CHF, CNY, EUR, GBP, ILS, INR, ISK, JPY, KRW, SAR, SEK, SGD.
+17 programs across 17 jurisdictions, 38 official sources on 36 domains, 36 named public stakeholders in 17 programs. Currencies: AED, CAD, CHF, CNY, EUR, GBP, ILS, INR, ISK, JPY, KRW, SAR, SEK, SGD.
 
 Claim labels used everywhere: **[VERIFIED]** stated by an official source or two independent outlets; **[REPORTED]** one credible outlet or company statement; **[UNVERIFIED]** circulating claim, not published. Targets such as 700,000 UHNWIs / 10,000,000 HNWIs are always labelled TARGET, never current coverage.
 
@@ -243,6 +243,7 @@ Claim labels used everywhere: **[VERIFIED]** stated by an official source or two
 **Public team on record (re-check before outreach)**
 
 - Harry Verweij -- Ambassador-at-Large and Special Envoy on AI, Ministry of Foreign Affairs **[VERIFIED]** (checked 2026-12-14) [source](https://www.instagram.com/p/DggvJ1Njfqs)
+- Willemijn Aerdts -- State Secretary for Digital Economy and Sovereignty (coordinates national AI policy), Government of the Netherlands **[VERIFIED]** (checked 2026-12-14) [source](https://www.rijksoverheid.nl/actueel/nieuws/2026/07/03/kabinet-presenteert-internationale-strategie-voor-veilige-en-verantwoorde-ai-transitie)
 
 **Sources**
 
@@ -254,6 +255,11 @@ Claim labels used everywhere: **[VERIFIED]** stated by an official source or two
 - Currency: SEK | Languages: sv, en | Tier 3 | Status ecosystem
 - National applied-AI centre with regional nodes and public-private projects; strong in Nordic enterprise AI.
 
+**Public team on record (re-check before outreach)**
+
+- Erik Slottner -- Civil Minister (presented the national AI strategy, February 2026), Government of Sweden **[REPORTED]** (checked 2026-12-14) [source](https://tech-insider.org/sv/sveriges-ai-strategi-2026-nationell-plan-topp-10)
+- Carl-Henric Svanberg -- Chair of Sweden's AI Commission, AI Commission (Sweden) **[REPORTED]** (checked 2026-12-14) [source](https://www.computerweekly.com/news/366565074/Artificial-intelligence-to-the-front-in-Swedens-National-Technology-Strategy)
+
 **Sources**
 
 - national AI centre: https://www.ai.se
@@ -263,6 +269,10 @@ Claim labels used everywhere: **[VERIFIED]** stated by an official source or two
 - Operator: Finnish Center for AI (Aalto, University of Helsinki, VTT)
 - Currency: EUR | Languages: fi, en | Tier 3 | Status ecosystem
 - National AI research centre; strong in resource-aware ML and trustworthy AI. Finland's open-data culture helps OSINT ingestion.
+
+**Public team on record (re-check before outreach)**
+
+- Lulu Ranne -- Minister of Transport and Communications (EU AI Act coordination via Traficom; UN AI Safety Summit 2026), Government of Finland **[VERIFIED]** (checked 2026-12-14) [source](https://lvm.fi/en/press-releases)
 
 **Sources**
 
@@ -274,6 +284,10 @@ Claim labels used everywhere: **[VERIFIED]** stated by an official source or two
 - Currency: EUR | Languages: es, ca, en | Tier 3 | Status ecosystem
 - Public supercomputing and Spanish-language model work (ALIA family) at BSC; a European sovereign-compute pillar.
 
+**Public team on record (re-check before outreach)**
+
+- María González Veracruz -- Secretary of State for Digitalization and Artificial Intelligence (SEDIA), Government of Spain **[VERIFIED]** (checked 2026-12-14) [source](https://digital.gob.es/en/comunicacion/notas-prensa/secretaria-digitalizacion-e-inteligencia-artificial)
+
 **Sources**
 
 - supercomputing centre: https://www.bsc.es
@@ -284,6 +298,11 @@ Claim labels used everywhere: **[VERIFIED]** stated by an official source or two
 - Currency: CHF | Languages: de, fr, it, en | Tier 3 | Status ecosystem
 - Federal research policy plus ETH/EPFL compute; a private-wealth hub where family offices cluster.
 
+**Public team on record (re-check before outreach)**
+
+- Albert Rösti -- Federal Councillor (Digital Switzerland strategy; chairs the Beirat Digitale Schweiz AI meeting), Swiss Federal Council **[VERIFIED]** (checked 2026-12-14) [source](https://www.sbfi.admin.ch/de/newnsb/5oOec_8ZQEV1X-55waGOg)
+- Franziska Barmettler -- CEO, digitalswitzerland (co-author of the Swiss AI Action Plan with OFCOM), digitalswitzerland **[VERIFIED]** (checked 2026-12-14) [source](https://digitalswitzerland.com/de/gezielte-ki-regulierung-in-der-schweiz)
+
 **Sources**
 
 - federal ministry: https://www.sbfi.admin.ch
@@ -293,6 +312,10 @@ Claim labels used everywhere: **[VERIFIED]** stated by an official source or two
 - Operator: Rannís (Icelandic Centre for Research)
 - Currency: ISK | Languages: is, en | Tier 3 | Status ecosystem
 - Small-nation research funding in AI with an Arctic and geothermal-energy advantage; the ARS successor call is watched by ATL.
+
+**Public team on record (re-check before outreach)**
+
+- Logi Einarsson -- Minister of Culture, Innovation and Higher Education (owns the AI Action Plan 2025-2027), Government of Iceland **[VERIFIED]** (checked 2026-12-14) [source](https://www.icelandreview.com/news/english-version-of-icelands-artificial-intelligence-action-plan-released)
 
 **Sources**
 

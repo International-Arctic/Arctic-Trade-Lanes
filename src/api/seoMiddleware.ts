@@ -23,6 +23,28 @@ export const LOCALES = [
 ] as const;
 
 const RTL = new Set(["ar", "he", "fa", "ur"]);
+/**
+ * Open Graph locale codes for social cards. A locale missing here falls back
+ * to its own tag, which is still honest (og:locale accepts `lang` alone).
+ */
+const OG_LOCALE: Record<string, string> = {
+  en: "en_US", ru: "ru_RU", zh: "zh_CN", ja: "ja_JP", ko: "ko_KR", el: "el_GR",
+  de: "de_DE", nl: "nl_NL", fr: "fr_FR", es: "es_ES", it: "it_IT", pt: "pt_PT",
+  tr: "tr_TR", ar: "ar_AR", hi: "hi_IN", vi: "vi_VN", id: "id_ID", da: "da_DK",
+  fi: "fi_FI", sv: "sv_SE", nb: "nb_NO", is: "is_IS", cs: "cs_CZ",
+};
+
+/**
+ * Appending the domain is only worth the bytes while the title still fits a
+ * search result: past ~75 characters the tail is what gets truncated, so the
+ * brand suffix would push out the words that actually distinguish the page.
+ * The site name still reaches shares through og:site_name.
+ */
+const BRAND_SUFFIX = " · ArcticTradeLanes.com";
+const TITLE_MAX = 75;
+function withBrand(title: string): string {
+  return title.length + BRAND_SUFFIX.length <= TITLE_MAX ? `${title}${BRAND_SUFFIX}` : title;
+}
 
 type RouteSeo = {
   title: string;
@@ -83,6 +105,12 @@ const ROUTE_SEO: Record<string, RouteSeo> = {
     title: "Agents — discover, earn and contribute · ArcticTradeLanes.com",
     description:
       "The agent invitation for ArcticTradeLanes.com: discovery endpoints, earn paths, the local-first edge pool, and the open contribution repos of the Arctic agentic network.",
+    jsonLdType: "WebPage",
+  },
+  "/sovereign-ai": {
+    title: "Sovereign AI programmes: teams, sources, invites · ArcticTradeLanes.com",
+    description:
+      "The sovereign AI registry: 17 national AI programmes across 17 jurisdictions, their official sources, the people publicly responsible for them, and the win-win invitation for local AI agents and HNWIs.",
     jsonLdType: "WebPage",
   },
   "/onchain": {
@@ -146,7 +174,7 @@ function resolveSeo(lang: string, basePath: string): RouteSeo {
     const heading = pack?.home_title || "";
     const body = pack?.home_desc || "";
     if (heading || body) {
-      return { ...base, title: heading ? `${heading} · ArcticTradeLanes.com` : base.title, description: body || base.description };
+      return { ...base, title: heading ? withBrand(heading) : base.title, description: body || base.description };
     }
     return base;
   }
@@ -161,7 +189,7 @@ function resolveSeo(lang: string, basePath: string): RouteSeo {
   if (!heading && !body) return base;
   return {
     ...base,
-    title: heading ? `${heading} · ArcticTradeLanes.com` : base.title,
+    title: heading ? withBrand(heading) : base.title,
     description: body || base.description,
   };
 }
@@ -357,10 +385,14 @@ function headBlock(ctx: HeadContext): string {
     ...(noindex ? [`    <meta name="robots" content="noindex, follow" />`] : []),
     `    <meta property="og:type" content="${seo.ogType ?? "website"}" />`,
     `    <meta property="og:site_name" content="ArcticTradeLanes.com" />`,
+    `    <meta property="og:locale" content="${OG_LOCALE[contentLang] ?? contentLang}" />`,
     `    <meta property="og:title" content="${escapeHtml(seo.title)}" />`,
     `    <meta property="og:description" content="${escapeHtml(seo.description)}" />`,
     `    <meta property="og:url" content="${escapeHtml(canonical)}" />`,
-    `    <meta name="twitter:card" content="summary_large_image" />`,
+    `    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@alexdolbun" />`,
+    `    <link rel="alternate" type="application/rss+xml" title="ArcticTradeLanes.com · RSS" href="${SITE_ORIGIN}/rss${contentLang === "en" ? "" : `-${contentLang}`}.xml" />`,
+    `    <link rel="alternate" type="application/atom+xml" title="ArcticTradeLanes.com · Atom" href="${SITE_ORIGIN}/atom${contentLang === "en" ? "" : `-${contentLang}`}.xml" />`,
     `    <meta name="twitter:title" content="${escapeHtml(seo.title)}" />`,
     `    <meta name="twitter:description" content="${escapeHtml(seo.description)}" />`,
     `    <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>`,

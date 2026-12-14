@@ -644,6 +644,14 @@
           "label": "VERIFIED",
           "source": "https://www.instagram.com/p/DggvJ1Njfqs",
           "checked": "2026-12-14"
+        },
+        {
+          "name": "Willemijn Aerdts",
+          "role": "State Secretary for Digital Economy and Sovereignty (coordinates national AI policy)",
+          "org": "Government of the Netherlands",
+          "label": "VERIFIED",
+          "source": "https://www.rijksoverheid.nl/actueel/nieuws/2026/07/03/kabinet-presenteert-internationale-strategie-voor-veilige-en-verantwoorde-ai-transitie",
+          "checked": "2026-12-14"
         }
       ]
     },
@@ -668,6 +676,24 @@
           "role": "national AI centre",
           "http": 200
         }
+      ],
+      "stakeholders": [
+        {
+          "name": "Erik Slottner",
+          "role": "Civil Minister (presented the national AI strategy, February 2026)",
+          "org": "Government of Sweden",
+          "label": "REPORTED",
+          "source": "https://tech-insider.org/sv/sveriges-ai-strategi-2026-nationell-plan-topp-10",
+          "checked": "2026-12-14"
+        },
+        {
+          "name": "Carl-Henric Svanberg",
+          "role": "Chair of Sweden's AI Commission",
+          "org": "AI Commission (Sweden)",
+          "label": "REPORTED",
+          "source": "https://www.computerweekly.com/news/366565074/Artificial-intelligence-to-the-front-in-Swedens-National-Technology-Strategy",
+          "checked": "2026-12-14"
+        }
       ]
     },
     {
@@ -690,6 +716,16 @@
           "url": "https://fcai.fi",
           "role": "national AI centre",
           "http": 200
+        }
+      ],
+      "stakeholders": [
+        {
+          "name": "Lulu Ranne",
+          "role": "Minister of Transport and Communications (EU AI Act coordination via Traficom; UN AI Safety Summit 2026)",
+          "org": "Government of Finland",
+          "label": "VERIFIED",
+          "source": "https://lvm.fi/en/press-releases",
+          "checked": "2026-12-14"
         }
       ]
     },
@@ -714,6 +750,16 @@
           "url": "https://www.bsc.es",
           "role": "supercomputing centre",
           "http": 200
+        }
+      ],
+      "stakeholders": [
+        {
+          "name": "María González Veracruz",
+          "role": "Secretary of State for Digitalization and Artificial Intelligence (SEDIA)",
+          "org": "Government of Spain",
+          "label": "VERIFIED",
+          "source": "https://digital.gob.es/en/comunicacion/notas-prensa/secretaria-digitalizacion-e-inteligencia-artificial",
+          "checked": "2026-12-14"
         }
       ]
     },
@@ -740,6 +786,24 @@
           "role": "federal ministry",
           "http": 200
         }
+      ],
+      "stakeholders": [
+        {
+          "name": "Albert Rösti",
+          "role": "Federal Councillor (Digital Switzerland strategy; chairs the Beirat Digitale Schweiz AI meeting)",
+          "org": "Swiss Federal Council",
+          "label": "VERIFIED",
+          "source": "https://www.sbfi.admin.ch/de/newnsb/5oOec_8ZQEV1X-55waGOg",
+          "checked": "2026-12-14"
+        },
+        {
+          "name": "Franziska Barmettler",
+          "role": "CEO, digitalswitzerland (co-author of the Swiss AI Action Plan with OFCOM)",
+          "org": "digitalswitzerland",
+          "label": "VERIFIED",
+          "source": "https://digitalswitzerland.com/de/gezielte-ki-regulierung-in-der-schweiz",
+          "checked": "2026-12-14"
+        }
       ]
     },
     {
@@ -762,6 +826,16 @@
           "url": "https://www.rannis.is",
           "role": "research funder",
           "http": 200
+        }
+      ],
+      "stakeholders": [
+        {
+          "name": "Logi Einarsson",
+          "role": "Minister of Culture, Innovation and Higher Education (owns the AI Action Plan 2025-2027)",
+          "org": "Government of Iceland",
+          "label": "VERIFIED",
+          "source": "https://www.icelandreview.com/news/english-version-of-icelands-artificial-intelligence-action-plan-released",
+          "checked": "2026-12-14"
         }
       ]
     },

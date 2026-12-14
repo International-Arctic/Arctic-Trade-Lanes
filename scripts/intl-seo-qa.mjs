@@ -27,6 +27,9 @@
  *   - locale-home crawl graph: trailing-slash variants must not expose a second
  *     canonical, every locale home must carry JSON-LD and link a sibling locale,
  *     and Content-Language must agree with <html lang>
+ *   - AI crawler declaration in robots.txt (GPTBot, ClaudeBot, PerplexityBot, CCBot, ...)
+ *   - do-follow audit: internal links on sampled locale homes must not carry rel=nofollow
+ *   - a11y landmarks: <main>, skip link, labelled <nav> on the homepage
  *   - agent discovery: llms.txt, .well-known agent/x402 manifests and an
  *     RSS/Atom feed so aggregators and AI agents can find and resyndicate
  *   - locale homes that redirect elsewhere, locale homes serving identical
@@ -340,6 +343,55 @@ async function checkRobots(d) {
   }
   if (dead.length) record(d, 'robots', 'FAIL', `${dead.length} advertised sitemap(s) do not resolve: ${dead.slice(0, 3).join('; ')}`);
   else record(d, 'robots', 'PASS', `all ${new Set(groups.sitemap || []).size} advertised sitemaps resolve`);
+}
+
+// Do-follow interlinking: an internal link carrying rel=nofollow spends crawl
+// budget without passing equity, and on a multilingual site it can cut a whole
+// locale cluster out of the graph. Also checks the page has a main landmark or a
+// skip link, which is what screen readers and text-mode agents navigate by.
+async function checkDofollow(d, homes) {
+  // homes is the locale map from checkLocaleHomes (each entry carries the body it
+  // already fetched), so this check costs no extra requests.
+  const sample = Object.entries(homes || {}).slice(0, 3).map(([lc, h]) => ({ url: d.base + (h.path || '/'), body: h.body || '' }));
+  if (!sample.length) return;
+  const offenders = [];
+  let noMain = [];
+  const host = new URL(d.base).host;
+  for (const h of sample) {
+    let internal = 0;
+    for (const m of h.body.matchAll(/<a\b[^>]*>/gi)) {
+      const tag = m[0];
+      const href = attr(tag, 'href');
+      if (!href || href.startsWith('#') || /^(mailto|tel|javascript):/i.test(href)) continue;
+      let abs;
+      try { abs = new URL(href, h.url); } catch { continue; }
+      if (abs.host !== host) continue;
+      internal++;
+      const rel = attr(tag, 'rel').toLowerCase();
+      if (/\bnofollow\b/.test(rel)) offenders.push(`${h.url} -> ${abs.pathname} (${rel})`);
+    }
+    const hasMain = /<main\b|role=["']main["']/i.test(h.body);
+    const hasSkip = /<a\b[^>]*href=["']#(main|content|main-content)[^>]*>/i.test(h.body) || /class=["'][^"']*skip/i.test(h.body);
+    if (!hasMain && !hasSkip) noMain.push(h.url);
+    if (!internal) noMain.push(`${h.url} (no internal links)`);
+  }
+  if (offenders.length) record(d, 'dofollow', 'FAIL', `${offenders.length} internal link(s) nofollow, e.g. ${offenders.slice(0, 3).join('; ')}`);
+  else record(d, 'dofollow', 'PASS', `no nofollow on internal links (${sample.length} pages)`);
+  if (noMain.length) record(d, 'a11y', 'WARN', `no <main> landmark or skip link: ${noMain.slice(0, 3).join('; ')}`);
+  else record(d, 'a11y', 'PASS', 'main landmark or skip link on sampled pages');
+}
+
+// AI agents read robots.txt as the first map of a site. Explicit named groups
+// tell every answer-engine crawler it is welcome; a bare wildcard leaves it to
+// each vendor's default.
+const AI_AGENTS = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'PerplexityBot', 'Google-Extended', 'Applebot-Extended', 'CCBot', 'meta-externalagent', 'Amazonbot', 'Bytespider'];
+async function checkAiAgents(d) {
+  const r = await fetchText(d.base + '/robots.txt');
+  if (r.status !== 200) return;
+  const groups = parseRobots(r.body);
+  const named = AI_AGENTS.filter((a) => groups.some((g) => g.agents.includes(a.toLowerCase())));
+  if (named.length >= 4) record(d, 'ai-agents', 'PASS', `${named.length}/${AI_AGENTS.length} AI crawlers named: ${named.join(', ')}`);
+  else record(d, 'ai-agents', 'WARN', `only ${named.length}/${AI_AGENTS.length} AI crawlers named in robots.txt (${named.join(', ') || 'none'})`);
 }
 
 async function checkSitemapIndex(d) {
@@ -713,6 +765,8 @@ for (const d of DOMAINS) {
   await checkSoft404(d);
   await checkSocialMeta(d);
   await checkDiscovery(d);
+  await checkAiAgents(d);
+  await checkDofollow(d, homes);
   if (!SKIP_SITEMAP) await checkSitemapSample(d);
   if (!SKIP_SITEMAP) await checkLocaleSitemapCoverage(d, homes);
   results.push({ domain: d.name, check: 'duration', level: 'INFO', message: `${((Date.now() - t0) / 1000).toFixed(1)}s` });

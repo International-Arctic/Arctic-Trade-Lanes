@@ -551,7 +551,7 @@ ${past.length ? `<h3 class="x-sub">${esc(s.ev_past)}</h3><ul class="x-ev">${past
 
   return `<!-- ATL-HOME-EXTRAS 2026-10-18 -->
 <style id="atlx-css">${CSS}</style>
-<div id="atl-x" lang="${L}" dir="${rtl ? "rtl" : "ltr"}" data-atlx-locale="${L}">
+<style>.atl-skip{position:absolute;left:-9999px;top:0;z-index:99}.atl-skip:focus{left:8px;top:8px;background:#fff;color:#0b1220;padding:8px 12px;border-radius:6px}</style><a class="atl-skip" href="#atl-x">Skip to content</a><div id="atl-x" role="main" lang="${L}" dir="${rtl ? "rtl" : "ltr"}" data-atlx-locale="${L}">
 <nav class="x-nav" aria-label="${esc(s.nav_label)}"><ul>${nav}</ul></nav>
 ${payBand(L)}
 ${offersBand(L)}

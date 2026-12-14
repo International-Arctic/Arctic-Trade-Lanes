@@ -46,6 +46,8 @@ import { edgeComputePage, edgeSitemap } from "./src/pages/edgeCompute";
 import { agentsPage } from "./src/pages/agents";
 // ONCHAIN-20261213: public on-chain register -- settlement rails, published addresses, liquidity, contributor earn paths.
 import { onchainPage, onchainJson, chainLiquidityJson, lpMmPlanJson, onchainSitemap, ONCHAIN_LOCALES } from "./src/pages/onchain";
+// SOVEREIGN-20261214: the sovereign AI registry surface -- 17 national programmes, named stakeholders, EN/KO editions.
+import { sovereignAiPage, sovereignAiJson, sovereignSitemap, SOVEREIGN_LOCALES } from "./src/pages/sovereignAi";
 import { dpWorldPage } from "./src/pages/dpWorld";
 // ATL-V2-HOOK (2026-10-18): hubs, companies registry, sitemaps, hero/flags/logos/sprint, FX endpoint. Kill switch ATL_V2=0.
 import { v2HomeInject, v2Match, v2PageInject } from "./src/home/v2/atlV2";
@@ -106,6 +108,37 @@ app.use("*", async (c, next) => {
   c.header("Permissions-Policy", "camera=(), microphone=(), geolocation=(), usb=(), serial=(), hid=(), midi=()");
   c.header("Strict-Transport-Security", "max-age=31536000");
   c.header("Content-Security-Policy", "object-src 'none'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'");
+});
+/**
+ * Host canonicalisation (2026-12-14): www.arctictradelanes.com serves the same
+ * pages as the apex, so every www URL is a duplicate an engine has to reconcile
+ * on its own. One permanent redirect to the apex (path and query kept) removes
+ * the whole duplicate host.
+ *
+ * The proxy in front terminates TLS and rewrites `Host` to its own TCP address,
+ * so the public hostname only survives in `X-Forwarded-Host` -- checking `Host`
+ * alone never fires in production. The redirect target is restricted to our own
+ * domain: a spoofed forwarded header must not turn this into an open redirect.
+ * GET/HEAD only, because a 301 on a POST would silently drop the body.
+ */
+const OWN_DOMAIN = "arctictradelanes.com";
+app.use("*", async (c, next) => {
+  const forwarded = (c.req.header("x-forwarded-host") || "").split(":")[0].toLowerCase();
+  const host = (c.req.header("host") || "").split(":")[0].toLowerCase();
+  const seen = forwarded || host;
+  const method = c.req.method;
+  if (seen.startsWith("www.") && (seen.slice(4) === OWN_DOMAIN || seen.slice(4).endsWith(`.${OWN_DOMAIN}`)) && (method === "GET" || method === "HEAD")) {
+    const target = new URL(c.req.url);
+    // The proxy terminates TLS, so c.req.url can be http: -- go straight to
+    // https instead of chaining a second redirect.
+    target.protocol = "https:";
+    // hostname + an explicit empty port: assigning `host` alone kept the
+    // origin's internal port, so the redirect pointed at :10812.
+    target.hostname = seen.slice(4);
+    target.port = "";
+    return c.redirect(target.toString(), 301);
+  }
+  await next();
 });
 
 /**
@@ -298,6 +331,14 @@ app.get("/api/onchain.json", () => onchainJson());
 app.get("/api/chain-liquidity.json", () => chainLiquidityJson());
 app.get("/api/lp-mm-plan.json", () => lpMmPlanJson());
 app.get("/sitemap-onchain.xml", () => onchainSitemap());
+// SOVEREIGN-20261214: sovereign AI programmes, named stakeholders and the invitation frame (EN + KO editions).
+app.get("/sovereign-ai", () => sovereignAiPage("en"));
+app.get("/:lc/sovereign-ai", (c) => {
+  const lc = String(c.req.param("lc") || "").toLowerCase();
+  return (SOVEREIGN_LOCALES as readonly string[]).includes(lc) ? sovereignAiPage(lc as any) : c.notFound();
+});
+app.get("/api/sovereign-ai.json", () => sovereignAiJson());
+app.get("/sitemap-sovereign.xml", () => sovereignSitemap());
 // AGENTS-20261213: the living registry as JSON for peer agents and community leaders.
 app.get("/api/agentic-network.json", (c) => {
   try {
