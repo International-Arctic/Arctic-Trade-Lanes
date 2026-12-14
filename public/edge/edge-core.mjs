@@ -148,6 +148,9 @@ export const HARDWARE_PROFILES = {
 
 const PROFILE_ORDER = ["phone-lite", "phone", "laptop", "hub"];
 const FORM_SHARD_CAP = { phone: 0, tablet: 1, wearable: 0, tv: 0 };
+/* The probe over-reads a phone: deviceMemory is capped at 8 and 8 cores looks
+ * like a workstation, so the form factor caps the budget CLASS too. */
+const FORM_PROFILE_CAP = { phone: "phone", tablet: "laptop", wearable: "phone-lite", tv: "phone-lite" };
 
 /** Coarse form factor from whatever hints exist; never throws. */
 export function guessFormFactor({ mobile = null, platform = null, ua = "" } = {}) {
@@ -168,13 +171,18 @@ export function guessFormFactor({ mobile = null, platform = null, ua = "" } = {}
  * instead of silently degrading.
  */
 export function ragProfileFor(caps = detectCapabilities(), { override = null } = {}) {
-  const tier = HARDWARE_PROFILES[override] ? override : HARDWARE_PROFILES[caps?.tier] ? caps.tier : "phone";
+  let tier = HARDWARE_PROFILES[override] ? override : HARDWARE_PROFILES[caps?.tier] ? caps.tier : "phone";
   const why = [HARDWARE_PROFILES[override] && override ? `override -> ${tier}` : `tier ${caps?.tier || "unknown"} -> ${tier}`];
+  const formCap = HARDWARE_PROFILES[override] ? null : FORM_PROFILE_CAP[caps?.formFactor];
+  if (formCap && PROFILE_ORDER.indexOf(tier) > PROFILE_ORDER.indexOf(formCap)) {
+    why.push(`${caps.formFactor}: ${tier} budget capped at ${formCap}`);
+    tier = formCap;
+  }
   let p = { ...HARDWARE_PROFILES[tier], class: tier };
   if (caps?.saveData) {
     const down = PROFILE_ORDER[Math.max(0, PROFILE_ORDER.indexOf(tier) - 1)];
     const d = HARDWARE_PROFILES[down];
-    p = { ...p, k: d.k, maxTokens: d.maxTokens, perDocTokens: d.perDocTokens, cacheEntries: d.cacheEntries, shards: 0, vectorDim: Math.min(p.vectorDim, d.vectorDim) };
+    p = { ...p, class: down, k: d.k, maxTokens: d.maxTokens, perDocTokens: d.perDocTokens, cacheEntries: d.cacheEntries, shards: 0, vectorDim: Math.min(p.vectorDim, d.vectorDim) };
     why.push(`save-data: retrieval budget of ${down}`);
   }
   const form = caps?.formFactor || "unknown";

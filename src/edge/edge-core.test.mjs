@@ -526,6 +526,19 @@ describe("hardware-adaptive RAG profiles (edge frontier)", () => {
     expect(o.why[0]).toContain("override");
   });
 
+  test("the form factor caps the budget class, not only shard fan-out", () => {
+    expect(ragProfileFor({ tier: "hub", formFactor: "phone" }).class).toBe("phone");
+    expect(ragProfileFor({ tier: "hub", formFactor: "tablet" }).class).toBe("laptop");
+    expect(ragProfileFor({ tier: "hub", formFactor: "wearable" }).class).toBe("phone-lite");
+    expect(ragProfileFor({ tier: "hub", formFactor: "tv" }).class).toBe("phone-lite");
+    const saved = ragProfileFor({ tier: "hub", formFactor: "phone", saveData: true });
+    expect(saved.class).toBe("phone-lite");
+    expect(saved.why.join(" ")).toContain("save-data");
+    const pinned = ragProfileFor({ tier: "hub", formFactor: "phone" }, { override: "hub" });
+    expect(pinned.class).toBe("hub");
+    expect(pinned.shards).toBe(0);
+  });
+
   test("unknown capabilities fail small, never large", () => {
     const p = ragProfileFor({});
     expect(["phone", "phone-lite"]).toContain(p.class);
