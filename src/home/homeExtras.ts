@@ -21,7 +21,10 @@ interface Route { title: string; desc: string; href: string }
 interface Data { um_banner: { href: string; copy: string }; fact_indexes: string[]; events: EventRow[]; people: Person[]; routes?: Route[] }
 
 const I18N: Record<string, Dict> = JSON.parse(readFileSync(new URL("./home-extras.i18n.json", import.meta.url), "utf8"));
-const DATA: Data = JSON.parse(readFileSync(new URL("./home-extras.data.json", import.meta.url), "utf8"));
+const DATA: Data = JSON.parse(readFileSync(new URL("./home-extras.data.json", import.meta.url), "utf8"));// POPULATION-20261214: sourced Arctic demography (AHDR series) + a schematic density map
+// drawn from the atlas cities. Numbers live in population.data.json, labels in population.i18n.json.
+const POP = JSON.parse(readFileSync(new URL("./population.data.json", import.meta.url), "utf8"));
+const POP_I18N: Record<string, Dict> = JSON.parse(readFileSync(new URL("./population.i18n.json", import.meta.url), "utf8"));
 
 export const HOME_LOCALES = ["en", "ru", "zh", "ja", "ko", "el", "de", "nl", "fr", "es", "it", "pt", "tr", "ar", "hi", "vi", "id", "da", "fi", "sv", "nb", "is", "cs"] as const;
 const LOCALE_NAMES: Dict = { en: "English", ru: "Русский", zh: "中文", ja: "日本語", ko: "한국어", el: "Ελληνικά", de: "Deutsch", nl: "Nederlands", fr: "Français", es: "Español", it: "Italiano", pt: "Português", tr: "Türkçe", ar: "العربية", hi: "हिन्दी", vi: "Tiếng Việt", id: "Bahasa Indonesia", da: "Dansk", fi: "Suomi", sv: "Svenska", nb: "Norsk bokmål", is: "Íslenska", cs: "Čeština" };
@@ -202,7 +205,7 @@ const CSS = `#atl-x{--x-bg:#0b1220;--x-card:#111a2b;--x-line:#1f2d44;--x-ink:#e5
 #atl-x .x-small{font-size:12px;color:var(--x-mute);margin:8px 0 0}
 @media (max-width:640px){#atl-x section{padding-top:34px}#atl-x .x-ev li{grid-template-columns:1fr;gap:4px}}#atl-x a:focus-visible,#atl-x button:focus-visible{outline:2px solid var(--x-acc);outline-offset:2px}#atl-x .x-cta a,#atl-x .x-nav a{min-height:44px;display:inline-flex;align-items:center}#atl-x .x-nav{scroll-margin-top:0}@media print{#atl-x .x-nav,#atl-x .x-pay,.x-adwrap{display:none!important}#atl-x{padding-bottom:0}}#atl-x .x-pc-head{display:flex;gap:10px;align-items:flex-start;margin-bottom:4px}#atl-x .x-polar-pin{flex:0 0 auto;width:36px;height:36px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 30%,#164e63,#0b1220 70%);border:2px solid var(--x-acc);color:#e0f7fb;font-weight:800;font-size:13px;letter-spacing:.02em}#atl-x .x-pc-head h3{margin:0}#atl-x .x-tier{margin:6px 0 0}#atl-x .x-pin-hnwi{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:#3b2a07;color:#fcd34d;border:1px solid #6b4e0f}#atl-x .x-pin-inst{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:#0f2236;color:#7dd3fc;border:1px solid #1f4d6b}#atl-x .x-coords a{font-size:11px;letter-spacing:.04em}#atl-x .x-polar-pin{cursor:pointer;transition:transform .15s ease}#atl-x .x-polar-pin:hover{transform:scale(1.12)}#atl-x .x-card{transition:border-color .15s ease}#atl-x .x-card:hover{border-color:#2a4a6b}#atl-x .x-rank-card h3{font-size:26px}#atl-x .x-pay-cta{min-height:44px}#atl-x .x-cta a{min-height:44px}#atl-x .x-coords{margin:4px 0 0}#atl-x .x-coord{font-size:11px;color:var(--x-mute);letter-spacing:.04em}#atl-x .x-aff{font-size:13px;color:var(--x-ink);margin:4px 0 0}#atl-x .x-offers .x-offer{display:flex;flex-direction:column;gap:4px;background:linear-gradient(180deg,#12203a,#111a2b);border-color:#24405f}#atl-x .x-price{font-size:26px;font-weight:800;color:#fff;margin:0;letter-spacing:-.01em}#atl-x .x-price span{font-size:13px;font-weight:600;color:var(--x-mute);letter-spacing:0}#atl-x .x-offer h3{margin:2px 0 0}#atl-x .x-offer .x-small{margin-top:auto;padding-top:6px}#atl-x .x-trust{margin-top:12px}@media(max-width:640px){#root div:has(>.atl-home-brandrow){flex-wrap:wrap;height:auto;row-gap:4px;padding-top:4px;padding-bottom:4px}#root .atl-home-brandrow{flex-basis:100%}#root .atl-home-brandrow h1{flex-shrink:1!important;min-width:0;overflow:hidden}#root .atl-home-brandrow h1 span:first-child{overflow:hidden;text-overflow:ellipsis}}`;
 
-function t(lang: string): Dict { return { ...I18N.en, ...(I18N[lang] || {}) }; }
+function t(lang: string): Dict { return { ...I18N.en, ...POP_I18N.en, ...(I18N[lang] || {}), ...(POP_I18N[lang] || {}) }; }
 
 /** Yandex RTB slot, same markup pattern as the SPA slots (atl-ads.js scans [data-yandex-rtb-slot]). */
 function adSlot(id: string, label = "Advertisement"): string {
@@ -313,6 +316,156 @@ function offersBand(lang: string): string {
 </div>
 <p class="x-small x-trust" dir="auto">${esc(trustLine(lang))}</p>
 </div></section>`;
+}
+// ---- POPULATION-20261214: formatters, polar projection, schematic density map ----
+const numFmt = (n: number, lang: string, max = 0) => {
+  try { return new Intl.NumberFormat(lang === "nb" ? "nb-NO" : lang, { maximumFractionDigits: max }).format(n); } catch { return String(n); }
+};
+const compactFmt = (n: number, lang: string) => {
+  try { return new Intl.NumberFormat(lang === "nb" ? "nb-NO" : lang, { notation: "compact", maximumFractionDigits: 2 }).format(n); } catch { return String(n); }
+};
+const regionName = (iso2: string, lang: string) => {
+  try { return new Intl.DisplayNames([lang === "nb" ? "nb-NO" : lang], { type: "region" }).of(iso2) || iso2; } catch { return iso2; }
+};const currencyName = (ccy: string, lang: string) => {
+  try { return new Intl.DisplayNames([lang === "nb" ? "nb-NO" : lang], { type: "currency" }).of(ccy) || ccy; } catch { return ccy; }
+};
+const pctFmt = (v: number, lang: string, max = 1) => {
+  try { return new Intl.NumberFormat(lang === "nb" ? "nb-NO" : lang, { style: "percent", maximumFractionDigits: max }).format(v); } catch { return `${Math.round(v * 100)}%`; }
+};
+
+/** Polar azimuthal equidistant around the North Pole: r = 90 - lat degrees, lon as the angle. */
+const POLAR_SCALE = 3.2; // svg units per degree of colatitude (Arctic Circle ring at ~75)
+const project = (lon: number, lat: number): [number, number] => {
+  const r = Math.max(0, 90 - lat) * POLAR_SCALE, a = (lon * Math.PI) / 180;
+  return [180 + r * Math.sin(a), 180 - r * Math.cos(a)];
+};
+
+let _cities: { lon: number; lat: number; pop: number; name: string; iso2: string }[] | null = null;
+function atlasCities() {
+  if (_cities) return _cities;
+  try {
+    const g = JSON.parse(readFileSync(new URL("../../atlas.4326.geojson", import.meta.url), "utf8"));
+    _cities = (g.features || [])
+      .filter((f: any) => f?.properties?.layer === "cities" && Array.isArray(f?.geometry?.coordinates))
+      .map((f: any) => {
+        const m = String(f.properties.population ?? "").match(/[0-9][0-9.,]*/);
+        const pop = m ? parseInt(m[0].replace(/[^0-9]/g, ""), 10) : 0;
+        return { lon: Number(f.geometry.coordinates[0]), lat: Number(f.geometry.coordinates[1]), pop: Number.isFinite(pop) ? pop : 0, name: String(f.properties.name || ""), iso2: String(f.properties.iso2 || "") };
+      })
+      .filter((c: { lon: number; lat: number }) => Number.isFinite(c.lon) && Number.isFinite(c.lat));
+  } catch { _cities = []; }
+  return _cities!;
+}
+
+const CELL = 5; // degrees per density cell
+let _density: { cells: { x: number; y: number; v: number }[]; max: number } | null = null;
+function densityGrid() {
+  if (_density) return _density;
+  // Only cities at 55N+ carry the Arctic density: the atlas also holds sub-Arctic outliers
+  // (Vladivostok 43N, Kaliningrad 54.7N) whose weight would dominate the disc.
+  const pts = atlasCities().filter((c) => c.lat >= 55).map((c) => ({ xy: project(c.lon, c.lat), pop: c.pop }));
+  const sigma = 4.5 * POLAR_SCALE, twoS2 = 2 * sigma * sigma;
+  const cells: { x: number; y: number; v: number }[] = [];
+  let max = 0;
+  for (let x = 0; x < 360; x += CELL) for (let y = 0; y < 360; y += CELL) {
+    const cx = x + CELL / 2, cy = y + CELL / 2;
+    if (Math.hypot(cx - 180, cy - 180) > 172) continue;
+    let v = 0;
+    for (const p of pts) {
+      const d2 = (p.xy[0] - cx) ** 2 + (p.xy[1] - cy) ** 2;
+      if (d2 < 4 * twoS2) v += p.pop * Math.exp(-d2 / twoS2);
+    }
+    if (v > 0) { cells.push({ x, y, v }); if (v > max) max = v; }
+  }
+  _density = { cells, max };
+  return _density;
+}
+
+const hexRgb = (h: string) => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+const mix = (a: string, b: string, t: number) => {
+  const A = hexRgb(a), B = hexRgb(b);
+  return `rgb(${A.map((v, i) => Math.round(v + (B[i] - v) * t)).join(",")})`;
+};
+const densityRamp = (t: number) => (t < 0.5 ? mix("#0e7490", "#f59e0b", t * 2) : mix("#f59e0b", "#fde68a", (t - 0.5) * 2));
+
+/** Schematic population-density disc: Gaussian kernel over the mapped cities, polar projection. */
+function densitySvg(lang: string, label: string, circleLabel: string): string {
+  const { cells, max } = densityGrid();
+  const CX = 180, CY = 180, DISC = 35 * POLAR_SCALE;
+  const spokes = Array.from({ length: 12 }, (_, i) => {
+    const a = (i * 30 * Math.PI) / 180;
+    return `<line x1="${CX}" y1="${CY}" x2="${(CX + DISC * Math.sin(a)).toFixed(1)}" y2="${(CY - DISC * Math.cos(a)).toFixed(1)}" stroke="#22384d" stroke-width="0.4"/>`;
+  }).join("");
+  // Cells are bucketed into 12 opacity/colour levels and emitted as one path per level:
+  // the same shading as ~1,500 rectangles, ~40x smaller HTML on every locale home.
+  const buckets = new Map<number, string[]>();
+  for (const c of cells) {
+    const t = Math.log10(1 + 99 * (c.v / max)) / 2;
+    if (t < 0.08) continue;
+    const k = Math.min(11, Math.floor(t * 12));
+    const seg = buckets.get(k) || [];
+    seg.push(`M${c.x} ${c.y}h${CELL}v${CELL}h-${CELL}z`);
+    buckets.set(k, seg);
+  }
+  const rects = [...buckets.entries()].sort((a, b) => a[0] - b[0]).map(([k, seg]) => {
+    const t = (k + 0.5) / 12;
+    return `<path d="${seg.join("")}" fill="${densityRamp(t)}" opacity="${(0.16 + 0.84 * t).toFixed(2)}"/>`;
+  }).join("");
+  const rings = ([[80, "80°N"], [70, "70°N"], [66.56, ""], [60, "60°N"]] as [number, string][]).map(([lat, txt]) => {
+    const r = (90 - lat) * POLAR_SCALE;
+    const circle = `<circle cx="${CX}" cy="${CY}" r="${r.toFixed(1)}" fill="none" stroke="#38536b" stroke-width="0.5"${txt ? "" : ' stroke-dasharray="2 2"'}/>`;
+    const tick = txt ? `<text x="${(CX - r - 2).toFixed(1)}" y="${CY + 2.6}" text-anchor="end" font-size="6.5" fill="#6f8ba1" stroke="#050b14" stroke-width="1.4" paint-order="stroke">${txt}</text>` : "";
+    return circle + tick;
+  }).join("");
+  const acA = (130 * Math.PI) / 180, acR = 23.44 * POLAR_SCALE;
+  const circleTag = `<text x="${(CX + acR * Math.sin(acA) + 3).toFixed(1)}" y="${(CY - acR * Math.cos(acA) + 2.4).toFixed(1)}" text-anchor="start" font-size="6.5" fill="#8aa4b8" stroke="#050b14" stroke-width="1.4" paint-order="stroke">${esc(circleLabel)} · 66.5°N</text>`;
+  const cities = atlasCities().filter((c) => c.pop > 0 && c.lat >= 55).sort((a, b) => b.pop - a.pop);
+  const dots = cities.slice(0, 14).map((c) => {
+    const [x, y] = project(c.lon, c.lat);
+    const txt = `${c.name} · ${numFmt(c.pop, lang)}`;
+    return `<g class="x-pop-city" tabindex="0" role="img" aria-label="${esc(txt)}"><title>${esc(txt)}</title><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(0.9 + Math.min(1.9, Math.sqrt(c.pop) / 280)).toFixed(2)}" fill="#e0f7fb" stroke="#04121b" stroke-width="0.4"/></g>`;
+  }).join("");
+  // Name labels for the largest cities, placed radially outward; a label is dropped
+  // when its estimated box would collide with one already placed.
+  const placed: { x0: number; x1: number; y: number }[] = [];
+  const labels: string[] = [];
+  for (const c of cities) {
+    if (labels.length >= 5) break;
+    const [x, y] = project(c.lon, c.lat);
+    const a = (c.lon * Math.PI) / 180, sn = Math.sin(a);
+    const lx = x + 4.5 * sn, ly = y - 4.5 * Math.cos(a) + 2.4;
+    const anchor = sn > 0.25 ? "start" : sn < -0.25 ? "end" : "middle";
+    const w = c.name.length * 3.7;
+    const x0 = anchor === "start" ? lx : anchor === "end" ? lx - w : lx - w / 2;
+    const box = { x0: x0 - 1, x1: x0 + w + 1, y: ly };
+    if (placed.some((p) => !(box.x1 < p.x0 || box.x0 > p.x1 || Math.abs(box.y - p.y) > 10))) continue;
+    placed.push(box);
+    labels.push(`<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${anchor}" font-size="7" fill="#cfe9f3" stroke="#050b14" stroke-width="1.6" paint-order="stroke" pointer-events="none">${esc(c.name)}</text>`);
+  }
+  return `<svg viewBox="0 0 360 360" role="img" aria-label="${esc(label)}" style="width:100%;max-width:520px;height:auto;display:block;margin:0 auto;background:radial-gradient(circle at 50% 42%,#0b2236,#050b14 72%);border-radius:14px">${spokes}${rects}${rings}<circle cx="${CX}" cy="${CY}" r="${DISC.toFixed(1)}" fill="none" stroke="#1e3a52" stroke-width="0.6"/>${circleTag}${dots}${labels.join("")}<circle cx="${CX}" cy="${CY}" r="1.6" fill="#22d3ee"/></svg>`;
+}
+/** 2003 -> 2036 projection chart: solid = reported, dashed = published projection, dotted = ATL model. */
+function projectionSvg(lang: string): string {
+  const W = 520, H = 250, pad = { l: 44, r: 14, t: 24, b: 26 };
+  const series: { year: number; people: number; kind: string }[] = POP.series;
+  const ys = series.map((s) => s.people);
+  const y0 = Math.floor((Math.min(...ys) - 40000) / 50000) * 50000;
+  const y1 = Math.ceil((Math.max(...ys) + 40000) / 50000) * 50000;
+  const X = (yr: number) => pad.l + ((yr - 2000) / 40) * (W - pad.l - pad.r);
+  const Y = (v: number) => pad.t + (1 - (v - y0) / (y1 - y0)) * (H - pad.t - pad.b);
+  const ticks: number[] = [];
+  for (let v = y0; v <= y1 + 1; v += 50000) ticks.push(v);
+  const grid = ticks.map((v) => `<line x1="${pad.l}" y1="${Y(v).toFixed(1)}" x2="${W - pad.r}" y2="${Y(v).toFixed(1)}" stroke="#1c2f45" stroke-width="0.6"/><text x="${pad.l - 6}" y="${(Y(v) + 3).toFixed(1)}" text-anchor="end" font-size="9" fill="#7f97a8">${esc(compactFmt(v, lang))}</text>`).join("");
+  const years = series.map((s) => `<line x1="${X(s.year).toFixed(1)}" y1="${pad.t}" x2="${X(s.year).toFixed(1)}" y2="${H - pad.b}" stroke="#1c2f45" stroke-width="0.6"/>`).join("");
+  const seg = (a: any, b: any, dash: string) => `<line x1="${X(a.year).toFixed(1)}" y1="${Y(a.people).toFixed(1)}" x2="${X(b.year).toFixed(1)}" y2="${Y(b.people).toFixed(1)}" stroke="#22d3ee" stroke-width="2.2" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ""}/>`;
+  const path = series.map((s, i) => (i ? seg(series[i - 1], s, s.kind === "reported" ? "" : s.kind === "projected" ? "6 4" : "2 3") : "")).join("");
+  const area = `<path d="M${X(series[0].year).toFixed(1)},${H - pad.b} ${series.map((s) => `L${X(s.year).toFixed(1)},${Y(s.people).toFixed(1)}`).join(" ")} L${X(series[series.length - 1].year).toFixed(1)},${H - pad.b} Z" fill="#22d3ee" opacity="0.08"/>`;
+  const dots = series.map((s) => `<circle cx="${X(s.year).toFixed(1)}" cy="${Y(s.people).toFixed(1)}" r="${s.kind === "reported" ? 4 : 3.2}" fill="${s.kind === "reported" ? "#22d3ee" : "#0b1220"}" stroke="#22d3ee" stroke-width="1.6"><title>${s.year} · ${esc(numFmt(s.people, lang))}</title></circle>`).join("");
+  const labels = series.map((s) => `<text x="${X(s.year).toFixed(1)}" y="${(Y(s.people) - 9).toFixed(1)}" text-anchor="middle" font-size="10.5" fill="#cfe9f3" stroke="#0a1422" stroke-width="2.4" paint-order="stroke">${esc(compactFmt(s.people, lang))}</text><text x="${X(s.year).toFixed(1)}" y="${H - 8}" text-anchor="middle" font-size="10" fill="#7f97a8">${s.year}</text>`).join("");
+  const end = series[series.length - 1];
+  const endRing = `<circle cx="${X(end.year).toFixed(1)}" cy="${Y(end.people).toFixed(1)}" r="7.5" fill="none" stroke="#f59e0b" stroke-width="1" opacity="0.7"/>`;
+  const aria = `${compactFmt(series[0].people, lang)} - ${compactFmt(end.people, lang)}`;
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(aria)}" style="width:100%;height:auto;display:block;background:linear-gradient(180deg,#0d1b2d,#0a1422);border-radius:14px;border:1px solid #1e3a52">${grid}${years}${area}${path}${dots}${labels}${endRing}</svg>`;
 }
 export function homeExtrasHtml(lang: string, now = Date.now()): string {
   const L = (HOME_LOCALES as readonly string[]).includes(lang) ? lang : "en";
@@ -442,16 +595,70 @@ ${rankTable(L)}
 <p class="x-small">${esc(s.dil_src)}</p>
 </div></section>`;
 
-  const population = `<section id="atlx-population" aria-labelledby="atlx-population-h"><div class="x-wrap">
-<p class="x-kick">${esc(s.nav_audiences)}</p><h2 id="atlx-population-h">${esc(s.pop_h)}</h2><p class="x-lede">${esc(s.pop_lede)}</p>
-<div class="x-grid">
+  // POPULATION-20261214: sourced demography, density map, projection + year slider,
+  // region table with each region's local currency, an Arctic-currency strip and the CTA row.
+  // Every label is localized in the 23 home locales (population.i18n.json).
+  const popRegions: { iso2: string; flag?: string; currency: string; pop: number; area_km2: number }[] = POP.regions;
+  const popTotal = popRegions.reduce((a, r) => a + r.pop, 0);
+  const popArea = popRegions.reduce((a, r) => a + r.area_km2, 0);
+  const popMax = Math.max(...popRegions.map((r) => r.pop));
+  const sym = (ccy: string) => (POP.currency_symbols || {})[ccy] || "";
+  // QA: the 55N cut matches the density map -- the atlas also holds sub-Arctic outliers
+  // (Vladivostok 43N, Kaliningrad 54.7N) that must not inflate a "mapped Arctic" figure.
+  const mappedCities = atlasCities().filter((c) => c.pop > 0 && c.lat >= 55);
+  const mappedPop = mappedCities.reduce((a, c) => a + c.pop, 0);
+  const mappedByIso = new Map<string, number>();
+  for (const c of mappedCities) mappedByIso.set(c.iso2, (mappedByIso.get(c.iso2) || 0) + c.pop);
+  const ruShare = (popRegions.find((r) => r.iso2 === "RU")?.pop || 0) / popTotal;
+  const popAt = (yr: number) => {
+    for (let i = 1; i < POP.series.length; i++) {
+      const a = POP.series[i - 1], b = POP.series[i];
+      if (yr <= b.year) return a.people + ((b.people - a.people) * (yr - a.year)) / (b.year - a.year);
+    }
+    return POP.series[POP.series.length - 1].people;
+  };
+  const popRows = popRegions.slice().sort((a, b) => b.pop - a.pop).map((r) => {
+    const mapped = mappedByIso.get(r.iso2) || 0;
+    const cc = sym(r.currency) ? `${sym(r.currency)} ${r.currency}` : r.currency;
+    return `<tr><td>${r.flag ? `${r.flag} ` : ""}${esc(regionName(r.iso2, L))}</td><td><span class="x-bar" style="width:${Math.max(2, Math.round(120 * r.pop / popMax))}px"></span>${esc(numFmt(r.pop, L))} <span class="x-pop-pct">${esc(pctFmt(r.pop / popTotal, L))}</span></td><td class="x-col-opt">${esc(numFmt(r.area_km2, L))}</td><td class="x-col-opt">${esc(numFmt(r.pop / r.area_km2, L, 2))}</td><td>${mapped ? esc(numFmt(mapped, L)) : "—"}</td><td dir="ltr" title="${esc(currencyName(r.currency, L))}">${esc(cc)}</td></tr>`;
+  }).join("");
+  const popTotalRow = `<tr><td>${esc(s.pop2_tbl_total)}</td><td>${esc(numFmt(popTotal, L))}</td><td class="x-col-opt">${esc(numFmt(popArea, L))}</td><td class="x-col-opt">${esc(numFmt(popTotal / popArea, L, 2))}</td><td>${esc(numFmt(mappedPop, L))}</td><td>—</td></tr>`;
+  const ccyOrder = [...new Set(popRegions.slice().sort((a, b) => b.pop - a.pop).map((r) => r.currency))];
+  const currencyStrip = ccyOrder.map((ccy) => {
+    const regs = popRegions.filter((r) => r.currency === ccy);
+    const flags = [...new Set(regs.map((r) => r.flag).filter(Boolean))].join("");
+    return `<span class="x-pop-cur" title="${esc(currencyName(ccy, L))}"><b>${esc(flags ? `${flags} ${ccy}` : ccy)}</b><span class="x-loc" data-usd="5" data-usd-ccy="${esc(ccy)}"></span></span>`;
+  }).join("");
+  const topCityChips = mappedCities.slice().sort((a, b) => b.pop - a.pop).slice(0, 8).map((c) => `<span class="x-pop-chip"><b>${esc(c.name)}</b> ${esc(compactFmt(c.pop, L))}</span>`).join("");
+  const legItem = (dash: string, label: string) => `<span class="x-pop-leg"><svg width="26" height="6" aria-hidden="true"><line x1="0" y1="3" x2="26" y2="3" stroke="#22d3ee" stroke-width="2"${dash ? ` stroke-dasharray="${dash}"` : ""}/></svg>${esc(label)}</span>`;
+  const popStyle = `<style>#atl-x .x-pop-tbl{width:100%;border-collapse:collapse;font-size:13px;margin-top:14px}#atl-x .x-pop-tbl th,#atl-x .x-pop-tbl td{padding:7px 10px;border-bottom:1px solid var(--x-line);text-align:end;white-space:nowrap}#atl-x .x-pop-tbl th:first-child,#atl-x .x-pop-tbl td:first-child{text-align:start}#atl-x .x-pop-tbl thead th{color:var(--x-mute);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.05em}#atl-x .x-pop-tbl tbody tr:hover{background:#0f2236}#atl-x .x-pop-tbl tfoot td{font-weight:700;color:#e0f7fb;border-top:2px solid #24405f;border-bottom:0}#atl-x .x-pop-tbl .x-bar{display:inline-block;height:6px;border-radius:3px;background:linear-gradient(90deg,#22d3ee,#f59e0b);vertical-align:middle;margin-inline-end:8px}#atl-x .x-pop-pct{color:var(--x-mute);font-size:11px}#atl-x .x-pop-two{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));align-items:start}#atl-x .x-pop-legend{display:flex;align-items:center;gap:8px;max-width:520px;margin:8px auto 0;font-size:11px;color:var(--x-mute)}#atl-x .x-pop-legend i{flex:1;height:8px;border-radius:4px;background:linear-gradient(90deg,#0e7490,#f59e0b,#fde68a)}#atl-x .x-pop-legs{justify-content:flex-start;gap:14px;max-width:none}#atl-x .x-pop-leg{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}#atl-x .x-pop-city{cursor:pointer;outline:none}#atl-x .x-pop-city circle{transition:stroke .15s ease}#atl-x .x-pop-city:hover circle,#atl-x .x-pop-city:focus-visible circle{stroke:#fde68a;stroke-width:1.4}#atl-x .x-pop-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}#atl-x .x-pop-chip{font-size:11.5px;border:1px solid var(--x-line);border-radius:999px;padding:2px 8px;color:var(--x-mute)}#atl-x .x-pop-chip b{color:var(--x-ink);font-weight:600}#atl-x .x-pop-cur-wrap{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}#atl-x .x-pop-cur{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--x-line);border-radius:999px;padding:4px 10px;font-size:12px;background:var(--x-card)}#atl-x .x-pop-cur b{font-weight:600;white-space:nowrap}#atl-x .x-pop-cur .x-loc{color:var(--x-mute)}#atl-x .x-pop-range{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px;font-size:12px;color:var(--x-mute)}#atl-x .x-pop-range input{flex:1;min-width:160px;accent-color:#22d3ee}#atl-x .x-pop-range output{font-variant-numeric:tabular-nums;color:var(--x-ink);font-weight:600}@media(max-width:640px){#atl-x .x-pop-tbl .x-col-opt{display:none}}</style>`;
+  const population = `<section id="atlx-population" aria-labelledby="atlx-population-h"><div class="x-wrap">${popStyle}
+<p class="x-kick">${esc(s.nav_population)}</p><h2 id="atlx-population-h">${esc(s.pop_h)}</h2><p class="x-lede">${esc(s.pop_lede)}</p>
+<div class="x-grid x-rank">
+<div class="x-card x-rank-card"><h3>${esc(compactFmt(popTotal, L))}</h3><p>${esc(s.pop2_total)}</p></div>
+<div class="x-card x-rank-card"><h3>${esc(numFmt(popTotal / popArea, L, 2))}/km²</h3><p>${esc(s.pop2_density)}</p></div>
+<div class="x-card x-rank-card"><h3>${esc(compactFmt(popArea, L))} km²</h3><p>${esc(s.pop2_area)}</p></div>
+<div class="x-card x-rank-card"><h3>${esc(compactFmt(mappedPop, L))}</h3><p>${esc(s.pop2_mapped)} · ${mappedCities.length}</p></div>
+<div class="x-card x-rank-card"><h3>${esc(pctFmt(ruShare, L, 1))}</h3><p>${esc(s.pop2_share)}</p></div>
+<div class="x-card x-rank-card"><h3>${esc(compactFmt(POP.russia_today, L))}</h3><p>${esc(s.pop2_russia_now)}</p></div>
+</div>
+<div class="x-pop-two" style="margin-top:14px">
+<div><h3 class="x-sub">${esc(s.pop2_map_h)}</h3>${densitySvg(L, s.pop2_map_h, s.pop2_map_circle)}<div class="x-pop-legend" aria-hidden="true"><span>${esc(s.pop2_legend_low)}</span><i></i><span>${esc(s.pop2_legend_high)}</span></div><p class="x-small">${esc(s.pop2_map_cap)}</p>
+<h3 class="x-sub" style="margin-top:10px">${esc(s.pop2_top_h)}</h3><div class="x-pop-chips">${topCityChips}</div></div>
+<div><h3 class="x-sub">${esc(s.pop2_proj_h)}</h3>${projectionSvg(L)}<div class="x-pop-legend x-pop-legs">${legItem("", "AHDR 2003–2020")}${legItem("6 4", "AHDR-II → 2030")}${legItem("2 3", "ATL → 2036")}</div>
+<label class="x-pop-range"><span>${esc(s.pop2_slider_h)}</span><input type="range" min="2026" max="2036" step="1" value="2026" data-pop-range aria-label="${esc(s.pop2_slider_h)}"><output data-pop-out aria-live="polite">2026 · ${esc(compactFmt(popAt(2026), L))}</output></label>
+<p class="x-small">${esc(s.pop2_proj_cap)}</p></div>
+</div>
+<div style="overflow-x:auto"><table class="x-pop-tbl"><thead><tr><th scope="col">${esc(s.pop2_col_region)}</th><th scope="col">${esc(s.pop2_col_people)}</th><th scope="col" class="x-col-opt">km²</th><th scope="col" class="x-col-opt">/km²</th><th scope="col">${esc(s.pop2_col_mapped)}</th><th scope="col">${esc(s.pop2_col_currency)}</th></tr></thead><tbody>${popRows}</tbody><tfoot>${popTotalRow}</tfoot></table></div>
+<h3 class="x-sub" style="margin-top:14px">${esc(s.pop2_cur_h)}</h3><div class="x-pop-cur-wrap">${currencyStrip}</div><p class="x-small">${esc(s.pop2_cur_cap)}</p>
+<div class="x-cta" style="margin-top:14px"><a href="${p}/people-map">${esc(s.ppl_cta_map)}</a><a href="${p}/contribute">${esc(s.nav_contrib)} →</a><a href="${p}/arctic-capital">${esc(s.ppl_cta_cap)}</a><a href="#atlx-langs">${esc(s.lang_h)} →</a></div>
+<div class="x-grid" style="margin-top:14px">
 <div class="x-card"><h3>${esc(s.pop_c1_h)}</h3><p>${esc(s.pop_c1_p)}</p></div>
 <div class="x-card"><h3>${esc(s.pop_c2_h)}</h3><p>${esc(s.pop_c2_p)}</p></div>
 <div class="x-card"><h3>${esc(s.pop_c3_h)}</h3><p>${esc(s.pop_c3_p)}</p></div>
 <div class="x-card"><h3>${esc(s.pop_c4_h)}</h3><p>${esc(s.pop_c4_p)}</p></div>
 </div>
-<div class="x-cta" style="margin-top:14px"><a href="${p}/companies">${esc(s.pop_cta1)} →</a><a href="${p}/funding">${esc(s.pop_cta2)} →</a><a href="#atlx-yacht">${esc(s.pop_cta3)} →</a><a href="#atlx-people">${esc(s.pop_cta4)} →</a></div>
-<p class="x-small">${esc(s.pop_src)}</p>
+<p class="x-small">${esc(s.pop2_src)} ${esc(s.pop_src)}</p>
 </div></section>`;
 
   const evRow = (e: EventRow) => {
@@ -514,7 +721,7 @@ ${past.length ? `<h3 class="x-sub">${esc(s.ev_past)}</h3><ul class="x-ev">${past
 
   const js = `(function(){
   var r=document.getElementById('atl-x');
-  if(!r||!window.fetch)return;
+  if(!r)return;
   r.querySelectorAll('form[data-atlx]').forEach(function(F){
     F.addEventListener('submit',function(e){
       e.preventDefault();
@@ -527,26 +734,49 @@ ${past.length ? `<h3 class="x-sub">${esc(s.ev_past)}</h3><ul class="x-ev">${past
         .then(function(){b.disabled=false});
     });
   });
-  var S=r.querySelectorAll('[data-usd]');
-  if(!S.length||!window.Intl)return;
   var L=r.getAttribute('lang')||'en';
+  var S=r.querySelectorAll('[data-usd]');
   var HINT=${JSON.stringify(DEF_CUR)};
   var CUR='USD';
-  try{CUR=(localStorage.getItem('atlx-cur')||HINT[L]||'USD').toUpperCase()}catch(e){CUR=HINT[L]||'USD'}
-  if(CUR==='USD')return;
-  fetch('/api/atl-fx',{headers:{accept:'application/json'}})
-    .then(function(x){return x.ok?x.json():null})
-    .then(function(fx){
-      if(!fx||!fx.rates||!fx.rates.USD||!fx.rates[CUR])return;
-      for(var i=0;i<S.length;i++){
-        var el=S[i],usd=+el.getAttribute('data-usd');
-        if(!usd)continue;
-        var v=usd*fx.rates[CUR]/fx.rates.USD;
-        try{el.textContent='≈ '+new Intl.NumberFormat(L,{style:'currency',currency:CUR,maximumFractionDigits:0}).format(v)}
-        catch(e){el.textContent='≈ '+Math.round(v)+' '+CUR}
-      }
-    })
-    .catch(function(){});
+  try{CUR=(localStorage.getItem('atlx-cur')||HINT[L]||'USD').toUpperCase()}catch(e){CUR=(HINT[L]||'USD').toUpperCase()}
+  var NEED=false;
+  for(var i=0;i<S.length;i++){if((S[i].getAttribute('data-usd-ccy')||CUR).toUpperCase()!=='USD'){NEED=true;break}}
+  if(NEED&&window.Intl&&window.fetch){
+    fetch('/api/atl-fx',{headers:{accept:'application/json'}})
+      .then(function(x){return x.ok?x.json():null})
+      .then(function(fx){
+        if(!fx||!fx.rates||!fx.rates.USD)return;
+        for(var i=0;i<S.length;i++){
+          var el=S[i],usd=+el.getAttribute('data-usd');
+          var ccy=(el.getAttribute('data-usd-ccy')||CUR).toUpperCase();
+          var rate=fx.rates[ccy];
+          if(!usd||!rate)continue;
+          var v=usd*rate/fx.rates.USD,out;
+          try{out=new Intl.NumberFormat(L,{style:'currency',currency:ccy,maximumFractionDigits:v<10?2:0}).format(v)}
+          catch(e){out=Math.round(v)+' '+ccy}
+          el.textContent='≈ '+out;
+        }
+      })
+      .catch(function(){});
+  }
+  var R=r.querySelectorAll('[data-pop-range]');
+  if(R.length&&window.Intl){
+    var SER=${JSON.stringify(POP.series)};
+    var NF=null;
+    try{NF=new Intl.NumberFormat(L,{notation:'compact',maximumFractionDigits:2})}catch(e){NF=null}
+    var fmt=function(v){try{return NF?NF.format(v):String(Math.round(v))}catch(e){return String(Math.round(v))}};
+    var val=function(yr){
+      for(var i=1;i<SER.length;i++){if(yr<=SER[i].year){var a=SER[i-1],b=SER[i];return a.people+(b.people-a.people)*(yr-a.year)/(b.year-a.year)}}
+      return SER[SER.length-1].people;
+    };
+    for(var j=0;j<R.length;j++){
+      (function(inp){
+        var out=inp.parentNode.querySelector('[data-pop-out]');
+        var upd=function(){var yr=+inp.value,txt=yr+' · '+fmt(val(yr));inp.setAttribute('aria-valuetext',txt);if(out)out.textContent=txt};
+        inp.addEventListener('input',upd);upd();
+      })(R[j]);
+    }
+  }
 })();`;
 
   return `<!-- ATL-HOME-EXTRAS 2026-10-18 -->
