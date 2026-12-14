@@ -980,13 +980,18 @@ export class RagSyncLog {
     this.now = now;
     this.seq = 0;
     this.entries = [];
+    /* Origin identities (device:originSeq) already present, so gossip re-delivering
+       the same write is a no-op instead of a re-stamped duplicate entry. */
+    this.origins = new Set();
   }
 
   append(op, { id, doc = null, at = this.now() } = {}) {
     if (op !== "upsert" && op !== "delete") throw new Error("op must be upsert or delete");
     if (id === undefined || id === null || id === "") throw new Error("id required");
-    const entry = { seq: ++this.seq, id: String(id), op, doc: op === "upsert" ? doc : null, at: Number(at) || 0, device: this.deviceId };
+    const seq = ++this.seq;
+    const entry = { seq, oseq: seq, id: String(id), op, doc: op === "upsert" ? doc : null, at: Number(at) || 0, device: this.deviceId };
     this.entries.push(entry);
+    this.origins.add(`${entry.device}:${seq}`);
     return { ...entry };
   }
 
@@ -999,7 +1004,9 @@ export class RagSyncLog {
   }
 
   static rank(e) {
-    return [Number(e?.at) || 0, String(e?.device || ""), Number(e?.seq) || 0];
+    /* oseq is the writer's own sequence; a merged entry's local seq is re-stamped
+       and must never decide who wins a same-device, same-timestamp tie. */
+    return [Number(e?.at) || 0, String(e?.device || ""), Number(e?.oseq ?? e?.seq) || 0];
   }
 
   static newer(a, b) {
@@ -1029,14 +1036,17 @@ export class RagSyncLog {
     for (const raw of incoming) {
       if (!raw || raw.id === undefined || raw.id === null) { skipped++; continue; }
       const id = String(raw.id);
+      const origin = raw.org || `${raw.device || "remote"}:${Number(raw.oseq ?? raw.seq) || 0}`;
+      if (this.origins.has(origin)) { skipped++; continue; }
       const cur = map.get(id);
       if (cur && !RagSyncLog.newer(raw, cur)) { skipped++; continue; }
       const op = raw.op === "delete" ? "delete" : "upsert";
       // A conflict is a same-timestamp divergence resolved by the device tiebreak;
       // a strictly newer write is a normal update, not a conflict.
       if (cur && Number(raw.at) === Number(cur.at) && (cur.op !== op || JSON.stringify(cur.doc) !== JSON.stringify(raw.doc ?? null))) conflicts++;
-      const entry = { seq: ++this.seq, id, op, doc: op === "upsert" ? raw.doc ?? null : null, at: Number(raw.at) || 0, device: String(raw.device || "remote") };
+      const entry = { seq: ++this.seq, oseq: Number(raw.oseq ?? raw.seq) || 0, org: origin, id, op, doc: op === "upsert" ? raw.doc ?? null : null, at: Number(raw.at) || 0, device: String(raw.device || "remote") };
       this.entries.push(entry);
+      this.origins.add(origin);
       map.set(id, entry);
       applied++;
     }
@@ -1047,6 +1057,7 @@ export class RagSyncLog {
     const keep = new Set([...this.latest().values()].map((e) => e.seq));
     const before = this.entries.length;
     this.entries = this.entries.filter((e) => keep.has(e.seq));
+    this.origins = new Set(this.entries.map((e) => e.org || `${e.device}:${e.oseq ?? e.seq}`));
     return { before, after: this.entries.length };
   }
 
@@ -1058,6 +1069,7 @@ export class RagSyncLog {
     const log = new RagSyncLog({ ...opts, deviceId: opts.deviceId || json?.device || "device" });
     log.entries = (json?.entries || []).map((e) => ({ ...e }));
     log.seq = log.entries.reduce((m, e) => Math.max(m, Number(e.seq) || 0), Number(json?.seq) || 0);
+    log.origins = new Set(log.entries.map((e) => e.org || `${e.device}:${e.oseq ?? e.seq}`));
     return log;
   }
 }

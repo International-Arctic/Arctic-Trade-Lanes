@@ -335,6 +335,22 @@ describe("RagSyncLog", () => {
     expect(conflict.applied).toBe(1);
     expect(conflict.conflicts).toBe(1);
     expect(log.liveDocs()).toEqual([]);
+  });  test("re-merging the same gossip is a no-op and the origin seq decides same-device ties", () => {
+    const a = new RagSyncLog({ deviceId: "dev-a", now: () => 0 });
+    const b = new RagSyncLog({ deviceId: "dev-b", now: () => 0 });
+    a.append("upsert", { id: "x", doc: { text: "a1" }, at: 10 });
+    b.append("upsert", { id: "x", doc: { text: "b1" }, at: 10 });
+    b.append("upsert", { id: "x", doc: { text: "b2" }, at: 10 });
+    expect(a.merge(b.entries.map((e) => ({ ...e }))).applied).toBe(2);
+    expect(a.liveDocs()[0].text).toBe("b2");
+    /* The local seq is re-stamped on merge; oseq keeps the writer's own order. */
+    expect(a.latest().get("x").oseq).toBe(2);
+    const size = a.entries.length;
+    expect(a.merge(b.entries.map((e) => ({ ...e }))).applied).toBe(0);
+    expect(a.entries.length).toBe(size);
+    const restored = RagSyncLog.fromJSON(JSON.parse(JSON.stringify(a.toJSON())));
+    expect(restored.merge(b.entries.map((e) => ({ ...e }))).applied).toBe(0);
+    expect(restored.liveDocs()[0].text).toBe("b2");
   });
   test("compacts to the latest op per id and round-trips JSON", () => {
     const log = new RagSyncLog({ deviceId: "dev-a" });
