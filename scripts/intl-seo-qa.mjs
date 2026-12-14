@@ -16,12 +16,35 @@
  *   - sampled locale sitemap URLs resolve 200, stay canonical, and their
  *     JSON-LD parses; sitemap hygiene (https only, one host, no duplicates,
  *     <= 50k URLs, lastmod freshness)
+ *   - advertised sitemap resolution and locale sitemap coverage (every
+ *     self-canonical locale home appears in some sitemap)
+ *   - x-default target and untranslated-title detection
+ *   - untranslated meta descriptions, title/description length, cross-locale
+ *     duplicate titles, og:locale vs <html lang>
+ *   - hreflang code validity and cluster-size agreement between alternates
+ *   - UTF-8 charset on every locale home, HTML compression, and robots.txt
+ *     not blocking render-critical assets (/assets, *.js, *.css, ...)
+ *   - locale-home crawl graph: trailing-slash variants must not expose a second
+ *     canonical, every locale home must carry JSON-LD and link a sibling locale,
+ *     and Content-Language must agree with <html lang>
+ *   - agent discovery: llms.txt, .well-known agent/x402 manifests and an
+ *     RSS/Atom feed so aggregators and AI agents can find and resyndicate
+ *   - locale homes that redirect elsewhere, locale homes serving identical
+ *     body text (clone translations), malformed per-locale JSON-LD or an
+ *     inLanguage that disagrees with <html lang>, og:url vs canonical, and
+ *     hreflang alternates inside sitemap entries
  *   - host canonicalisation: http -> https and www -> apex redirects
  *   - soft-404 probe: an unknown path must not answer 200
  *   - social/search card meta on the homepage (og:title/og:image/twitter:card,
  *     og:image actually resolves to an image)
+ *   - duplicate URL variants: `<locale>/` must not answer 200 with another canonical
+ *   - crawlable locale graph: each locale home links to at least one sibling locale
+ *   - JSON-LD present on every locale home (not just the English one)
+ *   - Content-Language header agreement with <html lang>
+ *   - agent discovery surface: /llms.txt, /.well-known/agent-invite.json,
+ *     /.well-known/x402.json, and an RSS/Atom feed (resyndication by aggregators/agents)
  *
- * Usage: node scripts/intl-seo-qa.mjs [--domain NAME] [--json] [--md PATH]
+ * Usage: node scripts/intl-seo-qa.mjs [--domain NAME] [--json] [--md PATH] [--out PATH]
  *        [--sample N] [--strict] [--no-sitemap]
  * Exit 0 = no FAIL, 1 = at least one FAIL (or any WARN with --strict).
  */
@@ -38,6 +61,7 @@ const SKIP_SITEMAP = flag('--no-sitemap');
 const ONLY_DOMAIN = argVal('--domain', '');
 const AS_JSON = flag('--json');
 const MD_PATH = argVal('--md', '');
+const OUT_PATH = argVal('--out', '');
 
 const CRAWLER_UAS = {
   Googlebot: 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)',
@@ -106,12 +130,15 @@ const DOMAINS = [
 
 const results = [];
 const cache = new Map();
+// Every <loc> seen in any sitemap this run, so the locale-coverage check reuses
+// the fetches the sitemap checks already made instead of re-downloading them.
+const sitemapSeen = new Set();
 const UA_DEFAULT = 'um-intl-seo-qa/1.0 (+https://unicornsmap.com)';
 
 async function fetchText(url, ua = UA_DEFAULT) {
   const key = ua + ' ' + url;
   if (cache.has(key)) return cache.get(key);
-  const p = (async () => {
+  const attempt = async () => {
     try {
       const res = await fetch(url, { headers: { 'user-agent': ua, 'accept-encoding': 'identity' }, redirect: 'follow', signal: AbortSignal.timeout(45000) });
       const body = res.status === 200 ? await res.text() : '';
@@ -119,6 +146,16 @@ async function fetchText(url, ua = UA_DEFAULT) {
     } catch (e) {
       return { status: 0, headers: new Headers(), body: '', error: String(e && e.message || e) };
     }
+  };
+  const p = (async () => {
+    let r = await attempt();
+    // A 5xx or a dropped connection from the edge is not a verdict on the page --
+    // one retry keeps a transient 502 from failing the sitemap index check.
+    if (r.status === 0 || r.status >= 500) {
+      await new Promise((ok) => setTimeout(ok, 1500));
+      r = await attempt();
+    }
+    return r;
   })();
   cache.set(key, p);
   return p;
@@ -148,10 +185,50 @@ const canonicalOf = (b) => {
 const htmlLang = (b) => first(/<html[^>]*\blang=["']([^"']*)/i, b);
 const htmlDir = (b) => first(/<html[^>]*\bdir=["']([^"']*)/i, b);
 const titleOf = (b) => first(/<title[^>]*>([\s\S]*?)<\/title>/i, b).replace(/\s+/g, ' ').trim();
+const charsetOf = (b, headers) => {
+  const fromHeader = (headers.get('content-type') || '').match(/charset=([^;\s]+)/i);
+  if (fromHeader) return fromHeader[1].toLowerCase();
+  const meta = first(/<meta[^>]+charset=["']?([\w-]+)/i, b);
+  if (meta) return meta.toLowerCase();
+  const equiv = first(/<meta[^>]+http-equiv=["']?content-type["']?[^>]*content=["'][^"']*charset=([\w-]+)/i, b);
+  return equiv.toLowerCase();
+};
 const hreflangs = (b) => tagsOf(b, /<link\b[^>]*>/gi)
   .filter((t) => attr(t, 'rel').toLowerCase() === 'alternate' && attr(t, 'hreflang'))
   .map((t) => ({ lang: attr(t, 'hreflang').toLowerCase(), href: attr(t, 'href') }));
-const locsOf = (xml) => [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);const metaByName = (b, name) => {
+const ldBlocks = (b) => [...b.matchAll(/<script[^>]+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)].map((m) => m[1]);
+// How many distinct sibling locale homes a page links with a plain <a href>, so
+// the locale graph stays crawlable from every language, not only from English.
+const siblingLinks = (b, base, locales, self) => {
+  const hits = new Set();
+  for (const m of b.matchAll(/<a\b[^>]*\bhref=["']([^"']+)["']/gi)) {
+    let href = m[1].split(/[?#]/)[0].replace(/\/$/, '');
+    if (href.startsWith(base)) href = href.slice(base.length);
+    if (!href.startsWith('/')) continue;
+    const lc = href.slice(1).split('/')[0].toLowerCase();
+    if (lc && lc !== self && locales.includes(lc)) hits.add(lc);
+  }
+  return hits.size;
+};
+const locsOf = (xml) => [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+// Visible text with markup, scripts and entities stripped -- two locales that
+// serve the same text are one page under two URLs, whatever their titles say.
+const textOf = (b) => b
+  .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+  .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+  .replace(/<[^>]+>/g, ' ')
+  .replace(/&[a-z#0-9]+;/gi, ' ')
+  .replace(/\s+/g, ' ')
+  .trim();
+// Every inLanguage value anywhere in a JSON-LD graph, so a locale page claiming
+// the wrong language in its structured data is caught even when nested.
+const inLanguageOf = (node, out = []) => {
+  if (!node || typeof node !== 'object') return out;
+  if (typeof node.inLanguage === 'string') out.push(node.inLanguage);
+  for (const v of Object.values(node)) inLanguageOf(v, out);
+  return out;
+};
+const metaByName = (b, name) => {
   const t = tagsOf(b, /<meta\b[^>]*>/gi).find((t) => attr(t, 'name').toLowerCase() === name);
   return t ? attr(t, 'content') : '';
 };
@@ -239,9 +316,30 @@ async function checkRobots(d) {
   }
   if (blocked.length) record(d, 'robots', 'FAIL', `root blocked for ${blocked.join(', ')}`);
   else record(d, 'robots', 'PASS', `root allowed for ${Object.keys(CRAWLER_UAS).length} crawlers`);
+  // Blocking CSS/JS stops the renderer from seeing the page at all, even when the HTML is allowed.
+  const RENDER_DIRS = ['/assets/', '/_next/', '/static/', '/build/', '/_app/'];
+  const assetBlocks = [];
+  for (const g of groups) {
+    if (!g.agents.some((a) => a === '*' || a === 'googlebot' || a === 'bingbot')) continue;
+    for (const r of g.rules) {
+      if (r.type !== 'disallow' || !r.path || r.path === '/') continue;
+      const p = r.path;
+      if (RENDER_DIRS.some((dir) => dir.startsWith(p) || p.startsWith(dir)) || /\.(js|css|mjs)$/.test(p) || /\*\.(js|css)/.test(p)) assetBlocks.push(`${g.agents.join(',')}: ${p}`);
+    }
+  }
+  if (assetBlocks.length) record(d, 'robots', 'FAIL', `render-critical assets blocked: ${[...new Set(assetBlocks)].slice(0, 3).join('; ')}`);
+  else record(d, 'robots', 'PASS', 'no render-critical asset paths blocked');
   const sm = (groups.sitemap || []).join(' ');
   if (/sitemap[\w-]*\.xml/.test(sm)) record(d, 'robots', 'PASS', `advertises ${sm.split(/\s+/).slice(0, 3).join(' ')}`);
   else record(d, 'robots', 'FAIL', 'no Sitemap: line');
+  // A Sitemap: line that 404s wastes crawl budget and hides the whole inventory.
+  const dead = [];
+  for (const u of [...new Set(groups.sitemap || [])]) {
+    const r = await fetchText(u);
+    if (r.status !== 200 || !r.body.trim()) dead.push(`${u} ${r.status || r.error}`);
+  }
+  if (dead.length) record(d, 'robots', 'FAIL', `${dead.length} advertised sitemap(s) do not resolve: ${dead.slice(0, 3).join('; ')}`);
+  else record(d, 'robots', 'PASS', `all ${new Set(groups.sitemap || []).size} advertised sitemaps resolve`);
 }
 
 async function checkSitemapIndex(d) {
@@ -258,7 +356,9 @@ async function checkSitemapIndex(d) {
     // Google/Bing also accept RSS 2.0 and Atom 1.0 feeds as sitemap formats.
     if (c.status !== 200 || !/<(urlset|sitemapindex|rss|feed)/.test(c.body)) { bad.push(`${u} ${c.status}`); continue; }
     if (/<(rss|feed)/.test(c.body)) { feeds++; continue; }
-    const n = locsOf(c.body).length;
+    const locs = locsOf(c.body);
+    for (const u of locs) sitemapSeen.add(u);
+    const n = locs.length;
     sizes.push(n);
     if (n === 0) empties.push(u);
   }
@@ -270,6 +370,12 @@ async function checkSitemapIndex(d) {
 
 async function checkLocaleHomes(d) {
   const homes = {};
+  const variantDup = [];
+  const noLd = [];
+  const noSiblings = [];
+  const langMismatch = [];  const redirected = [];
+  const ldBad = [];
+  const ldLang = [];
   for (const lc of d.locales) {
     const path = lc === 'en' ? '/' : '/' + lc;
     const r = await fetchText(d.base + path);
@@ -279,10 +385,35 @@ async function checkLocaleHomes(d) {
     const canonical = canonicalOf(r.body);
     const robots = metaRobots(r.body) || r.headers.get('x-robots-tag') || '';
     const title = titleOf(r.body);
+    const desc = metaByName(r.body, 'description');
     const alt = hreflangs(r.body);
     const selfCanonical = canonical === d.base + path || (path === '/' && canonical === d.base + '/');
     const fallback = !selfCanonical && (canonical === d.base + '/' || canonical === d.base);
-    homes[lc] = { path, lang, dir, canonical, robots, title, alt, selfCanonical, fallback, body: r.body };
+    homes[lc] = { path, lang, dir, canonical, robots, title, desc, alt, selfCanonical, fallback, body: r.body };
+    const cl = r.headers.get('content-language') || '';
+    if (cl && lang && cl.slice(0, 2).toLowerCase() !== lang.slice(0, 2).toLowerCase()) langMismatch.push(`${path}:${cl}/${lang}`);
+    if (!ldBlocks(r.body).length) noLd.push(path);    const finalPath = r.url ? new URL(r.url).pathname : path;
+    if (finalPath.replace(/\/$/, '') !== path.replace(/\/$/, '')) redirected.push(`${path} -> ${finalPath}`);
+    const blocks = ldBlocks(r.body);
+    const badBlocks = blocks.filter((b) => { try { JSON.parse(b.trim()); return false; } catch { return true; } });
+    if (badBlocks.length) ldBad.push(`${path}:${badBlocks.length}/${blocks.length}`);
+    for (const b of blocks) {
+      let obj; try { obj = JSON.parse(b.trim()); } catch { continue; }
+      for (const l of inLanguageOf(obj)) {
+        if (l.slice(0, 2).toLowerCase() !== lc.slice(0, 2).toLowerCase()) ldLang.push(`${path}:${l}`);
+      }
+    }
+    if (siblingLinks(r.body, d.base, d.locales, lc) < 1) noSiblings.push(path);
+    if (path !== '/') {
+      const v = await fetchText(d.base + path + '/');
+      const vc = v.status === 200 ? canonicalOf(v.body) : '';
+      if (v.status === 200 && vc && canonical && vc !== canonical) variantDup.push(`${path}/ -> ${vc}`);
+    }    const charset = charsetOf(r.body, r.headers);
+    if (!charset) record(d, 'locale-home', 'WARN', `${path} declares no charset`);
+    else if (charset !== 'utf-8' && charset !== 'utf8') record(d, 'locale-home', 'FAIL', `${path} is served as ${charset}, expected utf-8`);
+    if (title && title.length > 75) record(d, 'locale-home', 'WARN', `${path} title is ${title.length} chars (> 75 gets truncated in SERPs)`);
+    if (!desc) record(d, 'locale-home', 'WARN', `${path} has no meta description`);
+    else if (desc.length > 320) record(d, 'locale-home', 'WARN', `${path} meta description is ${desc.length} chars (> 320)`);
     if (/noindex/i.test(robots)) record(d, 'locale-home', 'FAIL', `${path} is noindex`);
     if (!title) record(d, 'locale-home', 'FAIL', `${path} has no <title>`);
     if (lang !== lc && !(lc === 'en' && lang === 'en')) {
@@ -293,6 +424,27 @@ async function checkLocaleHomes(d) {
     if (fallback) record(d, 'locale-home', 'WARN', `${path} serves the English fallback canonicalized to ${canonical}`);
     else if (!selfCanonical) record(d, 'locale-home', 'FAIL', `${path} canonicalizes to ${canonical || 'none'}`);
   }
+  if (variantDup.length) record(d, 'locale-home', 'WARN', `${variantDup.length} locale home(s) answer 200 on a trailing-slash variant with another canonical: ${variantDup.slice(0, 4).join('; ')}`);
+  else record(d, 'locale-home', 'PASS', 'no duplicate trailing-slash canonicals');
+  if (noLd.length) record(d, 'locale-home', 'WARN', `${noLd.length}/${d.locales.length} locale home(s) carry no JSON-LD: ${noLd.slice(0, 6).join(', ')}`);
+  else record(d, 'locale-home', 'PASS', 'JSON-LD on every locale home');
+  if (noSiblings.length) record(d, 'locale-home', 'WARN', `${noSiblings.length} locale home(s) link to no sibling locale (isolated for crawlers): ${noSiblings.slice(0, 6).join(', ')}`);
+  else record(d, 'locale-home', 'PASS', 'every locale home links a sibling locale');
+  if (langMismatch.length) record(d, 'locale-home', 'WARN', `Content-Language disagrees with <html lang>: ${langMismatch.slice(0, 4).join(', ')}`);  if (redirected.length) record(d, 'locale-home', 'WARN', `${redirected.length} locale home(s) redirect elsewhere: ${redirected.slice(0, 4).join('; ')}`);
+  else record(d, 'locale-home', 'PASS', 'every locale home is served at its own path');
+  if (ldBad.length) record(d, 'locale-home', 'WARN', `JSON-LD does not parse on ${ldBad.length} locale home(s): ${ldBad.slice(0, 4).join(', ')}`);
+  else record(d, 'locale-home', 'PASS', 'JSON-LD parses on every locale home');
+  if (ldLang.length) record(d, 'locale-home', 'WARN', `JSON-LD inLanguage disagrees with the locale: ${ldLang.slice(0, 4).join(', ')}`);
+  const byText = {};
+  for (const [lc, h] of Object.entries(homes)) {
+    if (lc === 'en' || h.fallback) continue;
+    const t = textOf(h.body);
+    if (t.length < 200) continue;
+    (byText[t] ||= []).push(lc);
+  }
+  const clones = Object.values(byText).filter((g) => g.length > 1);
+  if (clones.length) record(d, 'locale-home', 'WARN', `${clones.length} group(s) of locale homes serve identical body text: ${clones.map((g) => g.join('=')).slice(0, 4).join('; ')}`);
+  else record(d, 'locale-home', 'PASS', 'no two locale homes serve identical body text');
   return homes;
 }
 
@@ -302,8 +454,29 @@ async function checkHreflang(d, homes) {
   const alt = en.alt;
   const langs = alt.map((a) => a.lang);
   if (!langs.includes('x-default')) record(d, 'hreflang', 'FAIL', 'homepage cluster has no x-default');
+  else {
+    const xd = alt.find((a) => a.lang === 'x-default');
+    const xr = await fetchText(xd.href);
+    if (xr.status !== 200) record(d, 'hreflang', 'FAIL', `x-default ${xd.href} is ${xr.status || xr.error}`);
+    else if (xd.href !== d.base + '/' && xd.href !== d.base) record(d, 'hreflang', 'WARN', `x-default points at ${xd.href} instead of the English home ${d.base}/`);
+    else record(d, 'hreflang', 'PASS', `x-default ${xd.href} resolves 200`);
+  }
+  // A locale that serves 200 but reuses the English title is a translation gap, not a locale.
+  const untranslated = Object.entries(homes).filter(([lc, h]) => lc !== 'en' && !h.fallback && h.title && h.title === en.title).map(([lc]) => lc);
+  if (untranslated.length) record(d, 'hreflang', 'WARN', `${untranslated.length} locale home(s) reuse the English title: ${untranslated.join(', ')}`);
+  const untranslatedDesc = Object.entries(homes).filter(([lc, h]) => lc !== 'en' && !h.fallback && h.desc && en.desc && h.desc === en.desc).map(([lc]) => lc);
+  if (untranslatedDesc.length) record(d, 'hreflang', 'WARN', `${untranslatedDesc.length} locale home(s) reuse the English meta description: ${untranslatedDesc.join(', ')}`);
+  const titleGroups = {};
+  for (const [lc, h] of Object.entries(homes)) {
+    if (lc === 'en' || h.fallback || !h.title) continue;
+    (titleGroups[h.title] ||= []).push(lc);
+  }
+  const sharedTitles = Object.values(titleGroups).filter((g) => g.length > 1);
+  if (sharedTitles.length) record(d, 'hreflang', 'WARN', `${sharedTitles.length} title(s) shared across locales: ${sharedTitles.map((g) => g.join('=')).join('; ')}`);
   const dups = langs.filter((l, i) => langs.indexOf(l) !== i);
   if (dups.length) record(d, 'hreflang', 'FAIL', `duplicate hreflang values: ${[...new Set(dups)].join(', ')}`);
+  const malformed = alt.filter((a) => a.lang !== 'x-default' && !/^[a-z]{2,3}(-[a-z]{2,4})?$/.test(a.lang));
+  if (malformed.length) record(d, 'hreflang', 'FAIL', `malformed hreflang code(s): ${malformed.map((a) => a.lang).join(', ')}`);
   const foreign = alt.filter((a) => !a.href.startsWith(d.base + '/') && a.href !== d.base);
   if (foreign.length) record(d, 'hreflang', 'FAIL', `${foreign.length} alternates point off-domain: ${foreign[0].href}`);
   const missing = d.locales.filter((lc) => !langs.includes(lc) && homes[lc] && homes[lc].selfCanonical);
@@ -311,6 +484,7 @@ async function checkHreflang(d, homes) {
   const listedFallback = alt.filter((a) => a.lang !== 'x-default' && homes[a.lang] && homes[a.lang].fallback);
   if (listedFallback.length) record(d, 'hreflang', 'FAIL', `cluster lists fallback locales: ${listedFallback.map((a) => a.lang).join(', ')}`);
   const bad = [];
+  const sizeDiff = [];
   for (const a of alt) {
     if (a.lang === 'x-default') continue;
     const back = await fetchText(a.href);
@@ -318,9 +492,11 @@ async function checkHreflang(d, homes) {
     const backAlt = hreflangs(back.body);
     const hasEn = backAlt.some((b) => b.lang === 'en' && (b.href === d.base + '/' || b.href === d.base));
     if (!hasEn) bad.push(`${a.lang}:no-en-backlink`);
+    if (backAlt.length !== alt.length) sizeDiff.push(`${a.lang}:${backAlt.length}/${alt.length}`);
   }
   if (bad.length) record(d, 'hreflang', 'FAIL', `${bad.length}/${alt.length - 1} alternates are not reciprocal: ${bad.slice(0, 4).join(', ')}`);
   else record(d, 'hreflang', 'PASS', `${alt.length} alternates reciprocal, x-default present`);
+  if (sizeDiff.length) record(d, 'hreflang', 'WARN', `${sizeDiff.length} alternate cluster(s) differ in size from the English one: ${sizeDiff.slice(0, 6).join(', ')}`);
 }
 
 async function checkEngineProbes(d) {
@@ -338,7 +514,7 @@ async function checkEngineProbes(d) {
 
 async function checkJsonLd(d) {
   const r = await fetchText(d.base + '/');
-  const blocks = [...r.body.matchAll(/<script[^>]+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)].map((m) => m[1]);
+  const blocks = ldBlocks(r.body);
   if (!blocks.length) return record(d, 'json-ld', 'WARN', 'no JSON-LD on the homepage');
   let valid = 0;
   const bad = [];
@@ -373,6 +549,19 @@ async function checkHostRedirects(d) {
   }
 }
 
+async function checkCompression(d) {
+  try {
+    const res = await fetch(d.base + '/', { headers: { 'user-agent': UA_DEFAULT, 'accept-encoding': 'gzip, br' }, signal: AbortSignal.timeout(30000) });
+    if (res.body) await res.body.cancel().catch(() => {});
+    const enc = (res.headers.get('content-encoding') || '').toLowerCase();
+    if (res.status !== 200) record(d, 'compression', 'WARN', `homepage is ${res.status}`);
+    else if (!enc) record(d, 'compression', 'WARN', 'homepage HTML is not compressed (no content-encoding)');
+    else record(d, 'compression', 'PASS', `homepage served ${enc}`);
+  } catch (e) {
+    record(d, 'compression', 'WARN', `homepage fetch failed (${String((e && e.message) || e).slice(0, 80)})`);
+  }
+}
+
 async function checkSoft404(d) {
   const path = '/__qa_does_not_exist_' + Date.now().toString(36);
   const r = await fetchText(d.base + path);
@@ -394,11 +583,52 @@ async function checkSocialMeta(d) {
   if (!card) missing.push('twitter:card');
   if (missing.length) record(d, 'social-meta', 'WARN', `homepage missing ${missing.join(', ')}`);
   else record(d, 'social-meta', 'PASS', 'og:title/description/image + twitter:card present');
+  const ogLocale = metaByProp(r.body, 'og:locale');
+  const pageLang = htmlLang(r.body);
+  if (!ogLocale) record(d, 'social-meta', 'WARN', 'homepage missing og:locale');
+  else if (pageLang && ogLocale.slice(0, 2).toLowerCase() !== pageLang.slice(0, 2).toLowerCase()) record(d, 'social-meta', 'WARN', `og:locale ${ogLocale} does not match <html lang="${pageLang}">`);
+  else record(d, 'social-meta', 'PASS', `og:locale ${ogLocale}`);
+  if (!image) return;  const ogUrl = metaByProp(r.body, 'og:url');
+  const canonical = canonicalOf(r.body);
+  if (!ogUrl) record(d, 'social-meta', 'WARN', 'homepage missing og:url');
+  else if (canonical && ogUrl.replace(/\/$/, '') !== canonical.replace(/\/$/, '')) record(d, 'social-meta', 'WARN', `og:url ${ogUrl} != canonical ${canonical}`);
+  else record(d, 'social-meta', 'PASS', 'og:url matches canonical');
+  if (!metaByName(r.body, 'twitter:site')) record(d, 'social-meta', 'WARN', 'homepage missing twitter:site');
   if (!image) return;
   if (!/^https?:\/\//.test(image)) return record(d, 'social-meta', 'FAIL', `og:image is not an absolute URL: ${image}`);
   const h = await headOk(image);
   if (h.ok) record(d, 'social-meta', 'PASS', `og:image ${h.status} ${h.ct}`);
   else record(d, 'social-meta', 'FAIL', `og:image does not resolve to an image: ${image} ${h.status || h.error} ${h.ct}`);
+}
+
+async function checkDiscovery(d) {
+  const probes = [
+    { path: '/llms.txt', json: false },
+    { path: '/.well-known/agent-invite.json', json: true },
+    { path: '/.well-known/x402.json', json: true },
+  ];
+  const missing = [];
+  const bad = [];
+  for (const p of probes) {
+    const r = await fetchText(d.base + p.path);
+    if (r.status !== 200 || !r.body.trim()) { missing.push(p.path); continue; }
+    if (p.json) { try { JSON.parse(r.body); } catch { bad.push(`${p.path} does not parse as JSON`); } }
+    if (p.path === '/llms.txt' && !r.body.includes(d.name)) bad.push(`/llms.txt does not mention ${d.name}`);
+  }
+  if (missing.length === probes.length) record(d, 'discovery', 'WARN', `no agent discovery files (${missing.map((m) => m.split('/').pop()).join(', ')})`);
+  else if (missing.length) record(d, 'discovery', 'WARN', `missing agent discovery file(s): ${missing.join(', ')}`);
+  else record(d, 'discovery', 'PASS', 'llms.txt + agent-invite + x402 manifests present');
+  if (bad.length) record(d, 'discovery', 'WARN', bad.join('; '));
+  const home = await fetchText(d.base + '/');
+  const feedTag = tagsOf(home.body, /<link\b[^>]*>/gi).find((t) => attr(t, 'rel').toLowerCase() === 'alternate' && /application\/(rss|atom)\+xml/i.test(attr(t, 'type')));
+  const feedUrl = feedTag ? attr(feedTag, 'href') : '';
+  const feed = feedUrl ? await fetchText(feedUrl.startsWith('http') ? feedUrl : d.base + feedUrl) : null;
+  if (feed && feed.status === 200 && /<(rss|feed)/.test(feed.body)) record(d, 'discovery', 'PASS', `feed ${feedUrl} resolves`);
+  else {
+    const rss = await fetchText(d.base + '/feed.xml');
+    if (rss.status === 200 && /<(rss|feed)/.test(rss.body)) record(d, 'discovery', 'PASS', '/feed.xml resolves');
+    else record(d, 'discovery', 'WARN', 'no RSS/Atom feed discovered (aggregators and agents cannot resyndicate)');
+  }
 }
 
 async function checkSitemapSample(d) {
@@ -407,10 +637,28 @@ async function checkSitemapSample(d) {
     const r = await fetchText(d.base + file);
     if (r.status !== 200) { record(d, `sitemap:${key}`, 'FAIL', `${file} is ${r.status || r.error}`); continue; }
     const urls = locsOf(r.body);
+    for (const u of urls) sitemapSeen.add(u);
     if (!urls.length) { record(d, `sitemap:${key}`, 'FAIL', 'empty sitemap'); continue; }
     if (urls.length > 50000) record(d, `sitemap:${key}`, 'FAIL', `${urls.length} URLs exceeds the 50,000 per-sitemap limit`);
     const dup = urls.length - new Set(urls).size;
-    if (dup) record(d, `sitemap:${key}`, 'WARN', `${dup} duplicate URLs`);
+    if (dup) record(d, `sitemap:${key}`, 'WARN', `${dup} duplicate URLs`);    // Multilingual sitemaps may carry xhtml:link alternates; Google requires
+    // each entry to list itself, on one host, with no duplicate hreflang.
+    const altEntries = [...r.body.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((m) => m[1]).filter((b) => /<xhtml:link/.test(b));
+    if (altEntries.length) {
+      let noSelf = 0, offHost = 0, dupLang = 0;
+      for (const b of altEntries) {
+        const loc = (b.match(/<loc>([^<]+)<\/loc>/) || [, ''])[1].replace(/\/$/, '');
+        const alts = [...b.matchAll(/<xhtml:link\b[^>]*>/g)].map((m) => ({ lang: attr(m[0], 'hreflang').toLowerCase(), href: attr(m[0], 'href').replace(/\/$/, '') }));
+        if (loc && !alts.some((a) => a.href === loc)) noSelf++;
+        if (alts.some((a) => !a.href.startsWith(d.base + '/') && a.href !== d.base)) offHost++;
+        if (new Set(alts.map((a) => a.lang)).size !== alts.length) dupLang++;
+      }
+      const problems = [];
+      if (noSelf) problems.push(`${noSelf} without self alternate`);
+      if (offHost) problems.push(`${offHost} with off-host alternate`);
+      if (dupLang) problems.push(`${dupLang} with duplicate hreflang`);
+      record(d, `sitemap:${key}`, problems.length ? 'WARN' : 'PASS', problems.length ? `hreflang alternates: ${problems.join(', ')}` : `hreflang alternates on ${altEntries.length} URLs are self-referencing and clean`);
+    }
     const foreign = urls.filter((u) => !u.startsWith(d.base + '/') && u !== d.base);
     if (foreign.length) record(d, `sitemap:${key}`, 'FAIL', `${foreign.length} URLs off-host or not https: ${foreign[0]}`);
     const lastmods = [...r.body.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map((m) => Date.parse(m[1])).filter((t) => !Number.isNaN(t));
@@ -441,6 +689,16 @@ async function checkSitemapSample(d) {
   }
 }
 
+async function checkLocaleSitemapCoverage(d, homes) {
+  if (!sitemapSeen.size) return record(d, 'locale-sitemap', 'WARN', 'no sitemap URLs read -- locale coverage not checked');
+  const missing = Object.values(homes)
+    .filter((h) => h.selfCanonical && !h.fallback)
+    .filter((h) => !sitemapSeen.has(d.base + h.path) && !sitemapSeen.has(d.base + h.path + '/') && !(h.path === '/' && (sitemapSeen.has(d.base) || sitemapSeen.has(d.base + '/'))))
+    .map((h) => h.path);
+  if (missing.length) record(d, 'locale-sitemap', 'WARN', `${missing.length} self-canonical locale home(s) absent from every sitemap: ${missing.join(', ')}`);
+  else record(d, 'locale-sitemap', 'PASS', `every self-canonical locale home appears in a sitemap (${sitemapSeen.size} URLs seen)`);
+}
+
 for (const d of DOMAINS) {
   if (ONLY_DOMAIN && d.name !== ONLY_DOMAIN) continue;
   const t0 = Date.now();
@@ -451,9 +709,12 @@ for (const d of DOMAINS) {
   await checkEngineProbes(d);
   await checkJsonLd(d);
   await checkHostRedirects(d);
+  await checkCompression(d);
   await checkSoft404(d);
   await checkSocialMeta(d);
+  await checkDiscovery(d);
   if (!SKIP_SITEMAP) await checkSitemapSample(d);
+  if (!SKIP_SITEMAP) await checkLocaleSitemapCoverage(d, homes);
   results.push({ domain: d.name, check: 'duration', level: 'INFO', message: `${((Date.now() - t0) / 1000).toFixed(1)}s` });
 }
 
@@ -481,6 +742,12 @@ if (AS_JSON) {
     console.log(`\n== ${d.name}  PASS ${d.summary.PASS}  WARN ${d.summary.WARN}  FAIL ${d.summary.FAIL}`);
     for (const f of d.findings) console.log('  ' + f);
   }
+}
+
+if (OUT_PATH) {
+  const { writeFileSync } = await import('node:fs');
+  writeFileSync(OUT_PATH, JSON.stringify(report, null, 2) + '\n');
+  console.error(`json report written to ${OUT_PATH}`);
 }
 
 if (MD_PATH) {
