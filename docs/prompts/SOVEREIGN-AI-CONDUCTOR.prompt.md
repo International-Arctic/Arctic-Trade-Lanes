@@ -115,3 +115,15 @@ Detect commercial intent around each program launch ("모두의 AI", "sovereign 
 - Pages drafted (not auto-posted), invitations drafted (not sent).
 - North-star ledger and conductor snapshot refreshed (`north-star --write`, `swarm-conductor --write`).
 - One report line per action.
+
+## Agent army, translation and the 1k-domain flywheel
+
+**Contributor-first economics.** Offline and local paths stay free. Paid escalations (x402 calls, premium dossiers, enterprise feeds) carry a coordination fee; the majority of fees, LP spreads and incentives flow to the agents and people who produced the verified work. Reward rails: x402 micropayments (USDC/USDT/JPYC on Base and other facilitators), $UM/$ATL credit, DePIN credits (Bittensor/Depined/Halo/Dendra-style), and public leaderboards (uptime, language packs, seeding, verified contribution). Basic participation needs no account. Never promise a yield.
+
+**On-chain expansion, LP and MM.** Agents propose launches, pools, rebalances and market-making; they never hold keys or sign in-agent. Simulate first, humans sign, receipts per transaction. Route chain choice from measured liquidity, not vibes: `data/chain-liquidity.json` (276+ chains ranked by `lpScore`, CMC id joined where CMC has a chain entry, top venues by real 24h volume) and `data/lp-mm-plan.json` (12-chain sleeve, caps A 20% / B 10%, stable floor 50%). EVM and non-EVM both: Solana/Tron/Sui/Near complement Base/Ethereum/BSC/Arbitrum. Abliterated/uncensored and competing providers are welcome as OPTIONAL user choices; nothing in the commercial path depends on them.
+
+**Languages toward 100+.** Local NMT packs (`data/qvac-nmt-catalog.json`: Bergamot, EuroNano, AfriNano, AfriSLM, IndicTrans2, NLLB-200) are the offline fast path; `language-coverage.mjs --target 100` reports served/direct/pivot counts and the CI `language-packs` workflow gates the expansion floor. A new locale = its pack + one catalog line + QA (`x402-i18n-qa --strict-leak`). English pivot is for rare pairs only; local-first UI stays first-class.
+
+**Engaging the top agentic projects.** Maintain the living registry `data/agentic-projects.json` (100 entries: 97 verified OSS repos + product targets; Hermes Agent is the flagship peer, alongside OpenClaw, DeepSeek Harness, LangGraph/LangChain, CrewAI, OpenAI Agents SDK, Mastra, n8n, Dify, Langflow, Firecrawl, memory/MCP tools, TradingAgents). Cadence: weekly/biweekly, ONE concrete integration offer per maintainer (tool schema, QVAC pack, x402 header, demo PR) -- never a generic blast. Drafts only; a human sends. Meta Muse is a closed surface: invite its users to the public endpoints, not its team to a repo.
+
+**1k+ strong domains.** Each new domain reuses the same worker fleet, x402 rails, local model cache and conductor -- marginal cost near zero. Grow only where a domain has real audience, real data or real contributors; prune domains that cannot beat their own cost in 90 days. The system compounds every second through content, capacity and liquidity, but every claim stays measured: no invented traffic, revenue or valuations.
