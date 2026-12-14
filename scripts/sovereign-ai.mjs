@@ -20,6 +20,7 @@ import { fileURLToPath } from "node:url";
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const REGISTRY = join(ROOT, "data", "sovereign-ai-programs.json");
 const STATUS = new Set(["live", "launching", "announced", "pilot", "ecosystem"]);
+const STAKEHOLDER_LABELS = new Set(["VERIFIED", "REPORTED"]);
 const ID_RE = /^[a-z]{2}-[a-z0-9-]+$/;
 const CCY_RE = /^[A-Z]{3}$/;
 const CC_RE = /^[A-Z]{2}$/;
@@ -84,6 +85,19 @@ function validate(reg) {
         if (!ep.name) fail(errors, `${at}: entry point without name`);
         if (ep.url && !/^https:\/\//.test(ep.url)) fail(errors, `${at}: entry point ${ep.name} url must be https://`);
       }
+    }    if (p.stakeholders) {
+      if (!Array.isArray(p.stakeholders)) fail(errors, `${at}: stakeholders must be an array`);
+      else {
+        const names = new Set();
+        for (const s of p.stakeholders) {
+          if (!s.name || !s.role) fail(errors, `${at}: stakeholder needs name + role`);
+          if (names.has(s.name)) fail(errors, `${at}: duplicate stakeholder ${s.name}`);
+          names.add(s.name);
+          if (!STAKEHOLDER_LABELS.has(s.label)) fail(errors, `${at}: stakeholder ${s.name} label must be VERIFIED or REPORTED (UNVERIFIED claims belong in unverified_claims, never in stakeholders)`);
+          if (s.source && !/^https:\/\//.test(s.source)) fail(errors, `${at}: stakeholder ${s.name} source must be https://`);
+          if (s.checked && !DATE_RE.test(s.checked)) fail(errors, `${at}: stakeholder ${s.name} checked must be YYYY-MM-DD`);
+        }
+      }
     }
     const key = `${p.country}:${p.program.toLowerCase()}`;
     if (seen.has(key)) fail(errors, `${at}: same country+program already declared by ${seen.get(key)}`);
@@ -93,7 +107,7 @@ function validate(reg) {
 }
 
 async function checkUrls(reg, timeoutMs) {
-  const urls = [...new Set(reg.programs.flatMap((p) => p.sources.map((s) => s.url)))].sort();
+  const urls = [...new Set(reg.programs.flatMap((p) => [...p.sources.map((s) => s.url), ...(p.stakeholders || []).map((s) => s.source).filter(Boolean)]))].sort();
   const rows = [];
   let idx = 0;
   const worker = async () => {
@@ -137,6 +151,8 @@ function stats(reg) {
     countries: new Set(reg.programs.map((p) => p.country)).size,
     sources: reg.programs.reduce((n, p) => n + p.sources.length, 0),
     domains: domains.size,
+    stakeholders: reg.programs.reduce((n, p) => n + (p.stakeholders?.length || 0), 0),
+    programsWithStakeholders: reg.programs.filter((p) => p.stakeholders?.length).length,
     byStatus: by("status"),
     byTier: by("tier"),
     currencies: [...new Set(reg.programs.map((p) => p.currency))].sort(),
@@ -148,7 +164,7 @@ function docs(reg) {
   const L = [];
   L.push("# Sovereign AI Programs -- $UM-Radar / $ATL registry", "");
   L.push(`> Generated from \`data/sovereign-ai-programs.json\` by \`scripts/sovereign-ai.mjs --docs\`. Do not hand-edit; edit the JSON and regenerate. Updated ${reg.updated}.`, "");
-  L.push(`${s.programs} programs across ${s.countries} jurisdictions, ${s.sources} official sources on ${s.domains} domains. Currencies: ${s.currencies.join(", ")}.`, "");
+  L.push(`${s.programs} programs across ${s.countries} jurisdictions, ${s.sources} official sources on ${s.domains} domains, ${s.stakeholders} named public stakeholders in ${s.programsWithStakeholders} programs. Currencies: ${s.currencies.join(", ")}.`, "");
   L.push("Claim labels used everywhere: **[VERIFIED]** stated by an official source or two independent outlets; **[REPORTED]** one credible outlet or company statement; **[UNVERIFIED]** circulating claim, not published. Targets such as 700,000 UHNWIs / 10,000,000 HNWIs are always labelled TARGET, never current coverage.", "");
   L.push("## Index", "");
   L.push("| Country | Program | Currency | Tier | Status | Launched | Sources |");
@@ -171,6 +187,10 @@ function docs(reg) {
       L.push("", "**Facts**", "");
       for (const f of p.verified_facts) L.push(`- ${f}`);
     }
+    if (p.stakeholders?.length) {
+      L.push("", "**Public team on record (re-check before outreach)**", "");
+      for (const s of p.stakeholders) L.push(`- ${s.name} -- ${s.role}${s.org ? `, ${s.org}` : ""} **[${s.label}]**${s.checked ? ` (checked ${s.checked})` : ""}${s.source ? ` [source](${s.source})` : ""}`);
+    }
     if (p.unverified_claims?.length) {
       L.push("", "**Unverified claims (never publish until confirmed)**", "");
       for (const f of p.unverified_claims) L.push(`- ${f}`);
@@ -191,6 +211,7 @@ const INVITE_KO = (p) => `# DRAFT ONLY -- 초대 패킷 (사람 검토 전 발�
 - 운영 주체: ${p.operator}
 - 통화: ${p.currency}
 - 상태: ${p.status}${p.launched ? `, 출시 ${p.launched}` : ""}
+${p.stakeholders?.length ? `- 공개 담당 팀(사람 검토용, 발송 전 재확인): ${p.stakeholders.map((s) => `${s.name} (${s.role}, ${s.org})`).join("; ")}` : ""}
 
 ## 무엇을 제안하는가 (win-win)
 
@@ -200,6 +221,12 @@ const INVITE_KO = (p) => `# DRAFT ONLY -- 초대 패킷 (사람 검토 전 발�
 - **보상**: x402 마이크로페이먼트, $UM 창작자 레일, GIS 노출, 우대 인텔리전스 피드, 리더보드 인정.
 - **수익화**: 다국어·다통화(원화 우선 + USDC/$UM) 상업 페이지, 딥 OSINT 리포트, 프리미엄 x402 알파 피드($99/월 HNWI 티어).
 - **북극성(TARGET)**: 700,000 UHNWI + 10,000,000 HNWI 고유 프로필 -- 현재 달성치가 아니라 목표치입니다.
+
+## 공개 담당 팀 (공개 출처 기준 -- 발송 전 최신 직함 재확인)
+
+${(p.stakeholders || []).map((s) => `- ${s.name} -- ${s.role}${s.org ? `, ${s.org}` : ""} **[${s.label || "REPORTED"}]**${s.source ? ` (${s.source})` : ""}`).join("\n") || "- (등록된 인물 없음 -- 공식 채널에서 확인 후 추가)"}
+
+이 명단은 공개된 직책 정보이며, 이들이나 소속 기관이 UnicornsMap 을 승인·가입했다고 암시하지 않습니다. 초대는 업무 채널로만, 개인 연락처는 사용하지 않습니다.
 
 ## 참여 경로
 
@@ -224,6 +251,7 @@ const INVITE_EN = (p) => `# DRAFT ONLY -- invitation packet (never sent without 
 - Operator: ${p.operator}
 - Currency: ${p.currency}
 - Status: ${p.status}${p.launched ? `, launched ${p.launched}` : ""}
+${p.stakeholders?.length ? `- Public team on record (human review; re-check before sending): ${p.stakeholders.map((s) => `${s.name} (${s.role}, ${s.org})`).join("; ")}` : ""}
 
 ## The win-win offer
 
@@ -233,6 +261,12 @@ We run **UnicornsMap.com ($UM Radar)** and **ArcticTradeLanes.com ($ATL)** -- GI
 - Earn: x402 micropayments, $UM creator rails, GIS visibility, priority intelligence feeds, leaderboard recognition.
 - Monetise: multilingual / multicurrency commercial pages (local currency first + USDC/$UM), deep OSINT dossiers, the $99/mo HNWI x402 alpha feed.
 - North Star (TARGET, not current coverage): 700,000 unique UHNWIs and 10,000,000 HNWIs.
+
+## Public team on record (from public sources -- re-check current titles before sending)
+
+${(p.stakeholders || []).map((s) => `- ${s.name} -- ${s.role}${s.org ? `, ${s.org}` : ""} **[${s.label || "REPORTED"}]**${s.source ? ` (${s.source})` : ""}`).join("\n") || "- (none recorded -- confirm via official channels before adding)"}
+
+This list is public role information. It does not imply that these people or their institutions have endorsed or joined UnicornsMap. Outreach uses professional channels only, never personal contact data.
 
 ## Join paths
 

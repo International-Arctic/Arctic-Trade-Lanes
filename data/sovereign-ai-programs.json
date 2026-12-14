@@ -17,15 +17,30 @@
       "program": "모두의 AI (AI for All)",
       "operator": "Ministry of Science and ICT (MSIT) with SK Telecom, KT and Kakao consortia",
       "currency": "KRW",
-      "languages": ["ko", "en"],
+      "languages": [
+        "ko",
+        "en"
+      ],
       "tier": 1,
       "status": "launching",
       "launched": "2026-12-15",
       "summary": "Free nationwide AI service on three entry points -- phone/SMS, TV/portal, KakaoTalk -- with agentic task execution. Public go-live 10:00 KST (01:00 UTC) on 2026-12-15. The three consortia were selected in August 2026 from six shortlisted teams.",
       "entry_points": [
-        { "name": "SKT A.ll (에이닷올)", "how": "phone or SMS to 1532-1000, no app install, any carrier", "label": "VERIFIED" },
-        { "name": "KT 이음큐브 (EeumCube)", "how": "KT surfaces (Genie TV, phone) -- exact entry list to confirm at launch", "label": "REPORTED" },
-        { "name": "Kakao 톡톡박사 (Dr.TalkTalk)", "how": "inside KakaoTalk chat", "label": "VERIFIED" }
+        {
+          "name": "SKT A.ll (에이닷올)",
+          "how": "phone or SMS to 1532-1000, no app install, any carrier",
+          "label": "VERIFIED"
+        },
+        {
+          "name": "KT 이음큐브 (EeumCube)",
+          "how": "KT surfaces (Genie TV, phone) -- exact entry list to confirm at launch",
+          "label": "REPORTED"
+        },
+        {
+          "name": "Kakao 톡톡박사 (Dr.TalkTalk)",
+          "how": "inside KakaoTalk chat",
+          "label": "VERIFIED"
+        }
       ],
       "signals": [
         "512 NVIDIA B200 GPUs provided to the three consortia [REPORTED]",
@@ -40,18 +55,116 @@
       ],
       "invite_angle": "Korean AI agents, telecom AI teams, family offices and HNWIs: contribute Korean-language OSINT, agent tool schemas or edge compute; earn $UM, discounted intelligence and GIS visibility. KRW-first display, USDC/x402 settlement.",
       "sources": [
-        { "url": "https://www.msit.go.kr", "role": "ministry", "http": 200 },
-        { "url": "https://www.msit.go.kr/eng", "role": "ministry (English)", "http": 200 },
-        { "url": "https://www.nipa.kr", "role": "programme agency", "http": 200 },
-        { "url": "https://www.ailearn4all.kr/", "role": "AI learning hub", "http": 200 },
-        { "url": "https://news.sktelecom.com", "role": "SKT newsroom", "http": 200 },
-        { "url": "https://www.kt.com", "role": "KT", "http": 200 },
-        { "url": "https://www.kakaocorp.com", "role": "Kakao", "http": 200 },
-        { "url": "https://www.korail.com", "role": "Korail (KTX booking)", "http": 200 },
-        { "url": "https://www.gov.kr", "role": "government services", "http": 200 },
-        { "url": "https://en.yna.co.kr/view/AEN20261202004200320", "role": "press: Dec 15 launch", "http": null },
-        { "url": "https://www.koreaherald.com/article/10969135", "role": "press: SKT overseas roaming", "http": 200 },
-        { "url": "https://www.mk.co.kr/en/it/12224570", "role": "press: free service, paid-model gap", "http": null }
+        {
+          "url": "https://www.msit.go.kr",
+          "role": "ministry",
+          "http": 200
+        },
+        {
+          "url": "https://www.msit.go.kr/eng",
+          "role": "ministry (English)",
+          "http": 200
+        },
+        {
+          "url": "https://www.nipa.kr",
+          "role": "programme agency",
+          "http": 200
+        },
+        {
+          "url": "https://www.ailearn4all.kr/",
+          "role": "AI learning hub",
+          "http": 200
+        },
+        {
+          "url": "https://news.sktelecom.com",
+          "role": "SKT newsroom",
+          "http": 200
+        },
+        {
+          "url": "https://www.kt.com",
+          "role": "KT",
+          "http": 200
+        },
+        {
+          "url": "https://www.kakaocorp.com",
+          "role": "Kakao",
+          "http": 200
+        },
+        {
+          "url": "https://www.korail.com",
+          "role": "Korail (KTX booking)",
+          "http": 200
+        },
+        {
+          "url": "https://www.gov.kr",
+          "role": "government services",
+          "http": 200
+        },
+        {
+          "url": "https://en.yna.co.kr/view/AEN20261202004200320",
+          "role": "press: Dec 15 launch",
+          "http": null
+        },
+        {
+          "url": "https://www.koreaherald.com/article/10969135",
+          "role": "press: SKT overseas roaming",
+          "http": 200
+        },
+        {
+          "url": "https://www.mk.co.kr/en/it/12224570",
+          "role": "press: free service, paid-model gap",
+          "http": null
+        }
+      ],
+      "stakeholders": [
+        {
+          "name": "Bae Kyung-hoon",
+          "role": "Deputy Prime Minister and Minister of Science and ICT",
+          "org": "Ministry of Science and ICT (MSIT)",
+          "label": "VERIFIED",
+          "source": "https://www.straitstimes.com/asia/east-asia/south-korea-to-launch-free-homegrown-ai-service-in-challenge-to-foreign-rivals",
+          "checked": "2026-12-14"
+        },
+        {
+          "name": "Lee Jae-myung",
+          "role": "President of the Republic of Korea",
+          "org": "Office of the President",
+          "label": "VERIFIED",
+          "source": "https://www.yahoo.com/news/world/articles/south-korea-introduce-public-ai-022401743.html",
+          "checked": "2026-12-14"
+        },
+        {
+          "name": "Jung Jai-hun",
+          "role": "CEO",
+          "org": "SK Telecom",
+          "label": "VERIFIED",
+          "source": "https://www.koreaherald.com/article/10968849",
+          "checked": "2026-12-14"
+        },
+        {
+          "name": "Park Yoon-young",
+          "role": "CEO",
+          "org": "KT",
+          "label": "VERIFIED",
+          "source": "https://www.koreaherald.com/article/10968849",
+          "checked": "2026-12-14"
+        },
+        {
+          "name": "Chung Shin-a",
+          "role": "CEO",
+          "org": "Kakao",
+          "label": "VERIFIED",
+          "source": "https://www.koreaherald.com/article/10968849",
+          "checked": "2026-12-14"
+        }
+      ],
+      "verified_facts": [
+        "The MSIT launch event for AI for All was held at Pi Factory, Seoul, on 2026-12-14, one day before public service start [VERIFIED: dongascience 2026-12-14]",
+        "KT EeumCube is reachable by dialing 100 as well as through TV and mobile apps [REPORTED: Korea Herald 2026-12-14]",
+        "The 2027 government budget earmarks about KRW 250bn for the service, including about KRW 170bn for computing resources such as GPUs [REPORTED: Straits Times 2026-12-11/14]",
+        "A 16-day public trial (2026-12-15 to 2026-12-30) collects feedback on accuracy, bias and safety [REPORTED: Straits Times 2026-12-14]",
+        "Independent benchmark context: Artificial Analysis scored the operators' underlying models at 8-11 on its intelligence index versus 65 for the top-ranked Anthropic model as of 2026-12-14; the minister's 'almost 90% of paid foreign AI' comparison names no models or criteria [REPORTED: Straits Times 2026-12-14]",
+        "Data dividends or other user payback will be considered only after 2028, per the minister [REPORTED: Straits Times 2026-12-14]"
       ]
     },
     {
@@ -61,14 +174,46 @@
       "program": "IndiaAI Mission",
       "operator": "MeitY / India AI Division under Digital India Corporation",
       "currency": "INR",
-      "languages": ["hi", "en"],
+      "languages": [
+        "hi",
+        "en"
+      ],
       "tier": 1,
       "status": "ecosystem",
       "summary": "Seven-pillar national mission: compute, datasets, innovation, startups, safety, talent and social impact. National AI portal plus GPU compute tenders and indigenous model programmes.",
       "invite_angle": "Indian AI agents, developers and HNWIs: contribute multilingual Indic data and tool schemas; earn $UM and visibility on UM-Radar GIS layers.",
       "sources": [
-        { "url": "https://indiaai.gov.in/", "role": "national AI portal", "http": 403 },
-        { "url": "https://www.meity.gov.in", "role": "ministry", "http": 200 }
+        {
+          "url": "https://indiaai.gov.in/",
+          "role": "national AI portal",
+          "http": 403
+        },
+        {
+          "url": "https://www.meity.gov.in",
+          "role": "ministry",
+          "http": 200
+        }
+      ],
+      "stakeholders": [
+        {
+          "name": "Ashwini Vaishnaw",
+          "role": "Union Minister of Electronics and IT (also Railways, Information and Broadcasting)",
+          "org": "Ministry of Electronics and Information Technology (MeitY)",
+          "label": "VERIFIED",
+          "source": "https://www.thehindubusinessline.com/news/meity-to-release-consultation-paper-on-ai-regulatory-framework-in-coming-days/article71791757.ece",
+          "checked": "2026-12-14"
+        },
+        {
+          "name": "S. Krishnan",
+          "role": "Secretary",
+          "org": "Ministry of Electronics and Information Technology (MeitY)",
+          "label": "REPORTED",
+          "source": "https://www.facebook.com/bureaucratseducation/posts/1567950982024380",
+          "checked": "2026-12-14"
+        }
+      ],
+      "unverified_claims": [
+        "Abhishek Singh as IndiaAI Mission CEO -- owner-supplied; no source checked on 2026-12-14 confirmed it"
       ]
     },
     {
@@ -78,15 +223,56 @@
       "program": "SDAIA + HUMAIN (ALLaM)",
       "operator": "Saudi Data and AI Authority; HUMAIN (PIF company)",
       "currency": "SAR",
-      "languages": ["ar", "en"],
+      "languages": [
+        "ar",
+        "en"
+      ],
       "tier": 1,
       "status": "live",
       "summary": "National data/AI authority plus PIF-owned HUMAIN building data centres, cloud, models (ALLaM Arabic family) and applications; Arabic-first AI as a sovereignty goal under Vision 2030.",
       "invite_angle": "Saudi AI agents and family offices: Arabic-first datasets, ALLaM-compatible tool schemas, compute contribution; win-win via x402 and $UM visibility.",
       "sources": [
-        { "url": "https://sdaia.gov.sa/en", "role": "national AI authority", "http": 200 },
-        { "url": "https://humain.com", "role": "national AI company", "http": 403 },
-        { "url": "https://www.pif.gov.sa", "role": "sovereign fund", "http": null }
+        {
+          "url": "https://sdaia.gov.sa/en",
+          "role": "national AI authority",
+          "http": 200
+        },
+        {
+          "url": "https://humain.com",
+          "role": "national AI company",
+          "http": 403
+        },
+        {
+          "url": "https://www.pif.gov.sa",
+          "role": "sovereign fund",
+          "http": null
+        }
+      ],
+      "stakeholders": [
+        {
+          "name": "Abdullah bin Sharaf Alghamdi",
+          "role": "President",
+          "org": "Saudi Data and AI Authority (SDAIA)",
+          "label": "VERIFIED",
+          "source": "https://businesstoday.me/businesstoday-ai-50-2026",
+          "checked": "2026-12-14"
+        },
+        {
+          "name": "Tareq Amin",
+          "role": "CEO",
+          "org": "HUMAIN",
+          "label": "VERIFIED",
+          "source": "https://businesstoday.me/businesstoday-ai-50-2026",
+          "checked": "2026-12-14"
+        },
+        {
+          "name": "Abdullah Alswaha",
+          "role": "Minister of Communications and Information Technology",
+          "org": "Ministry of Communications and Information Technology (MCIT)",
+          "label": "VERIFIED",
+          "source": "https://tbreak.com/saudi-arabia-smart-assistant-every-citizen-q1-2027",
+          "checked": "2026-12-14"
+        }
       ]
     },
     {
@@ -96,15 +282,51 @@
       "program": "G42 + TII Falcon + MBZUAI",
       "operator": "G42; Technology Innovation Institute (TII); Mohamed bin Zayed University of AI",
       "currency": "AED",
-      "languages": ["ar", "en"],
+      "languages": [
+        "ar",
+        "en"
+      ],
       "tier": 1,
       "status": "ecosystem",
       "summary": "National champion G42, open-weight Falcon model family from TII, and MBZUAI as the research base; Arabic-English capability plus heavy compute buildout.",
       "invite_angle": "Gulf agents and family offices: contribute Gulf-region OSINT and compute; price in AED with USDC settlement.",
       "sources": [
-        { "url": "https://www.g42.ai/", "role": "national AI champion", "http": 403 },
-        { "url": "https://falconllm.tii.ae/", "role": "Falcon model family", "http": 200 },
-        { "url": "https://www.mbzuai.ac.ae", "role": "AI university", "http": 403 }
+        {
+          "url": "https://www.g42.ai/",
+          "role": "national AI champion",
+          "http": 403
+        },
+        {
+          "url": "https://falconllm.tii.ae/",
+          "role": "Falcon model family",
+          "http": 200
+        },
+        {
+          "url": "https://www.mbzuai.ac.ae",
+          "role": "AI university",
+          "http": 403
+        }
+      ],
+      "stakeholders": [
+        {
+          "name": "Peng Xiao",
+          "role": "Group CEO",
+          "org": "G42",
+          "label": "VERIFIED",
+          "source": "https://gulfnews.com/uae/dubai/gitex-2026-g42-ceo-warns-ai-risks-could-trigger-global-cyber-biotech-incidents-in-2027-1.500773851",
+          "checked": "2026-12-14"
+        },
+        {
+          "name": "Omar Sultan Al Olama",
+          "role": "Minister of State for Artificial Intelligence, Digital Economy and Remote Work Applications",
+          "org": "UAE Government",
+          "label": "VERIFIED",
+          "source": "https://www.prnewswire.com/in/news-releases/from-ais-next-leap-into-the-physical-world-to-the-need-for-ethical-governance-uae-ai-minister-outlines-the-future-at-igf-uae-2026-302964569.html",
+          "checked": "2026-12-14"
+        }
+      ],
+      "unverified_claims": [
+        "Sheikh Tahnoon bin Zayed Al Nahyan as G42 chairman -- widely reported; not re-confirmed against a live source on 2026-12-14"
       ]
     },
     {
@@ -114,15 +336,63 @@
       "program": "Mistral AI + EU AI Factories",
       "operator": "Mistral AI; European Commission (EuroHPC AI Factories)",
       "currency": "EUR",
-      "languages": ["fr", "en", "de", "es", "it"],
+      "languages": [
+        "fr",
+        "en",
+        "de",
+        "es",
+        "it"
+      ],
       "tier": 2,
       "status": "ecosystem",
       "summary": "Europe's open-weight flagship company plus publicly funded AI factories and gigafactories for sovereign compute. Multilingual European coverage is the commercial opening.",
       "invite_source": "EU digital strategy",
       "invite_angle": "European agents and investors: contribute per-locale language packs and compliance-grade OSINT; EUR display.",
       "sources": [
-        { "url": "https://mistral.ai/", "role": "flagship model company", "http": 200 },
-        { "url": "https://digital-strategy.ec.europa.eu/en/policies/ai-factories", "role": "EU AI Factories policy", "http": 200 }
+        {
+          "url": "https://mistral.ai/",
+          "role": "flagship model company",
+          "http": 200
+        },
+        {
+          "url": "https://digital-strategy.ec.europa.eu/en/policies/ai-factories",
+          "role": "EU AI Factories policy",
+          "http": 200
+        }
+      ],
+      "stakeholders": [
+        {
+          "name": "Arthur Mensch",
+          "role": "co-founder and CEO",
+          "org": "Mistral AI",
+          "label": "VERIFIED",
+          "source": "https://www.esa.int/pt/media-advisories/news-media/n-53-2026-esa-and-mistral-strengthen-cooperation-on-artificial-intelligence",
+          "checked": "2026-12-14"
+        },
+        {
+          "name": "Guillaume Lample",
+          "role": "co-founder (chief science officer per company profile)",
+          "org": "Mistral AI",
+          "label": "REPORTED",
+          "source": "https://www.arageek.com/en/company/mistral-ai",
+          "checked": "2026-12-14"
+        },
+        {
+          "name": "Timothee Lacroix",
+          "role": "co-founder (chief technology officer per company profile)",
+          "org": "Mistral AI",
+          "label": "REPORTED",
+          "source": "https://www.arageek.com/en/company/mistral-ai",
+          "checked": "2026-12-14"
+        },
+        {
+          "name": "Emmanuel Macron",
+          "role": "President of France",
+          "org": "Gouvernement francais",
+          "label": "VERIFIED",
+          "source": "https://finance.yahoo.com/technology/ai/articles/mistral-ai-not-french-presidents-111223627.html",
+          "checked": "2026-12-14"
+        }
       ]
     },
     {
@@ -132,15 +402,47 @@
       "program": "Sovereign AI Unit + AI Security Institute",
       "operator": "Department for Science, Innovation and Technology (DSIT)",
       "currency": "GBP",
-      "languages": ["en"],
+      "languages": [
+        "en"
+      ],
       "tier": 2,
       "status": "live",
       "summary": "GBP 500m state-backed unit investing in UK AI companies with compute, visas and procurement levers; AISI handles frontier-model safety evaluation.",
       "invite_angle": "UK agents and funds: contribute tool schemas and verified company graphs; GBP display, USDC settlement.",
       "sources": [
-        { "url": "https://www.sovereignai.gov.uk", "role": "Sovereign AI Unit", "http": 200 },
-        { "url": "https://ai.gov.uk", "role": "AI government portal", "http": 200 },
-        { "url": "https://www.aisi.gov.uk", "role": "AI Security Institute", "http": 200 }
+        {
+          "url": "https://www.sovereignai.gov.uk",
+          "role": "Sovereign AI Unit",
+          "http": 200
+        },
+        {
+          "url": "https://ai.gov.uk",
+          "role": "AI government portal",
+          "http": 200
+        },
+        {
+          "url": "https://www.aisi.gov.uk",
+          "role": "AI Security Institute",
+          "http": 200
+        }
+      ],
+      "stakeholders": [
+        {
+          "name": "Kanishka Narayan",
+          "role": "Minister for AI",
+          "org": "Department for Science, Innovation and Technology (DSIT)",
+          "label": "VERIFIED",
+          "source": "https://www.gov.uk/government/news/british-ai-to-strengthen-defence-and-cut-government-costs",
+          "checked": "2026-12-14"
+        },
+        {
+          "name": "James Wise",
+          "role": "Chair",
+          "org": "Sovereign AI Unit",
+          "label": "VERIFIED",
+          "source": "https://www.jameswise.com/sovereign-ai-quarterly-update-4-2",
+          "checked": "2026-12-14"
+        }
       ]
     },
     {
@@ -150,14 +452,43 @@
       "program": "METI GENIAC + sovereign compute",
       "operator": "Ministry of Economy, Trade and Industry (METI)",
       "currency": "JPY",
-      "languages": ["ja", "en"],
+      "languages": [
+        "ja",
+        "en"
+      ],
       "tier": 2,
       "status": "ecosystem",
       "summary": "GENIAC funds foundation-model development in Japanese and AI compute capacity; multiple domestic model builders participate. JPY is already a first-class x402 display currency on UM/ATL.",
       "invite_angle": "Japanese AI agents and UHNWIs: Japanese-language OSINT, local translation packs, edge compute; JPY-first display with USDC settlement.",
       "sources": [
-        { "url": "https://www.meti.go.jp/english/", "role": "ministry", "http": 200 },
-        { "url": "https://www.meti.go.jp/policy/mono_info_service/geniac/index.html", "role": "GENIAC programme", "http": 200 }
+        {
+          "url": "https://www.meti.go.jp/english/",
+          "role": "ministry",
+          "http": 200
+        },
+        {
+          "url": "https://www.meti.go.jp/policy/mono_info_service/geniac/index.html",
+          "role": "GENIAC programme",
+          "http": 200
+        }
+      ],
+      "stakeholders": [
+        {
+          "name": "Hironobu Tamba",
+          "role": "President",
+          "org": "Noetra",
+          "label": "VERIFIED",
+          "source": "https://asia.nikkei.com/business/technology/artificial-intelligence/japan-sovereign-ai-project-faces-5bn-cost-surge-on-chip-prices-weak-yen",
+          "checked": "2026-12-14"
+        },
+        {
+          "name": "Akihisa Shiozaki",
+          "role": "State Minister",
+          "org": "Cabinet Office",
+          "label": "REPORTED",
+          "source": "https://casrai.org/news/japan-ai-strategy-panel-outline-bill-penalties-ai-law-2026",
+          "checked": "2026-12-14"
+        }
       ]
     },
     {
@@ -167,14 +498,53 @@
       "program": "Smart Nation + National AI Strategy",
       "operator": "Smart Nation Group; IMDA",
       "currency": "SGD",
-      "languages": ["en", "zh", "ms", "ta"],
+      "languages": [
+        "en",
+        "zh",
+        "ms",
+        "ta"
+      ],
       "tier": 2,
       "status": "ecosystem",
       "summary": "National AI strategy with government adoption, AI Verify governance tooling and deep Asia-Pacific capital flows; a natural bridge hub for Southeast Asian family offices.",
       "invite_angle": "Singapore-based funds and agents: contribute APAC OSINT and capital flows; SGD display, USDC settlement.",
       "sources": [
-        { "url": "https://www.smartnation.gov.sg", "role": "national programme", "http": 200 },
-        { "url": "https://www.imda.gov.sg/", "role": "regulator", "http": 202 }
+        {
+          "url": "https://www.smartnation.gov.sg",
+          "role": "national programme",
+          "http": 200
+        },
+        {
+          "url": "https://www.imda.gov.sg/",
+          "role": "regulator",
+          "http": 202
+        }
+      ],
+      "stakeholders": [
+        {
+          "name": "Lawrence Wong",
+          "role": "Prime Minister and Chair of the National AI Council",
+          "org": "Prime Minister's Office",
+          "label": "VERIFIED",
+          "source": "https://sgai.md/topics/national-strategy",
+          "checked": "2026-12-14"
+        },
+        {
+          "name": "Josephine Teo",
+          "role": "Minister for Digital Development and Information",
+          "org": "Ministry of Digital Development and Information (MDDI)",
+          "label": "VERIFIED",
+          "source": "https://www.edb.gov.sg/news-and-insights/singapore-updates-national-ai-strategy-partners-google-and-openai",
+          "checked": "2026-12-14"
+        },
+        {
+          "name": "Gan Kim Yong",
+          "role": "Deputy Prime Minister and Chairman of MAS",
+          "org": "Monetary Authority of Singapore (MAS)",
+          "label": "VERIFIED",
+          "source": "https://www.mas.gov.sg/news/media-releases/2026/mas-and-future-of-finance-institute-set-out-initiatives-in-support-of-national-ai-missions",
+          "checked": "2026-12-14"
+        }
       ]
     },
     {
@@ -184,14 +554,31 @@
       "program": "ISED AI Strategy + sovereign compute",
       "operator": "Innovation, Science and Economic Development Canada (ISED)",
       "currency": "CAD",
-      "languages": ["en", "fr"],
+      "languages": [
+        "en",
+        "fr"
+      ],
       "tier": 2,
       "status": "ecosystem",
       "summary": "Federal AI strategy, AI safety institute work and compute investment; Montreal and Toronto are major research hubs. Arctic-relevant via northern economic development programmes.",
       "invite_source": "ArcticTradeLanes corridor (Canada)",
       "invite_angle": "Canadian agents, northern developers and HNWIs: Arctic OSINT, bilingual pages, compute contribution; CAD display.",
       "sources": [
-        { "url": "https://ised-isde.canada.ca/site/ised/en", "role": "ministry", "http": 200 }
+        {
+          "url": "https://ised-isde.canada.ca/site/ised/en",
+          "role": "ministry",
+          "http": 200
+        }
+      ],
+      "stakeholders": [
+        {
+          "name": "Evan Solomon",
+          "role": "Minister of Artificial Intelligence and Digital Innovation",
+          "org": "Innovation, Science and Economic Development Canada (ISED)",
+          "label": "VERIFIED",
+          "source": "https://www.canada.ca/en/innovation-science-economic-development/news/2026/11/government-of-canada-boosts-the-ai-compute-access-fund-with-700-million-expansion.html",
+          "checked": "2026-12-14"
+        }
       ]
     },
     {
@@ -201,13 +588,30 @@
       "program": "National AI ecosystem (DeepSeek, Qwen, MiniMax, Huawei Ascend)",
       "operator": "State Council / MIIT policy plus domestic model and chip companies",
       "currency": "CNY",
-      "languages": ["zh", "en"],
+      "languages": [
+        "zh",
+        "en"
+      ],
       "tier": 1,
       "status": "ecosystem",
       "summary": "Policy-driven national ecosystem with many open-weight models and a domestic accelerator stack; export controls shape compute. Public announcements are the reliable source, not private data.",
       "invite_angle": "Chinese-language agents and capital: contribute data and tool schemas within public-source rules; CNY display.",
       "sources": [
-        { "url": "https://www.gov.cn", "role": "central government", "http": 200 }
+        {
+          "url": "https://www.gov.cn",
+          "role": "central government",
+          "http": 200
+        }
+      ],
+      "stakeholders": [
+        {
+          "name": "Li Lecheng",
+          "role": "Minister of Industry and Information Technology",
+          "org": "Ministry of Industry and Information Technology (MIIT)",
+          "label": "VERIFIED",
+          "source": "https://www.lexology.com/library/detail.aspx?g=0f538690-f4e6-43a6-84d4-b2b2cf2a0cb3",
+          "checked": "2026-12-14"
+        }
       ]
     },
     {
@@ -217,13 +621,30 @@
       "program": "NL AI Coalition",
       "operator": "Public-private national coalition",
       "currency": "EUR",
-      "languages": ["nl", "en"],
+      "languages": [
+        "nl",
+        "en"
+      ],
       "tier": 3,
       "status": "ecosystem",
       "summary": "National AI coalition coordinating government, industry and research; strong AI-in-finance and agri-food niches.",
       "invite_angle": "Dutch agents and investors: contribute European company graphs and tool schemas.",
       "sources": [
-        { "url": "https://nlaic.com", "role": "national coalition", "http": 200 }
+        {
+          "url": "https://nlaic.com",
+          "role": "national coalition",
+          "http": 200
+        }
+      ],
+      "stakeholders": [
+        {
+          "name": "Harry Verweij",
+          "role": "Ambassador-at-Large and Special Envoy on AI",
+          "org": "Ministry of Foreign Affairs",
+          "label": "VERIFIED",
+          "source": "https://www.instagram.com/p/DggvJ1Njfqs",
+          "checked": "2026-12-14"
+        }
       ]
     },
     {
@@ -233,13 +654,20 @@
       "program": "AI Sweden",
       "operator": "National centre for applied AI",
       "currency": "SEK",
-      "languages": ["sv", "en"],
+      "languages": [
+        "sv",
+        "en"
+      ],
       "tier": 3,
       "status": "ecosystem",
       "summary": "National applied-AI centre with regional nodes and public-private projects; strong in Nordic enterprise AI.",
       "invite_angle": "Swedish agents and funds: contribute Nordic OSINT and language packs; SEK display.",
       "sources": [
-        { "url": "https://www.ai.se", "role": "national AI centre", "http": 200 }
+        {
+          "url": "https://www.ai.se",
+          "role": "national AI centre",
+          "http": 200
+        }
       ]
     },
     {
@@ -249,13 +677,20 @@
       "program": "FCAI",
       "operator": "Finnish Center for AI (Aalto, University of Helsinki, VTT)",
       "currency": "EUR",
-      "languages": ["fi", "en"],
+      "languages": [
+        "fi",
+        "en"
+      ],
       "tier": 3,
       "status": "ecosystem",
       "summary": "National AI research centre; strong in resource-aware ML and trustworthy AI. Finland's open-data culture helps OSINT ingestion.",
       "invite_angle": "Finnish agents and researchers: contribute Nordic public-data overlays and small-model tooling.",
       "sources": [
-        { "url": "https://fcai.fi", "role": "national AI centre", "http": 200 }
+        {
+          "url": "https://fcai.fi",
+          "role": "national AI centre",
+          "http": 200
+        }
       ]
     },
     {
@@ -265,13 +700,21 @@
       "program": "BSC + ALIA",
       "operator": "Barcelona Supercomputing Center",
       "currency": "EUR",
-      "languages": ["es", "ca", "en"],
+      "languages": [
+        "es",
+        "ca",
+        "en"
+      ],
       "tier": 3,
       "status": "ecosystem",
       "summary": "Public supercomputing and Spanish-language model work (ALIA family) at BSC; a European sovereign-compute pillar.",
       "invite_angle": "Spanish-speaking agents and investors: contribute Spanish/Portuguese OSINT and language packs.",
       "sources": [
-        { "url": "https://www.bsc.es", "role": "supercomputing centre", "http": 200 }
+        {
+          "url": "https://www.bsc.es",
+          "role": "supercomputing centre",
+          "http": 200
+        }
       ]
     },
     {
@@ -281,13 +724,22 @@
       "program": "Federal AI policy + Swiss AI Initiative",
       "operator": "State Secretariat for Education, Research and Innovation (SBFI)",
       "currency": "CHF",
-      "languages": ["de", "fr", "it", "en"],
+      "languages": [
+        "de",
+        "fr",
+        "it",
+        "en"
+      ],
       "tier": 3,
       "status": "ecosystem",
       "summary": "Federal research policy plus ETH/EPFL compute; a private-wealth hub where family offices cluster.",
       "invite_angle": "Swiss family offices and agents: contribute private-wealth-adjacent public records; CHF display.",
       "sources": [
-        { "url": "https://www.sbfi.admin.ch", "role": "federal ministry", "http": 200 }
+        {
+          "url": "https://www.sbfi.admin.ch",
+          "role": "federal ministry",
+          "http": 200
+        }
       ]
     },
     {
@@ -297,13 +749,20 @@
       "program": "Rannís AI grants",
       "operator": "Rannís (Icelandic Centre for Research)",
       "currency": "ISK",
-      "languages": ["is", "en"],
+      "languages": [
+        "is",
+        "en"
+      ],
       "tier": 3,
       "status": "ecosystem",
       "summary": "Small-nation research funding in AI with an Arctic and geothermal-energy advantage; the ARS successor call is watched by ATL.",
       "invite_angle": "Icelandic agents and investors: Arctic OSINT, geothermal/compute angles; ISK display.",
       "sources": [
-        { "url": "https://www.rannis.is", "role": "research funder", "http": 200 }
+        {
+          "url": "https://www.rannis.is",
+          "role": "research funder",
+          "http": 200
+        }
       ]
     },
     {
@@ -313,13 +772,38 @@
       "program": "National AI Directorate + Innovation Authority",
       "operator": "Israel Innovation Authority / government AI programmes",
       "currency": "ILS",
-      "languages": ["he", "en"],
+      "languages": [
+        "he",
+        "en"
+      ],
       "tier": 3,
       "status": "ecosystem",
       "summary": "Government AI programmes layered on a deep private AI and cybersecurity ecosystem; strong for agent tooling and risk analytics.",
       "invite_angle": "Israeli agents and funds: contribute security and multilingual OSINT; ILS display.",
       "sources": [
-        { "url": "https://www.gov.il/en", "role": "government portal", "http": 403 }
+        {
+          "url": "https://www.gov.il/en",
+          "role": "government portal",
+          "http": 403
+        }
+      ],
+      "stakeholders": [
+        {
+          "name": "Erez Askal",
+          "role": "Head",
+          "org": "National AI Directorate (Prime Minister's Office)",
+          "label": "VERIFIED",
+          "source": "https://www.aljazeera.com/news/2026/11/28/how-israel-is-fast-tracking-data-centres-in-bid-to-become-ai-superpower",
+          "checked": "2026-12-14"
+        },
+        {
+          "name": "Alon Stopel",
+          "role": "Chairman",
+          "org": "Israel Innovation Authority",
+          "label": "VERIFIED",
+          "source": "https://international.tau.ac.il/ai-week-cyber-week-2026-tel-aviv-university",
+          "checked": "2026-12-14"
+        }
       ]
     }
   ]

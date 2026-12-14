@@ -20,6 +20,29 @@ Rules for using it:
 - Read the registry; never invent a URL. A source not in the registry must be verified before it is cited.
 - Add a program only with an official URL that answers 200, or a documented bot block on an official domain.
 - Refresh link health with `node scripts/sovereign-ai.mjs --check-urls` and record the result.
+- Named public stakeholders live in each program's `stakeholders[]` (name, role, org, label, source, checked date). Treat them as a map of the public team, not as endorsers: re-check the role before outreach, never infer a private contact, and never imply the person or their institution has joined UnicornsMap.
+## Stakeholder map
+
+Each program entry may carry `stakeholders[]` -- named people in long-term responsible roles (minister, agency head, company CEO, programme lead), each with `role`, `org`, a claim `label` and the `source` URL that was checked. As of 2026-12-14 the registry holds 28 named stakeholders across 12 of 17 programs. Read them with `node scripts/sovereign-ai.mjs --docs` (section "Public team on record") or `--stats`.
+
+Rules:
+- A stakeholder is a public office-holder and an OSINT node, never a private lead. No contact data, no net worth, no residence, no family -- ever.
+- Only `[VERIFIED]` (official source or two independent outlets) or `[REPORTED]` (one credible outlet) names enter the registry; anything less stays in `unverified_claims`. The gate rejects `[UNVERIFIED]` stakeholders.
+- Re-check a role before any outreach; appointments change. If a name cannot be re-confirmed, demote it to `[REPORTED]` or drop it.
+- Outreach goes through official channels only, and every draft states that the program is an OSINT node and no endorsement is implied.
+- A program with no recorded stakeholders is not friendless -- it is simply unverified. Discover the public team from its official site before adding anyone.
+
+## Stakeholder map (who is responsible, by full name)
+
+Each registry entry may carry a `stakeholders` array: `{name, role, org, label, source, checked}`. It currently names 28 people across 12 programmes (for example Bae Kyung-hoon at MSIT, Jung Jai-hun at SK Telecom, Park Yoon-young at KT, Chung Shin-a at Kakao for KR; Ashwini Vaishnaw at MeitY for IN; Abdullah bin Sharaf Alghamdi at SDAIA and Tareq Amin at HUMAIN for SA; Peng Xiao at G42 and Omar Sultan Al Olama for AE; Arthur Mensch at Mistral AI for FR; Kanishka Narayan and James Wise for GB; Hironobu Tamba at Noetra for JP; Lawrence Wong, Josephine Teo and Gan Kim Yong for SG; Evan Solomon at ISED for CA; Li Lecheng at MIIT for CN; Harry Verweij for NL; Erez Askal and Alon Stopel for IL).
+
+Rules:
+- The registry is the only source of names. Never add a person from memory; verify the current role against a live source and record that URL.
+- `[VERIFIED]` = the role is stated by an official page or two independent outlets. `[REPORTED]` = one outlet or the owner's submission, not re-confirmed. A name you cannot confirm goes to `unverified_claims`, not to `stakeholders`.
+- Re-check a role before any outreach; a stale title poisons a draft.
+- These are public officials and executives: professional channels only, no personal contact data, and never imply they or their institutions have endorsed or joined UnicornsMap.
+- Private wealth holders are never listed by name here. UHNWI/HNWI profiles come only from public records and are never doxxed.
+- Regenerate `docs/SOVEREIGN-AI-PROGRAMS.md` (`--docs`) after editing; the gate `--check` rejects duplicate names, bad labels and non-https sources.
 
 ## Claim discipline (non-negotiable)
 
@@ -32,7 +55,7 @@ Never invent an attendee, a net worth, a deal, a date, a model name or a figure.
 
 ## Korea layer ($KRW) -- first-class
 
-Korea's national service **모두의 AI (AI for All)** goes live **2026-12-15 10:00 KST (01:00 UTC)** on three entry points run by SK Telecom, KT and Kakao: phone/SMS (SKT A.ll, 1532-1000), KT surfaces (이음큐브 -- exact entry list to confirm at launch), KakaoTalk (Kakao 톡톡박사). The full Korean prompt is `docs/prompts/KR-MODU-AI.prompt.md`; load it when the cycle touches KR.
+Korea's national service **모두의 AI (AI for All)** goes live **2026-12-15 10:00 KST (01:00 UTC)** on three entry points run by SK Telecom, KT and Kakao: phone/SMS (SKT A.ll, 1532-1000), KT (이음큐브 -- dial 100, TV and mobile apps [REPORTED]), KakaoTalk (Kakao 톡톡박사). Public team on record: MSIT Minister Bae Kyung-hoon, SK Telecom CEO Jung Jai-hun, KT CEO Park Yoon-young, Kakao CEO Chung Shin-a (see the registry). The full Korean prompt is `docs/prompts/KR-MODU-AI.prompt.md`; load it when the cycle touches KR.
 
 Korean rules:
 - KRW-first display; settlement stables (USDC) with a KRW indication. Never tell a Korean user they paid in won when they paid USDC.
