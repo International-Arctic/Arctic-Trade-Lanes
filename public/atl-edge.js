@@ -35,7 +35,7 @@
   if ("serviceWorker" in navigator && secure) {
     addEventListener("load", function () {
       navigator.serviceWorker
-        .register("/sw.js?v=3", { scope: "/", updateViaCache: "none" })
+        .register("/sw.js?v=4", { scope: "/", updateViaCache: "none" })
         .then(postProfile)
         .catch(function () {});
       navigator.serviceWorker.addEventListener("controllerchange", postProfile);
@@ -203,6 +203,10 @@
   flushQueue();
 
   addEventListener("online", show);
+
+  /* An install prompt while the link is down cannot complete, and it would sit
+     on top of the map's own offline pill: hide it until the connection returns. */
+  addEventListener("offline", remove);
   addEventListener("beforeinstallprompt", function (e) {
     e.preventDefault();
     deferred = e;

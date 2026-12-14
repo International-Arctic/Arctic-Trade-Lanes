@@ -6,10 +6,14 @@ on:
     paths:
       - "**/*.json"
       - "**/*.geojson"
+      - "**/*.js"
+      - "**/*.mjs"
       - "data/**"
       - "public/data/**"
       - "docs/**"
       - "**/*.md"
+      - "**/*.js"
+      - "**/*.mjs"
   workflow_dispatch:
 permissions:
   contents: read
@@ -41,6 +45,16 @@ jobs:
                 if ! jq empty "$f" >/dev/null 2>&1; then echo "::error file=$f::invalid JSON"; fail=1; fi ;;
             esac
           done < changed.txt
+          exit $fail      - name: JavaScript syntax
+        run: |
+          fail=0
+          while IFS= read -r f; do
+            case "$f" in
+              *.js|*.mjs)
+                [ -f "$f" ] || continue
+                if ! node --check "$f"; then echo "::error file=$f::syntax error"; fail=1; fi ;;
+            esac
+          done < changed.txt
           exit $fail
       - name: Secret patterns
         run: |
@@ -49,6 +63,17 @@ jobs:
           while IFS= read -r f; do
             [ -f "$f" ] || continue
             if grep -nEI "$pat" "$f"; then echo "::error file=$f::possible secret"; fail=1; fi
+          done < changed.txt
+          exit $fail
+      - name: JS syntax
+        run: |
+          fail=0
+          while IFS= read -r f; do
+            case "$f" in
+              *.js|*.mjs)
+                [ -f "$f" ] || continue
+                if ! node --check "$f" >/dev/null 2>&1; then echo "::error file=$f::JS syntax error"; fail=1; fi ;;
+            esac
           done < changed.txt
           exit $fail
       - name: Size guard (single file over 25 MB)

@@ -21,9 +21,9 @@ export const EDGE_HEAD = [
   '<link rel="dns-prefetch" href="https://unicornsmap.com">',
 ].join("\n");
 
-// ?v=2 busts a long-lived edge copy of the boot script; bump together with the
+// ?v=3 busts a long-lived edge copy of the boot script; bump together with the
 // "/sw.js?v=N" registration in public/atl-edge.js when the worker changes.
-export const EDGE_BOOT = '<script src="/atl-edge.js?v=2" defer></script>';
+export const EDGE_BOOT = '<script src="/atl-edge.js?v=3" defer></script>';
 
 export function edgeHead(html: string): string {
   if (/rel=["']manifest["']/.test(html)) return html;

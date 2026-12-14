@@ -6,12 +6,73 @@
  * badges. Geometry, filters, hover, click and every line/text style are the
  * originals -- nothing is added to or removed from the map data.
  * Icons shrink at overview resolutions and grow when zoomed in.
+ *
+ * Edge-aware since 2026-12-14: the same page is opened on phones, foldables,
+ * laptops, TVs and hubs, online and offline. The script classifies the device
+ * from the browser's own floor readings (no fingerprinting, nothing stored or
+ * sent), scales the decorative glyphs to match, registers the offline worker so
+ * the polar tiles survive a lost connection, and shows one small status pill
+ * when the map is running from cache.
+ *
  * Kill switch: localStorage 'atl-icons' = 'off' (then reload).
  * No photographs, no brand marks: one hand-drawn glyph per class.
  */
 (function () {
   if (window.__atlMapIcons) return;
   if (window.localStorage && window.localStorage.getItem("atl-icons") === "off") return;
+
+  /* Device + link profile: same thresholds as the edge bootstrap
+     (atl-edge.js), so a phone, a TV and a workstation agree everywhere. */
+  var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+  var saveData = !!(conn && conn.saveData);
+  var mem = navigator.deviceMemory || 4;
+  var cores = navigator.hardwareConcurrency || 4;
+  var tier = saveData || mem <= 2 || cores <= 2 ? "lite" : mem >= 8 && cores >= 8 ? "full" : "std";
+
+  function netFactor() {
+    if (saveData) return 0.82;
+    var et = conn && conn.effectiveType;
+    if (et === "slow-2g" || et === "2g") return 0.7;
+    if (et === "3g") return 0.88;
+    if (tier === "lite") return 0.82;
+    return tier === "full" ? 1.05 : 1;
+  }
+
+  function publishNet() {
+    var net = {
+      online: navigator.onLine !== false,
+      effectiveType: (conn && conn.effectiveType) || (navigator.onLine === false ? "offline" : "online"),
+      saveData: saveData,
+      tier: tier,
+      icons: netFactor()
+    };
+    window.__atlMapNet = net;
+    var root = document.documentElement;
+    if (root) {
+      root.setAttribute("data-atl-online", net.online ? "1" : "0");
+      root.setAttribute("data-atl-device", tier);
+      if (saveData) root.setAttribute("data-atl-save-data", "1");
+    }
+    return net;
+  }
+  publishNet();
+
+  /* One root-scope worker, already conservative: money paths are never cached.
+     Registering from the map page is what gives / the same offline tiles the
+     atlas and /dp-world pages already had. */
+  var secure = location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1";
+  function postProfile() {
+    if (navigator.serviceWorker && navigator.serviceWorker.controller) {
+      navigator.serviceWorker.controller.postMessage({ type: "device-profile", tier: tier, saveData: saveData });
+    }
+  }
+  if ("serviceWorker" in navigator && secure) {
+    addEventListener("load", function () {
+      navigator.serviceWorker.register("/sw.js?v=4", { scope: "/", updateViaCache: "none" }).then(postProfile).catch(function () {});
+      navigator.serviceWorker.addEventListener("controllerchange", postProfile);
+      if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {});
+    });
+  }
 
   var GLYPHS = {
     anchor: '<path d="M12 2.4a2.3 2.3 0 0 1 1.2 4.3V8h3v1.9h-3v9c2.3-.3 4-1.8 4.8-3.9l-1.7.4 1.5-3.5 3.3 1.1-1.8.6c-1.1 3.4-3.8 5.7-7.3 6.1v.1h-2v-.1c-3.5-.4-6.2-2.7-7.3-6.1l-1.8-.6 3.3-1.1 1.5 3.5-1.7-.4C6.8 15.1 8.5 16.6 10.8 17V9.9h-3V8h3V6.7A2.3 2.3 0 0 1 12 2.4z"/>',
@@ -98,12 +159,16 @@
     return null;
   }
 
+  function detailFactor(resolution) {
+    return zoomFactor(resolution) * netFactor();
+  }
+
   function specFor(cls, li, resolution) {
     if (!cls) return null;
     var s = SPECS[cls];
     if (!s) return null;
-    var scale = s.scale * zoomFactor(resolution);
-    if (li === 8 && (cls === "tanker" || cls === "icebreaker")) scale = 0.5 * zoomFactor(resolution);
+    var scale = s.scale * detailFactor(resolution);
+    if (li === 8 && (cls === "tanker" || cls === "icebreaker")) scale = 0.5 * detailFactor(resolution);
     return { color: s.color, glyph: s.glyph, scale: scale, z: 20 };
   }
 
@@ -122,7 +187,7 @@
         var cls = classOf(p, idx);
         var spec = specFor(cls, idx, resolution);
         if (!spec) return style;
-        var bucket = zoomFactor(resolution).toFixed(2);
+        var bucket = detailFactor(resolution).toFixed(2);
         var arr = Array.isArray(style) ? style : [style];
         var out = [];
         for (var i = 0; i < arr.length; i++) {
@@ -142,8 +207,128 @@
       layer.__atlIconWrapped = true;
       wrapped.push(idx);
     });
-    window.__atlMapIcons = { version: 2, wrapped: wrapped, specs: Object.keys(SPECS) };
+    window.__atlMapIcons = { version: 3, wrapped: wrapped, specs: Object.keys(SPECS), tier: tier };
+    mountStatus(map);
+    fixIceDate(map);
     return wrapped.length > 0;
+  }
+
+  /* Offline pill: the only string this file owns. It says the map is running
+     from cache, not that something failed. Hidden again the moment the link
+     returns. Positions itself inside the map container, bottom-left, above the
+     safe area and below the install chip. */
+  var OFFLINE = {
+    en: "Offline · cached map", ru: "Офлайн · карта из кеша", zh: "离线 · 缓存地图", ja: "オフライン · キャッシュ地図", ko: "오프라인 · 캐시 지도",
+    el: "Εκτός σύνδεσης · χάρτης από μνήμη", de: "Offline · Karte aus dem Cache", nl: "Offline · kaart uit cache", fr: "Hors ligne · carte en cache",
+    es: "Sin conexión · mapa en caché", it: "Offline · mappa in cache", pt: "Offline · mapa em cache", tr: "Çevrimdışı · önbellek harita",
+    ar: "دون اتصال · خريطة مخزّنة", hi: "ऑफ़लाइन · कैश मानचित्र", vi: "Ngoại tuyến · bản đồ đã lưu", id: "Luring · peta tersimpan",
+    da: "Offline · kort fra cache", fi: "Offline · kartta välimuistista", sv: "Offline · karta från cache", nb: "Offline · kart fra cache",
+    is: "Ótengdur · kort úr skyndiminni", cs: "Offline · mapa z mezipaměti"
+  };
+  function offlineText() {
+    var lang = (document.documentElement && document.documentElement.lang) || navigator.language || "en";
+    return OFFLINE[String(lang).toLowerCase().slice(0, 2)] || OFFLINE.en;
+  }
+
+  var statusEl = null;
+  function mountStatus(map) {
+    if (statusEl) return paintStatus();
+    var host = map.getTargetElement && map.getTargetElement();
+    host = host && host.parentElement;
+    if (!host) return;
+    try { if (getComputedStyle(host).position === "static") host.style.position = "relative"; } catch (_) {}
+    statusEl = document.createElement("div");
+    statusEl.setAttribute("role", "status");
+    statusEl.setAttribute("aria-live", "polite");
+    statusEl.style.cssText = [
+      "position:absolute",
+      "left:max(10px,env(safe-area-inset-left))",
+      "bottom:max(10px,env(safe-area-inset-bottom))",
+      "z-index:1200",
+      "display:none",
+      "align-items:center",
+      "gap:6px",
+      "padding:5px 9px",
+      "border:1px solid #24344d",
+      "border-radius:999px",
+      "background:rgba(13,22,38,.92)",
+      "color:#e5edf7",
+      "font:11px/1.3 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif",
+      "pointer-events:none",
+      "box-shadow:0 4px 18px rgba(0,0,0,.4)",
+    ].join(";");
+    host.appendChild(statusEl);
+    paintStatus();
+  }
+
+  function paintStatus() {
+    if (!statusEl) return;
+    var online = navigator.onLine !== false;
+    statusEl.style.display = online ? "none" : "flex";
+    if (online) return;
+    statusEl.textContent = "";
+    var dot = document.createElement("span");
+    dot.style.cssText = "width:7px;height:7px;border-radius:50%;background:#fbbf24;display:inline-block";
+    statusEl.appendChild(dot);
+    statusEl.appendChild(document.createTextNode(offlineText()));
+  }
+
+  addEventListener("online", function () { publishNet(); paintStatus(); });
+  addEventListener("offline", function () { publishNet(); paintStatus(); });
+  if (conn && conn.addEventListener) {
+    conn.addEventListener("change", function () {
+      publishNet();
+      if (window.__atlMap && window.__atlMap.render) window.__atlMap.render();
+    });
+  }
+
+  /* Sea-ice raster date: the SPA asks NASA GIBS for YESTERDAY's MODIS NRT
+     imagery. The NRT product lags in reality (it ended 2026-12-02 while the
+     map asked for 2026-12-13), and then every ice tile is a 404 and the polar
+     cap loses its ice overlay with no error shown. Probe back from the
+     requested day (one tiny tile per day, 21 days max) and clamp the source
+     to the newest day that answers. The resolved day is kept per session. */
+  var ICE_KEY = "atl-ice-date";
+  function applyIce(src, base, oldDay, day) {
+    if (!day || oldDay === day) return;
+    src.setUrl(base.replace("/" + oldDay + "/", "/" + day + "/"));
+    if (src.refresh) src.refresh();
+    /* refresh() reloads the source, but the map only re-requests tiles on its
+       next frame: without this the corrected date sits idle until a pan. */
+    if (window.__atlMap && window.__atlMap.render) window.__atlMap.render();
+    if (window.__atlMapIcons) window.__atlMapIcons.iceDate = day;
+  }
+  function probeIce(base, days, done) {
+    if (navigator.onLine === false || days > 21) return done(null);
+    var day = new Date(Date.now() - days * 864e5).toISOString().slice(0, 10);
+    var url = base.replace(/\/\d{4}-\d{2}-\d{2}\//, "/" + day + "/").replace("{z}/{y}/{x}", "1/0/0");
+    fetch(url, { mode: "cors" }).then(function (r) {
+      if (r.ok) return done(day);
+      probeIce(base, days + 1, done);
+    }, function () {
+      probeIce(base, days + 1, done);
+    });
+  }
+  function fixIceDate(map) {
+    var layers = map.getLayers();
+    for (var i = 0; i < layers.getLength(); i++) {
+      (function (src) {
+        if (!src || typeof src.getUrls !== "function") return;
+        var urls = src.getUrls() || [];
+        var base = null;
+        for (var j = 0; j < urls.length; j++) if (urls[j].indexOf("gibs.earthdata") >= 0) base = urls[j];
+        var m = base && /\/(\d{4}-\d{2}-\d{2})\//.exec(base);
+        if (!m) return;
+        var cached = null;
+        try { cached = sessionStorage.getItem(ICE_KEY); } catch (_) {}
+        if (cached) return applyIce(src, base, m[1], cached);
+        probeIce(base, 1, function (day) {
+          if (!day) return;
+          try { sessionStorage.setItem(ICE_KEY, day); } catch (_) {}
+          applyIce(src, base, m[1], day);
+        });
+      })(layers.item(i).getSource());
+    }
   }
 
   var tries = 0;
@@ -151,6 +336,7 @@
     tries++;
     if (start(window.ol, window.__atlMap)) {
       clearInterval(timer);
+      paintStatus();
     } else if (tries > 240) {
       clearInterval(timer);
     }
