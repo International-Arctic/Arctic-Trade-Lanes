@@ -13,7 +13,7 @@
 const CORE_V = document.querySelector('meta[name="ec-core-v"]')?.content || "1";
 const {
   BM25Index, EdgeRouter, ToolRegistry, VectorIndex, RagPipeline, QueryCache, RagSyncLog,
-  benchMatmul, chooseModel, chunkText, detectCapabilities, ragProfileFor, linkBudgetRows, LINK_ROWS, x402Header,
+  benchMatmul, chooseModel, chunkText, detectCapabilities, ragProfileFor, linkBudgetRows, EXTENDED_LINK_ROWS, linkHint, x402Header,
 } = await import(`/edge/edge-core.mjs?v=${CORE_V}`);
 
 const $ = (id) => document.getElementById(id);
@@ -120,10 +120,14 @@ function wireConnectivity(caps) {
   if (conn.downlink) bits.push(`${conn.downlink} Mbps down`);
   if (conn.rtt) bits.push(`${conn.rtt} ms RTT`);
   if (conn.saveData) bits.push("data saver on");
+  /* RTT alone cannot tell a satellite from a busy tower, so the hint is
+     labelled as an inference with its confidence -- never a provider name. */
+  const hint = linkHint({ online: !offline, effectiveType: conn.effectiveType, rtt: conn.rtt, downlink: conn.downlink });
   if (el) {
     el.innerHTML = `<b>${offline ? "Offline" : row ? row[0] : "unknown link"}</b>` +
       (bits.length ? ` <span>${bits.join(" · ")}</span>` : "") +
-      `<p class="small mut">${offline ? "Offline: the index and cached map tiles still work; nothing is fetched until you are back online." : row ? row[1] : "Connection type unknown; the budget stays at the phone floor."}</p>`;
+      (hint.kind !== "unknown" ? ` <span class="chip">${hint.label}${hint.confidence !== "high" ? ` · ${hint.confidence} confidence` : ""}</span>` : "") +
+      `<p class="small mut">${offline ? "Offline: the index and cached map tiles still work; nothing is fetched until you are back online." : row ? row[1] : "Connection type unknown; the budget stays at the phone floor."}${hint.why.length ? ` ${hint.why.join("; ")}.` : ""}</p>`;
   }
   if (conn.addEventListener && !conn.__atlWired) {
     conn.__atlWired = true;
@@ -156,7 +160,7 @@ function renderLinkLab(caps) {
   const sel = localStorage.getItem(LINK_KEY) || "";
   const btns = $("ec-link-sim");
   if (btns) {
-    const links = [["", "Live"], ...LINK_ROWS.map((l) => [l, l === "offline" ? "Offline" : l.toUpperCase()])];
+    const links = [["", "Live"], ...EXTENDED_LINK_ROWS.map((l) => [l, l === "offline" ? "Offline" : l.toUpperCase()])];
     btns.replaceChildren(...links.map(([v, label]) => {
       const b = document.createElement("button");
       b.type = "button";
@@ -180,7 +184,7 @@ function renderLinkLab(caps) {
   }
   const table = $("ec-link-table");
   if (table) {
-    table.replaceChildren(...linkBudgetRows(caps).map((r) => {
+    table.replaceChildren(...linkBudgetRows(caps, { rows: EXTENDED_LINK_ROWS }).map((r) => {
       const row = document.createElement("div");
       row.className = "link-row";
       row.dataset.on = r.link === sel ? "yes" : "no";

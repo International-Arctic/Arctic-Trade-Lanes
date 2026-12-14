@@ -71,6 +71,16 @@ describe("link-aware pacing", () => {
     expect(p.skipAboveBytes).toBe(0);
     expect(p.why).toContain("offline");
   });
+
+  test("satellite latency paces on round-trip time, never on a provider name", () => {
+    expect(pacingFor({ effectiveType: "4g", rtt: 50 })).toMatchObject({ delayMs: 400, skipAboveBytes: Infinity });
+    expect(pacingFor({ effectiveType: "4g", rtt: 150 })).toMatchObject({ delayMs: 1000, skipAboveBytes: 512 * 1024 });
+    const geo = pacingFor({ effectiveType: "4g", rtt: 620 });
+    expect(geo).toMatchObject({ delayMs: 3000, skipAboveBytes: 256 * 1024 });
+    expect(JSON.stringify(geo)).not.toMatch(/starlink|kuiper|oneweb|viasat|inmarsat/i);
+    /* A strict 2G reading still wins over a high RTT: the smaller budget is safer. */
+    expect(pacingFor({ effectiveType: "2g", rtt: 620 }).skipAboveBytes).toBe(128 * 1024);
+  });
 });
 
 describe("cross-tab totals and link label", () => {

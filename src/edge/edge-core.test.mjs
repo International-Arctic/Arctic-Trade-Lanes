@@ -21,6 +21,10 @@ import {
   ragProfileFor,
   linkBudgetRows,
   LINK_ROWS,
+  EXTENDED_LINK_ROWS,
+  LINK_META,
+  linkHint,
+  terminalBudget,
   HARDWARE_PROFILES,
   extractAnswer,
   expandQuery,
@@ -888,5 +892,65 @@ describe("link lab (2G / 3G / 4G / 5G / offline)", () => {
     expect(rows["offline"].why.join(" ")).toContain("offline");
     const tv = linkBudgetRows({ tier: "hub", formFactor: "tv" });
     expect(tv.every((r) => r.shards === 0)).toBe(true);
+  });
+});
+
+describe("satellite and 6G links (LEO / GEO / direct-to-cell / 6G)", () => {
+  const hub = { tier: "hub", formFactor: "desktop", online: true };
+
+  test("6G is a capacity note, not a downgrade: the local index still sets k", () => {
+    const g6 = ragProfileFor({ ...hub, effectiveType: "6g" });
+    const g5 = ragProfileFor({ ...hub, effectiveType: "5g" });
+    expect(g6.k).toBe(g5.k);
+    expect(g6.shards).toBe(g5.shards);
+    expect(g6.why.join(" ")).toContain("IMT-2030");
+  });
+
+  test("GEO latency disables fan-out, LEO keeps it, direct-to-cell drops a class", () => {
+    expect(ragProfileFor({ ...hub, effectiveType: "geo" }).shards).toBe(0);
+    expect(ragProfileFor({ ...hub, effectiveType: "geo" }).why.join(" ")).toContain("600 ms");
+    expect(ragProfileFor({ ...hub, effectiveType: "leo" }).shards).toBe(4);
+    const d2c = ragProfileFor({ ...hub, effectiveType: "d2c" });
+    expect(d2c.class).toBe("laptop");
+    expect(d2c.shards).toBe(0);
+  });
+
+  test("offline wins over every satellite reading", () => {
+    const p = ragProfileFor({ ...hub, online: false, effectiveType: "leo" });
+    expect(p.shards).toBe(0);
+    expect(p.why.join(" ")).toContain("offline");
+  });
+
+  test("the extended table is opt-in: 5 rows by default, 9 with EXTENDED_LINK_ROWS", () => {
+    const caps = { tier: "phone", formFactor: "phone" };
+    expect(linkBudgetRows(caps)).toHaveLength(5);
+    expect(linkBudgetRows(caps, { rows: EXTENDED_LINK_ROWS }).map((r) => r.link)).toEqual(EXTENDED_LINK_ROWS);
+  });
+
+  test("linkHint infers satellite-ish latency from RTT only, with low confidence and no provider claim", () => {
+    expect(linkHint({ online: true, effectiveType: "4g", rtt: 30, downlink: 20 }).kind).toBe("terrestrial");
+    const geo = linkHint({ online: true, effectiveType: "4g", rtt: 620 });
+    expect(geo.kind).toBe("satellite");
+    expect(geo.confidence).toBe("low");
+    expect(JSON.stringify(geo)).not.toMatch(/starlink|kuiper|oneweb|viasat|inmarsat/i);
+    expect(linkHint({ online: false, rtt: 600 }).kind).toBe("none");
+    expect(linkHint({ online: true, effectiveType: "5g" }).kind).toBe("unknown");
+  });
+
+  test("terminal classes map to their own budget: handheld is phone-lite with no shards", () => {
+    const handheld = terminalBudget(hub, "handheld");
+    expect(handheld.terminal.id).toBe("handheld");
+    expect(handheld.profile.class).toBe("phone-lite");
+    expect(handheld.profile.shards).toBe(0);
+    expect(terminalBudget(hub, "maritime").profile.shards).toBe(0);
+    expect(terminalBudget(hub, "nope").terminal.id).toBe("flat-panel");
+    expect(terminalBudget(hub, "flat-panel").profile.class).toBe("hub");
+  });
+
+  test("LINK_META keeps the orbit geometry honest", () => {
+    expect(LINK_META.leo.orbit).toBe("LEO");
+    expect(LINK_META.geo.orbit).toBe("GEO");
+    expect(LINK_META.geo.rttMs).toBeGreaterThan(LINK_META.leo.rttMs * 5);
+    expect(LINK_META["6g"].target).toBe(true);
   });
 });

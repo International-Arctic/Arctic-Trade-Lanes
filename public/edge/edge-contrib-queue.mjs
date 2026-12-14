@@ -38,10 +38,14 @@ export function pendingOrder(queue) {
  *  - 4G/5G: 400 ms between jobs, no size limit
  *  - 3G: 1.2 s, skip a single job above 512 KB
  *  - 2G/slow-2G or save-data: 4 s, skip above 128-256 KB
+ *  - satellite-ish latency (RTT >= 120 ms): 1 s, skip above 512 KB; a
+ *    high-latency path (RTT >= 400 ms, GEO or a congested cell) gets 3 s and
+ *    256 KB, because every round trip is paid twice
  *  - offline: nothing at all until `online`
  * Save-data on wifi is not throttled (the reading is a metered-link signal).
+ * RTT is a hint, never an identification of the operator or orbit.
  */
-export function pacingFor({ effectiveType = "", saveData = false, type = "", online = true } = {}) {
+export function pacingFor({ effectiveType = "", saveData = false, type = "", online = true, rtt = 0 } = {}) {
   if (online === false) return { delayMs: 4000, skipAboveBytes: 0, why: "offline: waiting for the network" };
   const et = String(effectiveType || "").toLowerCase();
   const wifi = /wifi|ethernet/.test(String(type || ""));
@@ -51,6 +55,9 @@ export function pacingFor({ effectiveType = "", saveData = false, type = "", onl
   }
   if (et === "slow-2g" || et === "2g") return { delayMs: 4000, skipAboveBytes: 128 * 1024, why: "2G: slow loop, small jobs only" };
   if (et === "3g") return { delayMs: 1200, skipAboveBytes: 512 * 1024, why: "3G: slower loop, medium jobs" };
+  const ms = Number(rtt) || 0;
+  if (ms >= 400) return { delayMs: 3000, skipAboveBytes: 256 * 1024, why: "high latency (GEO satellite or congested path): fewer, smaller jobs" };
+  if (ms >= 120) return { delayMs: 1000, skipAboveBytes: 512 * 1024, why: "satellite-ish latency: slower loop, medium jobs" };
   return { delayMs: 400, skipAboveBytes: Infinity, why: "full speed" };
 }
 

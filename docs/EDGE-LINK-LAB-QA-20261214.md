@@ -53,3 +53,24 @@ test was removed and the unique phone case moved into the standalone `link lab` 
 `bun build server.ts --target bun` clean, `node --check` on the client and core, service
 `svc_UpoHDo9rDHs` restarted, live 200 on `/`, `/edge`, `/ru/edge`, `/people-map`,
 `/agents` and `/api/edge/pool.json`.
+
+## Satellite and 6G link model (second pass)
+
+`LINK_META`, `EXTENDED_LINK_ROWS`, `linkHint`, `TERMINAL_CLASSES` and `terminalBudget` extend the lab
+without changing the default five rows:
+
+- 6G is the ITU IMT-2030 target, not a deployed network: the budget stays the 5G one and only the
+  reason line says so.
+- LEO (about 550 km, typically 25-60 ms RTT) keeps parallel shard fan-out; GEO (35,786 km, roughly
+  600 ms round trip) disables it because latency, not bandwidth, dominates; narrowband direct-to-cell
+  drops one device class and all fan-out.
+- `linkHint` can only infer "satellite-ish" from RTT, always at low confidence, and never names an
+  operator: a browser exposes no constellation, terminal or provider identity.
+- Terminal classes (flat panel, dish, handheld, maritime VSAT, aircraft cabin, IoT tracker, vehicle)
+  each map to a link row, a class ceiling and a shard cap. They are generic engineering classes, not
+  products, and cover a large terminal fleet rather than one device.
+- Contribution pacing reads RTT too: 400 ms or more means a 3 s loop with a 256 KB cap, 120 ms or
+  more a 1 s loop with 512 KB; a LEO reading near 50 ms keeps full speed.
+
+`bun test src/edge`: 118 pass / 0 fail (edge-core 79, distributed-rag 15, contrib-queue 11,
+pool-core 8, pool-contract 5).

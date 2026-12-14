@@ -395,7 +395,7 @@ ${EDGE_BOOT}
   <div class="chips" id="ec-conn" aria-live="polite"></div>
   <div class="chips" id="ec-link-sim" aria-label="Simulate a link"></div>
   <div class="link-table" id="ec-link-table" aria-live="polite"></div>
-  <p class="small mut" lang="en">The same page is built for a 3G phone and a 5G hub: the retrieval budget follows the measured device and the network (<code>effectiveType</code>, save-data, offline), and the index keeps answering with the network off. On a slow link the work happens locally instead of downloading more.</p>
+  <p class="small mut" lang="en">The same page is built for a 3G phone and a 5G hub: the retrieval budget follows the measured device and the network (<code>effectiveType</code>, RTT, save-data, offline), and the index keeps answering with the network off. Satellite links are simulated alongside the terrestrial ones -- LEO at ~50 ms round trip, GEO at ~600 ms, narrowband direct-to-cell, and the 6G IMT-2030 target -- because latency, not bandwidth, is what changes the budget. On a slow link the work happens locally instead of downloading more.</p>
 </section>
 
 <section class="card" aria-labelledby="h-pair" id="ec-pair">

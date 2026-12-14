@@ -64,6 +64,8 @@ export function detectCapabilities(env = globalThis) {
   const saveData = !!conn.saveData;
   const online = nav.onLine !== false;
   const effectiveType = conn.effectiveType || null;
+  const rtt = typeof conn.rtt === "number" ? conn.rtt : null;
+  const downlink = typeof conn.downlink === "number" ? conn.downlink : null;
 
   const uaData = nav.userAgentData || {};
   const platform = uaData.platform || null;
@@ -91,6 +93,8 @@ export function detectCapabilities(env = globalThis) {
     saveData,
     online,
     effectiveType,
+    rtt,
+    downlink,
     storageEstimate,
     platform,
     mobile,
@@ -213,14 +217,108 @@ export function ragProfileFor(caps = detectCapabilities(), { override = null } =
     p.shards = 0;
   } else if (net === "4g" || net === "5g") {
     why.push(`${net}: network is not the bottleneck`);
+  } else if (net === "6g") {
+    why.push("6g (IMT-2030 target): capacity is not the constraint; the local index still sets k");
+  } else if (net === "leo" || net === "satellite" || net === "satellite-leo") {
+    why.push("leo satellite: ~50 ms RTT; shard fan-out stays parallel and the cache answers first");
+  } else if (net === "geo" || net === "satellite-geo") {
+    why.push("geo satellite: ~600 ms RTT; cache first, no shard fan-out");
+    p.shards = 0;
+  } else if (net === "d2c" || net === "direct-to-cell") {
+    const down = PROFILE_ORDER[Math.max(0, PROFILE_ORDER.indexOf(p.class) - 1)];
+    const d = HARDWARE_PROFILES[down];
+    if (down !== p.class) {
+      p = { ...p, class: down, k: Math.min(p.k, d.k), maxTokens: Math.min(p.maxTokens, d.maxTokens), perDocTokens: Math.min(p.perDocTokens, d.perDocTokens), shards: 0 };
+    }
+    why.push(`direct-to-cell: narrowband, retrieval budget of ${down}, no shard fan-out`);
   }
   why.push(caps?.webgpu ? "webgpu: dense embeddings stay on-device" : "no-webgpu: hashed embeddings only");
   if (caps?.webnn) why.push("webnn: NPU inference path available");
   return { ...p, why };
 }
 /** Link labels for the simulated budget table (the real reading stays in caps). */
-export const NET_LABEL = { "slow-2g": "slow-2G", "2g": "2G", "3g": "3G", "4g": "4G", "5g": "5G", offline: "Offline" };
+export const NET_LABEL = { "slow-2g": "slow-2G", "2g": "2G", "3g": "3G", "4g": "4G", "5g": "5G", "6g": "6G", leo: "LEO sat", geo: "GEO sat", d2c: "Direct-to-cell", offline: "Offline" };
 export const LINK_ROWS = ["2g", "3g", "4g", "5g", "offline"];
+/** Terrestrial rows plus the satellite and 6G rows; opt in with linkBudgetRows(caps, { rows: EXTENDED_LINK_ROWS }). */
+export const EXTENDED_LINK_ROWS = [...LINK_ROWS, "6g", "leo", "geo", "d2c"];
+
+/**
+ * Representative link numbers used by the budget and the latency hint.
+ *   - 6G is the ITU IMT-2030 target (0.1-1 ms air latency, 300 Mbps-1 Gbps
+ *     experienced), not a deployed network -- the row is labelled a target.
+ *   - LEO constellations fly at roughly 550 km: a 25-60 ms round trip is
+ *     typical, with tens to hundreds of Mbps on a flat-panel terminal.
+ *   - GEO satellites sit at 35,786 km: the round trip alone is ~480-600 ms
+ *     whatever the bandwidth.
+ *   - Direct-to-cell is a narrowband LEO service for unmodified phones: SMS
+ *     first, small data later, high latency.
+ * These are engineering values for planning, not a carrier's SLA.
+ */
+export const LINK_META = {
+  "slow-2g": { rttMs: 2200, mbps: 0.05, kind: "terrestrial", label: "slow-2G" },
+  "2g": { rttMs: 800, mbps: 0.25, kind: "terrestrial", label: "2G" },
+  "3g": { rttMs: 200, mbps: 1.6, kind: "terrestrial", label: "3G" },
+  "4g": { rttMs: 60, mbps: 20, kind: "terrestrial", label: "4G" },
+  "5g": { rttMs: 25, mbps: 120, kind: "terrestrial", label: "5G" },
+  "6g": { rttMs: 1, mbps: 1000, kind: "terrestrial", label: "6G (IMT-2030 target)", target: true },
+  leo: { rttMs: 50, mbps: 80, kind: "satellite", orbit: "LEO", altKm: 550, label: "LEO satellite" },
+  geo: { rttMs: 600, mbps: 25, kind: "satellite", orbit: "GEO", altKm: 35786, label: "GEO satellite" },
+  d2c: { rttMs: 900, mbps: 0.4, kind: "satellite", orbit: "LEO", label: "Direct-to-cell" },
+  offline: { rttMs: null, mbps: 0, kind: "none", label: "Offline" },
+};
+
+/**
+ * What the browser's readings suggest about the link. It can never identify a
+ * satellite provider -- Navigator.connection exposes effectiveType, downlink
+ * and rtt, not the access technology -- so this returns a low-confidence hint
+ * from RTT alone and always says so. A GEO round trip and a congested cell can
+ * look identical; the hint never names Starlink, Kuiper or any operator.
+ */
+export function linkHint(caps = {}) {
+  if (caps?.online === false) return { kind: "none", label: "Offline", confidence: "high", why: ["navigator.onLine is false: the local index answers from cache"] };
+  const et = String(caps?.effectiveType || "").toLowerCase();
+  const rtt = Number(caps?.rtt);
+  const downlink = Number(caps?.downlink);
+  if (!Number.isFinite(rtt) || rtt <= 0) return { kind: "unknown", label: NET_LABEL[et] || "Unknown link", confidence: "none", why: ["the browser did not expose RTT"] };
+  if (rtt >= 400) return { kind: "satellite", orbit: "GEO or high-latency", label: "High latency (GEO satellite or congested path)", confidence: "low", why: [`RTT ${rtt} ms: a GEO round trip is ~480-600 ms, but a busy mobile path can look the same`] };
+  if (rtt >= 120 && (et === "4g" || et === "5g")) return { kind: "satellite", orbit: "LEO or mobile", label: "Satellite-ish latency", confidence: "low", why: [`RTT ${rtt} ms on ${et}: LEO is typically 25-60 ms, so this is LEO under load or a busy mobile path`] };
+  if (et === "4g" || et === "5g") return { kind: "terrestrial", label: NET_LABEL[et], confidence: "medium", why: [`RTT ${rtt} ms${downlink ? `, ${downlink} Mbps down` : ""}`] };
+  return { kind: "terrestrial", label: NET_LABEL[et] || et || "link", confidence: "medium", why: [`RTT ${rtt} ms`] };
+}
+
+/**
+ * Terminal classes, not products. A flat panel, a dish, a handheld on
+ * direct-to-cell, a ship's stabilised VSAT, an aircraft cabin link, an IoT
+ * tracker and a vehicle terminal differ in orbit, antenna and handover -- so
+ * each maps to a link row, a class ceiling and a shard cap. The class notes are
+ * generic engineering descriptions; no operator or brand is claimed.
+ */
+export const TERMINAL_CLASSES = [
+  { id: "flat-panel", label: "LEO flat-panel terminal", link: "leo", classCap: null, shardsCap: null, notes: "phased-array panel, ~25-60 ms, tens to hundreds of Mbps" },
+  { id: "dish", label: "LEO dish terminal", link: "leo", classCap: null, shardsCap: null, notes: "motorised dish, same orbit, weather fade on the uplink" },
+  { id: "handheld", label: "Handheld on direct-to-cell", link: "d2c", classCap: "phone-lite", shardsCap: 0, notes: "unmodified phone, narrowband, SMS first, small data later" },
+  { id: "maritime", label: "Maritime VSAT", link: "geo", classCap: "laptop", shardsCap: 0, notes: "stabilised antenna, GEO round trip, high downlink" },
+  { id: "aircraft", label: "Aircraft cabin link", link: "leo", classCap: "phone", shardsCap: 0, notes: "LEO with a satellite handover every few minutes" },
+  { id: "iot", label: "IoT / asset tracker", link: "d2c", classCap: "phone-lite", shardsCap: 0, notes: "tiny payloads, duty-cycled, no interactive query" },
+  { id: "vehicle", label: "Vehicle / mobile terminal", link: "leo", classCap: "phone", shardsCap: 0, notes: "mobility and sky obstruction in cities" },
+];
+
+/** The retrieval budget of this device behind a given terminal class. */
+export function terminalBudget(caps = detectCapabilities(), terminalId = "flat-panel") {
+  const t = TERMINAL_CLASSES.find((x) => x.id === terminalId) || TERMINAL_CLASSES[0];
+  let p = ragProfileFor({ ...(caps || {}), online: caps?.online !== false, effectiveType: t.link });
+  const why = [`terminal ${t.id}: ${t.notes}`];
+  if (t.classCap && PROFILE_ORDER.indexOf(p.class) > PROFILE_ORDER.indexOf(t.classCap)) {
+    const d = HARDWARE_PROFILES[t.classCap];
+    p = { ...p, class: t.classCap, k: Math.min(p.k, d.k), maxTokens: Math.min(p.maxTokens, d.maxTokens), perDocTokens: Math.min(p.perDocTokens, d.perDocTokens), shards: 0 };
+    why.push(`terminal caps the budget at ${t.classCap}`);
+  }
+  if (t.shardsCap !== null && p.shards > t.shardsCap) {
+    p = { ...p, shards: t.shardsCap };
+    why.push(`terminal caps fan-out at ${t.shardsCap}`);
+  }
+  return { terminal: t, profile: { ...p, why: [...p.why, ...why] }, why };
+}
 
 /**
  * What this device's retrieval budget becomes on each link, without waiting
@@ -229,9 +327,10 @@ export const LINK_ROWS = ["2g", "3g", "4g", "5g", "offline"];
  * The offline row also clears the link reading so a stale "4g" cannot claim
  * the network is not the bottleneck while it is down.
  */
-export function linkBudgetRows(caps = detectCapabilities()) {
+export function linkBudgetRows(caps = detectCapabilities(), { rows = LINK_ROWS } = {}) {
   const base = caps && typeof caps === "object" ? caps : {};
-  return LINK_ROWS.map((link) => {
+  const list = Array.isArray(rows) && rows.length ? rows : LINK_ROWS;
+  return list.map((link) => {
     const sim = link === "offline" ? { ...base, online: false, effectiveType: "offline" } : { ...base, online: true, effectiveType: link };
     const p = ragProfileFor(sim);
     return { link, label: NET_LABEL[link] || link, class: p.class, k: p.k, maxTokens: p.maxTokens, maxDocs: p.maxDocs, shards: p.shards, net: p.net, why: p.why };
