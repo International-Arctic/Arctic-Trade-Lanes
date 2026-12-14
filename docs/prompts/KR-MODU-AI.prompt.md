@@ -55,38 +55,22 @@ Use the labels exactly: **[VERIFIED]** = official source or two independent outl
 Never invent attendees, valuations, deals or user numbers. A missing fact is `HANDLE_UNKNOWN`, not a guess.
 ### Public team on record (checked 2026-12-14)
 
-These are the people publicly accountable for the Korean program. They are OSINT nodes, not leads, and none of them has endorsed UnicornsMap.
+These are the people publicly accountable for the Korean program. They are OSINT nodes, not leads, and none of them has endorsed UnicornsMap. Machine source: `stakeholders[]` in `data/sovereign-ai-programs.json` (`kr-modu-ai`); names as spelled by the cited sources.
 
 - **Bae Kyung-hoon** -- Deputy Prime Minister and Minister of Science and ICT, MSIT **[VERIFIED]** (https://www.straitstimes.com/asia/east-asia/south-korea-to-launch-free-homegrown-ai-service-in-challenge-to-foreign-rivals)
-- **Lee Jae-myung** -- President of the Republic of Korea **[VERIFIED]** (https://www.yahoo.com/news/world/articles/south-korea-introduce-public-ai-022401743.html)
+- **Lee Jae-myung** -- President of the Republic of Korea; publicly frames the service as data sovereignty ("Our data should be managed by us, utilised by us") **[VERIFIED]** (https://www.yahoo.com/news/world/articles/south-korea-introduce-public-ai-022401743.html)
 - **Jung Jai-hun** -- CEO, SK Telecom **[VERIFIED]** (https://www.koreaherald.com/article/10968849)
 - **Park Yoon-young** -- CEO, KT **[VERIFIED]** (https://www.koreaherald.com/article/10968849)
 - **Chung Shin-a** -- CEO, Kakao **[VERIFIED]** (https://www.koreaherald.com/article/10968849)
 
 Stakeholder rules:
 
-1. The machine-readable copy is `stakeholders[]` in `data/sovereign-ai-programs.json` (`kr-modu-ai`). Re-check every role before outreach -- Korean cabinet and CEO positions change.
+1. Re-check every role before outreach -- cabinet and CEO positions change; a stale title poisons a draft.
 2. Contact only through official organisational channels (press office, ministry lines). Never record or use a private phone number, address or personal email.
 3. No net worth, residence, family or health data on a named official, ever. The North Star counts public commercial profiles, not private dossiers.
-4. If a page names them, it must also say that the program is an OSINT node and no endorsement is implied.
+4. If a page names them, it must also say that the program is an OSINT node and no endorsement is implied. An invitation may reference the programme and its public team, but never imply that a named person or institution has joined or partnered with UnicornsMap.
 5. A name without a second source is `[REPORTED]` at best and never enters `stakeholders[]` -- unconfirmed names live in `unverified_claims`.
-
-### Public team on record (checked 2026-12-14)
-
-Machine source: the `stakeholders` array of `data/sovereign-ai-programs.json` (entry `kr-modu-ai`). Full names as spelled by the cited sources.
-
-- **Bae Kyung-hoon** -- Deputy Prime Minister and Minister of Science and ICT (MSIT). [VERIFIED: Reuters via Yahoo News / Straits Times, 2026-12]
-- **Lee Jae-myung** -- President of the Republic of Korea; publicly frames the service as data sovereignty ("Our data should be managed by us, utilised by us"). [VERIFIED: Reuters]
-- **Jung Jai-hun** -- CEO, SK Telecom. [VERIFIED: Korea Herald, 2026-12-14]
-- **Park Yoon-young** -- CEO, KT. [VERIFIED: Korea Herald, 2026-12-14]
-- **Chung Shin-a** -- CEO, Kakao. [VERIFIED: Korea Herald, 2026-12-14]
-
-Rules for using names:
-
-- Re-check the role before any outreach. People change jobs; a stale title poisons a draft.
-- These are public office holders and public company executives. Use public professional channels only -- no personal contact data, no pressure, no implication of endorsement.
-- An invitation may reference the programme and its public team, but it must never imply that a named person or institution has joined, endorsed or partnered with UnicornsMap.
-- UHNWI/HNWI targets are not listed here. Their profiles come only from public records and are never doxxed (see the privacy gate in the global prompt).
+6. UHNWI/HNWI targets are not listed here. Their profiles come only from public records and are never doxxed (see the privacy gate in the global prompt).
 
 ## 3. Official sources to monitor
 
