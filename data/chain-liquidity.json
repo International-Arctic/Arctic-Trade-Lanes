@@ -1,7 +1,7 @@
 {
   "schema": "atl-chain-liquidity/1",
   "updated": "2026-12-14",
-  "fetchedAt": "2026-12-14T10:21:11.885Z",
+  "fetchedAt": "2026-12-14T14:36:23.833Z",
   "sources": [
     {
       "name": "DefiLlama chains (DeFi TVL)",
@@ -29,33 +29,33 @@
     }
   },
   "calibration": {
-    "n": 276,
-    "spearmanScoreVsVolume": 0.868,
+    "n": 277,
+    "spearmanScoreVsVolume": 0.869,
     "spearmanScoreVsTurnover": 0.753,
-    "spearmanTvlVsTurnover": 0.492,
+    "spearmanTvlVsTurnover": 0.493,
     "top10OverlapVolume": 8,
     "top10OverlapTurnover": 0,
     "reading": "Spearman rho of the LP score against realized 24h DEX volume (what it is built to rank) and against turnover = volume/TVL (fee income per dollar). Depth does not imply turnover: lp-mm-plan tilts its allocation by turnover inside its caps."
   },
   "totals": {
-    "chains": 276,
+    "chains": 277,
     "tier1": 6,
     "tier2": 9,
     "tier3": 22,
-    "tier4": 239,
+    "tier4": 240,
     "gradeA": 9,
     "gradeB": 10,
-    "tvlUsd": 59373283625.16,
-    "dexVolume24hUsd": 3365294728.92
+    "tvlUsd": 59064912540.39,
+    "dexVolume24hUsd": 3347796784.58
   },
   "chains": [
     {
       "name": "Ethereum",
       "slug": "ethereum",
       "cmcId": "1027",
-      "tvlUsd": 32226455348.31,
-      "dexVolume24hUsd": 657217703.59,
-      "turnover24h": 0.02,
+      "tvlUsd": 31934380221.63,
+      "dexVolume24hUsd": 657504542.59,
+      "turnover24h": 0.021,
       "tier": 1,
       "flowTier": 1,
       "lpScore": 98,
@@ -80,9 +80,9 @@
       "name": "Solana",
       "slug": "solana",
       "cmcId": "5426",
-      "tvlUsd": 4034369224.53,
-      "dexVolume24hUsd": 752943386.42,
-      "turnover24h": 0.187,
+      "tvlUsd": 4015365209.65,
+      "dexVolume24hUsd": 735834492.16,
+      "turnover24h": 0.183,
       "tier": 1,
       "flowTier": 1,
       "lpScore": 94,
@@ -107,9 +107,9 @@
       "name": "Tron",
       "slug": "tron",
       "cmcId": "1958",
-      "tvlUsd": 3912202126.37,
+      "tvlUsd": 3905197467.29,
       "dexVolume24hUsd": 33231855,
-      "turnover24h": 0.008,
+      "turnover24h": 0.009,
       "tier": 1,
       "flowTier": 2,
       "lpScore": 82,
@@ -134,9 +134,9 @@
       "name": "Base",
       "slug": "base",
       "cmcId": null,
-      "tvlUsd": 3829074703.31,
-      "dexVolume24hUsd": 613366421.31,
-      "turnover24h": 0.16,
+      "tvlUsd": 3808381434.89,
+      "dexVolume24hUsd": 613247829.31,
+      "turnover24h": 0.161,
       "tier": 1,
       "flowTier": 1,
       "lpScore": 93,
@@ -161,8 +161,8 @@
       "name": "BSC",
       "slug": "bsc",
       "cmcId": "1839",
-      "tvlUsd": 3617199633.37,
-      "dexVolume24hUsd": 485376840.24,
+      "tvlUsd": 3623309787.06,
+      "dexVolume24hUsd": 485157736.24,
       "turnover24h": 0.134,
       "tier": 1,
       "flowTier": 1,
@@ -188,12 +188,12 @@
       "name": "Hyperliquid L1",
       "slug": "hyperliquid",
       "cmcId": "32196",
-      "tvlUsd": 2220404334.05,
-      "dexVolume24hUsd": 151247558.16,
-      "turnover24h": 0.068,
+      "tvlUsd": 2244140167.62,
+      "dexVolume24hUsd": 151242606.1,
+      "turnover24h": 0.067,
       "tier": 1,
       "flowTier": 1,
-      "lpScore": 85,
+      "lpScore": 86,
       "lpGrade": "A",
       "topVenues": [
         {
@@ -215,8 +215,8 @@
       "name": "Arbitrum",
       "slug": "arbitrum",
       "cmcId": "11841",
-      "tvlUsd": 1068704757.9,
-      "dexVolume24hUsd": 68639684.67,
+      "tvlUsd": 1064492368.86,
+      "dexVolume24hUsd": 68639616.67,
       "turnover24h": 0.064,
       "tier": 2,
       "flowTier": 2,
@@ -242,9 +242,9 @@
       "name": "Robinhood Chain",
       "slug": "robinhood",
       "cmcId": null,
-      "tvlUsd": 947232766.8,
-      "dexVolume24hUsd": 162997367.85,
-      "turnover24h": 0.172,
+      "tvlUsd": 943207240.76,
+      "dexVolume24hUsd": 162805143.85,
+      "turnover24h": 0.173,
       "tier": 2,
       "flowTier": 1,
       "lpScore": 82,
@@ -269,12 +269,12 @@
       "name": "Ink",
       "slug": "ink",
       "cmcId": null,
-      "tvlUsd": 690126766.94,
-      "dexVolume24hUsd": 12744485.21,
+      "tvlUsd": 718224990.18,
+      "dexVolume24hUsd": 12743822.21,
       "turnover24h": 0.018,
       "tier": 2,
       "flowTier": 3,
-      "lpScore": 70,
+      "lpScore": 71,
       "lpGrade": "B",
       "topVenues": [
         {
@@ -296,8 +296,8 @@
       "name": "Monad",
       "slug": "monad",
       "cmcId": "30495",
-      "tvlUsd": 641603424.52,
-      "dexVolume24hUsd": 11697145.85,
+      "tvlUsd": 639834568.69,
+      "dexVolume24hUsd": 11697145.83,
       "turnover24h": 0.018,
       "tier": 2,
       "flowTier": 3,
@@ -323,7 +323,7 @@
       "name": "Polygon",
       "slug": "polygon",
       "cmcId": "28321",
-      "tvlUsd": 598866115.55,
+      "tvlUsd": 597383912.11,
       "dexVolume24hUsd": 93486639.63,
       "turnover24h": 0.156,
       "tier": 2,
@@ -350,8 +350,8 @@
       "name": "Arc",
       "slug": "arc",
       "cmcId": null,
-      "tvlUsd": 559640195.4,
-      "dexVolume24hUsd": 11975604.5,
+      "tvlUsd": 560311179.79,
+      "dexVolume24hUsd": 11971521.5,
       "turnover24h": 0.021,
       "tier": 2,
       "flowTier": 3,
@@ -377,7 +377,7 @@
       "name": "Bitcoin",
       "slug": "bitcoin",
       "cmcId": "1",
-      "tvlUsd": 553200930.92,
+      "tvlUsd": 550423504.16,
       "dexVolume24hUsd": 125856,
       "turnover24h": 0,
       "tier": 2,
@@ -400,7 +400,7 @@
       "name": "Anubis",
       "slug": "anubi",
       "cmcId": null,
-      "tvlUsd": 441619744.2,
+      "tvlUsd": 441902460.44,
       "dexVolume24hUsd": 11339478,
       "turnover24h": 0.026,
       "tier": 3,
@@ -427,7 +427,7 @@
       "name": "Avalanche",
       "slug": "avax",
       "cmcId": "5805",
-      "tvlUsd": 405584229.95,
+      "tvlUsd": 402879917.5,
       "dexVolume24hUsd": 29603142.87,
       "turnover24h": 0.073,
       "tier": 3,
@@ -454,7 +454,7 @@
       "name": "OP Mainnet",
       "slug": "optimism",
       "cmcId": "11840",
-      "tvlUsd": 366007659.5,
+      "tvlUsd": 361363026.84,
       "dexVolume24hUsd": 9210606.82,
       "turnover24h": 0.025,
       "tier": 3,
@@ -478,10 +478,37 @@
       "rank": 16
     },
     {
+      "name": "X Layer",
+      "slug": "xlayer",
+      "cmcId": null,
+      "tvlUsd": 344077306.12,
+      "dexVolume24hUsd": 14317589.18,
+      "turnover24h": 0.042,
+      "tier": 3,
+      "flowTier": 3,
+      "lpScore": 67,
+      "lpGrade": "B",
+      "topVenues": [
+        {
+          "name": "Uniswap V4",
+          "volume24hUsd": 6075427
+        },
+        {
+          "name": "Uniswap V3",
+          "volume24hUsd": 5268856
+        },
+        {
+          "name": "WOOFi Swap",
+          "volume24hUsd": 2587001
+        }
+      ],
+      "rank": 17
+    },
+    {
       "name": "Plasma",
       "slug": "plasma",
       "cmcId": null,
-      "tvlUsd": 343328987.02,
+      "tvlUsd": 343246056.28,
       "dexVolume24hUsd": 2591441.54,
       "turnover24h": 0.008,
       "tier": 3,
@@ -502,40 +529,13 @@
           "volume24hUsd": 48709
         }
       ],
-      "rank": 17
-    },
-    {
-      "name": "X Layer",
-      "slug": "xlayer",
-      "cmcId": null,
-      "tvlUsd": 342743702.65,
-      "dexVolume24hUsd": 14365425.18,
-      "turnover24h": 0.042,
-      "tier": 3,
-      "flowTier": 3,
-      "lpScore": 67,
-      "lpGrade": "B",
-      "topVenues": [
-        {
-          "name": "Uniswap V4",
-          "volume24hUsd": 6075427
-        },
-        {
-          "name": "Uniswap V3",
-          "volume24hUsd": 5268856
-        },
-        {
-          "name": "WOOFi Swap",
-          "volume24hUsd": 2587001
-        }
-      ],
       "rank": 18
     },
     {
       "name": "Sui",
       "slug": "sui",
       "cmcId": "20947",
-      "tvlUsd": 340093569.33,
+      "tvlUsd": 339433372.37,
       "dexVolume24hUsd": 8073311.42,
       "turnover24h": 0.024,
       "tier": 3,
@@ -562,7 +562,7 @@
       "name": "Stable",
       "slug": "stable",
       "cmcId": null,
-      "tvlUsd": 321517895.9,
+      "tvlUsd": 317645724.12,
       "dexVolume24hUsd": 535.15,
       "turnover24h": 0,
       "tier": 3,
@@ -589,7 +589,7 @@
       "name": "Pharos",
       "slug": "pharos",
       "cmcId": "39682",
-      "tvlUsd": 159436007.65,
+      "tvlUsd": 159089189.66,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 3,
@@ -603,7 +603,7 @@
       "name": "Stellar",
       "slug": "stellar",
       "cmcId": "512",
-      "tvlUsd": 147667189.99,
+      "tvlUsd": 146907667.55,
       "dexVolume24hUsd": 1779700,
       "turnover24h": 0.012,
       "tier": 3,
@@ -630,7 +630,7 @@
       "name": "Near",
       "slug": "near",
       "cmcId": "6535",
-      "tvlUsd": 117299514.48,
+      "tvlUsd": 117252009.32,
       "dexVolume24hUsd": 101003867,
       "turnover24h": 0.861,
       "tier": 2,
@@ -657,7 +657,7 @@
       "name": "Flare",
       "slug": "flare",
       "cmcId": "4172",
-      "tvlUsd": 98220352.02,
+      "tvlUsd": 97502681.4,
       "dexVolume24hUsd": 1625950.53,
       "turnover24h": 0.017,
       "tier": 3,
@@ -684,9 +684,9 @@
       "name": "Provenance",
       "slug": "provenance",
       "cmcId": "19960",
-      "tvlUsd": 87047196.55,
+      "tvlUsd": 88387322.68,
       "dexVolume24hUsd": 568673,
-      "turnover24h": 0.007,
+      "turnover24h": 0.006,
       "tier": 3,
       "flowTier": 4,
       "lpScore": 36,
@@ -703,7 +703,7 @@
       "name": "Gnosis",
       "slug": "gnosis",
       "cmcId": "1659",
-      "tvlUsd": 66469189.88,
+      "tvlUsd": 65981482.97,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 3,
@@ -714,37 +714,10 @@
       "rank": 26
     },
     {
-      "name": "Cronos",
-      "slug": "cronos",
-      "cmcId": "3635",
-      "tvlUsd": 63396237.9,
-      "dexVolume24hUsd": 1958518.55,
-      "turnover24h": 0.031,
-      "tier": 3,
-      "flowTier": 4,
-      "lpScore": 52,
-      "lpGrade": "C",
-      "topVenues": [
-        {
-          "name": "VVS Standard",
-          "volume24hUsd": 1191161
-        },
-        {
-          "name": "VVS Flawless",
-          "volume24hUsd": 568926
-        },
-        {
-          "name": "MM Finance Cronos",
-          "volume24hUsd": 116629
-        }
-      ],
-      "rank": 27
-    },
-    {
       "name": "Tempo",
       "slug": "tempo",
       "cmcId": null,
-      "tvlUsd": 62500984.5,
+      "tvlUsd": 62464832.89,
       "dexVolume24hUsd": 2088.42,
       "turnover24h": 0,
       "tier": 3,
@@ -763,6 +736,33 @@
         {
           "name": "Tempo Fee AMM",
           "volume24hUsd": 5.42
+        }
+      ],
+      "rank": 27
+    },
+    {
+      "name": "Cronos",
+      "slug": "cronos",
+      "cmcId": "3635",
+      "tvlUsd": 62448366.21,
+      "dexVolume24hUsd": 1958518.55,
+      "turnover24h": 0.031,
+      "tier": 3,
+      "flowTier": 4,
+      "lpScore": 52,
+      "lpGrade": "C",
+      "topVenues": [
+        {
+          "name": "VVS Standard",
+          "volume24hUsd": 1191161
+        },
+        {
+          "name": "VVS Flawless",
+          "volume24hUsd": 568926
+        },
+        {
+          "name": "MM Finance Cronos",
+          "volume24hUsd": 116629
         }
       ],
       "rank": 28
@@ -785,7 +785,7 @@
       "name": "dYdX",
       "slug": "dydx",
       "cmcId": "28324",
-      "tvlUsd": 53586989.38,
+      "tvlUsd": 53611387.4,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 3,
@@ -799,9 +799,9 @@
       "name": "PulseChain",
       "slug": "pulse",
       "cmcId": "11145",
-      "tvlUsd": 50197693.16,
+      "tvlUsd": 50900837.67,
       "dexVolume24hUsd": 3804732,
-      "turnover24h": 0.076,
+      "turnover24h": 0.075,
       "tier": 3,
       "flowTier": 4,
       "lpScore": 53,
@@ -826,7 +826,7 @@
       "name": "Mantle",
       "slug": "mantle",
       "cmcId": "27075",
-      "tvlUsd": 47713199.13,
+      "tvlUsd": 47334304.42,
       "dexVolume24hUsd": 2555302.14,
       "turnover24h": 0.054,
       "tier": 4,
@@ -853,7 +853,7 @@
       "name": "Rootstock",
       "slug": "rootstock",
       "cmcId": "3701",
-      "tvlUsd": 41755024.42,
+      "tvlUsd": 41603435.05,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -867,9 +867,9 @@
       "name": "Stacks",
       "slug": "stacks",
       "cmcId": "4847",
-      "tvlUsd": 41058834.76,
+      "tvlUsd": 40434414.71,
       "dexVolume24hUsd": 102153,
-      "turnover24h": 0.002,
+      "turnover24h": 0.003,
       "tier": 4,
       "flowTier": 4,
       "lpScore": 41,
@@ -894,7 +894,7 @@
       "name": "Cardano",
       "slug": "cardano",
       "cmcId": "2010",
-      "tvlUsd": 36291673.92,
+      "tvlUsd": 36205539.8,
       "dexVolume24hUsd": 760603,
       "turnover24h": 0.021,
       "tier": 4,
@@ -921,7 +921,7 @@
       "name": "TON",
       "slug": "ton",
       "cmcId": "11419",
-      "tvlUsd": 32989395.28,
+      "tvlUsd": 33156096.93,
       "dexVolume24hUsd": 1793686,
       "turnover24h": 0.054,
       "tier": 4,
@@ -948,7 +948,7 @@
       "name": "RISE",
       "slug": "rise",
       "cmcId": null,
-      "tvlUsd": 31385003.47,
+      "tvlUsd": 31458432.85,
       "dexVolume24hUsd": 41.15,
       "turnover24h": 0,
       "tier": 4,
@@ -971,9 +971,9 @@
       "name": "Starknet",
       "slug": "starknet",
       "cmcId": "22691",
-      "tvlUsd": 30815136.57,
+      "tvlUsd": 30600113.13,
       "dexVolume24hUsd": 9281368,
-      "turnover24h": 0.301,
+      "turnover24h": 0.303,
       "tier": 3,
       "flowTier": 3,
       "lpScore": 54,
@@ -998,7 +998,7 @@
       "name": "XPR Network",
       "slug": "xprnetwork",
       "cmcId": "5350",
-      "tvlUsd": 30786882.84,
+      "tvlUsd": 30401001.42,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -1012,7 +1012,7 @@
       "name": "Algorand",
       "slug": "algorand",
       "cmcId": "4030",
-      "tvlUsd": 28554289.52,
+      "tvlUsd": 28441475.77,
       "dexVolume24hUsd": 419137,
       "turnover24h": 0.015,
       "tier": 4,
@@ -1039,7 +1039,7 @@
       "name": "Vaulta",
       "slug": "vaulta",
       "cmcId": "1765",
-      "tvlUsd": 27401773.51,
+      "tvlUsd": 27553148.03,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -1053,7 +1053,7 @@
       "name": "Aptos",
       "slug": "aptos",
       "cmcId": "21794",
-      "tvlUsd": 26979979.47,
+      "tvlUsd": 27014218.83,
       "dexVolume24hUsd": 1911386.92,
       "turnover24h": 0.071,
       "tier": 4,
@@ -1080,7 +1080,7 @@
       "name": "XRPL",
       "slug": "xrpl",
       "cmcId": "52",
-      "tvlUsd": 25395609.66,
+      "tvlUsd": 25328294.98,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -1094,9 +1094,9 @@
       "name": "THORChain",
       "slug": "thorchain",
       "cmcId": "4157",
-      "tvlUsd": 23756979.39,
+      "tvlUsd": 23631968.33,
       "dexVolume24hUsd": 55665892,
-      "turnover24h": 2.343,
+      "turnover24h": 2.356,
       "tier": 2,
       "flowTier": 2,
       "lpScore": 53,
@@ -1117,7 +1117,7 @@
       "name": "Katana",
       "slug": "katana",
       "cmcId": "38769",
-      "tvlUsd": 22461913.89,
+      "tvlUsd": 22375517.66,
       "dexVolume24hUsd": 103313,
       "turnover24h": 0.005,
       "tier": 4,
@@ -1136,7 +1136,7 @@
       "name": "World Chain",
       "slug": "worldchain",
       "cmcId": null,
-      "tvlUsd": 20538831.14,
+      "tvlUsd": 20427323.81,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -1150,7 +1150,7 @@
       "name": "Berachain",
       "slug": "berachain",
       "cmcId": "24647",
-      "tvlUsd": 20191277.35,
+      "tvlUsd": 20137419.29,
       "dexVolume24hUsd": 199386.56,
       "turnover24h": 0.01,
       "tier": 4,
@@ -1177,7 +1177,7 @@
       "name": "Hydration",
       "slug": "hydration",
       "cmcId": "6753",
-      "tvlUsd": 19277574.83,
+      "tvlUsd": 19238329.33,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -1191,7 +1191,7 @@
       "name": "Morph",
       "slug": "morph",
       "cmcId": null,
-      "tvlUsd": 18515812.51,
+      "tvlUsd": 18469910.43,
       "dexVolume24hUsd": 338572.48,
       "turnover24h": 0.018,
       "tier": 4,
@@ -1218,9 +1218,9 @@
       "name": "Hedera",
       "slug": "hedera",
       "cmcId": "4642",
-      "tvlUsd": 18176686.29,
+      "tvlUsd": 18013532.57,
       "dexVolume24hUsd": 733048.94,
-      "turnover24h": 0.04,
+      "turnover24h": 0.041,
       "tier": 4,
       "flowTier": 4,
       "lpScore": 42,
@@ -1245,7 +1245,7 @@
       "name": "Tezos",
       "slug": "tezos",
       "cmcId": "2011",
-      "tvlUsd": 17615502.6,
+      "tvlUsd": 17573765.84,
       "dexVolume24hUsd": 1116,
       "turnover24h": 0,
       "tier": 4,
@@ -1268,7 +1268,7 @@
       "name": "Unichain",
       "slug": "unichain",
       "cmcId": null,
-      "tvlUsd": 16871438.18,
+      "tvlUsd": 16871828.48,
       "dexVolume24hUsd": 5387809,
       "turnover24h": 0.319,
       "tier": 3,
@@ -1295,7 +1295,7 @@
       "name": "Linea",
       "slug": "linea",
       "cmcId": null,
-      "tvlUsd": 15348123.49,
+      "tvlUsd": 15161869.4,
       "dexVolume24hUsd": 182603.71,
       "turnover24h": 0.012,
       "tier": 4,
@@ -1322,7 +1322,7 @@
       "name": "Injective",
       "slug": "injective",
       "cmcId": null,
-      "tvlUsd": 15123082.76,
+      "tvlUsd": 15120922.42,
       "dexVolume24hUsd": 1009191.58,
       "turnover24h": 0.067,
       "tier": 4,
@@ -1349,9 +1349,9 @@
       "name": "Sei",
       "slug": "sei",
       "cmcId": "23149",
-      "tvlUsd": 14422535.5,
+      "tvlUsd": 14361078.51,
       "dexVolume24hUsd": 5596264.47,
-      "turnover24h": 0.388,
+      "turnover24h": 0.39,
       "tier": 3,
       "flowTier": 3,
       "lpScore": 49,
@@ -1376,7 +1376,7 @@
       "name": "Fraxtal",
       "slug": "fraxtal",
       "cmcId": null,
-      "tvlUsd": 13967510.05,
+      "tvlUsd": 13870555.68,
       "dexVolume24hUsd": 91082.02,
       "turnover24h": 0.007,
       "tier": 4,
@@ -1403,9 +1403,9 @@
       "name": "Canton",
       "slug": "canton",
       "cmcId": "37263",
-      "tvlUsd": 13374493.71,
+      "tvlUsd": 13537893.07,
       "dexVolume24hUsd": 15467527,
-      "turnover24h": 1.156,
+      "turnover24h": 1.143,
       "tier": 3,
       "flowTier": 3,
       "lpScore": 52,
@@ -1430,7 +1430,7 @@
       "name": "Etherlink",
       "slug": "etherlink",
       "cmcId": null,
-      "tvlUsd": 12767610.01,
+      "tvlUsd": 12768995.04,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -1444,7 +1444,7 @@
       "name": "Strato Chain",
       "slug": "stratochain",
       "cmcId": null,
-      "tvlUsd": 12497939.22,
+      "tvlUsd": 12536799.89,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -1458,9 +1458,9 @@
       "name": "Elysium",
       "slug": "elysium",
       "cmcId": "39070",
-      "tvlUsd": 12309763.92,
-      "dexVolume24hUsd": 10181467.19,
-      "turnover24h": 0.827,
+      "tvlUsd": 12532705.43,
+      "dexVolume24hUsd": 10088473.19,
+      "turnover24h": 0.805,
       "tier": 3,
       "flowTier": 3,
       "lpScore": 50,
@@ -1485,7 +1485,7 @@
       "name": "Chainflip",
       "slug": "chainflip",
       "cmcId": "13268",
-      "tvlUsd": 11169806.67,
+      "tvlUsd": 11129187.64,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -1499,7 +1499,7 @@
       "name": "Celo",
       "slug": "celo",
       "cmcId": "5567",
-      "tvlUsd": 11076617.96,
+      "tvlUsd": 10967681.47,
       "dexVolume24hUsd": 715948.91,
       "turnover24h": 0.065,
       "tier": 4,
@@ -1526,7 +1526,7 @@
       "name": "Immutable zkEVM",
       "slug": "immutablezkevm",
       "cmcId": "10603",
-      "tvlUsd": 10725510.09,
+      "tvlUsd": 10727659.17,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -1540,7 +1540,7 @@
       "name": "ReyaChain",
       "slug": "reyachain",
       "cmcId": null,
-      "tvlUsd": 9898792.8,
+      "tvlUsd": 9881152.4,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -1554,7 +1554,7 @@
       "name": "Sonic",
       "slug": "sonic",
       "cmcId": null,
-      "tvlUsd": 9650192.37,
+      "tvlUsd": 9672301.66,
       "dexVolume24hUsd": 561504.15,
       "turnover24h": 0.058,
       "tier": 4,
@@ -1581,7 +1581,7 @@
       "name": "Soneium",
       "slug": "soneium",
       "cmcId": null,
-      "tvlUsd": 9181900.42,
+      "tvlUsd": 9075497.65,
       "dexVolume24hUsd": 46657.95,
       "turnover24h": 0.005,
       "tier": 4,
@@ -1608,7 +1608,7 @@
       "name": "Kava",
       "slug": "kava",
       "cmcId": "4846",
-      "tvlUsd": 8513247.68,
+      "tvlUsd": 8496496.82,
       "dexVolume24hUsd": 13358,
       "turnover24h": 0.002,
       "tier": 4,
@@ -1632,10 +1632,10 @@
       "rank": 67
     },
     {
-      "name": "ZKsync Era",
-      "slug": "zksyncera",
-      "cmcId": "24091",
-      "tvlUsd": 8456061.22,
+      "name": "MultiversX",
+      "slug": "multiversx",
+      "cmcId": "6892",
+      "tvlUsd": 8386603.81,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -1646,10 +1646,10 @@
       "rank": 68
     },
     {
-      "name": "MultiversX",
-      "slug": "multiversx",
-      "cmcId": "6892",
-      "tvlUsd": 8432938.8,
+      "name": "ZKsync Era",
+      "slug": "zksyncera",
+      "cmcId": "24091",
+      "tvlUsd": 8336452.15,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -1660,37 +1660,10 @@
       "rank": 69
     },
     {
-      "name": "Flow",
-      "slug": "flow",
-      "cmcId": "4558",
-      "tvlUsd": 7374414.21,
-      "dexVolume24hUsd": 53679.97,
-      "turnover24h": 0.007,
-      "tier": 4,
-      "flowTier": 4,
-      "lpScore": 32,
-      "lpGrade": "D",
-      "topVenues": [
-        {
-          "name": "FlowSwap V3",
-          "volume24hUsd": 49310
-        },
-        {
-          "name": "KittyPunch StableKitty",
-          "volume24hUsd": 2271
-        },
-        {
-          "name": "KittyPunch PunchSwap",
-          "volume24hUsd": 1719
-        }
-      ],
-      "rank": 70
-    },
-    {
       "name": "MegaETH",
       "slug": "megaeth",
       "cmcId": null,
-      "tvlUsd": 7348257.38,
+      "tvlUsd": 7329022.9,
       "dexVolume24hUsd": 95783,
       "turnover24h": 0.013,
       "tier": 4,
@@ -1711,13 +1684,54 @@
           "volume24hUsd": 4643
         }
       ],
+      "rank": 70
+    },
+    {
+      "name": "Flow",
+      "slug": "flow",
+      "cmcId": "4558",
+      "tvlUsd": 7310923.59,
+      "dexVolume24hUsd": 53679.97,
+      "turnover24h": 0.007,
+      "tier": 4,
+      "flowTier": 4,
+      "lpScore": 32,
+      "lpGrade": "D",
+      "topVenues": [
+        {
+          "name": "FlowSwap V3",
+          "volume24hUsd": 49310
+        },
+        {
+          "name": "KittyPunch StableKitty",
+          "volume24hUsd": 2271
+        },
+        {
+          "name": "KittyPunch PunchSwap",
+          "volume24hUsd": 1719
+        }
+      ],
       "rank": 71
+    },
+    {
+      "name": "Bifrost Network",
+      "slug": "bifrostnetwork",
+      "cmcId": "7817",
+      "tvlUsd": 6889628.57,
+      "dexVolume24hUsd": 0,
+      "turnover24h": 0,
+      "tier": 4,
+      "flowTier": 4,
+      "lpScore": 10,
+      "lpGrade": "D",
+      "topVenues": [],
+      "rank": 72
     },
     {
       "name": "Ronin",
       "slug": "ronin",
       "cmcId": "14101",
-      "tvlUsd": 6951911.32,
+      "tvlUsd": 6866853.49,
       "dexVolume24hUsd": 118995,
       "turnover24h": 0.017,
       "tier": 4,
@@ -1734,27 +1748,13 @@
           "volume24hUsd": 21021
         }
       ],
-      "rank": 72
-    },
-    {
-      "name": "Bifrost Network",
-      "slug": "bifrostnetwork",
-      "cmcId": "7817",
-      "tvlUsd": 6875619.14,
-      "dexVolume24hUsd": 0,
-      "turnover24h": 0,
-      "tier": 4,
-      "flowTier": 4,
-      "lpScore": 10,
-      "lpGrade": "D",
-      "topVenues": [],
       "rank": 73
     },
     {
       "name": "Citrea",
       "slug": "citrea",
       "cmcId": "39916",
-      "tvlUsd": 6567702.21,
+      "tvlUsd": 6541094.42,
       "dexVolume24hUsd": 15300,
       "turnover24h": 0.002,
       "tier": 4,
@@ -1773,12 +1773,12 @@
       "name": "Fluent",
       "slug": "fluent",
       "cmcId": "39666",
-      "tvlUsd": 6179651.2,
+      "tvlUsd": 6326295.7,
       "dexVolume24hUsd": 4164,
       "turnover24h": 0.001,
       "tier": 4,
       "flowTier": 4,
-      "lpScore": 16,
+      "lpScore": 17,
       "lpGrade": "D",
       "topVenues": [
         {
@@ -1792,7 +1792,7 @@
       "name": "Conflux",
       "slug": "conflux",
       "cmcId": "7334",
-      "tvlUsd": 5624350.78,
+      "tvlUsd": 5620902.89,
       "dexVolume24hUsd": 21089,
       "turnover24h": 0.004,
       "tier": 4,
@@ -1808,10 +1808,33 @@
       "rank": 76
     },
     {
+      "name": "Merlin",
+      "slug": "merlin",
+      "cmcId": "30712",
+      "tvlUsd": 5549114.2,
+      "dexVolume24hUsd": 1551,
+      "turnover24h": 0,
+      "tier": 4,
+      "flowTier": 4,
+      "lpScore": 23,
+      "lpGrade": "D",
+      "topVenues": [
+        {
+          "name": "MerlinSwap",
+          "volume24hUsd": 1430
+        },
+        {
+          "name": "BitGenie AMM",
+          "volume24hUsd": 121
+        }
+      ],
+      "rank": 77
+    },
+    {
       "name": "ICP",
       "slug": "icp",
       "cmcId": "8916",
-      "tvlUsd": 5557759.02,
+      "tvlUsd": 5404651.33,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -1819,13 +1842,13 @@
       "lpScore": 9,
       "lpGrade": "D",
       "topVenues": [],
-      "rank": 77
+      "rank": 78
     },
     {
       "name": "Waves",
       "slug": "waves",
       "cmcId": "1274",
-      "tvlUsd": 5006504.18,
+      "tvlUsd": 4994519.65,
       "dexVolume24hUsd": 413,
       "turnover24h": 0,
       "tier": 4,
@@ -1838,36 +1861,13 @@
           "volume24hUsd": 413
         }
       ],
-      "rank": 78
-    },
-    {
-      "name": "Merlin",
-      "slug": "merlin",
-      "cmcId": "30712",
-      "tvlUsd": 4904134.6,
-      "dexVolume24hUsd": 1551,
-      "turnover24h": 0,
-      "tier": 4,
-      "flowTier": 4,
-      "lpScore": 22,
-      "lpGrade": "D",
-      "topVenues": [
-        {
-          "name": "MerlinSwap",
-          "volume24hUsd": 1430
-        },
-        {
-          "name": "BitGenie AMM",
-          "volume24hUsd": 121
-        }
-      ],
       "rank": 79
     },
     {
       "name": "Kaia",
       "slug": "kaia",
       "cmcId": "4256",
-      "tvlUsd": 4870165.5,
+      "tvlUsd": 4877265.05,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -1881,9 +1881,9 @@
       "name": "Osmosis",
       "slug": "osmosis",
       "cmcId": "12220",
-      "tvlUsd": 4782239.19,
-      "dexVolume24hUsd": 100042,
-      "turnover24h": 0.021,
+      "tvlUsd": 4767271.28,
+      "dexVolume24hUsd": 104669,
+      "turnover24h": 0.022,
       "tier": 4,
       "flowTier": 4,
       "lpScore": 18,
@@ -1891,7 +1891,7 @@
       "topVenues": [
         {
           "name": "Osmosis DEX",
-          "volume24hUsd": 100042
+          "volume24hUsd": 104669
         }
       ],
       "rank": 81
@@ -1900,7 +1900,7 @@
       "name": "Fuel Ignition",
       "slug": "fuelignition",
       "cmcId": "24087",
-      "tvlUsd": 4249803.64,
+      "tvlUsd": 4239896.53,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -1914,7 +1914,7 @@
       "name": "Bitcoincash",
       "slug": "bitcoincash",
       "cmcId": "1831",
-      "tvlUsd": 4100442.86,
+      "tvlUsd": 4091646.54,
       "dexVolume24hUsd": 61106,
       "turnover24h": 0.015,
       "tier": 4,
@@ -1937,7 +1937,7 @@
       "name": "KUB",
       "slug": "kub",
       "cmcId": "16093",
-      "tvlUsd": 4054011.59,
+      "tvlUsd": 4035305.17,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -1951,7 +1951,7 @@
       "name": "Ontology",
       "slug": "ontology",
       "cmcId": "2566",
-      "tvlUsd": 3930175.35,
+      "tvlUsd": 3905693.27,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -1962,15 +1962,34 @@
       "rank": 85
     },
     {
+      "name": "Initia",
+      "slug": "initia",
+      "cmcId": "33120",
+      "tvlUsd": 3722521.84,
+      "dexVolume24hUsd": 1157386,
+      "turnover24h": 0.311,
+      "tier": 4,
+      "flowTier": 4,
+      "lpScore": 24,
+      "lpGrade": "D",
+      "topVenues": [
+        {
+          "name": "InitiaDEX",
+          "volume24hUsd": 1157386
+        }
+      ],
+      "rank": 86
+    },
+    {
       "name": "Scroll",
       "slug": "scroll",
       "cmcId": null,
-      "tvlUsd": 3752789.52,
+      "tvlUsd": 3699397.63,
       "dexVolume24hUsd": 26938.9,
       "turnover24h": 0.007,
       "tier": 4,
       "flowTier": 4,
-      "lpScore": 29,
+      "lpScore": 28,
       "lpGrade": "D",
       "topVenues": [
         {
@@ -1986,13 +2005,13 @@
           "volume24hUsd": 1414
         }
       ],
-      "rank": 86
+      "rank": 87
     },
     {
       "name": "BOB",
       "slug": "bob",
       "cmcId": "38970",
-      "tvlUsd": 3429741.19,
+      "tvlUsd": 3409610.97,
       "dexVolume24hUsd": 109.89,
       "turnover24h": 0,
       "tier": 4,
@@ -2009,32 +2028,13 @@
           "volume24hUsd": 1.89
         }
       ],
-      "rank": 87
-    },
-    {
-      "name": "Initia",
-      "slug": "initia",
-      "cmcId": "33120",
-      "tvlUsd": 3267128.89,
-      "dexVolume24hUsd": 1157386,
-      "turnover24h": 0.354,
-      "tier": 4,
-      "flowTier": 4,
-      "lpScore": 23,
-      "lpGrade": "D",
-      "topVenues": [
-        {
-          "name": "InitiaDEX",
-          "volume24hUsd": 1157386
-        }
-      ],
       "rank": 88
     },
     {
       "name": "Manta",
       "slug": "manta",
       "cmcId": "13631",
-      "tvlUsd": 3059103.35,
+      "tvlUsd": 3041522.42,
       "dexVolume24hUsd": 47852.23,
       "turnover24h": 0.016,
       "tier": 4,
@@ -2058,24 +2058,10 @@
       "rank": 89
     },
     {
-      "name": "Verus",
-      "slug": "verus",
-      "cmcId": "5049",
-      "tvlUsd": 3052338.01,
-      "dexVolume24hUsd": 0,
-      "turnover24h": 0,
-      "tier": 4,
-      "flowTier": 4,
-      "lpScore": 7,
-      "lpGrade": "D",
-      "topVenues": [],
-      "rank": 90
-    },
-    {
       "name": "Aurora",
       "slug": "aurora",
       "cmcId": "14803",
-      "tvlUsd": 3011428.84,
+      "tvlUsd": 3002062.95,
       "dexVolume24hUsd": 24382.29,
       "turnover24h": 0.008,
       "tier": 4,
@@ -2096,13 +2082,27 @@
           "volume24hUsd": 801
         }
       ],
+      "rank": 90
+    },
+    {
+      "name": "Verus",
+      "slug": "verus",
+      "cmcId": "5049",
+      "tvlUsd": 2963989.22,
+      "dexVolume24hUsd": 0,
+      "turnover24h": 0,
+      "tier": 4,
+      "flowTier": 4,
+      "lpScore": 7,
+      "lpGrade": "D",
+      "topVenues": [],
       "rank": 91
     },
     {
       "name": "Movement",
       "slug": "movement",
       "cmcId": "32452",
-      "tvlUsd": 2830947.21,
+      "tvlUsd": 2829062.72,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -2116,7 +2116,7 @@
       "name": "Somnia Tokyo",
       "slug": "somniatokyo",
       "cmcId": null,
-      "tvlUsd": 2548721.72,
+      "tvlUsd": 2547046.71,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -2130,7 +2130,7 @@
       "name": "GateLayer",
       "slug": "gatelayer",
       "cmcId": null,
-      "tvlUsd": 2291462.27,
+      "tvlUsd": 2288451.99,
       "dexVolume24hUsd": 11703.19,
       "turnover24h": 0.005,
       "tier": 4,
@@ -2153,7 +2153,7 @@
       "name": "Fantom",
       "slug": "fantom",
       "cmcId": "3513",
-      "tvlUsd": 2129087.06,
+      "tvlUsd": 2123361.73,
       "dexVolume24hUsd": 2311.81,
       "turnover24h": 0.001,
       "tier": 4,
@@ -2177,26 +2177,12 @@
       "rank": 95
     },
     {
-      "name": "WEMIX3.0",
-      "slug": "wemix30",
-      "cmcId": "7548",
-      "tvlUsd": 2077426.94,
-      "dexVolume24hUsd": 0,
-      "turnover24h": 0,
-      "tier": 4,
-      "flowTier": 4,
-      "lpScore": 5,
-      "lpGrade": "D",
-      "topVenues": [],
-      "rank": 96
-    },
-    {
       "name": "ALEO",
       "slug": "aleo",
       "cmcId": "32193",
-      "tvlUsd": 2067598.32,
+      "tvlUsd": 2056835.26,
       "dexVolume24hUsd": 381083,
-      "turnover24h": 0.184,
+      "turnover24h": 0.185,
       "tier": 4,
       "flowTier": 4,
       "lpScore": 18,
@@ -2207,13 +2193,27 @@
           "volume24hUsd": 381083
         }
       ],
+      "rank": 96
+    },
+    {
+      "name": "WEMIX3.0",
+      "slug": "wemix30",
+      "cmcId": "7548",
+      "tvlUsd": 2047672.89,
+      "dexVolume24hUsd": 0,
+      "turnover24h": 0,
+      "tier": 4,
+      "flowTier": 4,
+      "lpScore": 5,
+      "lpGrade": "D",
+      "topVenues": [],
       "rank": 97
     },
     {
       "name": "Gala",
       "slug": "gala",
       "cmcId": "7080",
-      "tvlUsd": 2022818.52,
+      "tvlUsd": 2037774.36,
       "dexVolume24hUsd": 70948,
       "turnover24h": 0.035,
       "tier": 4,
@@ -2232,7 +2232,7 @@
       "name": "Zcash",
       "slug": "zcash",
       "cmcId": "1437",
-      "tvlUsd": 1915105.21,
+      "tvlUsd": 1908073.25,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -2243,29 +2243,10 @@
       "rank": 99
     },
     {
-      "name": "ZIG Chain",
-      "slug": "zigchain",
-      "cmcId": "9260",
-      "tvlUsd": 1816597.23,
-      "dexVolume24hUsd": 337641,
-      "turnover24h": 0.186,
-      "tier": 4,
-      "flowTier": 4,
-      "lpScore": 17,
-      "lpGrade": "D",
-      "topVenues": [
-        {
-          "name": "OroSwap",
-          "volume24hUsd": 337641
-        }
-      ],
-      "rank": 100
-    },
-    {
       "name": "Terra2",
       "slug": "terra2",
       "cmcId": "20314",
-      "tvlUsd": 1806484.79,
+      "tvlUsd": 1801067.07,
       "dexVolume24hUsd": 35666,
       "turnover24h": 0.02,
       "tier": 4,
@@ -2278,13 +2259,32 @@
           "volume24hUsd": 35666
         }
       ],
+      "rank": 100
+    },
+    {
+      "name": "ZIG Chain",
+      "slug": "zigchain",
+      "cmcId": "9260",
+      "tvlUsd": 1736387.8,
+      "dexVolume24hUsd": 337641,
+      "turnover24h": 0.194,
+      "tier": 4,
+      "flowTier": 4,
+      "lpScore": 17,
+      "lpGrade": "D",
+      "topVenues": [
+        {
+          "name": "OroSwap",
+          "volume24hUsd": 337641
+        }
+      ],
       "rank": 101
     },
     {
       "name": "Telos",
       "slug": "telos",
       "cmcId": "4660",
-      "tvlUsd": 1735965.95,
+      "tvlUsd": 1728336.73,
       "dexVolume24hUsd": 171,
       "turnover24h": 0,
       "tier": 4,
@@ -2300,37 +2300,10 @@
       "rank": 102
     },
     {
-      "name": "Abstract",
-      "slug": "abstract",
-      "cmcId": null,
-      "tvlUsd": 1683383.54,
-      "dexVolume24hUsd": 84284.84,
-      "turnover24h": 0.05,
-      "tier": 4,
-      "flowTier": 4,
-      "lpScore": 27,
-      "lpGrade": "D",
-      "topVenues": [
-        {
-          "name": "SakuraSwap CLMM",
-          "volume24hUsd": 45165
-        },
-        {
-          "name": "Aborean CL",
-          "volume24hUsd": 19248
-        },
-        {
-          "name": "SakuraSwap AMM",
-          "volume24hUsd": 12163
-        }
-      ],
-      "rank": 103
-    },
-    {
       "name": "XDC",
       "slug": "xdc",
       "cmcId": "2634",
-      "tvlUsd": 1682577.86,
+      "tvlUsd": 1693599.67,
       "dexVolume24hUsd": 11911,
       "turnover24h": 0.007,
       "tier": 4,
@@ -2351,13 +2324,13 @@
           "volume24hUsd": 241
         }
       ],
-      "rank": 104
+      "rank": 103
     },
     {
       "name": "Bifrost",
       "slug": "bifrost",
       "cmcId": "8705",
-      "tvlUsd": 1672154.31,
+      "tvlUsd": 1665572.83,
       "dexVolume24hUsd": 157,
       "turnover24h": 0,
       "tier": 4,
@@ -2370,13 +2343,40 @@
           "volume24hUsd": 157
         }
       ],
+      "rank": 104
+    },
+    {
+      "name": "Abstract",
+      "slug": "abstract",
+      "cmcId": null,
+      "tvlUsd": 1650662.44,
+      "dexVolume24hUsd": 84284.84,
+      "turnover24h": 0.051,
+      "tier": 4,
+      "flowTier": 4,
+      "lpScore": 27,
+      "lpGrade": "D",
+      "topVenues": [
+        {
+          "name": "SakuraSwap CLMM",
+          "volume24hUsd": 45165
+        },
+        {
+          "name": "Aborean CL",
+          "volume24hUsd": 19248
+        },
+        {
+          "name": "SakuraSwap AMM",
+          "volume24hUsd": 12163
+        }
+      ],
       "rank": 105
     },
     {
       "name": "BSquared",
       "slug": "bsquared",
       "cmcId": "36352",
-      "tvlUsd": 1583897.49,
+      "tvlUsd": 1581277.3,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -2387,29 +2387,10 @@
       "rank": 106
     },
     {
-      "name": "Filecoin",
-      "slug": "filecoin",
-      "cmcId": "2280",
-      "tvlUsd": 1451291.85,
-      "dexVolume24hUsd": 35095,
-      "turnover24h": 0.024,
-      "tier": 4,
-      "flowTier": 4,
-      "lpScore": 12,
-      "lpGrade": "D",
-      "topVenues": [
-        {
-          "name": "Uniswap V3",
-          "volume24hUsd": 35095
-        }
-      ],
-      "rank": 107
-    },
-    {
       "name": "Metis",
       "slug": "metis",
       "cmcId": "9640",
-      "tvlUsd": 1445309.6,
+      "tvlUsd": 1432875.71,
       "dexVolume24hUsd": 23113,
       "turnover24h": 0.016,
       "tier": 4,
@@ -2430,13 +2411,13 @@
           "volume24hUsd": 1746
         }
       ],
-      "rank": 108
+      "rank": 107
     },
     {
       "name": "Boba",
       "slug": "boba",
       "cmcId": "14556",
-      "tvlUsd": 1441882.65,
+      "tvlUsd": 1428372.53,
       "dexVolume24hUsd": 1148.43,
       "turnover24h": 0.001,
       "tier": 4,
@@ -2457,13 +2438,32 @@
           "volume24hUsd": 30.86
         }
       ],
+      "rank": 108
+    },
+    {
+      "name": "Filecoin",
+      "slug": "filecoin",
+      "cmcId": "2280",
+      "tvlUsd": 1418478.18,
+      "dexVolume24hUsd": 35095,
+      "turnover24h": 0.025,
+      "tier": 4,
+      "flowTier": 4,
+      "lpScore": 12,
+      "lpGrade": "D",
+      "topVenues": [
+        {
+          "name": "Uniswap V3",
+          "volume24hUsd": 35095
+        }
+      ],
       "rank": 109
     },
     {
       "name": "Beam",
       "slug": "beam",
       "cmcId": "28298",
-      "tvlUsd": 1372756.86,
+      "tvlUsd": 1371053.9,
       "dexVolume24hUsd": 19127,
       "turnover24h": 0.014,
       "tier": 4,
@@ -2482,7 +2482,7 @@
       "name": "IoTeX",
       "slug": "iotex",
       "cmcId": "2777",
-      "tvlUsd": 1344265.75,
+      "tvlUsd": 1339751.29,
       "dexVolume24hUsd": 11105.24,
       "turnover24h": 0.008,
       "tier": 4,
@@ -2509,9 +2509,9 @@
       "name": "ApeChain",
       "slug": "apechain",
       "cmcId": "18876",
-      "tvlUsd": 1250470.69,
+      "tvlUsd": 1246248.02,
       "dexVolume24hUsd": 95571,
-      "turnover24h": 0.076,
+      "turnover24h": 0.077,
       "tier": 4,
       "flowTier": 4,
       "lpScore": 27,
@@ -2536,7 +2536,7 @@
       "name": "ENI",
       "slug": "eni",
       "cmcId": null,
-      "tvlUsd": 1160999.91,
+      "tvlUsd": 1160841.92,
       "dexVolume24hUsd": 57083,
       "turnover24h": 0.049,
       "tier": 4,
@@ -2555,7 +2555,7 @@
       "name": "Doge",
       "slug": "doge",
       "cmcId": "74",
-      "tvlUsd": 1036000.34,
+      "tvlUsd": 1035473.96,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -2566,31 +2566,12 @@
       "rank": 114
     },
     {
-      "name": "Dexalot",
-      "slug": "dexalot",
-      "cmcId": "18732",
-      "tvlUsd": 1033665.38,
-      "dexVolume24hUsd": 3509255,
-      "turnover24h": 3.395,
-      "tier": 4,
-      "flowTier": 4,
-      "lpScore": 24,
-      "lpGrade": "D",
-      "topVenues": [
-        {
-          "name": "Dexalot DEX",
-          "volume24hUsd": 3509255
-        }
-      ],
-      "rank": 115
-    },
-    {
       "name": "Doma",
       "slug": "doma",
       "cmcId": null,
-      "tvlUsd": 995364.25,
+      "tvlUsd": 987460.19,
       "dexVolume24hUsd": 732115,
-      "turnover24h": 0.736,
+      "turnover24h": 0.741,
       "tier": 4,
       "flowTier": 4,
       "lpScore": 18,
@@ -2601,13 +2582,32 @@
           "volume24hUsd": 732115
         }
       ],
+      "rank": 115
+    },
+    {
+      "name": "Dexalot",
+      "slug": "dexalot",
+      "cmcId": "18732",
+      "tvlUsd": 975323.43,
+      "dexVolume24hUsd": 3509255,
+      "turnover24h": 3.598,
+      "tier": 4,
+      "flowTier": 4,
+      "lpScore": 24,
+      "lpGrade": "D",
+      "topVenues": [
+        {
+          "name": "Dexalot DEX",
+          "volume24hUsd": 3509255
+        }
+      ],
       "rank": 116
     },
     {
       "name": "Somnia",
       "slug": "somnia",
       "cmcId": "37637",
-      "tvlUsd": 979590.15,
+      "tvlUsd": 974940.62,
       "dexVolume24hUsd": 27196.65,
       "turnover24h": 0.028,
       "tier": 4,
@@ -2634,7 +2634,7 @@
       "name": "opBNB",
       "slug": "opbnb",
       "cmcId": null,
-      "tvlUsd": 840838.83,
+      "tvlUsd": 840810.03,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -2648,7 +2648,7 @@
       "name": "NEO",
       "slug": "neo",
       "cmcId": "1376",
-      "tvlUsd": 776130.7,
+      "tvlUsd": 774131.19,
       "dexVolume24hUsd": 4162,
       "turnover24h": 0.005,
       "tier": 4,
@@ -2667,9 +2667,9 @@
       "name": "Hemi",
       "slug": "hemi",
       "cmcId": "38159",
-      "tvlUsd": 730922.1,
+      "tvlUsd": 725568.32,
       "dexVolume24hUsd": 93644.29,
-      "turnover24h": 0.128,
+      "turnover24h": 0.129,
       "tier": 4,
       "flowTier": 4,
       "lpScore": 25,
@@ -2694,21 +2694,21 @@
       "name": "Litecoin",
       "slug": "litecoin",
       "cmcId": "2",
-      "tvlUsd": 666944.63,
+      "tvlUsd": 670112.98,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
       "flowTier": 4,
-      "lpScore": 2,
+      "lpScore": 3,
       "lpGrade": "D",
       "topVenues": [],
       "rank": 121
     },
     {
-      "name": "Prom",
-      "slug": "prom",
+      "name": "Echelon Initia",
+      "slug": "echeloninitia",
       "cmcId": null,
-      "tvlUsd": 643244.6,
+      "tvlUsd": 662412.24,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -2722,7 +2722,7 @@
       "name": "Astar",
       "slug": "astar",
       "cmcId": "12885",
-      "tvlUsd": 639360.59,
+      "tvlUsd": 638397.98,
       "dexVolume24hUsd": 1440.1,
       "turnover24h": 0.002,
       "tier": 4,
@@ -2749,7 +2749,7 @@
       "name": "ADI",
       "slug": "adi",
       "cmcId": null,
-      "tvlUsd": 636810.49,
+      "tvlUsd": 636747.56,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -2760,10 +2760,10 @@
       "rank": 124
     },
     {
-      "name": "Wanchain",
-      "slug": "wanchain",
-      "cmcId": "2606",
-      "tvlUsd": 624206.94,
+      "name": "Prom",
+      "slug": "prom",
+      "cmcId": null,
+      "tvlUsd": 632990.96,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -2774,10 +2774,38 @@
       "rank": 125
     },
     {
+      "name": "Wanchain",
+      "slug": "wanchain",
+      "cmcId": "2606",
+      "tvlUsd": 623388.4,
+      "dexVolume24hUsd": 0,
+      "turnover24h": 0,
+      "tier": 4,
+      "flowTier": 4,
+      "lpScore": 2,
+      "lpGrade": "D",
+      "topVenues": [],
+      "rank": 126
+    },
+    {
+      "name": "Chiliz",
+      "slug": "chiliz",
+      "cmcId": "4066",
+      "tvlUsd": 607547.46,
+      "dexVolume24hUsd": 0,
+      "turnover24h": 0,
+      "tier": 4,
+      "flowTier": 4,
+      "lpScore": 2,
+      "lpGrade": "D",
+      "topVenues": [],
+      "rank": 127
+    },
+    {
       "name": "Obyte",
       "slug": "obyte",
       "cmcId": "1492",
-      "tvlUsd": 611600.33,
+      "tvlUsd": 606801.37,
       "dexVolume24hUsd": 737,
       "turnover24h": 0.001,
       "tier": 4,
@@ -2790,41 +2818,13 @@
           "volume24hUsd": 737
         }
       ],
-      "rank": 126
-    },
-    {
-      "name": "Chiliz",
-      "slug": "chiliz",
-      "cmcId": "4066",
-      "tvlUsd": 611039.48,
-      "dexVolume24hUsd": 0,
-      "turnover24h": 0,
-      "tier": 4,
-      "flowTier": 4,
-      "lpScore": 2,
-      "lpGrade": "D",
-      "topVenues": [],
-      "rank": 127
-    },
-    {
-      "name": "Echelon Initia",
-      "slug": "echeloninitia",
-      "cmcId": null,
-      "tvlUsd": 579906.41,
-      "dexVolume24hUsd": 0,
-      "turnover24h": 0,
-      "tier": 4,
-      "flowTier": 4,
-      "lpScore": 2,
-      "lpGrade": "D",
-      "topVenues": [],
       "rank": 128
     },
     {
       "name": "Plume Mainnet",
       "slug": "plumemainnet",
       "cmcId": "35364",
-      "tvlUsd": 573666.01,
+      "tvlUsd": 573291.4,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -2838,7 +2838,7 @@
       "name": "Ergo",
       "slug": "ergo",
       "cmcId": "1555",
-      "tvlUsd": 534301.65,
+      "tvlUsd": 532425.16,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -2852,9 +2852,9 @@
       "name": "KCC",
       "slug": "kcc",
       "cmcId": "2087",
-      "tvlUsd": 527652.92,
+      "tvlUsd": 517039.68,
       "dexVolume24hUsd": 9074.67,
-      "turnover24h": 0.017,
+      "turnover24h": 0.018,
       "tier": 4,
       "flowTier": 4,
       "lpScore": 16,
@@ -2875,7 +2875,7 @@
       "name": "0G",
       "slug": "0g",
       "cmcId": "38337",
-      "tvlUsd": 504047.28,
+      "tvlUsd": 506735.18,
       "dexVolume24hUsd": 71717.59,
       "turnover24h": 0.142,
       "tier": 4,
@@ -2899,10 +2899,10 @@
       "rank": 132
     },
     {
-      "name": "Axiome",
-      "slug": "axiome",
-      "cmcId": "31112",
-      "tvlUsd": 458493.18,
+      "name": "Starcoin",
+      "slug": "starcoin",
+      "cmcId": "10202",
+      "tvlUsd": 452745.02,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -2913,10 +2913,10 @@
       "rank": 133
     },
     {
-      "name": "Starcoin",
-      "slug": "starcoin",
-      "cmcId": "10202",
-      "tvlUsd": 452745.02,
+      "name": "Axiome",
+      "slug": "axiome",
+      "cmcId": "31112",
+      "tvlUsd": 436963.66,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -2930,7 +2930,7 @@
       "name": "Terra Classic",
       "slug": "terraclassic",
       "cmcId": "4172",
-      "tvlUsd": 418869.04,
+      "tvlUsd": 414408.54,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -2944,7 +2944,7 @@
       "name": "Supra",
       "slug": "supra",
       "cmcId": "34240",
-      "tvlUsd": 401034.62,
+      "tvlUsd": 392632.9,
       "dexVolume24hUsd": 13478.68,
       "turnover24h": 0.034,
       "tier": 4,
@@ -2971,7 +2971,7 @@
       "name": "Mode",
       "slug": "mode",
       "cmcId": "31016",
-      "tvlUsd": 394897.05,
+      "tvlUsd": 389418.24,
       "dexVolume24hUsd": 1924.64,
       "turnover24h": 0.005,
       "tier": 4,
@@ -2998,7 +2998,7 @@
       "name": "Xphere",
       "slug": "xphere",
       "cmcId": "36056",
-      "tvlUsd": 375608.6,
+      "tvlUsd": 375076.31,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -3012,9 +3012,9 @@
       "name": "Peaq",
       "slug": "peaq",
       "cmcId": "14588",
-      "tvlUsd": 374905.55,
+      "tvlUsd": 372035.19,
       "dexVolume24hUsd": 21886,
-      "turnover24h": 0.058,
+      "turnover24h": 0.059,
       "tier": 4,
       "flowTier": 4,
       "lpScore": 16,
@@ -3032,24 +3032,24 @@
       "rank": 139
     },
     {
-      "name": "Bitlayer",
-      "slug": "bitlayer",
-      "cmcId": "36277",
-      "tvlUsd": 351816.33,
+      "name": "Cronos zkEVM",
+      "slug": "cronoszkevm",
+      "cmcId": "33873",
+      "tvlUsd": 370444.53,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
       "flowTier": 4,
-      "lpScore": 1,
+      "lpScore": 2,
       "lpGrade": "D",
       "topVenues": [],
       "rank": 140
     },
     {
-      "name": "Cronos zkEVM",
-      "slug": "cronoszkevm",
-      "cmcId": "33873",
-      "tvlUsd": 346332.43,
+      "name": "Bitlayer",
+      "slug": "bitlayer",
+      "cmcId": "36277",
+      "tvlUsd": 350919.02,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -3063,7 +3063,7 @@
       "name": "IOTA",
       "slug": "iota",
       "cmcId": "1720",
-      "tvlUsd": 331590.04,
+      "tvlUsd": 333307.63,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -3077,7 +3077,7 @@
       "name": "MANTRA",
       "slug": "mantra",
       "cmcId": "39611",
-      "tvlUsd": 322975.27,
+      "tvlUsd": 323949.57,
       "dexVolume24hUsd": 7672,
       "turnover24h": 0.024,
       "tier": 4,
@@ -3096,7 +3096,7 @@
       "name": "MAP Protocol",
       "slug": "mapprotocol",
       "cmcId": "4956",
-      "tvlUsd": 321403.56,
+      "tvlUsd": 321353.61,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -3110,7 +3110,7 @@
       "name": "Krown Network",
       "slug": "krownnetwork",
       "cmcId": "35141",
-      "tvlUsd": 308394.84,
+      "tvlUsd": 307530.52,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -3124,9 +3124,9 @@
       "name": "CORE",
       "slug": "core",
       "cmcId": "23254",
-      "tvlUsd": 299093.24,
+      "tvlUsd": 296855.02,
       "dexVolume24hUsd": 10284.71,
-      "turnover24h": 0.034,
+      "turnover24h": 0.035,
       "tier": 4,
       "flowTier": 4,
       "lpScore": 22,
@@ -3151,7 +3151,7 @@
       "name": "Gno.land",
       "slug": "gnoland",
       "cmcId": null,
-      "tvlUsd": 272395.11,
+      "tvlUsd": 277740.61,
       "dexVolume24hUsd": 266,
       "turnover24h": 0.001,
       "tier": 4,
@@ -3167,10 +3167,10 @@
       "rank": 147
     },
     {
-      "name": "Nibiru",
-      "slug": "nibiru",
-      "cmcId": "28508",
-      "tvlUsd": 256826.59,
+      "name": "Inertia",
+      "slug": "inertia",
+      "cmcId": null,
+      "tvlUsd": 265069.59,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -3181,10 +3181,33 @@
       "rank": 148
     },
     {
-      "name": "Arbitrum Nova",
-      "slug": "arbitrumnova",
+      "name": "Igra",
+      "slug": "igra",
       "cmcId": null,
-      "tvlUsd": 250769.8,
+      "tvlUsd": 256906.98,
+      "dexVolume24hUsd": 41618,
+      "turnover24h": 0.162,
+      "tier": 4,
+      "flowTier": 4,
+      "lpScore": 16,
+      "lpGrade": "D",
+      "topVenues": [
+        {
+          "name": "ZealousSwap",
+          "volume24hUsd": 36682
+        },
+        {
+          "name": "KaspaCom Dex",
+          "volume24hUsd": 4936
+        }
+      ],
+      "rank": 149
+    },
+    {
+      "name": "Nibiru",
+      "slug": "nibiru",
+      "cmcId": "28508",
+      "tvlUsd": 256393.72,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -3192,13 +3215,13 @@
       "lpScore": 1,
       "lpGrade": "D",
       "topVenues": [],
-      "rank": 149
+      "rank": 150
     },
     {
       "name": "Wax",
       "slug": "wax",
       "cmcId": "2300",
-      "tvlUsd": 243955.24,
+      "tvlUsd": 242378.83,
       "dexVolume24hUsd": 6129,
       "turnover24h": 0.025,
       "tier": 4,
@@ -3215,13 +3238,13 @@
           "volume24hUsd": 38
         }
       ],
-      "rank": 150
+      "rank": 151
     },
     {
       "name": "Fuse",
       "slug": "fuse",
       "cmcId": "5634",
-      "tvlUsd": 239380.85,
+      "tvlUsd": 239502.01,
       "dexVolume24hUsd": 14825.18,
       "turnover24h": 0.062,
       "tier": 4,
@@ -3242,27 +3265,13 @@
           "volume24hUsd": 1.99
         }
       ],
-      "rank": 151
+      "rank": 152
     },
     {
       "name": "Alephium",
       "slug": "alephium",
       "cmcId": "14878",
-      "tvlUsd": 238680.21,
-      "dexVolume24hUsd": 0,
-      "turnover24h": 0,
-      "tier": 4,
-      "flowTier": 4,
-      "lpScore": 1,
-      "lpGrade": "D",
-      "topVenues": [],
-      "rank": 152
-    },
-    {
-      "name": "AB",
-      "slug": "ab",
-      "cmcId": "3871",
-      "tvlUsd": 235403.53,
+      "tvlUsd": 239398.72,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -3273,33 +3282,24 @@
       "rank": 153
     },
     {
-      "name": "Igra",
-      "slug": "igra",
-      "cmcId": null,
-      "tvlUsd": 234280.98,
-      "dexVolume24hUsd": 41618,
-      "turnover24h": 0.178,
+      "name": "AB",
+      "slug": "ab",
+      "cmcId": "3871",
+      "tvlUsd": 233549.69,
+      "dexVolume24hUsd": 0,
+      "turnover24h": 0,
       "tier": 4,
       "flowTier": 4,
-      "lpScore": 16,
+      "lpScore": 1,
       "lpGrade": "D",
-      "topVenues": [
-        {
-          "name": "ZealousSwap",
-          "volume24hUsd": 36682
-        },
-        {
-          "name": "KaspaCom Dex",
-          "volume24hUsd": 4936
-        }
-      ],
+      "topVenues": [],
       "rank": 154
     },
     {
       "name": "Theta",
       "slug": "theta",
       "cmcId": "2416",
-      "tvlUsd": 215118.91,
+      "tvlUsd": 215131.22,
       "dexVolume24hUsd": 6029,
       "turnover24h": 0.028,
       "tier": 4,
@@ -3315,10 +3315,10 @@
       "rank": 155
     },
     {
-      "name": "Inertia",
-      "slug": "inertia",
+      "name": "Nolus",
+      "slug": "nolus",
       "cmcId": null,
-      "tvlUsd": 209755.87,
+      "tvlUsd": 178121.78,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -3332,7 +3332,7 @@
       "name": "EthereumPoW",
       "slug": "ethereumpow",
       "cmcId": "21296",
-      "tvlUsd": 179323.98,
+      "tvlUsd": 174631.82,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -3343,10 +3343,10 @@
       "rank": 157
     },
     {
-      "name": "Nolus",
-      "slug": "nolus",
-      "cmcId": null,
-      "tvlUsd": 178621.75,
+      "name": "Oasis Emerald",
+      "slug": "oasisemerald",
+      "cmcId": "7653",
+      "tvlUsd": 173332.88,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -3357,10 +3357,10 @@
       "rank": 158
     },
     {
-      "name": "Oasis Emerald",
-      "slug": "oasisemerald",
-      "cmcId": "7653",
-      "tvlUsd": 173836.01,
+      "name": "Arbitrum Nova",
+      "slug": "arbitrumnova",
+      "cmcId": null,
+      "tvlUsd": 163272.83,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -3371,24 +3371,10 @@
       "rank": 159
     },
     {
-      "name": "Archway",
-      "slug": "archway",
-      "cmcId": "27358",
-      "tvlUsd": 157535.94,
-      "dexVolume24hUsd": 0,
-      "turnover24h": 0,
-      "tier": 4,
-      "flowTier": 4,
-      "lpScore": 1,
-      "lpGrade": "D",
-      "topVenues": [],
-      "rank": 160
-    },
-    {
       "name": "Elastos",
       "slug": "elastos",
       "cmcId": "2492",
-      "tvlUsd": 157372.62,
+      "tvlUsd": 156608.3,
       "dexVolume24hUsd": 2324,
       "turnover24h": 0.015,
       "tier": 4,
@@ -3401,13 +3387,13 @@
           "volume24hUsd": 2324
         }
       ],
-      "rank": 161
+      "rank": 160
     },
     {
       "name": "Shape",
       "slug": "shape",
       "cmcId": null,
-      "tvlUsd": 156286.89,
+      "tvlUsd": 156607.12,
       "dexVolume24hUsd": 2517,
       "turnover24h": 0.016,
       "tier": 4,
@@ -3424,13 +3410,27 @@
           "volume24hUsd": 847
         }
       ],
-      "rank": 162
+      "rank": 161
     },
     {
       "name": "Oasis Sapphire",
       "slug": "oasissapphire",
       "cmcId": null,
-      "tvlUsd": 152850.07,
+      "tvlUsd": 152650.92,
+      "dexVolume24hUsd": 0,
+      "turnover24h": 0,
+      "tier": 4,
+      "flowTier": 4,
+      "lpScore": 1,
+      "lpGrade": "D",
+      "topVenues": [],
+      "rank": 162
+    },
+    {
+      "name": "Radix",
+      "slug": "radix",
+      "cmcId": "11948",
+      "tvlUsd": 151774.63,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -3441,10 +3441,10 @@
       "rank": 163
     },
     {
-      "name": "Radix",
-      "slug": "radix",
-      "cmcId": "11948",
-      "tvlUsd": 151918.61,
+      "name": "Dymension",
+      "slug": "dymension",
+      "cmcId": "28932",
+      "tvlUsd": 147467.06,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -3455,24 +3455,10 @@
       "rank": 164
     },
     {
-      "name": "Dymension",
-      "slug": "dymension",
-      "cmcId": "28932",
-      "tvlUsd": 145841.91,
-      "dexVolume24hUsd": 0,
-      "turnover24h": 0,
-      "tier": 4,
-      "flowTier": 4,
-      "lpScore": 1,
-      "lpGrade": "D",
-      "topVenues": [],
-      "rank": 165
-    },
-    {
       "name": "Asset Chain",
       "slug": "assetchain",
       "cmcId": null,
-      "tvlUsd": 143076.62,
+      "tvlUsd": 142991.58,
       "dexVolume24hUsd": 31,
       "turnover24h": 0,
       "tier": 4,
@@ -3485,13 +3471,13 @@
           "volume24hUsd": 31
         }
       ],
-      "rank": 166
+      "rank": 165
     },
     {
       "name": "Quai",
       "slug": "quai",
       "cmcId": "22354",
-      "tvlUsd": 137741.37,
+      "tvlUsd": 137777.64,
       "dexVolume24hUsd": 1841,
       "turnover24h": 0.013,
       "tier": 4,
@@ -3504,13 +3490,27 @@
           "volume24hUsd": 1841
         }
       ],
+      "rank": 166
+    },
+    {
+      "name": "Archway",
+      "slug": "archway",
+      "cmcId": "27358",
+      "tvlUsd": 135984.67,
+      "dexVolume24hUsd": 0,
+      "turnover24h": 0,
+      "tier": 4,
+      "flowTier": 4,
+      "lpScore": 1,
+      "lpGrade": "D",
+      "topVenues": [],
       "rank": 167
     },
     {
       "name": "Bittorrent",
       "slug": "bittorrent",
       "cmcId": "16086",
-      "tvlUsd": 133414.72,
+      "tvlUsd": 133625.75,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -3524,7 +3524,7 @@
       "name": "Taiko",
       "slug": "taiko",
       "cmcId": "31525",
-      "tvlUsd": 130216.51,
+      "tvlUsd": 128805.12,
       "dexVolume24hUsd": 4.91,
       "turnover24h": 0,
       "tier": 4,
@@ -3543,7 +3543,7 @@
       "name": "Oasys",
       "slug": "oasys",
       "cmcId": "22265",
-      "tvlUsd": 127574.53,
+      "tvlUsd": 127481.17,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -3576,7 +3576,7 @@
       "name": "VeChain",
       "slug": "vechain",
       "cmcId": "3077",
-      "tvlUsd": 123098.82,
+      "tvlUsd": 122937.14,
       "dexVolume24hUsd": 10630,
       "turnover24h": 0.086,
       "tier": 4,
@@ -3603,9 +3603,9 @@
       "name": "Mezo",
       "slug": "mezo",
       "cmcId": "39727",
-      "tvlUsd": 122977.9,
+      "tvlUsd": 122395.51,
       "dexVolume24hUsd": 6329,
-      "turnover24h": 0.051,
+      "turnover24h": 0.052,
       "tier": 4,
       "flowTier": 4,
       "lpScore": 7,
@@ -3619,24 +3619,10 @@
       "rank": 173
     },
     {
-      "name": "Acala",
-      "slug": "acala",
-      "cmcId": "6756",
-      "tvlUsd": 121292.17,
-      "dexVolume24hUsd": 0,
-      "turnover24h": 0,
-      "tier": 4,
-      "flowTier": 4,
-      "lpScore": 1,
-      "lpGrade": "D",
-      "topVenues": [],
-      "rank": 174
-    },
-    {
       "name": "Shido",
       "slug": "shido",
       "cmcId": "28211",
-      "tvlUsd": 121215.03,
+      "tvlUsd": 120809.02,
       "dexVolume24hUsd": 1866,
       "turnover24h": 0.015,
       "tier": 4,
@@ -3649,13 +3635,27 @@
           "volume24hUsd": 1866
         }
       ],
-      "rank": 175
+      "rank": 174
     },
     {
       "name": "Electroneum",
       "slug": "electroneum",
       "cmcId": "2137",
-      "tvlUsd": 107054.84,
+      "tvlUsd": 105415.56,
+      "dexVolume24hUsd": 0,
+      "turnover24h": 0,
+      "tier": 4,
+      "flowTier": 4,
+      "lpScore": 0,
+      "lpGrade": "D",
+      "topVenues": [],
+      "rank": 175
+    },
+    {
+      "name": "Acala",
+      "slug": "acala",
+      "cmcId": "6756",
+      "tvlUsd": 104169.57,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -3669,7 +3669,7 @@
       "name": "XPLA",
       "slug": "xpla",
       "cmcId": "22359",
-      "tvlUsd": 100676.04,
+      "tvlUsd": 99363.63,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -3683,9 +3683,9 @@
       "name": "Kasplex",
       "slug": "kasplex",
       "cmcId": null,
-      "tvlUsd": 91861.8,
+      "tvlUsd": 89581.7,
       "dexVolume24hUsd": 780,
-      "turnover24h": 0.008,
+      "turnover24h": 0.009,
       "tier": 4,
       "flowTier": 4,
       "lpScore": 14,
@@ -3706,7 +3706,7 @@
       "name": "CosmosHub",
       "slug": "cosmoshub",
       "cmcId": "3794",
-      "tvlUsd": 84913.14,
+      "tvlUsd": 84715.61,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -3717,29 +3717,24 @@
       "rank": 179
     },
     {
-      "name": "W Chain",
-      "slug": "wchain",
-      "cmcId": "35082",
-      "tvlUsd": 84733.97,
-      "dexVolume24hUsd": 7.76,
+      "name": "Zircuit",
+      "slug": "zircuit",
+      "cmcId": "29711",
+      "tvlUsd": 84615.15,
+      "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
       "flowTier": 4,
-      "lpScore": 7,
+      "lpScore": 0,
       "lpGrade": "D",
-      "topVenues": [
-        {
-          "name": "Wswap",
-          "volume24hUsd": 7.76
-        }
-      ],
+      "topVenues": [],
       "rank": 180
     },
     {
       "name": "Zkfair",
       "slug": "zkfair",
       "cmcId": null,
-      "tvlUsd": 84445.52,
+      "tvlUsd": 84443.22,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -3748,20 +3743,6 @@
       "lpGrade": "D",
       "topVenues": [],
       "rank": 181
-    },
-    {
-      "name": "Zircuit",
-      "slug": "zircuit",
-      "cmcId": "29711",
-      "tvlUsd": 84389.5,
-      "dexVolume24hUsd": 0,
-      "turnover24h": 0,
-      "tier": 4,
-      "flowTier": 4,
-      "lpScore": 0,
-      "lpGrade": "D",
-      "topVenues": [],
-      "rank": 182
     },
     {
       "name": "Yominet",
@@ -3775,13 +3756,32 @@
       "lpScore": 0,
       "lpGrade": "D",
       "topVenues": [],
+      "rank": 182
+    },
+    {
+      "name": "W Chain",
+      "slug": "wchain",
+      "cmcId": "35082",
+      "tvlUsd": 83939.39,
+      "dexVolume24hUsd": 7.76,
+      "turnover24h": 0,
+      "tier": 4,
+      "flowTier": 4,
+      "lpScore": 7,
+      "lpGrade": "D",
+      "topVenues": [
+        {
+          "name": "Wswap",
+          "volume24hUsd": 7.76
+        }
+      ],
       "rank": 183
     },
     {
       "name": "Viction",
       "slug": "viction",
       "cmcId": "2570",
-      "tvlUsd": 67486.21,
+      "tvlUsd": 67331.36,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -3792,10 +3792,10 @@
       "rank": 184
     },
     {
-      "name": "RENEC",
-      "slug": "renec",
-      "cmcId": "24143",
-      "tvlUsd": 65527.35,
+      "name": "Oraichain",
+      "slug": "oraichain",
+      "cmcId": "7533",
+      "tvlUsd": 66045.13,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -3806,10 +3806,10 @@
       "rank": 185
     },
     {
-      "name": "Oraichain",
-      "slug": "oraichain",
-      "cmcId": "7533",
-      "tvlUsd": 65278.25,
+      "name": "RENEC",
+      "slug": "renec",
+      "cmcId": "24143",
+      "tvlUsd": 65529,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -3823,7 +3823,7 @@
       "name": "QIE",
       "slug": "qie",
       "cmcId": "21988",
-      "tvlUsd": 64342.34,
+      "tvlUsd": 62941.41,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -3837,7 +3837,7 @@
       "name": "Chia",
       "slug": "chia",
       "cmcId": "9258",
-      "tvlUsd": 61575.08,
+      "tvlUsd": 61381.9,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -3848,10 +3848,57 @@
       "rank": 188
     },
     {
+      "name": "Pepu",
+      "slug": "pepu",
+      "cmcId": "36696",
+      "tvlUsd": 56326.53,
+      "dexVolume24hUsd": 1011,
+      "turnover24h": 0.018,
+      "tier": 4,
+      "flowTier": 4,
+      "lpScore": 7,
+      "lpGrade": "D",
+      "topVenues": [
+        {
+          "name": "Pepu V3",
+          "volume24hUsd": 1011
+        }
+      ],
+      "rank": 189
+    },
+    {
+      "name": "Agoric",
+      "slug": "agoric",
+      "cmcId": null,
+      "tvlUsd": 55953.61,
+      "dexVolume24hUsd": 0,
+      "turnover24h": 0,
+      "tier": 4,
+      "flowTier": 4,
+      "lpScore": 0,
+      "lpGrade": "D",
+      "topVenues": [],
+      "rank": 190
+    },
+    {
+      "name": "Data Network",
+      "slug": "datanetwork",
+      "cmcId": "35626",
+      "tvlUsd": 54906.78,
+      "dexVolume24hUsd": 0,
+      "turnover24h": 0,
+      "tier": 4,
+      "flowTier": 4,
+      "lpScore": 0,
+      "lpGrade": "D",
+      "topVenues": [],
+      "rank": 191
+    },
+    {
       "name": "Coti",
       "slug": "coti",
       "cmcId": "3992",
-      "tvlUsd": 57638.82,
+      "tvlUsd": 54677.5,
       "dexVolume24hUsd": 87.44,
       "turnover24h": 0.002,
       "tier": 4,
@@ -3868,79 +3915,27 @@
           "volume24hUsd": 4.44
         }
       ],
-      "rank": 189
-    },
-    {
-      "name": "Pepu",
-      "slug": "pepu",
-      "cmcId": "36696",
-      "tvlUsd": 56806.45,
-      "dexVolume24hUsd": 1011,
-      "turnover24h": 0.018,
-      "tier": 4,
-      "flowTier": 4,
-      "lpScore": 7,
-      "lpGrade": "D",
-      "topVenues": [
-        {
-          "name": "Pepu V3",
-          "volume24hUsd": 1011
-        }
-      ],
-      "rank": 190
-    },
-    {
-      "name": "Data Network",
-      "slug": "datanetwork",
-      "cmcId": "35626",
-      "tvlUsd": 56349.13,
-      "dexVolume24hUsd": 0,
-      "turnover24h": 0,
-      "tier": 4,
-      "flowTier": 4,
-      "lpScore": 0,
-      "lpGrade": "D",
-      "topVenues": [],
-      "rank": 191
-    },
-    {
-      "name": "Agoric",
-      "slug": "agoric",
-      "cmcId": null,
-      "tvlUsd": 56258.77,
-      "dexVolume24hUsd": 0,
-      "turnover24h": 0,
-      "tier": 4,
-      "flowTier": 4,
-      "lpScore": 0,
-      "lpGrade": "D",
-      "topVenues": [],
       "rank": 192
-    },
-    {
-      "name": "Karura",
-      "slug": "karura",
-      "cmcId": "10042",
-      "tvlUsd": 55559.82,
-      "dexVolume24hUsd": 0.13,
-      "turnover24h": 0,
-      "tier": 4,
-      "flowTier": 4,
-      "lpScore": 7,
-      "lpGrade": "D",
-      "topVenues": [
-        {
-          "name": "Karura Swap",
-          "volume24hUsd": 0.13
-        }
-      ],
-      "rank": 193
     },
     {
       "name": "Songbird",
       "slug": "songbird",
       "cmcId": "12186",
-      "tvlUsd": 51737.33,
+      "tvlUsd": 51761.02,
+      "dexVolume24hUsd": 0,
+      "turnover24h": 0,
+      "tier": 4,
+      "flowTier": 4,
+      "lpScore": 0,
+      "lpGrade": "D",
+      "topVenues": [],
+      "rank": 193
+    },
+    {
+      "name": "Dash",
+      "slug": "dash",
+      "cmcId": "131",
+      "tvlUsd": 50427.47,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -3951,24 +3946,29 @@
       "rank": 194
     },
     {
-      "name": "Dash",
-      "slug": "dash",
-      "cmcId": "131",
-      "tvlUsd": 49959.46,
-      "dexVolume24hUsd": 0,
+      "name": "Ultron",
+      "slug": "ultron",
+      "cmcId": "21524",
+      "tvlUsd": 49811.26,
+      "dexVolume24hUsd": 0.68,
       "turnover24h": 0,
       "tier": 4,
       "flowTier": 4,
-      "lpScore": 0,
+      "lpScore": 7,
       "lpGrade": "D",
-      "topVenues": [],
+      "topVenues": [
+        {
+          "name": "UltronSwap",
+          "volume24hUsd": 0.68
+        }
+      ],
       "rank": 195
     },
     {
       "name": "EthereumClassic",
       "slug": "ethereumclassic",
       "cmcId": "1321",
-      "tvlUsd": 49002.94,
+      "tvlUsd": 49003.89,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -3982,7 +3982,7 @@
       "name": "Zilliqa",
       "slug": "zilliqa",
       "cmcId": "2469",
-      "tvlUsd": 45481.35,
+      "tvlUsd": 45081.54,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -3993,10 +3993,24 @@
       "rank": 197
     },
     {
+      "name": "Civitia",
+      "slug": "civitia",
+      "cmcId": null,
+      "tvlUsd": 45041.6,
+      "dexVolume24hUsd": 0,
+      "turnover24h": 0,
+      "tier": 4,
+      "flowTier": 4,
+      "lpScore": 0,
+      "lpGrade": "D",
+      "topVenues": [],
+      "rank": 198
+    },
+    {
       "name": "Fogo",
       "slug": "fogo",
       "cmcId": null,
-      "tvlUsd": 45178.62,
+      "tvlUsd": 44922.51,
       "dexVolume24hUsd": 1446,
       "turnover24h": 0.032,
       "tier": 4,
@@ -4009,32 +4023,13 @@
           "volume24hUsd": 1446
         }
       ],
-      "rank": 198
-    },
-    {
-      "name": "Ultron",
-      "slug": "ultron",
-      "cmcId": "21524",
-      "tvlUsd": 45070.44,
-      "dexVolume24hUsd": 0.68,
-      "turnover24h": 0,
-      "tier": 4,
-      "flowTier": 4,
-      "lpScore": 7,
-      "lpGrade": "D",
-      "topVenues": [
-        {
-          "name": "UltronSwap",
-          "volume24hUsd": 0.68
-        }
-      ],
       "rank": 199
     },
     {
       "name": "LaChain Network",
       "slug": "lachainnetwork",
       "cmcId": null,
-      "tvlUsd": 44033.92,
+      "tvlUsd": 44027.74,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -4048,7 +4043,7 @@
       "name": "Voi Network",
       "slug": "voinetwork",
       "cmcId": null,
-      "tvlUsd": 43921.18,
+      "tvlUsd": 43920.65,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -4062,7 +4057,7 @@
       "name": "Rollux",
       "slug": "rollux",
       "cmcId": null,
-      "tvlUsd": 43610.69,
+      "tvlUsd": 43568.54,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -4076,7 +4071,7 @@
       "name": "SKALE Europa",
       "slug": "skaleeuropa",
       "cmcId": null,
-      "tvlUsd": 43189.41,
+      "tvlUsd": 43476.44,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -4090,7 +4085,7 @@
       "name": "smartBCH",
       "slug": "smartbch",
       "cmcId": "1831",
-      "tvlUsd": 38333.36,
+      "tvlUsd": 38314.1,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -4104,7 +4099,7 @@
       "name": "TAC",
       "slug": "tac",
       "cmcId": null,
-      "tvlUsd": 38178.21,
+      "tvlUsd": 37932.84,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -4118,7 +4113,7 @@
       "name": "EnergyWeb",
       "slug": "energyweb",
       "cmcId": "5268",
-      "tvlUsd": 36885.51,
+      "tvlUsd": 36511.61,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -4132,7 +4127,7 @@
       "name": "Eclipse",
       "slug": "eclipse",
       "cmcId": "36174",
-      "tvlUsd": 36082,
+      "tvlUsd": 36104.52,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -4146,7 +4141,7 @@
       "name": "Kadena",
       "slug": "kadena",
       "cmcId": "5647",
-      "tvlUsd": 35357.5,
+      "tvlUsd": 35003.26,
       "dexVolume24hUsd": 2186,
       "turnover24h": 0.062,
       "tier": 4,
@@ -4162,10 +4157,10 @@
       "rank": 208
     },
     {
-      "name": "Qubic",
-      "slug": "qubic",
-      "cmcId": "29169",
-      "tvlUsd": 34722,
+      "name": "Juno",
+      "slug": "juno",
+      "cmcId": "14299",
+      "tvlUsd": 34679.49,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -4176,10 +4171,10 @@
       "rank": 209
     },
     {
-      "name": "Redbelly",
-      "slug": "redbelly",
-      "cmcId": null,
-      "tvlUsd": 33625.59,
+      "name": "Qubic",
+      "slug": "qubic",
+      "cmcId": "29169",
+      "tvlUsd": 34635.28,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -4190,10 +4185,10 @@
       "rank": 210
     },
     {
-      "name": "Civitia",
-      "slug": "civitia",
+      "name": "Redbelly",
+      "slug": "redbelly",
       "cmcId": null,
-      "tvlUsd": 33216.65,
+      "tvlUsd": 33393.11,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -4204,10 +4199,10 @@
       "rank": 211
     },
     {
-      "name": "Chromia",
-      "slug": "chromia",
-      "cmcId": "3978",
-      "tvlUsd": 32372.64,
+      "name": "GOAT",
+      "slug": "goat",
+      "cmcId": "38494",
+      "tvlUsd": 31900.01,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -4218,10 +4213,10 @@
       "rank": 212
     },
     {
-      "name": "Juno",
-      "slug": "juno",
-      "cmcId": "14299",
-      "tvlUsd": 32203.94,
+      "name": "Chromia",
+      "slug": "chromia",
+      "cmcId": "3978",
+      "tvlUsd": 31685.31,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -4232,24 +4227,10 @@
       "rank": 213
     },
     {
-      "name": "GOAT",
-      "slug": "goat",
-      "cmcId": "38494",
-      "tvlUsd": 31769.87,
-      "dexVolume24hUsd": 0,
-      "turnover24h": 0,
-      "tier": 4,
-      "flowTier": 4,
-      "lpScore": 0,
-      "lpGrade": "D",
-      "topVenues": [],
-      "rank": 214
-    },
-    {
       "name": "Energi",
       "slug": "energi",
       "cmcId": "3218",
-      "tvlUsd": 29829.14,
+      "tvlUsd": 29799.08,
       "dexVolume24hUsd": 23.93,
       "turnover24h": 0.001,
       "tier": 4,
@@ -4262,13 +4243,27 @@
           "volume24hUsd": 23.93
         }
       ],
+      "rank": 214
+    },
+    {
+      "name": "Shibarium",
+      "slug": "shibarium",
+      "cmcId": "11865",
+      "tvlUsd": 28624.59,
+      "dexVolume24hUsd": 0,
+      "turnover24h": 0,
+      "tier": 4,
+      "flowTier": 4,
+      "lpScore": 0,
+      "lpGrade": "D",
+      "topVenues": [],
       "rank": 215
     },
     {
       "name": "Zora",
       "slug": "zora",
       "cmcId": null,
-      "tvlUsd": 28510.08,
+      "tvlUsd": 28181.13,
       "dexVolume24hUsd": 2.09,
       "turnover24h": 0,
       "tier": 4,
@@ -4291,7 +4286,7 @@
       "name": "BESC Hyperchain",
       "slug": "beschyperchain",
       "cmcId": null,
-      "tvlUsd": 26436.56,
+      "tvlUsd": 26472.31,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -4302,10 +4297,10 @@
       "rank": 217
     },
     {
-      "name": "Shibarium",
-      "slug": "shibarium",
-      "cmcId": "11865",
-      "tvlUsd": 24846.34,
+      "name": "Dungeon",
+      "slug": "dungeon",
+      "cmcId": "38411",
+      "tvlUsd": 23037.58,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -4319,7 +4314,7 @@
       "name": "Keeta",
       "slug": "keeta",
       "cmcId": "36066",
-      "tvlUsd": 21181.53,
+      "tvlUsd": 20922.04,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -4333,7 +4328,7 @@
       "name": "Libre",
       "slug": "libre",
       "cmcId": null,
-      "tvlUsd": 20055.18,
+      "tvlUsd": 20054.58,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -4342,6 +4337,20 @@
       "lpGrade": "D",
       "topVenues": [],
       "rank": 220
+    },
+    {
+      "name": "Bittensor EVM",
+      "slug": "bittensorevm",
+      "cmcId": null,
+      "tvlUsd": 19147.02,
+      "dexVolume24hUsd": 0,
+      "turnover24h": 0,
+      "tier": 4,
+      "flowTier": 4,
+      "lpScore": 0,
+      "lpGrade": "D",
+      "topVenues": [],
+      "rank": 221
     },
     {
       "name": "Persistence One",
@@ -4355,27 +4364,13 @@
       "lpScore": 0,
       "lpGrade": "D",
       "topVenues": [],
-      "rank": 221
+      "rank": 222
     },
     {
       "name": "XRPL EVM",
       "slug": "xrplevm",
       "cmcId": null,
-      "tvlUsd": 18338.35,
-      "dexVolume24hUsd": 0,
-      "turnover24h": 0,
-      "tier": 4,
-      "flowTier": 4,
-      "lpScore": 0,
-      "lpGrade": "D",
-      "topVenues": [],
-      "rank": 222
-    },
-    {
-      "name": "Bittensor EVM",
-      "slug": "bittensorevm",
-      "cmcId": null,
-      "tvlUsd": 18072,
+      "tvlUsd": 18117.71,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -4386,24 +4381,29 @@
       "rank": 223
     },
     {
-      "name": "OpenGPU",
-      "slug": "opengpu",
-      "cmcId": "30751",
-      "tvlUsd": 17693.35,
-      "dexVolume24hUsd": 0,
+      "name": "Karura",
+      "slug": "karura",
+      "cmcId": "10042",
+      "tvlUsd": 17962.91,
+      "dexVolume24hUsd": 0.13,
       "turnover24h": 0,
       "tier": 4,
       "flowTier": 4,
-      "lpScore": 0,
+      "lpScore": 7,
       "lpGrade": "D",
-      "topVenues": [],
+      "topVenues": [
+        {
+          "name": "Karura Swap",
+          "volume24hUsd": 0.13
+        }
+      ],
       "rank": 224
     },
     {
       "name": "VirBiCoin",
       "slug": "virbicoin",
       "cmcId": null,
-      "tvlUsd": 16348.96,
+      "tvlUsd": 16348.71,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -4417,7 +4417,7 @@
       "name": "LightLink",
       "slug": "lightlink",
       "cmcId": null,
-      "tvlUsd": 16177.96,
+      "tvlUsd": 15957.13,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -4428,10 +4428,10 @@
       "rank": 226
     },
     {
-      "name": "Matchain",
-      "slug": "matchain",
-      "cmcId": "36397",
-      "tvlUsd": 13439.52,
+      "name": "OpenGPU",
+      "slug": "opengpu",
+      "cmcId": "30751",
+      "tvlUsd": 15871.38,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -4442,10 +4442,10 @@
       "rank": 227
     },
     {
-      "name": "zkLink Nova",
-      "slug": "zklinknova",
-      "cmcId": null,
-      "tvlUsd": 12307.51,
+      "name": "Matchain",
+      "slug": "matchain",
+      "cmcId": "36397",
+      "tvlUsd": 13441,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -4459,7 +4459,7 @@
       "name": "Stratis",
       "slug": "stratis",
       "cmcId": "30168",
-      "tvlUsd": 12253.25,
+      "tvlUsd": 12402.78,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -4470,10 +4470,10 @@
       "rank": 229
     },
     {
-      "name": "svmBNB",
-      "slug": "svmbnb",
+      "name": "zkLink Nova",
+      "slug": "zklinknova",
       "cmcId": null,
-      "tvlUsd": 12172.65,
+      "tvlUsd": 12133.34,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -4484,10 +4484,10 @@
       "rank": 230
     },
     {
-      "name": "GANchain",
-      "slug": "ganchain",
-      "cmcId": "36772",
-      "tvlUsd": 10240.82,
+      "name": "svmBNB",
+      "slug": "svmbnb",
+      "cmcId": null,
+      "tvlUsd": 12113.27,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -4498,10 +4498,10 @@
       "rank": 231
     },
     {
-      "name": "aelf",
-      "slug": "aelf",
-      "cmcId": "2299",
-      "tvlUsd": 9864.62,
+      "name": "GANchain",
+      "slug": "ganchain",
+      "cmcId": "36772",
+      "tvlUsd": 10337.73,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -4512,10 +4512,10 @@
       "rank": 232
     },
     {
-      "name": "Areum Network",
-      "slug": "areumnetwork",
-      "cmcId": "23262",
-      "tvlUsd": 8414.92,
+      "name": "aelf",
+      "slug": "aelf",
+      "cmcId": "2299",
+      "tvlUsd": 9876.38,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -4526,10 +4526,10 @@
       "rank": 233
     },
     {
-      "name": "Zeniq",
-      "slug": "zeniq",
-      "cmcId": null,
-      "tvlUsd": 7915.84,
+      "name": "Areum Network",
+      "slug": "areumnetwork",
+      "cmcId": "23262",
+      "tvlUsd": 8415.57,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -4540,10 +4540,10 @@
       "rank": 234
     },
     {
-      "name": "Chihuahua",
-      "slug": "chihuahua",
-      "cmcId": "17208",
-      "tvlUsd": 7555.88,
+      "name": "Zeniq",
+      "slug": "zeniq",
+      "cmcId": null,
+      "tvlUsd": 7924.04,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -4557,7 +4557,7 @@
       "name": "Aura Network",
       "slug": "auranetwork",
       "cmcId": "20326",
-      "tvlUsd": 7552.76,
+      "tvlUsd": 7555.79,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -4568,10 +4568,10 @@
       "rank": 236
     },
     {
-      "name": "GoChain",
-      "slug": "gochain",
-      "cmcId": "2861",
-      "tvlUsd": 6420.17,
+      "name": "Chihuahua",
+      "slug": "chihuahua",
+      "cmcId": "17208",
+      "tvlUsd": 7551.91,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -4582,10 +4582,10 @@
       "rank": 237
     },
     {
-      "name": "Q Protocol",
-      "slug": "qprotocol",
-      "cmcId": "29443",
-      "tvlUsd": 5797.5,
+      "name": "GoChain",
+      "slug": "gochain",
+      "cmcId": "2861",
+      "tvlUsd": 6419.92,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -4596,10 +4596,10 @@
       "rank": 238
     },
     {
-      "name": "Rayls",
-      "slug": "rayls",
-      "cmcId": "38701",
-      "tvlUsd": 4731.05,
+      "name": "Q Protocol",
+      "slug": "qprotocol",
+      "cmcId": "29443",
+      "tvlUsd": 5749.32,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -4610,10 +4610,10 @@
       "rank": 239
     },
     {
-      "name": "Xai",
-      "slug": "xai",
-      "cmcId": "28374",
-      "tvlUsd": 4053.31,
+      "name": "Rayls",
+      "slug": "rayls",
+      "cmcId": "38701",
+      "tvlUsd": 4730.72,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -4624,10 +4624,10 @@
       "rank": 240
     },
     {
-      "name": "VinuChain",
-      "slug": "vinuchain",
-      "cmcId": "28580",
-      "tvlUsd": 3987.08,
+      "name": "Xai",
+      "slug": "xai",
+      "cmcId": "28374",
+      "tvlUsd": 4013.77,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -4638,12 +4638,26 @@
       "rank": 241
     },
     {
+      "name": "VinuChain",
+      "slug": "vinuchain",
+      "cmcId": "28580",
+      "tvlUsd": 4003.94,
+      "dexVolume24hUsd": 0,
+      "turnover24h": 0,
+      "tier": 4,
+      "flowTier": 4,
+      "lpScore": 0,
+      "lpGrade": "D",
+      "topVenues": [],
+      "rank": 242
+    },
+    {
       "name": "Vara",
       "slug": "vara",
       "cmcId": "28067",
-      "tvlUsd": 3947.11,
+      "tvlUsd": 3914.55,
       "dexVolume24hUsd": 739,
-      "turnover24h": 0.187,
+      "turnover24h": 0.189,
       "tier": 4,
       "flowTier": 4,
       "lpScore": 20,
@@ -4662,32 +4676,13 @@
           "volume24hUsd": 80
         }
       ],
-      "rank": 242
-    },
-    {
-      "name": "Kaspa",
-      "slug": "kaspa",
-      "cmcId": "20396",
-      "tvlUsd": 3451.91,
-      "dexVolume24hUsd": 231,
-      "turnover24h": 0.067,
-      "tier": 4,
-      "flowTier": 4,
-      "lpScore": 7,
-      "lpGrade": "D",
-      "topVenues": [
-        {
-          "name": "Kasseal",
-          "volume24hUsd": 231
-        }
-      ],
       "rank": 243
     },
     {
       "name": "MultiVAC",
       "slug": "multivac",
       "cmcId": "3853",
-      "tvlUsd": 3224.75,
+      "tvlUsd": 3227.15,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -4701,7 +4696,7 @@
       "name": "XION",
       "slug": "xion",
       "cmcId": null,
-      "tvlUsd": 3207.54,
+      "tvlUsd": 3207.47,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -4712,24 +4707,29 @@
       "rank": 245
     },
     {
-      "name": "Babylon Genesis",
-      "slug": "babylongenesis",
-      "cmcId": null,
-      "tvlUsd": 2826.1,
-      "dexVolume24hUsd": 0,
-      "turnover24h": 0,
+      "name": "Kaspa",
+      "slug": "kaspa",
+      "cmcId": "20396",
+      "tvlUsd": 3172.65,
+      "dexVolume24hUsd": 231,
+      "turnover24h": 0.073,
       "tier": 4,
       "flowTier": 4,
-      "lpScore": 0,
+      "lpScore": 7,
       "lpGrade": "D",
-      "topVenues": [],
+      "topVenues": [
+        {
+          "name": "Kasseal",
+          "volume24hUsd": 231
+        }
+      ],
       "rank": 246
     },
     {
-      "name": "Neo X Mainnet",
-      "slug": "neoxmainnet",
+      "name": "Babylon Genesis",
+      "slug": "babylongenesis",
       "cmcId": null,
-      "tvlUsd": 2746.07,
+      "tvlUsd": 2795.42,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -4740,10 +4740,24 @@
       "rank": 247
     },
     {
+      "name": "Neo X Mainnet",
+      "slug": "neoxmainnet",
+      "cmcId": null,
+      "tvlUsd": 2729.95,
+      "dexVolume24hUsd": 0,
+      "turnover24h": 0,
+      "tier": 4,
+      "flowTier": 4,
+      "lpScore": 0,
+      "lpGrade": "D",
+      "topVenues": [],
+      "rank": 248
+    },
+    {
       "name": "Eden",
       "slug": "eden",
       "cmcId": null,
-      "tvlUsd": 1638.64,
+      "tvlUsd": 1621.59,
       "dexVolume24hUsd": 0.6,
       "turnover24h": 0,
       "tier": 4,
@@ -4756,27 +4770,13 @@
           "volume24hUsd": 0.6
         }
       ],
-      "rank": 248
+      "rank": 249
     },
     {
       "name": "Cyber",
       "slug": "cyber",
       "cmcId": null,
-      "tvlUsd": 1629.81,
-      "dexVolume24hUsd": 0,
-      "turnover24h": 0,
-      "tier": 4,
-      "flowTier": 4,
-      "lpScore": 0,
-      "lpGrade": "D",
-      "topVenues": [],
-      "rank": 249
-    },
-    {
-      "name": "Soon Network",
-      "slug": "soonnetwork",
-      "cmcId": null,
-      "tvlUsd": 1534.69,
+      "tvlUsd": 1607.46,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -4787,10 +4787,10 @@
       "rank": 250
     },
     {
-      "name": "GGCHAIN",
-      "slug": "ggchain",
+      "name": "Soon Network",
+      "slug": "soonnetwork",
       "cmcId": null,
-      "tvlUsd": 1224.01,
+      "tvlUsd": 1518.15,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -4801,10 +4801,10 @@
       "rank": 251
     },
     {
-      "name": "Bitgert",
-      "slug": "bitgert",
-      "cmcId": "11079",
-      "tvlUsd": 1167.27,
+      "name": "GGCHAIN",
+      "slug": "ggchain",
+      "cmcId": null,
+      "tvlUsd": 1224.04,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -4815,10 +4815,10 @@
       "rank": 252
     },
     {
-      "name": "HSK Chain",
-      "slug": "hskchain",
-      "cmcId": "33849",
-      "tvlUsd": 1131.75,
+      "name": "Bitgert",
+      "slug": "bitgert",
+      "cmcId": "11079",
+      "tvlUsd": 1167.18,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -4829,10 +4829,10 @@
       "rank": 253
     },
     {
-      "name": "Swan",
-      "slug": "swan",
-      "cmcId": null,
-      "tvlUsd": 1059.46,
+      "name": "HSK Chain",
+      "slug": "hskchain",
+      "cmcId": "33849",
+      "tvlUsd": 1113.06,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -4843,10 +4843,10 @@
       "rank": 254
     },
     {
-      "name": "Maya L2",
-      "slug": "mayal2",
+      "name": "Swan",
+      "slug": "swan",
       "cmcId": null,
-      "tvlUsd": 999.28,
+      "tvlUsd": 1059.5,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -4857,10 +4857,10 @@
       "rank": 255
     },
     {
-      "name": "Bostrom",
-      "slug": "bostrom",
-      "cmcId": "19111",
-      "tvlUsd": 884.83,
+      "name": "Maya L2",
+      "slug": "mayal2",
+      "cmcId": null,
+      "tvlUsd": 999.29,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -4871,10 +4871,10 @@
       "rank": 256
     },
     {
-      "name": "Etica",
-      "slug": "etica",
-      "cmcId": "24618",
-      "tvlUsd": 859.16,
+      "name": "Bostrom",
+      "slug": "bostrom",
+      "cmcId": "19111",
+      "tvlUsd": 880.69,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -4885,10 +4885,10 @@
       "rank": 257
     },
     {
-      "name": "OntologyEVM",
-      "slug": "ontologyevm",
-      "cmcId": "2566",
-      "tvlUsd": 849.35,
+      "name": "Etica",
+      "slug": "etica",
+      "cmcId": "24618",
+      "tvlUsd": 863.53,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -4899,10 +4899,10 @@
       "rank": 258
     },
     {
-      "name": "EDU Chain",
-      "slug": "educhain",
-      "cmcId": "24613",
-      "tvlUsd": 737.4,
+      "name": "OntologyEVM",
+      "slug": "ontologyevm",
+      "cmcId": "2566",
+      "tvlUsd": 836.22,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -4913,10 +4913,10 @@
       "rank": 259
     },
     {
-      "name": "Bitcichain",
-      "slug": "bitcichain",
-      "cmcId": "8357",
-      "tvlUsd": 726.33,
+      "name": "EDU Chain",
+      "slug": "educhain",
+      "cmcId": "24613",
+      "tvlUsd": 737.37,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -4927,10 +4927,10 @@
       "rank": 260
     },
     {
-      "name": "Althea",
-      "slug": "althea",
-      "cmcId": null,
-      "tvlUsd": 466.09,
+      "name": "Bitcichain",
+      "slug": "bitcichain",
+      "cmcId": "8357",
+      "tvlUsd": 727.31,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -4941,10 +4941,10 @@
       "rank": 261
     },
     {
-      "name": "CookieChain",
-      "slug": "cookiechain",
+      "name": "Althea",
+      "slug": "althea",
       "cmcId": null,
-      "tvlUsd": 422.23,
+      "tvlUsd": 466.06,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -4955,10 +4955,10 @@
       "rank": 262
     },
     {
-      "name": "Namada",
-      "slug": "namada",
+      "name": "CookieChain",
+      "slug": "cookiechain",
       "cmcId": null,
-      "tvlUsd": 347.25,
+      "tvlUsd": 419.31,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -4969,10 +4969,10 @@
       "rank": 263
     },
     {
-      "name": "Aeternity",
-      "slug": "aeternity",
-      "cmcId": "1700",
-      "tvlUsd": 321.93,
+      "name": "Namada",
+      "slug": "namada",
+      "cmcId": null,
+      "tvlUsd": 347.68,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -4983,10 +4983,10 @@
       "rank": 264
     },
     {
-      "name": "Hydra Chain",
-      "slug": "hydrachain",
-      "cmcId": null,
-      "tvlUsd": 309.73,
+      "name": "Aeternity",
+      "slug": "aeternity",
+      "cmcId": "1700",
+      "tvlUsd": 322.01,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -4997,10 +4997,10 @@
       "rank": 265
     },
     {
-      "name": "Bitcoin Swap",
-      "slug": "bitcoinswap",
+      "name": "Hydra Chain",
+      "slug": "hydrachain",
       "cmcId": null,
-      "tvlUsd": 162.73,
+      "tvlUsd": 309.67,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -5011,12 +5011,26 @@
       "rank": 266
     },
     {
+      "name": "Bitcoin Swap",
+      "slug": "bitcoinswap",
+      "cmcId": null,
+      "tvlUsd": 161.83,
+      "dexVolume24hUsd": 0,
+      "turnover24h": 0,
+      "tier": 4,
+      "flowTier": 4,
+      "lpScore": 0,
+      "lpGrade": "D",
+      "topVenues": [],
+      "rank": 267
+    },
+    {
       "name": "HeLa",
       "slug": "hela",
       "cmcId": "2137",
-      "tvlUsd": 128.68,
+      "tvlUsd": 126.93,
       "dexVolume24hUsd": 25,
-      "turnover24h": 0.194,
+      "turnover24h": 0.197,
       "tier": 4,
       "flowTier": 4,
       "lpScore": 7,
@@ -5027,27 +5041,13 @@
           "volume24hUsd": 25
         }
       ],
-      "rank": 267
+      "rank": 268
     },
     {
       "name": "Camp Network",
       "slug": "campnetwork",
       "cmcId": "38195",
-      "tvlUsd": 71.33,
-      "dexVolume24hUsd": 0,
-      "turnover24h": 0,
-      "tier": 4,
-      "flowTier": 4,
-      "lpScore": 0,
-      "lpGrade": "D",
-      "topVenues": [],
-      "rank": 268
-    },
-    {
-      "name": "Vana",
-      "slug": "vana",
-      "cmcId": null,
-      "tvlUsd": 70.18,
+      "tvlUsd": 71.04,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -5056,6 +5056,20 @@
       "lpGrade": "D",
       "topVenues": [],
       "rank": 269
+    },
+    {
+      "name": "Vana",
+      "slug": "vana",
+      "cmcId": null,
+      "tvlUsd": 68.82,
+      "dexVolume24hUsd": 0,
+      "turnover24h": 0,
+      "tier": 4,
+      "flowTier": 4,
+      "lpScore": 0,
+      "lpGrade": "D",
+      "topVenues": [],
+      "rank": 270
     },
     {
       "name": "Endurance",
@@ -5069,27 +5083,13 @@
       "lpScore": 0,
       "lpGrade": "D",
       "topVenues": [],
-      "rank": 270
+      "rank": 271
     },
     {
       "name": "Darwinia",
       "slug": "darwinia",
       "cmcId": "5798",
-      "tvlUsd": 21.25,
-      "dexVolume24hUsd": 0,
-      "turnover24h": 0,
-      "tier": 4,
-      "flowTier": 4,
-      "lpScore": 0,
-      "lpGrade": "D",
-      "topVenues": [],
-      "rank": 271
-    },
-    {
-      "name": "Luxa",
-      "slug": "luxa",
-      "cmcId": null,
-      "tvlUsd": 15.86,
+      "tvlUsd": 20.98,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -5100,10 +5100,10 @@
       "rank": 272
     },
     {
-      "name": "JOC",
-      "slug": "joc",
-      "cmcId": "35773",
-      "tvlUsd": 10.99,
+      "name": "Luxa",
+      "slug": "luxa",
+      "cmcId": null,
+      "tvlUsd": 15.63,
       "dexVolume24hUsd": 0,
       "turnover24h": 0,
       "tier": 4,
@@ -5112,6 +5112,20 @@
       "lpGrade": "D",
       "topVenues": [],
       "rank": 273
+    },
+    {
+      "name": "JOC",
+      "slug": "joc",
+      "cmcId": "35773",
+      "tvlUsd": 10.93,
+      "dexVolume24hUsd": 0,
+      "turnover24h": 0,
+      "tier": 4,
+      "flowTier": 4,
+      "lpScore": 0,
+      "lpGrade": "D",
+      "topVenues": [],
+      "rank": 274
     },
     {
       "name": "MTT Network",
@@ -5125,7 +5139,7 @@
       "lpScore": 0,
       "lpGrade": "D",
       "topVenues": [],
-      "rank": 274
+      "rank": 275
     },
     {
       "name": "HAQQ",
@@ -5139,7 +5153,7 @@
       "lpScore": 0,
       "lpGrade": "D",
       "topVenues": [],
-      "rank": 275
+      "rank": 276
     },
     {
       "name": "Shiden",
@@ -5153,7 +5167,7 @@
       "lpScore": 0,
       "lpGrade": "D",
       "topVenues": [],
-      "rank": 276
+      "rank": 277
     }
   ]
 }

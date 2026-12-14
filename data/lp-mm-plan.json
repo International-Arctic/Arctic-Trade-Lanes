@@ -1,13 +1,13 @@
 {
   "schema": "atl-lp-mm-plan/1",
-  "generatedAt": "2026-12-14T10:21:15.221Z",
+  "generatedAt": "2026-12-14T14:36:23.983Z",
   "source": "data/chain-liquidity.json",
   "snapshotUpdated": "2026-12-14",
   "sleeveUsd": null,
   "disclaimer": "Planning artifact only. Not investment advice, not a yield promise. It holds no keys and submits no transaction; any executor signs its own transactions and keeps its own receipts.",
   "rules": {
     "eligibility": "lpGrade A or B, tier <= 3, at least one measured venue",
-    "weighting": "lpScore x sqrt(feeYieldIndex); feeYieldIndex = clamp(turnover24h / median turnover of the eligible pool, 0.5, 2). Snapshot calibration: rho(score, 24h volume) 0.868, rho(score, turnover) 0.753 -- the score ranks depth+flow, yield tilts the split, depth stays the gate",
+    "weighting": "lpScore x sqrt(feeYieldIndex); feeYieldIndex = clamp(turnover24h / median turnover of the eligible pool, 0.5, 2). Snapshot calibration: rho(score, 24h volume) 0.869, rho(score, turnover) 0.753 -- the score ranks depth+flow, yield tilts the split, depth stays the gate",
     "maxChains": 12,
     "perChainCapPct": {
       "A": 20,
@@ -41,11 +41,11 @@
       "lpScore": 94,
       "lpGrade": "A",
       "tier": 1,
-      "tvlUsd": 4034369224.53,
-      "turnover24h": 0.187,
-      "dexVolume24hUsd": 752943386.42,
-      "feeYieldIndex": 1.807,
-      "scoreWeight": 126.35,
+      "tvlUsd": 4015365209.65,
+      "turnover24h": 0.183,
+      "dexVolume24hUsd": 735834492.16,
+      "feeYieldIndex": 1.768,
+      "scoreWeight": 124.99,
       "venues": [
         {
           "name": "PumpSwap",
@@ -60,9 +60,9 @@
           "volume24hUsd": 88304297
         }
       ],
-      "allocationPct": 12.47,
-      "allocationScoreOnlyPct": 9.47,
-      "yieldTiltDeltaPct": 3,
+      "allocationPct": 12.33,
+      "allocationScoreOnlyPct": 9.45,
+      "yieldTiltDeltaPct": 2.88,
       "allocationUsd": null,
       "pairs": [
         {
@@ -75,7 +75,7 @@
           "rebalanceHours": 12,
           "pct": 50,
           "pctOfChain": 50,
-          "pctOfSleeve": 6.24
+          "pctOfSleeve": 6.17
         },
         {
           "pairClass": "bluechip-stable",
@@ -88,7 +88,7 @@
           "rebalanceHours": 6,
           "pct": 30,
           "pctOfChain": 30,
-          "pctOfSleeve": 3.74
+          "pctOfSleeve": 3.7
         },
         {
           "pairClass": "native-stable",
@@ -99,7 +99,7 @@
           "rebalanceHours": 4,
           "pct": 15,
           "pctOfChain": 15,
-          "pctOfSleeve": 1.87
+          "pctOfSleeve": 1.85
         },
         {
           "pairClass": "long-tail",
@@ -122,11 +122,11 @@
       "lpScore": 93,
       "lpGrade": "A",
       "tier": 1,
-      "tvlUsd": 3829074703.31,
-      "turnover24h": 0.16,
-      "dexVolume24hUsd": 613366421.31,
-      "feeYieldIndex": 1.546,
-      "scoreWeight": 115.63,
+      "tvlUsd": 3808381434.89,
+      "turnover24h": 0.161,
+      "dexVolume24hUsd": 613247829.31,
+      "feeYieldIndex": 1.556,
+      "scoreWeight": 115.99,
       "venues": [
         {
           "name": "Aero Slipstream",
@@ -141,9 +141,9 @@
           "volume24hUsd": 36765269
         }
       ],
-      "allocationPct": 11.41,
-      "allocationScoreOnlyPct": 9.37,
-      "yieldTiltDeltaPct": 2.04,
+      "allocationPct": 11.44,
+      "allocationScoreOnlyPct": 9.35,
+      "yieldTiltDeltaPct": 2.09,
       "allocationUsd": null,
       "pairs": [
         {
@@ -156,7 +156,7 @@
           "rebalanceHours": 12,
           "pct": 50,
           "pctOfChain": 50,
-          "pctOfSleeve": 5.71
+          "pctOfSleeve": 5.72
         },
         {
           "pairClass": "bluechip-stable",
@@ -169,7 +169,7 @@
           "rebalanceHours": 6,
           "pct": 30,
           "pctOfChain": 30,
-          "pctOfSleeve": 3.42
+          "pctOfSleeve": 3.43
         },
         {
           "pairClass": "native-stable",
@@ -180,7 +180,7 @@
           "rebalanceHours": 4,
           "pct": 15,
           "pctOfChain": 15,
-          "pctOfSleeve": 1.71
+          "pctOfSleeve": 1.72
         },
         {
           "pairClass": "long-tail",
@@ -203,11 +203,11 @@
       "lpScore": 82,
       "lpGrade": "A",
       "tier": 2,
-      "tvlUsd": 947232766.8,
-      "turnover24h": 0.172,
-      "dexVolume24hUsd": 162997367.85,
-      "feeYieldIndex": 1.662,
-      "scoreWeight": 105.71,
+      "tvlUsd": 943207240.76,
+      "turnover24h": 0.173,
+      "dexVolume24hUsd": 162805143.85,
+      "feeYieldIndex": 1.671,
+      "scoreWeight": 106.01,
       "venues": [
         {
           "name": "Uniswap V4",
@@ -222,9 +222,9 @@
           "volume24hUsd": 36155349
         }
       ],
-      "allocationPct": 10.43,
-      "allocationScoreOnlyPct": 8.26,
-      "yieldTiltDeltaPct": 2.17,
+      "allocationPct": 10.46,
+      "allocationScoreOnlyPct": 8.24,
+      "yieldTiltDeltaPct": 2.22,
       "allocationUsd": null,
       "pairs": [
         {
@@ -237,7 +237,7 @@
           "rebalanceHours": 12,
           "pct": 50,
           "pctOfChain": 50,
-          "pctOfSleeve": 5.22
+          "pctOfSleeve": 5.23
         },
         {
           "pairClass": "bluechip-stable",
@@ -250,7 +250,7 @@
           "rebalanceHours": 6,
           "pct": 30,
           "pctOfChain": 30,
-          "pctOfSleeve": 3.13
+          "pctOfSleeve": 3.14
         },
         {
           "pairClass": "native-stable",
@@ -261,7 +261,7 @@
           "rebalanceHours": 4,
           "pct": 15,
           "pctOfChain": 15,
-          "pctOfSleeve": 1.56
+          "pctOfSleeve": 1.57
         },
         {
           "pairClass": "long-tail",
@@ -284,9 +284,9 @@
       "lpScore": 92,
       "lpGrade": "A",
       "tier": 1,
-      "tvlUsd": 3617199633.37,
+      "tvlUsd": 3623309787.06,
       "turnover24h": 0.134,
-      "dexVolume24hUsd": 485376840.24,
+      "dexVolume24hUsd": 485157736.24,
       "feeYieldIndex": 1.295,
       "scoreWeight": 104.68,
       "venues": [
@@ -304,8 +304,8 @@
         }
       ],
       "allocationPct": 10.33,
-      "allocationScoreOnlyPct": 9.26,
-      "yieldTiltDeltaPct": 1.07,
+      "allocationScoreOnlyPct": 9.25,
+      "yieldTiltDeltaPct": 1.08,
       "allocationUsd": null,
       "pairs": [
         {
@@ -365,7 +365,7 @@
       "lpScore": 70,
       "lpGrade": "B",
       "tier": 2,
-      "tvlUsd": 117299514.48,
+      "tvlUsd": 117252009.32,
       "turnover24h": 0.861,
       "dexVolume24hUsd": 101003867,
       "feeYieldIndex": 2,
@@ -385,8 +385,8 @@
         }
       ],
       "allocationPct": 9.77,
-      "allocationScoreOnlyPct": 7.05,
-      "yieldTiltDeltaPct": 2.72,
+      "allocationScoreOnlyPct": 7.04,
+      "yieldTiltDeltaPct": 2.73,
       "allocationUsd": null,
       "pairs": [
         {
@@ -435,7 +435,7 @@
       "lpScore": 77,
       "lpGrade": "A",
       "tier": 2,
-      "tvlUsd": 598866115.55,
+      "tvlUsd": 597383912.11,
       "turnover24h": 0.156,
       "dexVolume24hUsd": 93486639.63,
       "feeYieldIndex": 1.507,
@@ -455,8 +455,8 @@
         }
       ],
       "allocationPct": 9.33,
-      "allocationScoreOnlyPct": 7.75,
-      "yieldTiltDeltaPct": 1.58,
+      "allocationScoreOnlyPct": 7.74,
+      "yieldTiltDeltaPct": 1.59,
       "allocationUsd": null,
       "pairs": [
         {
@@ -516,9 +516,9 @@
       "lpScore": 98,
       "lpGrade": "A",
       "tier": 1,
-      "tvlUsd": 32226455348.31,
-      "turnover24h": 0.02,
-      "dexVolume24hUsd": 657217703.59,
+      "tvlUsd": 31934380221.63,
+      "turnover24h": 0.021,
+      "dexVolume24hUsd": 657504542.59,
       "feeYieldIndex": 0.5,
       "scoreWeight": 69.3,
       "venues": [
@@ -535,9 +535,9 @@
           "volume24hUsd": 65483263
         }
       ],
-      "allocationPct": 6.85,
-      "allocationScoreOnlyPct": 9.86,
-      "yieldTiltDeltaPct": -3.01,
+      "allocationPct": 6.83,
+      "allocationScoreOnlyPct": 9.83,
+      "yieldTiltDeltaPct": -3,
       "allocationUsd": null,
       "pairs": [
         {
@@ -550,7 +550,7 @@
           "rebalanceHours": 12,
           "pct": 50,
           "pctOfChain": 50,
-          "pctOfSleeve": 3.43
+          "pctOfSleeve": 3.42
         },
         {
           "pairClass": "bluechip-stable",
@@ -563,7 +563,7 @@
           "rebalanceHours": 6,
           "pct": 30,
           "pctOfChain": 30,
-          "pctOfSleeve": 2.06
+          "pctOfSleeve": 2.05
         },
         {
           "pairClass": "native-stable",
@@ -574,7 +574,7 @@
           "rebalanceHours": 4,
           "pct": 15,
           "pctOfChain": 15,
-          "pctOfSleeve": 1.03
+          "pctOfSleeve": 1.02
         },
         {
           "pairClass": "long-tail",
@@ -594,14 +594,14 @@
       "name": "Hyperliquid L1",
       "slug": "hyperliquid",
       "cmcId": "32196",
-      "lpScore": 85,
+      "lpScore": 86,
       "lpGrade": "A",
       "tier": 1,
-      "tvlUsd": 2220404334.05,
-      "turnover24h": 0.068,
-      "dexVolume24hUsd": 151247558.16,
-      "feeYieldIndex": 0.657,
-      "scoreWeight": 68.9,
+      "tvlUsd": 2244140167.62,
+      "turnover24h": 0.067,
+      "dexVolume24hUsd": 151242606.1,
+      "feeYieldIndex": 0.647,
+      "scoreWeight": 69.19,
       "venues": [
         {
           "name": "Hyperliquid Spot Orderbook",
@@ -616,9 +616,9 @@
           "volume24hUsd": 27313625
         }
       ],
-      "allocationPct": 6.8,
-      "allocationScoreOnlyPct": 8.56,
-      "yieldTiltDeltaPct": -1.76,
+      "allocationPct": 6.83,
+      "allocationScoreOnlyPct": 8.64,
+      "yieldTiltDeltaPct": -1.81,
       "allocationUsd": null,
       "pairs": [
         {
@@ -631,7 +631,7 @@
           "rebalanceHours": 12,
           "pct": 50,
           "pctOfChain": 50,
-          "pctOfSleeve": 3.4
+          "pctOfSleeve": 3.42
         },
         {
           "pairClass": "bluechip-stable",
@@ -644,7 +644,7 @@
           "rebalanceHours": 6,
           "pct": 30,
           "pctOfChain": 30,
-          "pctOfSleeve": 2.04
+          "pctOfSleeve": 2.05
         },
         {
           "pairClass": "native-stable",
@@ -678,9 +678,9 @@
       "lpScore": 79,
       "lpGrade": "A",
       "tier": 2,
-      "tvlUsd": 1068704757.9,
+      "tvlUsd": 1064492368.86,
       "turnover24h": 0.064,
-      "dexVolume24hUsd": 68639684.67,
+      "dexVolume24hUsd": 68639616.67,
       "feeYieldIndex": 0.618,
       "scoreWeight": 62.12,
       "venues": [
@@ -698,8 +698,8 @@
         }
       ],
       "allocationPct": 6.13,
-      "allocationScoreOnlyPct": 7.96,
-      "yieldTiltDeltaPct": -1.83,
+      "allocationScoreOnlyPct": 7.94,
+      "yieldTiltDeltaPct": -1.81,
       "allocationUsd": null,
       "pairs": [
         {
@@ -759,7 +759,7 @@
       "lpScore": 71,
       "lpGrade": "B",
       "tier": 3,
-      "tvlUsd": 405584229.95,
+      "tvlUsd": 402879917.5,
       "turnover24h": 0.073,
       "dexVolume24hUsd": 29603142.87,
       "feeYieldIndex": 0.705,
@@ -779,8 +779,8 @@
         }
       ],
       "allocationPct": 5.88,
-      "allocationScoreOnlyPct": 7.15,
-      "yieldTiltDeltaPct": -1.27,
+      "allocationScoreOnlyPct": 7.14,
+      "yieldTiltDeltaPct": -1.26,
       "allocationUsd": null,
       "pairs": [
         {
@@ -829,8 +829,8 @@
       "lpScore": 82,
       "lpGrade": "A",
       "tier": 1,
-      "tvlUsd": 3912202126.37,
-      "turnover24h": 0.008,
+      "tvlUsd": 3905197467.29,
+      "turnover24h": 0.009,
       "dexVolume24hUsd": 33231855,
       "feeYieldIndex": 0.5,
       "scoreWeight": 57.98,
@@ -849,8 +849,8 @@
         }
       ],
       "allocationPct": 5.72,
-      "allocationScoreOnlyPct": 8.26,
-      "yieldTiltDeltaPct": -2.54,
+      "allocationScoreOnlyPct": 8.24,
+      "yieldTiltDeltaPct": -2.52,
       "allocationUsd": null,
       "pairs": [
         {
@@ -907,14 +907,14 @@
       "name": "Ink",
       "slug": "ink",
       "cmcId": null,
-      "lpScore": 70,
+      "lpScore": 71,
       "lpGrade": "B",
       "tier": 2,
-      "tvlUsd": 690126766.94,
+      "tvlUsd": 718224990.18,
       "turnover24h": 0.018,
-      "dexVolume24hUsd": 12744485.21,
+      "dexVolume24hUsd": 12743822.21,
       "feeYieldIndex": 0.5,
-      "scoreWeight": 49.5,
+      "scoreWeight": 50.2,
       "venues": [
         {
           "name": "Uniswap V4",
@@ -929,9 +929,9 @@
           "volume24hUsd": 105030
         }
       ],
-      "allocationPct": 4.88,
-      "allocationScoreOnlyPct": 7.05,
-      "yieldTiltDeltaPct": -2.17,
+      "allocationPct": 4.95,
+      "allocationScoreOnlyPct": 7.14,
+      "yieldTiltDeltaPct": -2.19,
       "allocationUsd": null,
       "pairs": [
         {
@@ -944,7 +944,7 @@
           "rebalanceHours": 12,
           "pct": 55,
           "pctOfChain": 55,
-          "pctOfSleeve": 2.68
+          "pctOfSleeve": 2.72
         },
         {
           "pairClass": "bluechip-stable",
@@ -957,7 +957,7 @@
           "rebalanceHours": 6,
           "pct": 30,
           "pctOfChain": 30,
-          "pctOfSleeve": 1.46
+          "pctOfSleeve": 1.49
         },
         {
           "pairClass": "native-stable",
@@ -968,7 +968,7 @@
           "rebalanceHours": 4,
           "pct": 15,
           "pctOfChain": 15,
-          "pctOfSleeve": 0.73
+          "pctOfSleeve": 0.74
         }
       ]
     }
