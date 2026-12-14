@@ -242,6 +242,11 @@ h1{font-size:clamp(1.55rem,4vw,2.15rem);line-height:1.25;margin-bottom:10px;back
 .chip{border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-size:.8rem;background:rgba(4,18,28,.6)}
 .chip b{color:var(--mut);font-weight:600;margin-right:4px}
 .chip[data-on="no"]{border-color:rgba(255,183,77,.4)}
+#ec-link-sim .chip{cursor:pointer;font:inherit;font-size:.78rem;color:var(--ink)}
+#ec-link-sim .chip[data-on="yes"]{border-color:rgba(100,181,246,.7);background:rgba(20,60,90,.6)}
+.link-table{display:grid;gap:4px;margin-top:8px;font-size:.78rem;color:var(--mut)}
+.link-row b{color:var(--ink);display:inline-block;min-width:4.6em}
+.link-row[data-on="yes"]{color:var(--ink)}
 .mut{color:var(--mut)}
 .small{font-size:.8rem}
 form.search{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
@@ -388,6 +393,8 @@ ${EDGE_BOOT}
 <section class="card" aria-labelledby="h-conn" id="ec-connectivity">
   <h2 id="h-conn">Connectivity <span class="badge">online · offline</span></h2>
   <div class="chips" id="ec-conn" aria-live="polite"></div>
+  <div class="chips" id="ec-link-sim" aria-label="Simulate a link"></div>
+  <div class="link-table" id="ec-link-table" aria-live="polite"></div>
   <p class="small mut" lang="en">The same page is built for a 3G phone and a 5G hub: the retrieval budget follows the measured device and the network (<code>effectiveType</code>, save-data, offline), and the index keeps answering with the network off. On a slow link the work happens locally instead of downloading more.</p>
 </section>
 

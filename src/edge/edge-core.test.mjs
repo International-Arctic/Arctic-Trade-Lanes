@@ -19,6 +19,8 @@ import {
   packContext,
   parseX402Header,
   ragProfileFor,
+  linkBudgetRows,
+  LINK_ROWS,
   HARDWARE_PROFILES,
   extractAnswer,
   expandQuery,
@@ -842,5 +844,49 @@ describe("RagPipeline edge cases: load, cost and caching", () => {
     peer.applySync(sync.since(0));
     expect(peer.bm25.size).toBe(50);
     expect(peer.bm25.search("arctic cargo")[0].id).toBe(p.bm25.search("arctic cargo")[0].id);
+  });
+});
+
+describe("link lab (2G / 3G / 4G / 5G / offline)", () => {
+  test("one row per link, in order, and the caps object is never mutated", () => {
+    const caps = { tier: "laptop", formFactor: "desktop", effectiveType: "4g", online: true };
+    const before = JSON.stringify(caps);
+    const rows = linkBudgetRows(caps);
+    expect(rows.map((r) => r.link)).toEqual(LINK_ROWS);
+    expect(JSON.stringify(caps)).toBe(before);
+    for (const r of rows) {
+      expect(typeof r.class).toBe("string");
+      expect(Number.isFinite(r.k)).toBe(true);
+      expect(Array.isArray(r.why)).toBe(true);
+    }
+  });
+
+  test("3G keeps the budget but never fans out; 5G restores the shards", () => {
+    const base = { tier: "laptop", formFactor: "desktop" };
+    const rows = Object.fromEntries(linkBudgetRows(base).map((r) => [r.link, r]));
+    expect(rows["3g"].shards).toBe(0);
+    expect(rows["3g"].k).toBe(rows["4g"].k);
+    expect(rows["3g"].maxDocs).toBe(rows["4g"].maxDocs);
+    expect(rows["5g"].shards).toBe(2);
+    expect(rows["5g"].why.join(" ")).toContain("5g");
+  });
+
+  test("a phone stays on the phone budget on 5G and drops to phone-lite on 2G", () => {
+    const phone = { tier: "phone", formFactor: "phone", effectiveType: "5g" };
+    const by = Object.fromEntries(linkBudgetRows(phone).map((r) => [r.link, r]));
+    expect(by["5g"].class).toBe("phone");
+    expect(by["5g"].shards).toBe(0);
+    expect(by["2g"].class).toBe("phone-lite");
+    expect(by["2g"].maxTokens).toBeLessThan(by["3g"].maxTokens);
+  });
+
+  test("2G never exceeds 3G, offline always wins, and a TV stays at zero shards", () => {
+    const rows = Object.fromEntries(linkBudgetRows({ tier: "hub", formFactor: "desktop" }).map((r) => [r.link, r]));
+    expect(rows["2g"].maxTokens).toBeLessThanOrEqual(rows["3g"].maxTokens);
+    expect(rows["2g"].k).toBeLessThanOrEqual(rows["3g"].k);
+    expect(rows["offline"].shards).toBe(0);
+    expect(rows["offline"].why.join(" ")).toContain("offline");
+    const tv = linkBudgetRows({ tier: "hub", formFactor: "tv" });
+    expect(tv.every((r) => r.shards === 0)).toBe(true);
   });
 });

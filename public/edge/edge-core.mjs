@@ -218,6 +218,25 @@ export function ragProfileFor(caps = detectCapabilities(), { override = null } =
   if (caps?.webnn) why.push("webnn: NPU inference path available");
   return { ...p, why };
 }
+/** Link labels for the simulated budget table (the real reading stays in caps). */
+export const NET_LABEL = { "slow-2g": "slow-2G", "2g": "2G", "3g": "3G", "4g": "4G", "5g": "5G", offline: "Offline" };
+export const LINK_ROWS = ["2g", "3g", "4g", "5g", "offline"];
+
+/**
+ * What this device's retrieval budget becomes on each link, without waiting
+ * for the network to actually change: one row per simulated link. Pure -- the
+ * caps object is copied, never mutated, and the real probe stays untouched.
+ * The offline row also clears the link reading so a stale "4g" cannot claim
+ * the network is not the bottleneck while it is down.
+ */
+export function linkBudgetRows(caps = detectCapabilities()) {
+  const base = caps && typeof caps === "object" ? caps : {};
+  return LINK_ROWS.map((link) => {
+    const sim = link === "offline" ? { ...base, online: false, effectiveType: "offline" } : { ...base, online: true, effectiveType: link };
+    const p = ragProfileFor(sim);
+    return { link, label: NET_LABEL[link] || link, class: p.class, k: p.k, maxTokens: p.maxTokens, maxDocs: p.maxDocs, shards: p.shards, net: p.net, why: p.why };
+  });
+}
 
 /* ------------------------------------------------------------------ */
 /* Text processing                                                     */

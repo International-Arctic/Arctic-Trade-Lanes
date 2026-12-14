@@ -13,7 +13,7 @@
 const CORE_V = document.querySelector('meta[name="ec-core-v"]')?.content || "1";
 const {
   BM25Index, EdgeRouter, ToolRegistry, VectorIndex, RagPipeline, QueryCache, RagSyncLog,
-  benchMatmul, chooseModel, chunkText, detectCapabilities, ragProfileFor, x402Header,
+  benchMatmul, chooseModel, chunkText, detectCapabilities, ragProfileFor, linkBudgetRows, LINK_ROWS, x402Header,
 } = await import(`/edge/edge-core.mjs?v=${CORE_V}`);
 
 const $ = (id) => document.getElementById(id);
@@ -144,6 +144,54 @@ function wireConnectivity(caps) {
   };
   addEventListener("online", refresh);
   addEventListener("offline", refresh);
+  renderLinkLab(caps);
+}
+
+/* ---------------- Link lab (simulate 2G / 3G / 4G / 5G / offline) ----------------
+   The probe above is always the real reading. The lab only re-runs the same
+   deterministic budget function with a simulated radio, so a visitor on wifi can
+   see what a 3G phone would keep -- and the simulated line says so. */
+const LINK_KEY = "atl-edge-link";
+function renderLinkLab(caps) {
+  const sel = localStorage.getItem(LINK_KEY) || "";
+  const btns = $("ec-link-sim");
+  if (btns) {
+    const links = [["", "Live"], ...LINK_ROWS.map((l) => [l, l === "offline" ? "Offline" : l.toUpperCase()])];
+    btns.replaceChildren(...links.map(([v, label]) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "chip";
+      b.dataset.on = v === sel ? "yes" : "no";
+      b.textContent = label;
+      b.addEventListener("click", () => {
+        if (v) localStorage.setItem(LINK_KEY, v); else localStorage.removeItem(LINK_KEY);
+        renderLinkLab(detectCapabilities());
+      });
+      return b;
+    }));
+  }
+  const sim = sel === "offline" ? { ...caps, online: false, effectiveType: "offline" }
+    : sel ? { ...caps, online: true, effectiveType: sel } : caps;
+  const prof = ragProfileFor(sim);
+  const line = $("ec-profile");
+  if (line) {
+    const label = sel ? `Simulated ${sel === "offline" ? "offline" : sel.toUpperCase()} budget` : "RAG budget";
+    line.textContent = `${label}: ${prof.label} -- ${prof.k} hits, ${prof.maxTokens}-token context, ${prof.maxDocs.toLocaleString()} docs, ${prof.shards} shard(s). ${prof.why.join("; ")}.`;
+  }
+  const table = $("ec-link-table");
+  if (table) {
+    table.replaceChildren(...linkBudgetRows(caps).map((r) => {
+      const row = document.createElement("div");
+      row.className = "link-row";
+      row.dataset.on = r.link === sel ? "yes" : "no";
+      const name = document.createElement("b");
+      name.textContent = r.link === "offline" ? "Offline" : r.link.toUpperCase();
+      const vals = document.createElement("span");
+      vals.textContent = `${r.class} · ${r.k} hits · ${r.maxTokens} tok · ${r.shards} shard(s)`;
+      row.append(name, document.createTextNode(" "), vals);
+      return row;
+    }));
+  }
 }
 
 /* ---------------- Cross-device handoff ---------------- */
