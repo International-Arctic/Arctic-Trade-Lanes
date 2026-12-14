@@ -43,13 +43,28 @@
       "id": "onchain",
       "url": "https://arctictradelanes.com/api/onchain.json",
       "what": "The on-chain register: multichain settlement rails, published addresses, liquidity, contributor earn paths and the non-custodial agent-army mandate."
+    },
+    {
+      "id": "agent-contribute",
+      "url": "https://arctictradelanes.com/.well-known/agent-contribute.json",
+      "what": "Contribution contract: every channel, endpoint, task schema, credit, served language and privacy term in one JSON, generated live from the pool."
+    },
+    {
+      "id": "mcp",
+      "url": "https://arctictradelanes.com/mcp",
+      "what": "Read-only MCP server (JSON-RPC 2.0, no key): contribution contract, pool status, served languages, atlas search, agent card."
+    },
+    {
+      "id": "openapi",
+      "url": "https://arctictradelanes.com/openapi.json",
+      "what": "OpenAPI 3.1 description of the public API, so a client is generated instead of guessed."
     }
   ],
   "earn": [
     {
       "id": "edge-pool",
-      "what": "Verified micro-jobs in a browser tab: asset-integrity hashes, language-pack QA, map-pin boxes. Credits on a public ledger (recognition, not money).",
-      "how": "POST /api/edge/pool/join, then /pool/next and /pool/result."
+      "what": "Verified micro-jobs in a browser tab or an agent loop: asset-integrity hashes, language-pack QA, map-pin boxes. Credits on a public ledger (recognition, not money).",
+      "how": "POST /api/edge/pool/join, then /pool/next and /pool/result; the task guide is in the response and the full contract at /api/edge/pool/contract.json."
     },
     {
       "id": "x402",

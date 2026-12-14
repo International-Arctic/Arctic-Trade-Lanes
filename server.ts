@@ -35,6 +35,10 @@ import { injectHomeExtras, HOME_LOCALES } from "./src/home/homeExtras";
 import atlIntakeRoutes from "./src/home/intakeRoutes";
 // EDGE-POOL-20261212: opt-in hardware contribution pool (verified micro-jobs, public ledger).
 import { edgePoolRoutes } from "./src/edge/hardwarePool";
+// AGENT-CONTRIB-20261214: one machine-readable contribution contract + a read-only MCP server + OpenAPI.
+import { contributeContract } from "./src/edge/poolContract";
+import { mcpRoutes } from "./src/api/mcpRoutes";
+import { openapiDocument } from "./src/api/openapi";
 // PEOPLE-MAP (2026-11-08): the money layer for the atlas. Server-rendered page +
 // same-origin proxy to the $UM-Radar people feed and its two paid intents.
 import { peopleMapJson, peopleMapPage } from "./src/pages/peopleMap";// ATLAS-MAP-20261214: the all-asset icon map behind /arctic-economic-atlas (ports, ships, tankers, planes, industry, rail, rescue, lanes).
@@ -187,6 +191,12 @@ app.get("/.well-known/agent.json", (c) => c.json(agentCardDocument()));
  * data/agentic-projects.json by scripts/agentic-monitor.mjs --manifest.
  * Read per request so a regenerated manifest is served without a restart.
  */
+app.get("/.well-known/agent-contribute.json", (c) =>
+  c.json(contributeContract(), 200, { "cache-control": "public, max-age=60" }),
+);
+app.get("/openapi.json", (c) =>
+  c.json(openapiDocument(), 200, { "cache-control": "public, max-age=300" }),
+);
 app.get("/.well-known/agent-invite.json", (c) => {
   try {
     const body = readFileSync(new URL("./public/.well-known/agent-invite.json", import.meta.url), "utf8");
@@ -243,6 +253,8 @@ app.get("/.well-known/security.txt", (c) =>
 app.route("/", atlIntakeRoutes);
 app.route("/", atlV2Routes);
 app.route("/api/edge", edgePoolRoutes);
+// MCP-20261214: read-only Model Context Protocol server (JSON-RPC over HTTP), no key.
+app.route("/mcp", mcpRoutes);
 /**
  * Vessel alias redirects (2026-12-12): country hub pages linked tankers and
  * icebreakers at /tanker/<slug> and /icebreaker/<slug>, but the fact pages are

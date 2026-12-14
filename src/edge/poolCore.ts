@@ -23,7 +23,7 @@ import {
 import { fileURLToPath } from "node:url";
 // @ts-ignore -- plain shared ESM, also loaded by the browser
 import {
-  assetTaskId, edgeTaskBucket, edgeTaskFresh, i18nLeakKeys, i18nTaskId, parseEdgeTaskId, parsePinBbox, pinBboxAnswer, pinTaskId,
+  EDGE_TASK_TTL_MS, assetTaskId, edgeTaskBucket, edgeTaskFresh, i18nLeakKeys, i18nTaskId, parseEdgeTaskId, parsePinBbox, pinBboxAnswer, pinTaskId,
 } from "../../public/edge/edge-core.mjs";
 
 const DIR = process.env.ATL_EDGE_POOL_DIR || "/home/workspace/ArcticTradeLanes.com/_private-intake";
@@ -105,10 +105,53 @@ export function pinBboxes(): number[][] {
   }
 }
 
+/**
+ * Self-describing task guide (2026-12-14): an agent should not have to infer
+ * the algorithm from the task id. `input` names the public bytes it needs,
+ * `output_example` the exact answer shape, `do` the deterministic steps.
+ */
+export type TaskGuide = {
+  what: string;
+  do: string;
+  input: Record<string, unknown>;
+  output_example: Record<string, unknown>;
+  docs: string;
+};
+
 export type Task =
-  | { id: string; kind: "asset-hash"; path: string; offset: number; length: number; credits: number }
-  | { id: string; kind: "i18n-leak"; lc: string; credits: number }
-  | { id: string; kind: "pin-bbox"; bbox: number[]; credits: number };
+  | { id: string; kind: "asset-hash"; path: string; offset: number; length: number; credits: number; guide: TaskGuide }
+  | { id: string; kind: "i18n-leak"; lc: string; credits: number; guide: TaskGuide }
+  | { id: string; kind: "pin-bbox"; bbox: number[]; credits: number; guide: TaskGuide };
+
+const ORIGIN = "https://arctictradelanes.com";
+const GUIDE_DOCS = `${ORIGIN}/api/edge/pool/contract.json`;
+/** Shared per-kind guides: the same object for every task of a kind, so the
+ *  catalog stays cheap to build and the text cannot drift task by task. */
+const GUIDES = {
+  "asset-hash": {
+    what: "Integrity audit: hash one 64 KiB chunk of a public asset exactly as the edge serves it.",
+    do: "GET the asset URL, take bytes [offset, offset+length), sha256 them, and report the hex digest and the byte length.",
+    input: { url: "the public asset", range: "HTTP Range bytes=offset-(offset+length-1)" },
+    output_example: { sha256: "<64 hex chars>", bytes: 65536 },
+  },
+  "i18n-leak": {
+    what: "Language QA: find the keys whose locale string is still the English string.",
+    do: "Fetch the English pack and the locale pack, keep keys where both values are strings, the trimmed values are equal and the English value carries prose (i18nProse: strip {placeholders}, ALLCAPS/product tokens like USDC/ATL/x402, then require 3+ latin letters). Sort the keys.",
+    input: { base: `${ORIGIN}/x402/i18n/en.json`, pack: `${ORIGIN}/x402/i18n/<lc>.json` },
+    output_example: { keys: ["<key>", "<key>"] },
+  },
+  "pin-bbox": {
+    what: "Map QA: count the point features of the public DP World GeoJSON inside a box and list their country codes.",
+    do: "For every Feature with geometry.type=Point and finite coordinates, keep it when minLon<=lon<=maxLon and minLat<=lat<=maxLat (inclusive). Count them and collect String(p.iso2 || p.country || '??').toUpperCase().slice(0,3), unique, sorted.",
+    input: { asset: `${ORIGIN}/dpworld/dpworld.geojson`, bbox_order: "[minLon, minLat, maxLon, maxLat], bounds inclusive" },
+    output_example: { count: 4, countries: ["AE", "NL"] },
+  },
+} satisfies Record<string, Omit<TaskGuide, "docs">>;
+
+/** One guide per task, with the shared doc link and the task-specific input. */
+function guide(kind: keyof typeof GUIDES, input: Record<string, unknown>): TaskGuide {
+  return { ...GUIDES[kind], docs: GUIDE_DOCS, input: { ...GUIDES[kind].input, ...input } };
+}
 
 export type PoolSnapshot = {
   updated: string;
@@ -173,13 +216,26 @@ export function taskList(now = Date.now()): Task[] {
     }
     for (let offset = 0; offset < size; offset += CHUNK) {
       const length = Math.min(CHUNK, size - offset);
-      assetTasks.push({ id: assetTaskId(path, offset, length, bucket), kind: "asset-hash", path, offset, length, credits: CREDITS["asset-hash"] });
+      assetTasks.push({
+        id: assetTaskId(path, offset, length, bucket),
+        kind: "asset-hash", path, offset, length,
+        credits: CREDITS["asset-hash"],
+        guide: guide("asset-hash", { url: `${ORIGIN}${path}`, range: `bytes=${offset}-${offset + length - 1}` }),
+      });
     }
   }
   for (const lc of I18N_LOCALES) {
-    i18nTasks.push({ id: i18nTaskId(lc, bucket), kind: "i18n-leak", lc, credits: CREDITS["i18n-leak"] });
+    i18nTasks.push({
+      id: i18nTaskId(lc, bucket), kind: "i18n-leak", lc,
+      credits: CREDITS["i18n-leak"],
+      guide: guide("i18n-leak", { pack: `${ORIGIN}/x402/i18n/${lc}.json` }),
+    });
   }
-  const pinTasks: Task[] = pinBboxes().map((bbox) => ({ id: pinTaskId(bbox, bucket), kind: "pin-bbox", bbox, credits: CREDITS["pin-bbox"] }));
+  const pinTasks: Task[] = pinBboxes().map((bbox) => ({
+    id: pinTaskId(bbox, bucket), kind: "pin-bbox", bbox,
+    credits: CREDITS["pin-bbox"],
+    guide: guide("pin-bbox", { bbox }),
+  }));
   /* Interleave kinds so one worker does not see only language packs (or only
      chunks) for a whole session: the picker walks this list by index. */
   const lists = [assetTasks, i18nTasks, pinTasks];
@@ -195,6 +251,15 @@ export function pickTask(worker: string, n = 0, now = Date.now()): Task | null {
   if (!tasks.length) return null;
   const seed = parseInt(worker.slice(0, 8), 16) || 0;
   return tasks[(seed + Math.abs(n | 0)) % tasks.length];
+}
+/** Locales that have a translation pack and therefore an i18n-leak task. */
+export function poolI18nLocales(): string[] {
+  return [...I18N_LOCALES];
+}
+
+/** Seconds a task id stays acceptable (its bucket plus one on either side). */
+export function taskTtlSeconds(): number {
+  return Math.round(EDGE_TASK_TTL_MS / 1000);
 }
 
 /* ---------------- verification ---------------- */

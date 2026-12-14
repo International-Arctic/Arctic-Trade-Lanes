@@ -14,6 +14,7 @@
 import { Hono, type Context } from "hono";
 import { randomBytes } from "node:crypto";
 import { CREDITS, HOURLY_CREDIT_CAP, checkWorker, pickTask, poolSnapshot, recordResult, workerToken } from "./poolCore";
+import { contributeContract } from "./poolContract";
 
 const MAX_BODY = 8 * 1024;
 const WINDOW_MS = 10 * 60 * 1000;
@@ -55,6 +56,10 @@ export const edgePoolRoutes = new Hono();
 
 edgePoolRoutes.get("/pool.json", (c) =>
   c.json(poolSnapshot(), 200, { "cache-control": "public, max-age=30" }),
+);
+
+edgePoolRoutes.get("/pool/contract.json", (c) =>
+  c.json(contributeContract(), 200, { "cache-control": "public, max-age=60" }),
 );
 
 edgePoolRoutes.post("/pool/join", async (c) => {

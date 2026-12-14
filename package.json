@@ -10,6 +10,8 @@
     "build:i18n": "node src/i18n/scripts/build-i18n.mjs",
     "qa:seo:intl": "node scripts/intl-seo-qa.mjs --domain arctictradelanes.com",
     "test:edge": "bun test src/edge",
+    "test:agents": "bun test src/api",
+    "test:surfaces": "bun test src/edge src/api",
     "qa:edge-core": "node scripts/edge-core-sync.mjs",    "qa:sovereign": "node scripts/sovereign-ai.mjs --check",
     "sovereign:docs": "node scripts/sovereign-ai.mjs --docs"
   },

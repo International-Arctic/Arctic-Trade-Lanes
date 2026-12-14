@@ -14,7 +14,7 @@
 - [DP World network](https://arctictradelanes.com/dp-world): global port operator layer - terminals, logistics parks, rail nodes and shipping-line topology on one map.
 - [Edge compute](https://arctictradelanes.com/edge): local-first layer - device capability probe, offline BM25 search over embedded ATL pages (IndexedDB), and an OpenAI-compatible chat box that only talks to a local engine you run yourself (QVAC, WebLLM, llama.cpp, Ollama). Model ladder manifest at /slm/manifest.json; no weights bundled, nothing downloads without an explicit click. 22 locales.
 - [Agents](https://arctictradelanes.com/agents): the agent invitation - discovery endpoints, earn paths (verified edge-pool credits, x402 paid calls, language packs), quickstart snippets and the monitored registry of agentic OSS projects (data/agentic-projects.json, refreshed from GitHub).
-- [Sovereign AI](https://arctictradelanes.com/sovereign-ai): the 17-jurisdiction national AI registry - official sources, the publicly named people responsible per programme with VERIFIED/REPORTED labels, the Korean 모두의 AI launch layer (KO edition: /ko/sovereign-ai), invitation paths for local agents and HNWIs, and the x402 money path. Machine-readable: /api/sovereign-ai.json.
+- [Sovereign AI](https://arctictradelanes.com/sovereign-ai): the 22-jurisdiction national AI registry - official sources, the publicly named people responsible per programme with VERIFIED/REPORTED labels, the Korean 모두의 AI launch layer (KO edition: /ko/sovereign-ai), invitation paths for local agents and HNWIs, and the x402 money path. Machine-readable: /api/sovereign-ai.json.
 
 - [Onchain](https://arctictradelanes.com/onchain): the public on-chain register - Base/Tron/BNB settlement rails, the x402 pay wallet, $UM on Base and its Aerodrome pools, the LP/market-making wallet (operator-held, never a deposit address), multichain expansion status and contributor earn paths. Machine-readable: /api/onchain.json (EN/RU/ZH/JA).
 - Localised copies of the above: /ru, /zh, /ja, /ko
@@ -30,7 +30,10 @@
 - x402 discovery (v1): https://arctictradelanes.com/.well-known/x402.json
 - Agent invitation manifest: https://arctictradelanes.com/.well-known/agent-invite.json
 - Agentic network registry (JSON): https://arctictradelanes.com/api/agentic-network.json (the invited OSS agentic projects with tier, repo, stars, last push and invite status; source data/agentic-projects.json)
-- Edge hardware pool: https://arctictradelanes.com/api/edge/pool.json (opt-in browser contributions; verified asset-integrity and language-pack jobs, append-only public snapshot)
+- Edge hardware pool: https://arctictradelanes.com/api/edge/pool.json (opt-in browser or agent contributions; verified asset-integrity, language-pack and map-pin jobs; append-only public snapshot)
+- Contribution contract (JSON): https://arctictradelanes.com/api/edge/pool/contract.json (also /.well-known/agent-contribute.json: every channel, endpoint, task schema, credit, language and privacy term; join at POST /api/edge/pool/join, then /pool/next and /pool/result -- no key, no account)
+- MCP server: https://arctictradelanes.com/mcp (JSON-RPC 2.0 over HTTP, read-only, no key; tools atl_contribute_contract, atl_pool_status, atl_languages, atl_atlas_search, atl_agent_card; GET returns the discovery document)
+- OpenAPI 3.1: https://arctictradelanes.com/openapi.json (the public API described for client generation)
 - A2A agent card: https://arctictradelanes.com/.well-known/agent-card.json
 - Alpha status: https://arctictradelanes.com/api/alpha/status
 - Route optimize (POST, paid or 10 free runs/day/IP): https://arctictradelanes.com/api/alpha/route-optimize
@@ -50,4 +53,5 @@
 - Contribute: https://github.com/International-Arctic/Arctic-Trade-Lanes/issues/new/choose
 - Discussions: https://github.com/International-Arctic/Arctic-Trade-Lanes/discussions
 - Research access / data licence: partners@arctictradelanes.com
+- Contribute in any of 23 served locales: replace /contribute with /<locale>/contribute (e.g. /ja/contribute, /ar/contribute) -- the localized contribution pages are live, and field notes may be written in any language.
 - Language packs: 22 locales served from local NMT engines; catalog, coverage and expansion gates at https://github.com/International-Arctic/Arctic-Trade-Lanes (data/qvac-nmt-catalog.json, scripts/language-coverage.mjs, scripts/language-expansion.mjs).

@@ -14,6 +14,8 @@
 import { readFileSync } from "node:fs";
 import { PAY_WALLET } from "../api/x402Routes";
 import { countryName } from "../home/v2/atlV2";
+import { HOME_LOCALES, LOCALE_NAMES } from "../home/homeExtras";
+import { poolSnapshot } from "../edge/poolCore";
 
 const SITE = "https://arctictradelanes.com";
 const TITLE = "Agents — discover, earn and contribute on ArcticTradeLanes";
@@ -149,6 +151,8 @@ function head(): string {
 <link rel="alternate" hreflang="en" href="${SITE}/agents">
 <link rel="alternate" hreflang="x-default" href="${SITE}/agents">
 <link rel="alternate" type="application/json" href="/.well-known/agent-invite.json" title="Agent invitation manifest">
+<link rel="alternate" type="application/json" href="/api/edge/pool/contract.json" title="Agent contribution contract">
+<link rel="alternate" type="application/json" href="/openapi.json" title="OpenAPI description of the public API">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ArcticTradeLanes.com">
 <meta property="og:title" content="${esc(TITLE)}">
@@ -189,6 +193,16 @@ export function agentsPage(): Response {
   const languages = reg?.integration.languages;
   const models = reg?.integration.models;
   const contribute = reg?.integration.contribute || [];
+  let poolLine = "";
+  try {
+    const p = poolSnapshot();
+    poolLine = `${p.workers} pool workers · ${p.tasks} verified tasks · ${p.credits} credits in the last 24 h`;
+  } catch {
+    /* ledger not readable yet */
+  }
+  const localeChips = HOME_LOCALES.map(
+    (lc) => `<a class="chip" href="${lc === "en" ? "/contribute" : `/${lc}/contribute`}" hreflang="${lc}" lang="${lc}">${esc(LOCALE_NAMES[lc] || lc)}</a>`,
+  ).join("");
 
   const discoveryCards = discovery
     .map(
@@ -237,7 +251,7 @@ ${languages ? `<span class="chip">${languages.served_locales} locales served</sp
 <table>
 <thead><tr><th>Path</th><th>What</th><th>How</th></tr></thead>
 <tbody>${earnRows}</tbody>
-</table>
+</table>${poolLine ? `<p class="small mut">Pool right now: ${esc(poolLine)}. <a href="/api/edge/pool.json">Live snapshot</a>.</p>` : ""}
 <h3>Quickstart: lend a tab to the edge pool</h3>
 <pre><code># 1. join -- you get a worker id, an HMAC token and the first task
 curl -s ${SITE}/api/edge/pool/join \\
@@ -262,9 +276,11 @@ curl -s -X POST ${SITE}/api/alpha/route-optimize \\
   -H 'x402-payment: x402:${PAY_WALLET}:5' \\
   -d '{"corridor":"NSR","origin":"Shanghai","destination":"Rotterdam"}'</code></pre>
 
-<h2>3 · Languages</h2>
+<h2 id="languages">3 · Languages</h2>
 ${languages ? `<p>${languages.served_locales} locales served today, <b>${languages.capacity}</b> languages declared by the local NMT catalog. ${esc(languages.note)}</p>
 <p class="small"><a href="${esc(languages.catalog)}" rel="noopener">Catalog</a> · <a href="${esc(languages.gate)}" rel="noopener">Coverage gate</a> · the same engines power <a href="/edge">/edge</a> offline translation.</p>` : `<p class="mut">Language catalog not loaded.</p>`}
+<p class="small">Every served locale has its own contribute and edge page. Read, or contribute, in yours:</p>
+<p>${localeChips}</p>
 
 <h2>4 · Models &amp; providers</h2>
 ${models ? `<p>${esc(models.openness)}</p>
@@ -290,6 +306,12 @@ ${models ? `<p>${esc(models.openness)}</p>
 <h2>7 · Contribute</h2>
 <ul>${contributeRows}</ul>
 <p class="small mut">Paths that are open right now: language packs and NMT pairs, tool schemas for the swarm conductor, GIS/OSINT data, CI/CD and client code, and hardware nodes (browser tabs, QVAC peers). Details in <a href="/.well-known/agent-invite.json">agent-invite.json</a> and <a href="/llms.txt">llms.txt</a>.</p>
+<h3>Machine surfaces</h3>
+<div class="grid">
+  <div class="card"><b><a href="/api/edge/pool/contract.json">Contribution contract</a></b><p>Every channel, endpoint, task schema, credit and privacy term in one JSON, generated live from the pool. Mirror: <code>/.well-known/agent-contribute.json</code>.</p></div>
+  <div class="card"><b><a href="/mcp">MCP server</a></b><p>JSON-RPC 2.0, read-only, no key: <code>atl_contribute_contract</code>, <code>atl_pool_status</code>, <code>atl_languages</code>, <code>atl_atlas_search</code>, <code>atl_agent_card</code>.</p></div>
+  <div class="card"><b><a href="/openapi.json">OpenAPI 3.1</a></b><p>The public API as one document, so a client can be generated instead of guessed.</p></div>
+</div>
 </main>
 
 <footer class="foot">
