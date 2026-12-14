@@ -592,3 +592,222 @@ describe("RagPipeline hardware wiring", () => {
     expect(vectors.dim).toBe(64);
   });
 });
+
+describe("QueryCache edge cases", () => {
+  test("guards a non-finite capacity instead of growing without bound", () => {
+    expect(new QueryCache({ maxEntries: NaN }).maxEntries).toBe(128);
+    expect(new QueryCache({ maxEntries: Infinity }).maxEntries).toBe(128);
+    expect(new QueryCache({ maxEntries: -Infinity }).maxEntries).toBe(128);
+    expect(new QueryCache({ maxEntries: -5 }).maxEntries).toBe(1);
+    expect(new QueryCache({ maxEntries: 0 }).maxEntries).toBe(1);
+    expect(new QueryCache({ maxEntries: 2.9 }).maxEntries).toBe(2);
+    expect(new QueryCache().maxEntries).toBe(128);
+  });
+
+  test("keeps the hot key under churn (LRU, not FIFO)", () => {
+    const c = new QueryCache({ maxEntries: 2 });
+    c.set("hot", 1);
+    c.set("cold", 2);
+    c.get("hot");
+    c.set("new", 3);
+    expect(c.get("hot")).toBe(1);
+    expect(c.get("cold")).toBe(null);
+    expect(c.stats).toMatchObject({ size: 2, hits: 2, misses: 1, evictions: 1 });
+  });
+
+  test("re-setting a key refreshes it without counting an eviction", () => {
+    const c = new QueryCache({ maxEntries: 2 });
+    c.set("a", 1);
+    c.set("b", 2);
+    c.set("a", 10);
+    c.set("c", 3);
+    expect(c.get("a")).toBe(10);
+    expect(c.get("b")).toBe(null);
+    expect(c.stats.evictions).toBe(1);
+  });
+
+  test("the key separates every parameter that changes the answer", () => {
+    const c = new QueryCache();
+    const base = { k: 4, maxTokens: 100, shards: 0, online: true, privacy: "balanced", gen: 0 };
+    const key = c.key("q", base);
+    for (const patch of [{ k: 5 }, { maxTokens: 101 }, { shards: 2 }, { online: false }, { privacy: "local-only" }, { gen: 1 }]) {
+      expect(c.key("q", { ...base, ...patch })).not.toBe(key);
+    }
+    expect(c.key("q2", base)).not.toBe(key);
+  });
+});
+
+describe("withTimeout edge cases", () => {
+  test("resolves the fallback when the promise rejects", async () => {
+    expect(await withTimeout(Promise.reject(new Error("boom")), 50, "fallback")).toBe("fallback");
+  });
+
+  test("a hung promise never blocks past the timeout", async () => {
+    const t0 = Date.now();
+    expect(await withTimeout(new Promise(() => {}), 20, "late")).toBe("late");
+    expect(Date.now() - t0).toBeLessThan(500);
+  });
+});
+
+describe("RagPipeline edge cases: load, cost and caching", () => {
+  const docs = [
+    { id: "nsr", title: "Northern Sea Route", text: "Ice class vessels transit the Northern Sea Route between Asia and Europe." },
+    { id: "busan", title: "Busan", text: "Korean container port serving Arctic lanes and ice-class tonnage." },
+    { id: "greek", title: "Greek fleet", text: "Greek shipowners control the largest privately held fleet." },
+  ];
+
+  test("a cache hit never re-runs the embedder or the shard fan-out", async () => {
+    let embeds = 0;
+    const shardCalls = [];
+    const p = new RagPipeline({
+      vectors: new VectorIndex({ dim: 64 }),
+      embed: async (t) => { embeds++; return hashEmbedding(t, { dim: 64 }); },
+      shardSearch: async ({ shard }) => { shardCalls.push(shard); return { hits: [] }; },
+      online: () => true,
+      profile: "laptop",
+      cache: new QueryCache(),
+    });
+    await p.ingest(docs);
+    await p.query("arctic", { shards: 2 });
+    const embedsAfterFirst = embeds;
+    const shardsAfterFirst = shardCalls.length;
+    const again = await p.query("arctic", { shards: 2 });
+    expect(again.cached).toBe(true);
+    expect(embeds).toBe(embedsAfterFirst);
+    expect(shardCalls.length).toBe(shardsAfterFirst);
+  });
+
+  test("concurrent identical queries share one computation (in-flight dedupe)", async () => {
+    let shardCalls = 0;
+    let events = 0;
+    const p = new RagPipeline({
+      shardSearch: async ({ shard }) => {
+        shardCalls++;
+        await new Promise((r) => setTimeout(r, 15));
+        return { hits: [{ id: `peer-${shard}`, score: 1, text: "peer doc" }] };
+      },
+      online: () => true,
+      profile: "laptop",
+      cache: new QueryCache(),
+      onEvent: (e) => { if (e.type === "rag-query") events++; },
+    });
+    await p.ingest(docs);
+    const results = await Promise.all(Array.from({ length: 8 }, () => p.query("arctic", { shards: 2 })));
+    expect(shardCalls).toBe(2);
+    expect(events).toBe(1);
+    expect(results.filter((r) => r.deduped)).toHaveLength(7);
+    expect(results.every((r) => JSON.stringify(r.hits) === JSON.stringify(results[0].hits))).toBe(true);
+  });
+
+  test("a corpus mutation invalidates cached answers (generation in the key)", async () => {
+    const cache = new QueryCache();
+    const p = new RagPipeline({ cache, online: () => false });
+    await p.ingest([{ id: "a", title: "A", text: "alpha arctic" }]);
+    expect((await p.query("arctic")).cached).toBeUndefined();
+    const gen0 = p.generation;
+    await p.ingest([{ id: "b", title: "B", text: "beta arctic" }]);
+    expect(p.generation).toBeGreaterThan(gen0);
+    expect((await p.query("arctic")).cached).toBeUndefined();
+    await p.remove(["b"]);
+    expect((await p.query("arctic")).cached).toBeUndefined();
+    await p.applySync([{ op: "upsert", id: "c", doc: { id: "c", text: "gamma arctic" } }]);
+    expect((await p.query("arctic")).cached).toBeUndefined();
+  });
+
+  test("a no-op evict does not invalidate the cache", async () => {
+    const cache = new QueryCache();
+    const p = new RagPipeline({ cache, online: () => false, profile: { ...HARDWARE_PROFILES.phone, maxDocs: 100 } });
+    await p.ingest(docs);
+    await p.query("arctic");
+    const gen = p.generation;
+    p.evict();
+    expect(p.generation).toBe(gen);
+    expect((await p.query("arctic")).cached).toBe(true);
+  });
+
+  test("mutating a returned result cannot poison the cache", async () => {
+    const p = new RagPipeline({ cache: new QueryCache(), online: () => false });
+    await p.ingest(docs);
+    const first = await p.query("korean port");
+    const snapshot = JSON.stringify(first.hits);
+    first.hits.length = 0;
+    first.hits.push({ id: "junk" });
+    first.shards.push("junk");
+    first.degraded.push("junk");
+    const second = await p.query("korean port");
+    expect(second.cached).toBe(true);
+    expect(JSON.stringify(second.hits)).toBe(snapshot);
+    expect(second.shards).toEqual([]);
+    expect(second.degraded).toEqual([]);
+  });
+
+  test("online is part of the key: an offline answer is never served to an online query", async () => {
+    let online = false;
+    const p = new RagPipeline({ cache: new QueryCache(), online: () => online, shardSearch: async () => ({ hits: [] }), profile: "laptop" });
+    await p.ingest(docs);
+    const offline = await p.query("arctic", { shards: 2 });
+    expect(offline.online).toBe(false);
+    online = true;
+    const onlineRes = await p.query("arctic", { shards: 2 });
+    expect(onlineRes.cached).toBeUndefined();
+    expect(onlineRes.online).toBe(true);
+  });
+
+  test("a rejecting shard is reported as an error, not a timeout, and the query still answers", async () => {
+    const p = new RagPipeline({
+      shardSearch: async ({ shard }) => {
+        if (shard === 1) throw new Error("peer down");
+        return { hits: [{ id: "peer-0", score: 1, text: "peer doc" }] };
+      },
+      online: () => true,
+      profile: "laptop",
+      shardTimeoutMs: 200,
+    });
+    await p.ingest(docs);
+    const res = await p.query("arctic", { shards: 2 });
+    expect(res.shards.find((s) => s.shard === 1)).toMatchObject({ ok: false, error: "peer down" });
+    expect(res.shards.find((s) => s.shard === 0).ok).toBe(true);
+    expect(res.partial).toBe(true);
+    expect(res.hits.some((h) => h.id === "peer-0")).toBe(true);
+  });
+
+  test("a hanging shard times out without blocking the answer", async () => {
+    const p = new RagPipeline({ shardSearch: () => new Promise(() => {}), online: () => true, profile: "laptop", shardTimeoutMs: 10 });
+    await p.ingest(docs);
+    const res = await p.query("arctic", { shards: 2 });
+    expect(res.partial).toBe(true);
+    expect(res.shards.map((s) => s.error)).toEqual(["timeout", "timeout"]);
+    expect(res.hits.length).toBeGreaterThan(0);
+  });
+
+  test("5000 queries over 500 keys never grow the cache past capacity", async () => {
+    const cache = new QueryCache({ maxEntries: 64 });
+    const p = new RagPipeline({ cache, online: () => false });
+    await p.ingest(docs);
+    for (let i = 0; i < 5000; i++) await p.query(`query ${i % 500}`);
+    expect(cache.map.size).toBe(64);
+    expect(cache.stats.evictions).toBe(5000 - 64);
+    expect(cache.stats.hitRate).toBe(0);
+  });
+
+  test("a working set inside capacity is served almost entirely from cache", async () => {
+    const cache = new QueryCache({ maxEntries: 128 });
+    const p = new RagPipeline({ cache, online: () => false });
+    await p.ingest(docs);
+    for (let i = 0; i < 2000; i++) await p.query(`query ${i % 100}`);
+    expect(cache.map.size).toBe(100);
+    expect(cache.stats.hitRate).toBeGreaterThan(0.9);
+  });
+
+  test("bulk ingest stays bounded by maxDocs and a peer replays to the same live set", async () => {
+    const sync = new RagSyncLog({ deviceId: "phone" });
+    const p = new RagPipeline({ profile: { ...HARDWARE_PROFILES.phone, maxDocs: 50, shards: 0 }, sync });
+    const many = Array.from({ length: 300 }, (_, i) => ({ id: `doc-${i}`, title: `Doc ${i}`, text: `arctic cargo ${i}` }));
+    await p.ingest(many);
+    expect(p.bm25.size).toBe(50);
+    const peer = new RagPipeline({ profile: { ...HARDWARE_PROFILES.phone, maxDocs: 50, shards: 0 } });
+    peer.applySync(sync.since(0));
+    expect(peer.bm25.size).toBe(50);
+    expect(peer.bm25.search("arctic cargo")[0].id).toBe(p.bm25.search("arctic cargo")[0].id);
+  });
+});

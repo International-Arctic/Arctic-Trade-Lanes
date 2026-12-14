@@ -304,6 +304,7 @@ export class BM25Index {
     this.df = new Map();
     this.totalLen = 0;
     this.tombstones = new Set();
+    this.ids = new Set(); // ids of rows physically present (tombstoned rows stay until compact)
   }
 
   /** Adds documents. Re-adding an id replaces its previous row (upsert, not duplicate). */
@@ -314,6 +315,7 @@ export class BM25Index {
       const keep = [];
       for (const d of this.docs) {
         if (!replace.has(d.id)) { keep.push(d); continue; }
+        this.ids.delete(d.id);
         this.totalLen -= d.len;
         for (const t of d.tf.keys()) {
           const cur = (this.df.get(t) || 0) - 1;
@@ -334,13 +336,14 @@ export class BM25Index {
       for (const t of tokenize(title)) titleTf.set(t, (titleTf.get(t) || 0) + 1);
       for (const t of tf.keys()) this.df.set(t, (this.df.get(t) || 0) + 1);
       this.docs.push({ id: String(doc.id), text: doc.text || "", meta: doc.meta || null, len: toks.length, tf, titleTf });
+      this.ids.add(String(doc.id));
       this.totalLen += toks.length;
     }
     return this;
   }
 
   byIdHas(id) {
-    return this.docs.some((d) => d.id === id);
+    return this.ids.has(id);
   }
 
   /** Marks ids deleted: they stop scoring immediately and drop on compact(). */
@@ -361,6 +364,7 @@ export class BM25Index {
     const keep = this.docs.filter((d) => !this.tombstones.has(d.id));
     const removed = this.docs.length - keep.length;
     this.docs = keep;
+    this.ids = new Set(keep.map((d) => d.id));
     this.tombstones.clear();
     this.df.clear();
     this.totalLen = 0;
@@ -387,6 +391,7 @@ export class BM25Index {
     const keep = this.docs.slice(cut);
     const keepIds = new Set(keep.map((d) => d.id));
     this.docs = keep;
+    this.ids = keepIds;
     this.tombstones = new Set([...this.tombstones].filter((id) => keepIds.has(id)));
     this.df.clear();
     this.totalLen = 0;
@@ -1068,7 +1073,8 @@ function stableStringify(value) {
 /** Bounded LRU for retrieval results; keys are stable hashes of query + params. */
 export class QueryCache {
   constructor({ maxEntries = 128 } = {}) {
-    this.maxEntries = Math.max(1, maxEntries);
+    const n = Math.floor(Number(maxEntries));
+    this.maxEntries = Number.isFinite(n) ? Math.max(1, n) : 128;
     this.map = new Map();
     this.hits = 0;
     this.misses = 0;
@@ -1113,7 +1119,7 @@ export async function withTimeout(promise, ms, fallback = null) {
   let timer;
   const timeout = new Promise((resolve) => { timer = setTimeout(() => resolve(fallback), Math.max(0, Number(ms) || 0)); });
   try {
-    return await Promise.race([Promise.resolve(promise), timeout]);
+    return await Promise.race([Promise.resolve(promise).catch(() => fallback), timeout]);
   } finally {
     clearTimeout(timer);
   }
@@ -1158,6 +1164,8 @@ export class RagPipeline {
       : HARDWARE_PROFILES[profile]
         ? { ...HARDWARE_PROFILES[profile], class: profile, why: [`override -> ${profile}`] }
         : ragProfileFor(this.caps);
+    this.generation = 0;
+    this.inflight = new Map();
   }
 
   /**
@@ -1167,10 +1175,16 @@ export class RagPipeline {
   evict() {
     const ids = this.bm25.evictOldest(this.profile.maxDocs);
     if (!ids.length) return ids;
+    this._mutated();
     if (this.vectors) for (const id of ids) this.vectors.delete(id);
     if (this.sync) for (const id of ids) this.sync.append("delete", { id });
     this.onEvent({ type: "rag-evict", ids: ids.length });
     return ids;
+  }
+  /** A corpus change: new generation (cache keys move) and the warm cache is dropped -- every entry is invalid now. */
+  _mutated() {
+    this.generation++;
+    if (this.cache) this.cache.clear();
   }
 
   /** Chunks one long document with the profile's budget, then ingests it. */
@@ -1217,6 +1231,7 @@ export class RagPipeline {
     }
     if (this.sync) for (const row of rows) this.sync.append("upsert", { id: row.id, doc: row });
     this.evict();
+    this._mutated();
     return { added: rows.length };
   }
 
@@ -1226,6 +1241,7 @@ export class RagPipeline {
     const removed = this.bm25.delete(list);
     if (this.vectors) for (const id of list) this.vectors.delete(id);
     if (this.sync) for (const id of list) this.sync.append("delete", { id });
+    this._mutated();
     return { removed };
   }
 
@@ -1245,16 +1261,34 @@ export class RagPipeline {
       }
     }
     this.evict();
+    this._mutated();
     return { upserts, deletes };
   }
 
+  /**
+   * Cached + de-duplicated retrieval. Concurrent identical queries share one
+   * computation; the cache key carries the corpus generation, so a mutation
+   * (ingest/remove/applySync/evict) never serves a stale answer.
+   */
   async query(text, { k = this.profile.k, maxTokens = this.profile.maxTokens, shards = this.profile.shards, privacy = this.privacy } = {}) {
-    const started = Date.now();
     const online = this.online() !== false;
-    const cacheKey = this.cache ? this.cache.key(text, { k, maxTokens, shards, online, privacy }) : null;
+    const cacheKey = this.cache ? this.cache.key(text, { k, maxTokens, shards, online, privacy, gen: this.generation }) : null;
     const cached = cacheKey ? this.cache.get(cacheKey) : null;
-    if (cached) return { ...cached, cached: true };
+    if (cached) return { ...cached, hits: [...cached.hits], shards: [...cached.shards], degraded: [...cached.degraded], cached: true };
+    const shared = cacheKey ? this.inflight.get(cacheKey) : null;
+    if (shared) {
+      const out = await shared;
+      return { ...out, hits: [...out.hits], shards: [...out.shards], degraded: [...out.degraded], deduped: true };
+    }
+    const work = this._retrieve(text, { k, maxTokens, shards, privacy, online, cacheKey });
+    if (!cacheKey) return work;
+    this.inflight.set(cacheKey, work);
+    work.finally(() => this.inflight.delete(cacheKey)).catch(() => {});
+    return work;
+  }
 
+  async _retrieve(text, { k, maxTokens, shards, privacy, online, cacheKey }) {
+    const started = Date.now();
     const degraded = [];
     const lists = [];
     const lexical = this.bm25.search(text, { k: k * 3 });
@@ -1276,7 +1310,14 @@ export class RagPipeline {
       for (let i = 0; i < shards; i++) {
         const t0 = Date.now();
         jobs.push(
-          withTimeout(Promise.resolve().then(() => this.shardSearch({ text, k: k * 2, shard: i })), this.shardTimeoutMs, { timeout: true, hits: [] })
+          withTimeout(
+            Promise.resolve()
+              .then(() => this.shardSearch({ text, k: k * 2, shard: i }))
+              // a rejected peer is an error, not a timeout -- withTimeout would otherwise label it one
+              .catch((err) => ({ error: String(err?.message || err || "shard error"), hits: [] })),
+            this.shardTimeoutMs,
+            { timeout: true, hits: [] },
+          )
             .then((res) => ({ shard: i, ok: !res?.timeout && !res?.error, ms: Date.now() - t0, hits: res?.hits || [], error: res?.error || (res?.timeout ? "timeout" : null) })),
         );
       }
@@ -1292,7 +1333,7 @@ export class RagPipeline {
     const context = packContext(selected, { maxTokens, perDocTokens: this.profile.perDocTokens });
     const out = { query: text, hits: selected, context, shards: shardReport, partial, degraded, online, ms: Date.now() - started };
     this.onEvent({ type: "rag-query", hits: selected.length, tokens: context.tokens, shards: shardReport.length, partial, degraded, ms: out.ms, online });
-    if (cacheKey) this.cache.set(cacheKey, out);
+    if (cacheKey) this.cache.set(cacheKey, { ...out, hits: [...out.hits], shards: [...out.shards], degraded: [...out.degraded] });
     return out;
   }
 
