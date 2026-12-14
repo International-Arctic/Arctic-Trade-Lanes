@@ -35,9 +35,11 @@
 - Alpha status: https://arctictradelanes.com/api/alpha/status
 - Route optimize (POST, paid or 10 free runs/day/IP): https://arctictradelanes.com/api/alpha/route-optimize
 - x402 rails: https://arctictradelanes.com/api/x402/status
+- Commercial offers catalog (JSON): https://arctictradelanes.com/api/offers.json (every SKU with price, deliverable, buyer and buy path; the same catalog /pricing renders)
 
 ## Payments
 - 5 USDC on Base (chainId 8453) per route-intelligence run.
+- Other offers: corridor sponsorship 149 USDC / 30 days; enterprise corridor feed 49 USD / mo; research access free; data licence and briefing on request.
 - Rails live: Base USDC, Tron USDT-TRC20, BNB USDT. Base $ATL is planned.
 - Bankr referral: https://bankr.bot?ref=um-radar (ref RN982CZZ-BNKR)
 - The $ATL token is not minted; there is no contract address.

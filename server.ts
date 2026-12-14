@@ -46,6 +46,8 @@ import { edgeComputePage, edgeSitemap } from "./src/pages/edgeCompute";
 import { agentsPage } from "./src/pages/agents";
 // ONCHAIN-20261213: public on-chain register -- settlement rails, published addresses, liquidity, contributor earn paths.
 import { onchainPage, onchainJson, chainLiquidityJson, lpMmPlanJson, onchainSitemap, ONCHAIN_LOCALES } from "./src/pages/onchain";
+// COMMERCIAL-OFFERS-20261214: the offer catalog behind /pricing, machine-readable for agents.
+import { commercialOffersJson } from "./src/api/commercialOffers";
 // SOVEREIGN-20261214: the sovereign AI registry surface -- 17 national programmes, named stakeholders, EN/KO editions.
 import { sovereignAiPage, sovereignAiJson, sovereignSitemap, SOVEREIGN_LOCALES } from "./src/pages/sovereignAi";
 import { dpWorldPage } from "./src/pages/dpWorld";
@@ -328,6 +330,7 @@ app.get("/:lc/onchain", (c) => {
   return (ONCHAIN_LOCALES as readonly string[]).includes(lc) ? onchainPage(lc as any) : c.notFound();
 });
 app.get("/api/onchain.json", () => onchainJson());
+app.get("/api/offers.json", (c) => c.json(commercialOffersJson(), 200, { "cache-control": "public, max-age=300" }));
 app.get("/api/chain-liquidity.json", () => chainLiquidityJson());
 app.get("/api/lp-mm-plan.json", () => lpMmPlanJson());
 app.get("/sitemap-onchain.xml", () => onchainSitemap());
