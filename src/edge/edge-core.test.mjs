@@ -555,6 +555,23 @@ describe("hardware-adaptive RAG profiles (edge frontier)", () => {
     expect(pinned.shards).toBe(0);
   });
 
+  test("the radio caps the budget: 2G shrinks, 3G keeps the cache but never fans out, 5G is full", () => {
+    const hub5 = ragProfileFor({ tier: "hub", formFactor: "desktop", effectiveType: "5g" });
+    const hub3 = ragProfileFor({ tier: "hub", formFactor: "desktop", effectiveType: "3g" });
+    const hub2 = ragProfileFor({ tier: "hub", formFactor: "desktop", effectiveType: "2g" });
+    expect(hub5.shards).toBe(4);
+    expect(hub5.net).toBe("5g");
+    expect(hub3.shards).toBe(0);
+    expect(hub3.k).toBe(hub5.k);
+    expect(hub3.why.join(" ")).toContain("3g");
+    expect(hub2.shards).toBe(0);
+    expect(hub2.class).toBe("laptop");
+    expect(hub2.k).toBeLessThan(hub5.k);
+    const offline = ragProfileFor({ tier: "hub", formFactor: "desktop", effectiveType: "5g", online: false });
+    expect(offline.shards).toBe(0);
+    expect(offline.net).toBe("5g");
+  });
+
   test("unknown capabilities fail small, never large", () => {
     const p = ragProfileFor({});
     expect(["phone", "phone-lite"]).toContain(p.class);

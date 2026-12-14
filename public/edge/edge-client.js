@@ -78,6 +78,8 @@ function capsChips(caps) {
     ["WebNN", caps.webnn ? "on" : "off"],
     ["Tier", caps.tier],
   ];
+  const conn = navigator.connection || {};
+  if (conn.effectiveType) rows.push(["Link", `${conn.effectiveType}${conn.downlink ? ` · ${conn.downlink} Mbps` : ""}${conn.rtt ? ` · ${conn.rtt} ms` : ""}`]);
   wrap.replaceChildren(...rows.map(([k, v]) => {
     const chip = document.createElement("span");
     chip.className = "chip";
@@ -96,6 +98,70 @@ function capsChips(caps) {
     bench.textContent = `~${(r.gflops || 0).toFixed(2)} GFLOP/s local matmul (${r.ms.toFixed(1)} ms)`;
   }
 }
+/* ---------------- Connectivity (2G / 3G / 4G / 5G / offline) ---------------- */
+/* The connection is a cost axis, not a capability: on a slow or metered
+   radio the same device should spend fewer bytes, keep its cache and not
+   fan out shards. The profile in edge-core already adjusts for it; this
+   renders the reading so the adjustment is visible instead of silent. */
+const NET_COPY = {
+  "slow-2g": ["slow-2G", "Smallest budget, no shard fan-out. Text and the cached index only."],
+  "2g": ["2G", "Smallest budget, no shard fan-out. Expect slow page loads; the index still works once built."],
+  "3g": ["3G", "The offline index and cached tiles work; no shard fan-out, and the query cache is what makes it usable."],
+  "4g": ["4G", "Full local layer; shard fan-out is allowed on non-battery form factors."],
+  "5g": ["5G", "Full local layer; the network is not the bottleneck, so the work still stays on the device."],
+};
+function wireConnectivity(caps) {
+  const el = $("ec-conn");
+  const conn = navigator.connection || {};
+  const offline = navigator.onLine === false;
+  const key = String(conn.effectiveType || "").toLowerCase();
+  const row = NET_COPY[key];
+  const bits = [];
+  if (conn.downlink) bits.push(`${conn.downlink} Mbps down`);
+  if (conn.rtt) bits.push(`${conn.rtt} ms RTT`);
+  if (conn.saveData) bits.push("data saver on");
+  if (el) {
+    el.innerHTML = `<b>${offline ? "Offline" : row ? row[0] : "unknown link"}</b>` +
+      (bits.length ? ` <span>${bits.join(" · ")}</span>` : "") +
+      `<p class="small mut">${offline ? "Offline: the index and cached map tiles still work; nothing is fetched until you are back online." : row ? row[1] : "Connection type unknown; the budget stays at the phone floor."}</p>`;
+  }
+  if (conn.addEventListener && !conn.__atlWired) {
+    conn.__atlWired = true;
+    conn.addEventListener("change", () => {
+      const next = detectCapabilities();
+      capsChips(next);
+      wireDevices(next);
+      wireConnectivity(next);
+    });
+  }
+  addEventListener("online", () => wireConnectivity(detectCapabilities()));
+  addEventListener("offline", () => wireConnectivity(detectCapabilities()));
+}
+
+/* ---------------- Cross-device handoff ---------------- */
+/* A device id is a random local label, never a fingerprint; the handoff link
+   carries only the engine URL so another device can point at the same local
+   model without retyping it. */
+const DEVICE_KEY = "atl-edge-device";
+const deviceId = () => {
+  let v = localStorage.getItem(DEVICE_KEY);
+  if (!v) { v = `dev-${hash32(String(Math.random()) + (navigator.userAgent || ""))}`; localStorage.setItem(DEVICE_KEY, v); }
+  return v;
+};
+function handoffLink() {
+  return `${location.origin}/edge?engine=${encodeURIComponent(engineUrl())}`;
+}
+function wirePairing() {
+  const dev = $("ec-device");
+  if (dev) dev.textContent = deviceId();
+  const link = $("ec-pair-link");
+  if (link) link.value = handoffLink();
+  $("ec-pair-copy")?.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(handoffLink()); status(tr("pair_copied"), "ok"); }
+    catch { if ($("ec-pair-link")) { $("ec-pair-link").select(); document.execCommand?.("copy"); } }
+  });
+}
+
 /* ---------------- Device classes + install CTA ---------------- */
 /* The probe tier is a floor, so the match is labelled as the probe reading,
    never as a positive identification of the hardware. */
@@ -329,6 +395,7 @@ function boot() {
   const caps = detectCapabilities();
   capsChips(caps);
   wireDevices(caps);
+  wireConnectivity(caps);
   fetch("/slm/manifest.json").then((r) => r.json()).then((manifest) => {
     const pick = chooseModel(caps, manifest.ladder || []);
     const el = $("ec-model-pick");
@@ -355,7 +422,14 @@ function boot() {
   addEventListener("offline", paintNet);
   paintNet();
 
+  /* ?engine= is the handoff link from another device: pre-fill and keep it. */
+  const carried = new URLSearchParams(location.search).get("engine");
+  if (carried) {
+    localStorage.setItem(ENGINE_KEY, carried.replace(/\/+$/, ""));
+    history.replaceState(null, "", location.pathname);
+  }
   if ($("ec-engine")) $("ec-engine").value = localStorage.getItem(ENGINE_KEY) || "http://127.0.0.1:8080/v1";
+  wirePairing();
   searchState = null;
   status(tr("ready"), "ok");
 }

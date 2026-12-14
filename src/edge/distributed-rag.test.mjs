@@ -103,6 +103,23 @@ describe("device-class profiles", () => {
   });
 });
 
+describe("network-aware profiles", () => {
+  test("the same hub federates on 5G and stops on 3G, without losing its index", () => {
+    const base = { gpu: {}, deviceMemory: 8, hardwareConcurrency: 12, userAgentData: { mobile: false, platform: "macOS" }, userAgent: "Mozilla/5.0 (Macintosh)" };
+    const fast = ragProfileFor(detectCapabilities(env({ ...base, connection: { effectiveType: "5g" } })));
+    const slow = ragProfileFor(detectCapabilities(env({ ...base, connection: { effectiveType: "3g" } })));
+    const tiny = ragProfileFor(detectCapabilities(env({ ...base, connection: { effectiveType: "2g" } })));
+    expect(fast.shards).toBeGreaterThan(0);
+    expect(slow.shards).toBe(0);
+    expect(slow.k).toBe(fast.k);
+    expect(slow.maxDocs).toBe(fast.maxDocs);
+    expect(slow.why.join(" ")).toContain("3g");
+    expect(tiny.shards).toBe(0);
+    expect(tiny.k).toBeLessThan(fast.k);
+    expect(tiny.why.join(" ")).toContain("2g");
+  });
+});
+
 /* ---------------- swarm sync emulation ---------------- */
 
 describe("distributed sync", () => {

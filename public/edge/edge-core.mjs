@@ -14,7 +14,7 @@
  *   - every capability is optional and degrades to a smaller local path
  */
 
-export const EDGE_CORE_VERSION = "edge-core/4";
+export const EDGE_CORE_VERSION = "edge-core/5";
 /* ------------------------------------------------------------------ */
 /* Contributor tiers -- recognition ladder over verified credits        */
 /* ------------------------------------------------------------------ */
@@ -194,6 +194,25 @@ export function ragProfileFor(caps = detectCapabilities(), { override = null } =
   if (caps?.online === false) {
     if (p.shards) why.push("offline: shard fan-out disabled");
     p.shards = 0;
+  }
+  /* The connection is a budget input too. On a metered or slow radio the cost
+     is bytes and battery, not RAM: 2G gets the smallest budget, 3G keeps the
+     cache (it is what makes 3G usable) but never fans out shards, and 5G is
+     only noted so the why[] line tells the truth about the fast path. */
+  const net = String(caps?.effectiveType || "").toLowerCase();
+  p.net = net || "unknown";
+  if (/^(slow-2g|2g)$/.test(net)) {
+    const down = PROFILE_ORDER[Math.max(0, PROFILE_ORDER.indexOf(p.class) - 1)];
+    const d = HARDWARE_PROFILES[down];
+    if (down !== p.class) {
+      p = { ...p, class: down, k: Math.min(p.k, d.k), maxTokens: Math.min(p.maxTokens, d.maxTokens), perDocTokens: Math.min(p.perDocTokens, d.perDocTokens), shards: 0 };
+    }
+    why.push(`${net}: retrieval budget of ${down}, no shard fan-out`);
+  } else if (net === "3g") {
+    why.push("3g: no shard fan-out, query cache first");
+    p.shards = 0;
+  } else if (net === "4g" || net === "5g") {
+    why.push(`${net}: network is not the bottleneck`);
   }
   why.push(caps?.webgpu ? "webgpu: dense embeddings stay on-device" : "no-webgpu: hashed embeddings only");
   if (caps?.webnn) why.push("webnn: NPU inference path available");

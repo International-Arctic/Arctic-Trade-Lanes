@@ -68,6 +68,7 @@ const EN: Copy = {
   langs_h: "Languages and local translation",
   pay_h: "Machine-payable access",
   back: "Back to the atlas",
+  pair_copied: "Handoff link copied.",
 };
 
 const L10N: Record<string, Partial<Copy>> = {
@@ -383,6 +384,22 @@ ${EDGE_BOOT}
   <p class="small mut" lang="en">Probed in your browser. Memory is the browser's capped hint (often 8 GB), so the tier is a floor, not the real RAM. Nothing is uploaded.</p>
 </section>
 
+<section class="card" aria-labelledby="h-conn" id="ec-connectivity">
+  <h2 id="h-conn">Connectivity <span class="badge">online · offline</span></h2>
+  <div class="chips" id="ec-conn" aria-live="polite"></div>
+  <p class="small mut" lang="en">The same page is built for a 3G phone and a 5G hub: the retrieval budget follows the measured device and the network (<code>effectiveType</code>, save-data, offline), and the index keeps answering with the network off. On a slow link the work happens locally instead of downloading more.</p>
+</section>
+
+<section class="card" aria-labelledby="h-pair" id="ec-pair">
+  <h2 id="h-pair">Across your devices</h2>
+  <p class="small mut" lang="en">One engine, many screens. Point this page at an OpenAI-compatible engine on your network (a phone, a laptop or a home hub) and the same index answers on every device you open it on. A home hub or a router container can host the engine and the index; phones, tablets and TVs join as clients on the same LAN. This device: <code id="ec-device">…</code>.</p>
+  <div class="row">
+    <input id="ec-pair-link" type="text" readonly aria-label="Handoff link">
+    <button id="ec-pair-copy" type="button">Copy handoff link</button>
+  </div>
+  <p class="small mut" lang="en">Open the link on another device on the same network: it pre-fills the engine URL. Nothing is uploaded; the link only carries the address you typed.</p>
+</section>
+
 <section class="card" aria-labelledby="h-devices" id="ec-devices">
   <h2 id="h-devices">${esc(c.devices_h)}</h2>
   <p>${esc(c.devices_lede)}</p>
@@ -450,6 +467,7 @@ ${devCards()}
 <section class="card" aria-labelledby="h-contrib" id="atlx-hw">
   <h2 id="h-contrib">Contribute hardware <span class="badge">opt-in</span></h2>
   <p class="small mut" lang="en">Lend this tab's spare cycles to the platform. Jobs are tiny and deterministic: hashing chunks of public ATL assets for the integrity audit, scanning language packs for strings that are still English, and counting DP World map pins inside one bounding box. A chunk that does not match the origin is reported as a drift finding, never credited. The server re-computes every answer before crediting it, and each verified job returns a receipt.</p>
+  <p class="small mut" lang="en">A two-way exchange, for people and AI agents alike: you lend spare compute, the platform gets verified QA work on its own public data, and you get ledgered credits, a receipt per job and tier recognition back. No private data is requested and nothing is sold. Agents can join the same pool programmatically: <code>POST /api/edge/pool/join</code>, then <code>/pool/next</code> and <code>/pool/result</code> with the returned token.</p>
   <div class="chips" aria-label="Pool in the last 24 hours">${poolChips}</div>
 ${tierLine ? `  <p class="small mut" lang="en">Contributor ladder (credits per browser): ${tierLine}. Tiers are recognition only; nothing pays out.</p>` : ""}
 ${topRows ? `  <div style="margin-top:10px"><p class="small mut" lang="en">Top contributors, last 24 h (the worker id is random and local to one browser):</p><ol class="small mut" style="margin-left:18px">${topRows}</ol></div>` : ""}
