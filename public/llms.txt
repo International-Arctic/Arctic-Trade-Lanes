@@ -35,7 +35,7 @@
 - Alpha status: https://arctictradelanes.com/api/alpha/status
 - Route optimize (POST, paid or 10 free runs/day/IP): https://arctictradelanes.com/api/alpha/route-optimize
 - x402 rails: https://arctictradelanes.com/api/x402/status
-- Commercial offers catalog (JSON): https://arctictradelanes.com/api/offers.json (every SKU with price, deliverable, buyer and buy path; the same catalog /pricing renders)
+- Commercial offers catalog (JSON): https://arctictradelanes.com/api/commercial-offers.json (every SKU with price, deliverable, buyer and buy path; the same catalog /pricing renders)
 
 ## Payments
 - 5 USDC on Base (chainId 8453) per route-intelligence run.

@@ -330,7 +330,7 @@ app.get("/:lc/onchain", (c) => {
   return (ONCHAIN_LOCALES as readonly string[]).includes(lc) ? onchainPage(lc as any) : c.notFound();
 });
 app.get("/api/onchain.json", () => onchainJson());
-app.get("/api/offers.json", (c) => c.json(commercialOffersJson(), 200, { "cache-control": "public, max-age=300" }));
+app.get("/api/commercial-offers.json", (c) => c.json(commercialOffersJson(), 200, { "cache-control": "public, max-age=300" }));
 app.get("/api/chain-liquidity.json", () => chainLiquidityJson());
 app.get("/api/lp-mm-plan.json", () => lpMmPlanJson());
 app.get("/sitemap-onchain.xml", () => onchainSitemap());
