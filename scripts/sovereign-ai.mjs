@@ -201,6 +201,8 @@ function docs(reg) {
     L.push("");
   }
   L.push("## Discovery rule", "", reg.discovery, "");
+  L.push("Programs without a Public team section have no named stakeholder verified against a live source yet -- absence means unverified, not none.", "");
+
   L.push("## Privacy and outreach gate", "", "Public-record and official sources only. No private contact lists, no scraped personal dossiers, no doxxing of private individuals. Every invitation is a draft for human review -- nothing is sent by the tooling. Local-language first, English second.", "");
   return L.join("\n");
 }

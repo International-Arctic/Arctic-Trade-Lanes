@@ -317,6 +317,8 @@ Claim labels used everywhere: **[VERIFIED]** stated by an official source or two
 
 Add a program only when at least one official source URL is confirmed (HTTP 200, or a documented bot block on an official domain). Prefer ministry / national-programme pages over press. Re-check sources with --check-urls; never publish a fact from a single unverified post.
 
+Programs without a Public team section have no named stakeholder verified against a live source yet -- absence means unverified, not none.
+
 ## Privacy and outreach gate
 
 Public-record and official sources only. No private contact lists, no scraped personal dossiers, no doxxing of private individuals. Every invitation is a draft for human review -- nothing is sent by the tooling. Local-language first, English second.
