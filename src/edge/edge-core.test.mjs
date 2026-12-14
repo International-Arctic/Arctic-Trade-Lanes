@@ -2,12 +2,24 @@ import { describe, expect, test } from "bun:test";
 import {
   BM25Index,
   EdgeRouter,
+  QueryCache,
+  RagPipeline,
+  RagSyncLog,
   ToolRegistry,
+  VectorIndex,
   chooseModel,
   chunkText,
+  cosine,
   detectCapabilities,
+  fuseRanked,
+  hashEmbedding,
+  mergeShardResults,
+  mmrSelect,
+  packContext,
   parseX402Header,
+  shardDocs,
   tokenize,
+  withTimeout,
   x402Header,
 } from "../../public/edge/edge-core.mjs";
 
@@ -175,5 +187,224 @@ describe("hardware pool task contract", () => {
       { a: "Route intelligence", b: "x402", c: "{n} USDC", d: "ATL" },
     )).toEqual(["a"]);
     expect(i18nLeakKeys({ a: "Route intelligence" }, { a: "Разведка маршрутов" })).toEqual([]);
+  });
+});
+
+
+describe("hashEmbedding + cosine", () => {
+  test("is deterministic, unit-length and keeps similar texts closer", () => {
+    const a = hashEmbedding("Northern Sea Route ice class vessels");
+    const b = hashEmbedding("Northern Sea Route ice class vessels");
+    const near = hashEmbedding("Northern Sea Route ice class tonnage");
+    const far = hashEmbedding("greek shipowner private fleet");
+    expect([...a]).toEqual([...b]);
+    const norm = Math.sqrt([...a].reduce((s, x) => s + x * x, 0));
+    expect(Math.abs(norm - 1)).toBeLessThan(1e-5);
+    expect(cosine(a, near)).toBeGreaterThan(cosine(a, far));
+    expect(cosine(a, new Float32Array(a.length))).toBe(0);
+  });
+});
+
+describe("VectorIndex", () => {
+  const rows = [
+    { id: "a", vector: [1, 0, 0], text: "arctic route", meta: { title: "A" } },
+    { id: "b", vector: [0, 1, 0], text: "greek fleet", meta: { title: "B" } },
+    { id: "c", vector: [0.9, 0.1, 0], text: "arctic shipping", meta: { title: "C" } },
+  ];
+  test("ranks by approximate cosine and skips zero vectors", () => {
+    const idx = new VectorIndex();
+    expect(idx.add(rows)).toBe(3);
+    expect(idx.add([{ id: "z", vector: [0, 0, 0] }])).toBe(0);
+    const hits = idx.search([1, 0, 0], { k: 2 });
+    expect(hits.map((h) => h.id)).toEqual(["a", "c"]);
+    expect(hits[0].meta.title).toBe("A");
+  });
+  test("round-trips through JSON and supports delete", () => {
+    const idx = new VectorIndex();
+    idx.add(rows);
+    const restored = VectorIndex.fromJSON(JSON.parse(JSON.stringify(idx.toJSON())));
+    expect(restored.dim).toBe(3);
+    expect(restored.search([1, 0, 0], { k: 2 }).map((h) => h.id)).toEqual(["a", "c"]);
+    expect(restored.vectorOf("b")).toHaveLength(3);
+    expect(restored.delete("b")).toBe(true);
+    expect(restored.size).toBe(2);
+    expect(restored.search([0, 1, 0], { k: 2 }).map((h) => h.id)).not.toContain("b");
+  });
+  test("rejects a vector of the wrong dimension", () => {
+    const idx = new VectorIndex({ dim: 2 });
+    expect(() => idx.add([{ id: "x", vector: [1, 2, 3] }])).toThrow(/dim/);
+  });
+});
+
+describe("fuseRanked", () => {
+  const lexical = [{ id: "a", score: 3 }, { id: "b", score: 1 }];
+  const dense = [{ id: "b", score: 0.9 }, { id: "c", score: 0.4 }];
+  test("fuses by reciprocal rank, dedupes ids and honours weights", () => {
+    const fused = fuseRanked([{ name: "lexical", hits: lexical }, { name: "dense", hits: dense }], { k: 5 });
+    expect(fused.map((h) => h.id)).toEqual(["b", "a", "c"]);
+    expect(fused[0].ranks).toEqual({ lexical: 2, dense: 1 });
+    const weighted = fuseRanked([{ name: "lexical", hits: lexical }, { name: "dense", hits: dense }], { k: 5, weights: { dense: 5 } });
+    expect(weighted[0].id).toBe("b");
+  });
+});
+
+describe("mmrSelect", () => {
+  const hits = [
+    { id: "a1", fused: 1, text: "arctic route shipping arctic" },
+    { id: "a2", fused: 0.95, text: "arctic route shipping arctic arctic" },
+    { id: "b", fused: 0.6, text: "greek fleet owners" },
+  ];
+  test("trades relevance for diversity when lambda is low", () => {
+    expect(mmrSelect(hits, { k: 2, lambda: 1 }).map((h) => h.id)).toEqual(["a1", "a2"]);
+    expect(mmrSelect(hits, { k: 2, lambda: 0.4 }).map((h) => h.id)).toEqual(["a1", "b"]);
+  });
+  test("uses supplied vectors instead of text similarity", () => {
+    const vec = { a1: [1, 0], a2: [1, 0], b: [0, 1] };
+    expect(mmrSelect(hits, { k: 2, lambda: 0.4, vectorOf: (h) => vec[h.id] }).map((h) => h.id)).toEqual(["a1", "b"]);
+  });
+});
+
+describe("packContext", () => {
+  test("numbers citations, respects the token budget and drops the rest", () => {
+    const hits = [
+      { id: "a", meta: { title: "A", url: "https://arctictradelanes.com/a" }, text: "arctic route intelligence ".repeat(40) },
+      { id: "b", meta: { title: "B" }, text: "greek fleet owners ".repeat(40) },
+      { id: "c", meta: { title: "C" }, text: "korean port busan ".repeat(40) },
+    ];
+    const packed = packContext(hits, { maxTokens: 90, perDocTokens: 50 });
+    expect(packed.text).toContain("[1] A (https://arctictradelanes.com/a)");
+    expect(packed.used).toBeGreaterThanOrEqual(1);
+    expect(packed.tokens).toBeLessThanOrEqual(90);
+    expect(packed.used + packed.dropped).toBe(3);
+  });
+  test("returns an empty context for no hits", () => {
+    expect(packContext([])).toMatchObject({ text: "", used: 0, dropped: 0, tokens: 0 });
+  });
+});
+
+describe("distributed sharding", () => {
+  const docs = Array.from({ length: 12 }, (_, i) => ({ id: `d${i}`, text: `doc ${i}` }));
+  test("assigns every doc exactly once, deterministically", () => {
+    const a = shardDocs(docs, { shards: 3, salt: "test" });
+    const b = shardDocs(docs, { shards: 3, salt: "test" });
+    const ids = a.shards.flat().map((d) => d.id);
+    expect(ids.sort()).toEqual(docs.map((d) => d.id).sort());
+    expect(a.plan.total).toBe(12);
+    expect(a.shards.map((s) => s.map((d) => d.id))).toEqual(b.shards.map((s) => s.map((d) => d.id)));
+  });
+  test("merges shard rankings and reports a failed shard as partial", () => {
+    const merged = mergeShardResults([
+      { shard: 0, hits: [{ id: "a", score: 3 }, { id: "b", score: 1 }], ms: 5 },
+      { shard: 1, hits: [{ id: "b", score: 9 }, { id: "c", score: 2 }], ms: 7 },
+      { shard: 2, error: "down", hits: [] },
+    ], { k: 5 });
+    expect(merged.partial).toBe(true);
+    expect(merged.hits.map((h) => h.id)).toEqual(["b", "a", "c"]);
+    expect(merged.shards[2]).toMatchObject({ shard: 2, ok: false, error: "down" });
+  });
+});
+
+describe("RagSyncLog", () => {
+  test("tracks latest ops, serves deltas and keeps tombstones", () => {
+    const log = new RagSyncLog({ deviceId: "dev-a", now: () => 100 });
+    log.append("upsert", { id: "p1", doc: { text: "v1" }, at: 100 });
+    log.append("upsert", { id: "p1", doc: { text: "v2" }, at: 200 });
+    log.append("delete", { id: "p2", at: 150 });
+    expect(log.lastSeq).toBe(3);
+    expect(log.since(1)).toHaveLength(2);
+    expect(log.latest().get("p1").doc.text).toBe("v2");
+    expect(log.liveDocs().map((d) => d.text)).toEqual(["v2"]);
+  });
+  test("merges a peer log last-writer-wins and counts conflicts", () => {
+    const log = new RagSyncLog({ deviceId: "dev-a", now: () => 300 });
+    log.append("upsert", { id: "p1", doc: { text: "local" }, at: 200 });
+    const stale = log.merge([{ id: "p1", op: "delete", at: 150, device: "peer" }]);
+    expect(stale.applied).toBe(0);
+    const fresh = log.merge([{ id: "p1", op: "upsert", doc: { text: "peer" }, at: 400, device: "peer" }]);
+    expect(fresh.applied).toBe(1);
+    expect(fresh.conflicts).toBe(0);
+    expect(log.latest().get("p1").doc.text).toBe("peer");
+    const conflict = log.merge([{ id: "p1", op: "delete", at: 400, device: "zzz" }]);
+    expect(conflict.applied).toBe(1);
+    expect(conflict.conflicts).toBe(1);
+    expect(log.liveDocs()).toEqual([]);
+  });
+  test("compacts to the latest op per id and round-trips JSON", () => {
+    const log = new RagSyncLog({ deviceId: "dev-a" });
+    log.append("upsert", { id: "p1", doc: { text: "a" }, at: 1 });
+    log.append("upsert", { id: "p1", doc: { text: "b" }, at: 2 });
+    log.append("upsert", { id: "p2", doc: { text: "c" }, at: 3 });
+    expect(log.compact()).toEqual({ before: 3, after: 2 });
+    const restored = RagSyncLog.fromJSON(JSON.parse(JSON.stringify(log.toJSON())));
+    expect(restored.lastSeq).toBe(log.lastSeq);
+    expect(restored.liveDocs()).toHaveLength(2);
+    expect(restored.append("upsert", { id: "p3", doc: {} }).seq).toBe(log.lastSeq + 1);
+  });
+});
+
+describe("QueryCache", () => {
+  test("evicts least-recently-used entries and reports stats", () => {
+    const cache = new QueryCache({ maxEntries: 2 });
+    const ka = cache.key("arctic", { k: 8 });
+    const kab = cache.key("arctic", { k: 8, b: 1, a: 2 });
+    expect(kab).toBe(cache.key("arctic", { a: 2, b: 1, k: 8 }));
+    cache.set(ka, "A");
+    cache.set("kb", "B");
+    expect(cache.get(ka)).toBe("A");
+    cache.set("kc", "C");
+    expect(cache.get("kb")).toBe(null);
+    expect(cache.stats).toMatchObject({ size: 2, hits: 1, misses: 1, evictions: 1 });
+  });
+});
+
+describe("withTimeout", () => {
+  test("falls back on a slow promise and passes fast results through", async () => {
+    expect(await withTimeout(new Promise(() => {}), 5, "slow")).toBe("slow");
+    expect(await withTimeout(Promise.resolve("ok"), 50)).toBe("ok");
+  });
+});
+
+describe("RagPipeline", () => {
+  const docs = [
+    { id: "nsr", title: "Northern Sea Route", text: "Ice class vessels transit the Northern Sea Route between Asia and Europe.", url: "https://arctictradelanes.com/route/nsr" },
+    { id: "busan", title: "Busan", text: "Korean container port serving Arctic lanes and ice-class tonnage." },
+    { id: "greek", title: "Greek fleet", text: "Greek shipowners control the largest privately held fleet." },
+  ];
+  test("ingests, retrieves offline, packs context and caches the second query", async () => {
+    const cache = new QueryCache();
+    const p = new RagPipeline({ cache, online: () => false });
+    expect(await p.ingest(docs)).toEqual({ added: 3 });
+    const first = await p.query("korean port arctic", { k: 3 });
+    expect(first.hits[0].id).toBe("busan");
+    expect(first.shards).toEqual([]);
+    expect(first.cached).toBeUndefined();
+    expect(first.context.used).toBeGreaterThan(0);
+    const second = await p.query("korean port arctic", { k: 3 });
+    expect(second.cached).toBe(true);
+    expect(cache.stats.hits).toBe(1);
+  });
+  test("never fans out while offline, fans out and merges while online", async () => {
+    const calls = [];
+    const offline = new RagPipeline({ online: () => false, shardSearch: async ({ shard }) => { calls.push(shard); return { hits: [] }; } });
+    await offline.ingest(docs);
+    const off = await offline.query("arctic", { shards: 2 });
+    expect(calls).toEqual([]);
+    expect(off.shards).toEqual([]);
+    const online = new RagPipeline({
+      online: () => true,
+      shardSearch: async ({ shard }) => { calls.push(shard); return shard === 0 ? { hits: [{ id: "peer", score: 1, text: "peer arctic intel" }] } : { hits: [] }; },
+    });
+    await online.ingest(docs);
+    const on = await online.query("arctic", { shards: 2 });
+    expect(calls).toEqual([0, 1]);
+    expect(on.shards).toHaveLength(2);
+    expect(on.hits.map((h) => h.id)).toContain("peer");
+  });
+  test("degrades to lexical when the embedder fails", async () => {
+    const p = new RagPipeline({ vectors: new VectorIndex(), embed: async () => { throw new Error("no model"); } });
+    await p.ingest([{ id: "a", title: "Arctic", text: "arctic route" }]).catch(() => {});
+    const out = await p.query("arctic");
+    expect(out.degraded).toContain("embed");
+    expect(out.hits.length).toBeGreaterThan(0);
   });
 });

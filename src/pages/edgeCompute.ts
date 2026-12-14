@@ -3,7 +3,7 @@
  *
  * One page, three honest layers:
  *   1. a capability probe of the visitor's device (client-side, nothing uploaded)
- *   2. offline BM25 search over an embedded corpus, persisted in IndexedDB
+ *   2. offline hybrid retrieval (BM25 + int8 vectors, RRF + MMR) over an embedded corpus, persisted in IndexedDB
  *   3. an OpenAI-compatible chat box that only talks to an engine the visitor
  *      runs themselves (QVAC, WebLLM, llama.cpp, Ollama, a household peer)
  *

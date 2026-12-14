@@ -12,8 +12,8 @@
    so an updated module is never served from a stale browser cache. */
 const CORE_V = document.querySelector('meta[name="ec-core-v"]')?.content || "1";
 const {
-  BM25Index, EdgeRouter, ToolRegistry, benchMatmul, chooseModel,
-  chunkText, detectCapabilities, x402Header,
+  BM25Index, EdgeRouter, ToolRegistry, VectorIndex, RagPipeline, QueryCache, RagSyncLog,
+  benchMatmul, chooseModel, chunkText, detectCapabilities, x402Header,
 } = await import(`/edge/edge-core.mjs?v=${CORE_V}`);
 
 const $ = (id) => document.getElementById(id);
@@ -90,56 +90,126 @@ function capsChips(caps) {
   }
 }
 
-/* ---------------- Offline corpus search ---------------- */
+/* ---------------- Offline corpus search (hybrid lexical + dense) ---------------- */
+/* Real engine embeddings when the visitor's local engine exposes
+   /embeddings; otherwise the deterministic hashEmbedding fallback inside
+   RagPipeline. The index cache key carries the embedder kind, so an index
+   built with one embedder is never queried with another. */
+const ENGINE_KEY = "atl-edge-engine";
+const engineUrl = () => ($("ec-engine")?.value || localStorage.getItem(ENGINE_KEY) || "http://127.0.0.1:8080/v1").replace(/\/+$/, "");
+
+async function makeEmbedder() {
+  const url = engineUrl();
+  try {
+    const probe = await fetch(`${url}/embeddings`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ model: "embedding", input: "atl" }),
+    });
+    if (!probe.ok) throw new Error(`HTTP ${probe.status}`);
+    const first = await probe.json();
+    const vec = first?.data?.[0]?.embedding;
+    if (!Array.isArray(vec) || !vec.length) throw new Error("no embedding");
+    const model = first.model || "embedding";
+    return {
+      kind: `engine:${model}:${vec.length}`,
+      embed: async (text) => {
+        const r = await fetch(`${url}/embeddings`, {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ model, input: text }),
+        });
+        if (!r.ok) throw new Error(`embeddings HTTP ${r.status}`);
+        const body = await r.json();
+        return body?.data?.[0]?.embedding || null;
+      },
+      embedBatch: async (texts) => {
+        const list = Array.isArray(texts) ? texts : [texts];
+        if (!list.length) return [];
+        const r = await fetch(`${url}/embeddings`, {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ model, input: list }),
+        });
+        if (!r.ok) throw new Error(`embeddings HTTP ${r.status}`);
+        const body = await r.json();
+        return [...(body?.data || [])]
+          .sort((a, b) => (a?.index ?? 0) - (b?.index ?? 0))
+          .map((d) => d?.embedding || null);
+      },
+    };
+  } catch {
+    return { kind: "hash256", embed: null, embedBatch: null };
+  }
+}
+
+/* ---------------- Local OpenAI-compatible chat ---------------- */
+let connectedModels = [];
+
 async function buildIndex() {
   const payload = $("ec-corpus");
   let docs = [];
   try { docs = JSON.parse(payload?.textContent || "{}").docs || []; } catch { docs = []; }
   if (!docs.length) { status(tr("no_corpus"), "warn"); return null; }
 
-  const key = `index:${hash32(JSON.stringify(docs))}`;
+  const embedder = await makeEmbedder();
+  const key = `rag:${hash32(JSON.stringify(docs))}:${embedder.kind}`;
   const cached = await idbGet(key);
-  if (cached) return { index: BM25Index.fromJSON(cached), count: docs.length, cached: true };
+  if (cached?.bm25) {
+    return {
+      pipeline: new RagPipeline({
+        bm25: BM25Index.fromJSON(cached.bm25),
+        vectors: cached.vectors ? VectorIndex.fromJSON(cached.vectors) : null,
+        cache: new QueryCache({ maxEntries: 64 }),
+        online: () => navigator.onLine,
+      }),
+      count: cached.count || 0,
+      cached: true,
+    };
+  }
 
-  const index = new BM25Index();
+  const bm25 = new BM25Index();
+  const vectors = new VectorIndex();
+  const sync = new RagSyncLog({ deviceId: `browser-${hash32(navigator.userAgent || "ua")}` });
+  const pipe = new RagPipeline({ bm25, vectors, embed: embedder.embed, embedBatch: embedder.embedBatch, sync, online: () => navigator.onLine });
   const rows = [];
   for (const doc of docs) {
     for (const chunk of chunkText(`${doc.title}\n${doc.text}`, { maxChars: 900, overlap: 120 })) {
-      rows.push({ id: `${doc.id}#${chunk.id}`, title: doc.title, url: doc.url, text: chunk.text });
+      rows.push({ id: `${doc.id}#${chunk.id}`, title: doc.title, text: chunk.text, meta: { title: doc.title, url: doc.url || "" } });
     }
   }
-  index.add(rows);
-  idbSet(key, index.toJSON());
-  return { index, count: rows.length, cached: false };
+  await pipe.ingest(rows);
+  await idbSet(key, { bm25: bm25.toJSON(), vectors: vectors.toJSON(), sync: sync.toJSON(), count: rows.length, embedder: embedder.kind });
+  return { pipeline: pipe, count: rows.length, cached: false };
 }
 
-let searchIndex = null;
+let searchState = null;
 async function search(query) {
-  if (!searchIndex) searchIndex = await buildIndex();
+  if (!String(query || "").trim()) { $("ec-results")?.replaceChildren(); return; }
+  if (!searchState) searchState = await buildIndex();
   const out = $("ec-results");
   if (!out) return;
-  if (!searchIndex) { out.replaceChildren(); return; }
-  const hits = searchIndex.index.search(query, { k: 8 });
-  if (!hits.length) {
+  if (!searchState) { out.replaceChildren(); return; }
+  const res = await searchState.pipeline.query(query, { k: 8, maxTokens: 900 });
+  if (!res.hits.length) {
     out.innerHTML = `<li class="mut">${tr("no_match")}</li>`;
     return;
   }
-  out.replaceChildren(...hits.map((hit) => {
+  out.replaceChildren(...res.hits.map((hit) => {
     const li = document.createElement("li");
     const a = document.createElement("a");
     a.href = hit.meta?.url || "#";
     a.textContent = hit.meta?.title || hit.id;
     const p = document.createElement("p");
-    p.textContent = String(hit.text || "").slice(0, 220);
+    const why = Object.entries(hit.ranks || {}).map(([name, rank]) => `${name}#${rank}`).join(" · ");
+    p.textContent = `${String(hit.text || "").slice(0, 220)}${why ? `  [${why}]` : ""}`;
     li.append(a, p);
     return li;
   }));
+  status(`${res.hits.length} hits · ${res.context.tokens} ctx tokens · ${res.ms} ms${res.cached ? " · cached" : ""}`, "ok");
 }
 
 /* ---------------- Local OpenAI-compatible chat ---------------- */
-const ENGINE_KEY = "atl-edge-engine";
-const engineUrl = () => ($("ec-engine")?.value || localStorage.getItem(ENGINE_KEY) || "http://127.0.0.1:8080/v1").replace(/\/+$/, "");
-let connectedModels = [];
 
 async function connectEngine() {
   const url = engineUrl();
@@ -179,6 +249,8 @@ async function sendChat() {
   };
   bubble("user", text);
   input.value = "";
+  const rag = searchState?.pipeline ? await searchState.pipeline.query(text, { k: 6, maxTokens: 900 }) : null;
+  const contextText = rag?.context?.text ? `Context from the local index (cite as [n]):\n${rag.context.text}` : "";
   const reply = bubble("bot", "…");
   try {
     const r = await fetch(`${engineUrl()}/chat/completions`, {
@@ -188,7 +260,7 @@ async function sendChat() {
         model,
         messages: [
           { role: "system", content: "You are a concise Arctic trade and GIS analyst. Answer from the context the user gives; say when you do not know." },
-          { role: "user", content: text },
+          { role: "user", content: contextText ? `${contextText}\n\nQuestion: ${text}` : text },
         ],
         temperature: 0.2,
         stream: false,
@@ -197,6 +269,11 @@ async function sendChat() {
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
     const data = await r.json();
     reply.textContent = data.choices?.[0]?.message?.content || "(empty reply)";
+    if (rag?.hits?.length) {
+      const src = document.createElement("small");
+      src.textContent = `Sources: ${rag.hits.map((h, i) => `[${i + 1}] ${h.meta?.title || h.id}`).join(" · ")}`;
+      reply.append(document.createElement("br"), src);
+    }
   } catch (err) {
     reply.textContent = `engine error: ${err.message}`;
   }
@@ -233,7 +310,7 @@ function boot() {
   paintNet();
 
   if ($("ec-engine")) $("ec-engine").value = localStorage.getItem(ENGINE_KEY) || "http://127.0.0.1:8080/v1";
-  searchIndex = null;
+  searchState = null;
   status(tr("ready"), "ok");
 }
 
