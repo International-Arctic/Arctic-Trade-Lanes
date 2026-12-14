@@ -101,7 +101,13 @@ function capsChips(caps) {
    never as a positive identification of the hardware. */
 function wireDevices(caps) {
   const tierDevice = { "phone-lite": "phone", phone: "phone", tablet: "tablet", laptop: "laptop", hub: "hub" };
-  const mine = tierDevice[caps?.tier] || null;
+  /* Form factor wins where it is known: a TV probes as phone-lite and a watch as
+     a tiny phone, so the tier alone would highlight the wrong class. A desktop
+     that probes hub-class with less than 16 GB is shown as a laptop -- the hub
+     card describes hosting, which is the profile's shard fan-out, not a badge. */
+  const formDevice = { phone: "phone", tablet: "tablet", tv: "tv", wearable: "audio" };
+  let mine = formDevice[caps?.formFactor] || tierDevice[caps?.tier] || null;
+  if (!formDevice[caps?.formFactor] && mine === "hub" && (caps?.memoryGB ?? 0) < 16) mine = "laptop";
   document.querySelectorAll(".dev[data-device]").forEach((el) => {
     const on = el.dataset.device === mine;
     el.classList.toggle("you", on);
