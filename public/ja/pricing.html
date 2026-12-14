@@ -16,7 +16,8 @@
     header .brand { font-size:1.15rem; font-weight:650;
              background:linear-gradient(90deg,#64b5f6,#81c784); -webkit-background-clip:text;
              background-clip:text; -webkit-text-fill-color:transparent; text-decoration:none; }
-    nav a { margin-left:1rem; font-size:.92rem; text-decoration:none; }
+    nav { display:flex; flex-wrap:wrap; gap:.25rem .9rem; }
+    nav a { font-size:.92rem; text-decoration:none; }
     nav a:hover { text-decoration:underline; }
     main { flex:1; width:100%; max-width:1040px; margin:0 auto; padding:2.25rem 1.5rem 3rem; }
     h1 { font-size:2rem; line-height:1.2; margin-bottom:.85rem; }
@@ -35,30 +36,54 @@
     table { width:100%; border-collapse:collapse; margin:.5rem 0 1rem; font-size:.93rem; }
     th, td { text-align:left; padding:.55rem .6rem; border-bottom:1px solid var(--line); vertical-align:top; }
     th { color:var(--mut); font-weight:600; }
-    code { background:rgba(0,0,0,.4); padding:.12rem .35rem; border-radius:5px; font-size:.87em; }
+    .tablewrap { overflow-x:auto; -webkit-overflow-scrolling:touch; }
+    code { background:rgba(0,0,0,.4); padding:.12rem .35rem; border-radius:5px; font-size:.87em; overflow-wrap:anywhere; }
     .note { border-left:3px solid #81c784; padding:.5rem 0 .5rem .9rem; color:var(--mut); font-size:.92rem; }
+    @media (max-width:640px){ th,td{padding:.5rem .35rem} table{font-size:.88rem} h1{font-size:1.6rem} }
     footer { padding:1rem 1.5rem; font-size:.8rem; color:#78909c; border-top:1px solid rgba(100,181,246,.15);
              display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap; }
-  </style>
+    a.skip { position:absolute; left:-999px; top:0; z-index:50; background:#0b1220; color:#fff; padding:.6rem 1rem; border-radius:0 0 10px 0; }
+    a.skip:focus { left:0; }
+    a:focus-visible, .btn:focus-visible, button:focus-visible { outline:2px solid #81c784; outline-offset:2px; }
+    .tw { overflow-x:auto; }
+    .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+    .small { font-size:.86rem; color:var(--mut); }
+    section[id] { scroll-margin-top:1rem; }
+    .annex { margin-top:2.25rem; }
+    .card h3 { margin-top:.15rem; }
+    .card p { margin:.35rem 0 .5rem; font-size:.92rem; }
+    .card a { font-size:.9rem; overflow-wrap:anywhere; }
+    pre { background:rgba(0,0,0,.45); border:1px solid var(--line); border-radius:9px; padding:.7rem .8rem; overflow-x:auto; font-size:.8rem; line-height:1.4; margin:.4rem 0 .6rem; }
+    pre code { background:none; padding:0; }
+    table.kv th { width:32%; }
+    @media print {
+      :root { color-scheme:light; }
+      body { background:#fff; color:#111; }
+      header, footer, .actions, a.skip { display:none; }
+      a { color:#0b4f8a; }
+      .card { border-color:#bbb; background:#fff; }
+      p, td, th { color:#222; }
+      main { max-width:none; }
+    }  </style>
 </head>
-<body>
+<body>  <a class="skip" href="#main" lang="en">Skip to content</a>
   <header>
     <a class="brand" href="/ja">Arctic Trade Lanes</a>
     <nav><a href="/ja/collaborate">協業</a><a href="/ja/pricing">料金</a><a href="/atlas/atlas.geojson">Atlas GeoJSON</a><a href="https://github.com/International-Arctic/Arctic-Trade-Lanes">GitHub</a></nav>
   </header>
-  <main>
+  <main id="main">
     <h1>料金 — x402 USDC 決済</h1>
     <p class="lede">アトラスへのアクセスは無料のままです。回廊インテリジェンスは x402 による実行ごとの課金、継続的なカバレッジには企業向けフィードをご用意しています。</p>
-    <table><thead><tr><th>プラン</th><th>価格</th><th>内容</th></tr></thead><tbody><tr><td><strong>アトラス・アクセス</strong></td><td>0</td><td>GeoJSON レイヤー、マニフェスト、港湾・施設 CSV、極域マップ</td></tr><tr><td><strong>航路インテリジェンス</strong></td><td>5 USDC</td><td>NSR 航行期間、航海ウェイポイント、CNY/KRW/RUB 為替、1 IP あたり 1 日 10 回まで無料</td></tr><tr><td><strong>企業向け回廊フィード</strong></td><td>49 USD / 月</td><td>季節ウィンドウ、カスタム CRS、ホワイトラベル回廊ページ、優先サポート</td></tr></tbody></table>
-    <h2>現在は x402 USDC で決済</h2>
+    <div class="tw"><div class="tablewrap"><table><caption class="sr">Tier, price and scope</caption><thead><tr><th>プラン</th><th>価格</th><th>内容</th></tr></thead><tbody><tr><td><strong>アトラス・アクセス</strong></td><td>0</td><td>GeoJSON レイヤー、マニフェスト、港湾・施設 CSV、極域マップ</td></tr><tr><td><strong>航路インテリジェンス</strong></td><td>5 USDC</td><td>NSR 航行期間、航海ウェイポイント、CNY/KRW/RUB 為替、1 IP あたり 1 日 10 回まで無料</td></tr><tr><td><strong>企業向け回廊フィード</strong></td><td>49 USD / 月</td><td>季節ウィンドウ、カスタム CRS、ホワイトラベル回廊ページ、優先サポート</td></tr></tbody></table></div></div>
+        <h2>現在は x402 USDC で決済</h2>
   <p>UnicornsMap.com $UM-Radar と共用の単一の有料レーン。正しい形式の x402-payment ヘッダーで航路インテリジェンスが解除されます。オンチェーン決済検証は未接続のため、有料応答は暗号学的な領収書ではなくアルファ契約です。</p>
-  <table><tbody>
+  <div class="tablewrap"><table><tbody>
     <tr><td>資産</td><td>5 USDC · Base · chainId 8453</td></tr>
     <tr><td>Rails</td><td>Base USDC · Tron USDT-TRC20 · BNB USDT · Base $ATL <em>予定</em></td></tr>
     <tr><td>payTo</td><td><code>0x211D91beD006f7bB3Eaf97496260a8F905298Cea</code></td></tr>
     <tr><td>Bankr</td><td><a href="https://bankr.bot?ref=um-radar" rel="noopener">https://bankr.bot?ref=um-radar</a> · ref <code>RN982CZZ-BNKR</code></td></tr>
     <tr><td>発見</td><td><a href="/.well-known/x402.json">/.well-known/x402.json</a></td></tr>
-  </tbody></table>
+  </tbody></table></div>
   <p class="note">$ATL トークンはまだ発行されていません。購入できるコントラクトアドレスはありません。現在の支払い：Base 上の 5 USDC。</p>
     <h2>研究機関・大学・コントリビューター</h2>
     <div class="grid">
@@ -71,7 +96,7 @@
       <a class="btn sec" href="/api/x402/status">/api/x402/status</a>
       <a class="btn sec" href="/api/alpha/status">/api/alpha/status</a>
     </div>
-    <h2>お問い合わせ</h2>
+        <h2>お問い合わせ</h2>
   <p>collaborate@arctictradelanes.com · partners@arctictradelanes.com</p>
   <p>オープンソース: <a href="https://github.com/International-Arctic/Arctic-Trade-Lanes" rel="noopener">Arctic-Trade-Lanes</a> ·
   <a href="https://github.com/International-Arctic/ArcticTradeLanes-Dataset" rel="noopener">ArcticTradeLanes-Dataset</a> ·

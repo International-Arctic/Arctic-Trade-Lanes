@@ -60,7 +60,8 @@ function build(slug) {
       continue;
     }
     if (lang !== "en") {
-      for (const path of def.localize || []) {
+      for (const path of def.localize || []) {      // EN-ONLY annexes (procurement text) are official English only: drop them from localized bodies.
+      out = out.replace(/<!--EN-ONLY-->[\s\S]*?<!--\/EN-ONLY-->/g, "");
         const to = path === "/" ? `/${lang}` : `/${lang}${path}`;
         out = out.split(`href="${path}"`).join(`href="${to}"`);
       }
