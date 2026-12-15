@@ -140,7 +140,7 @@ header.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-conte
 nav{display:flex;gap:14px;font-size:.88rem;flex-wrap:wrap}
 h1{font-size:clamp(1.55rem,4vw,2.15rem);line-height:1.25;margin-bottom:10px;background:linear-gradient(90deg,#64b5f6,#81c784);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .lede{color:var(--mut);max-width:72ch;margin-bottom:22px}
-.card{background:rgba(12,28,44,.72);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:18px}
+.card{background:rgba(12,28,44,.72);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:18px;overflow-x:auto}
 .card h2{font-size:1.02rem;margin-bottom:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .card p{color:var(--mut);font-size:.9rem;margin-bottom:8px}
 #map{height:420px;border-radius:12px;border:1px solid var(--line);overflow:hidden;background:#0b1622}
@@ -153,6 +153,7 @@ h1{font-size:clamp(1.55rem,4vw,2.15rem);line-height:1.25;margin-bottom:10px;back
 .small{font-size:.8rem}
 table.grid{width:100%;border-collapse:collapse;font-size:.84rem;margin-top:8px}
 table.grid th,table.grid td{text-align:left;padding:8px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+table.grid td,table.grid th{overflow-wrap:anywhere}
 table.grid th{color:var(--mut);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.03em}
 table.grid td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
 .conf{font-size:.7rem;border:1px solid var(--line);border-radius:999px;padding:1px 7px;white-space:nowrap}
