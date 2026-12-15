@@ -47,6 +47,8 @@ import { joinPage, joinSitemap, JOIN_LOCALES } from "./src/pages/join";
 import { contributePage, contributeSitemap } from "./src/pages/contribute";
 // EDGE-20261212: local-first intelligence surface (capability probe, offline BM25 search, local OpenAI-compatible chat).
 import { edgeComputePage, edgeSitemap } from "./src/pages/edgeCompute";
+// SPACE-20261215: Arctic space layer -- ground stations, launch sites and satellite networks, mapped and sourced.
+import { arcticSpacePage, arcticSpaceSitemap, arcticSpaceJson, arcticSpaceGeoJSON } from "./src/pages/arcticSpace";
 // AGENTS-20261213: invitation surface for the agentic network (registry data/agentic-projects.json).
 import { agentsPage } from "./src/pages/agents";
 // ONCHAIN-20261213: public on-chain register -- settlement rails, published addresses, liquidity, contributor earn paths.
@@ -335,6 +337,15 @@ app.get("/:lc/edge", (c) => {
 app.get("/sitemap-edge.xml", async (c) =>
   xmlResponse(c, await edgeSitemap().text(), { "Content-Type": "application/xml; charset=utf-8", "Cache-Control": "public, max-age=3600, s-maxage=3600" }),
 );
+// SPACE-20261215: Arctic space layer -- the ground segment and constellations serving the North.
+app.get("/space", () => arcticSpacePage());
+app.get("/:lc/space", (c) => {
+  const lc = String(c.req.param("lc") || "").toLowerCase();
+  return HOME_LOCALES.includes(lc as never) ? arcticSpacePage(lc) : c.notFound();
+});
+app.get("/sitemap-space.xml", () => arcticSpaceSitemap());
+app.get("/api/arctic-space.json", (c) => c.json(arcticSpaceJson(), 200, { "cache-control": "public, max-age=300", "access-control-allow-origin": "*" }));
+app.get("/api/arctic-space.geojson", (c) => c.json(arcticSpaceGeoJSON(), 200, { "cache-control": "public, max-age=300", "access-control-allow-origin": "*", "content-type": "application/geo+json; charset=utf-8" }));
 // AGENTS-20261213: agent invitation surface -- discovery, earn paths, contributions, registry table.
 app.get("/agents", () => agentsPage());
 // ONCHAIN-20261213: the on-chain register page, its machine-readable twin and sitemap.
