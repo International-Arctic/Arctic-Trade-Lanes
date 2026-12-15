@@ -229,7 +229,7 @@ export const ORBIT_BANDS: OrbitBand[] = [
   { id: "leo-550", label: "LEO 550 km (Starlink-class)", altKm: 550 },
   { id: "leo-1200", label: "LEO 1,200 km (OneWeb-class)", altKm: 1200 },
   { id: "meo-8000", label: "MEO 8,000 km (IRIS² MEO-class)", altKm: 8000 },
-  { id: "geo", label: "GEO 35,786 km", altKm: 35786 },
+  { id: "geo", label: "GEO 35,786 km", altKm: 35786 },  { id: "heo-apogee", label: "HEO apogee 40,000 km (Molniya-class)", altKm: 40000 },
 ];
 
 export const deg = (rad: number): number => (rad * 180) / Math.PI;
@@ -284,7 +284,172 @@ export function orbitBandRows() {
     };
   });
 }
+// -- Link and coverage geometry -------------------------------------------------
+// Closed form, unit-tested. Framing: circular orbit, and for speed figures a
+// meridional (polar) track, where the rotating ground does not move along the
+// track -- exact at the pole, the place this layer is about.
 
+export const MU_EARTH = 398600.4418; // km^3/s^2
+export const SPEED_OF_LIGHT_KM_S = 299792.458;
+export const DEFAULT_MIN_ELEV_DEG = 10;
+
+/** Keplerian period of a circular orbit at this altitude. */
+export function orbitalPeriodSec(altKm: number): number {
+  const r = EARTH_RADIUS_KM + Math.max(0, altKm);
+  return 2 * Math.PI * Math.sqrt(r ** 3 / MU_EARTH);
+}
+
+export function orbitalSpeedKmS(altKm: number): number {
+  const r = EARTH_RADIUS_KM + Math.max(0, altKm);
+  return Math.sqrt(MU_EARTH / r);
+}
+
+/**
+ * Ground arc (km) from the sub-satellite point at which the satellite sits exactly
+ * at minElevDeg above the local horizon. Solving the elevation triangle gives
+ * theta = acos(R/r * cos(e)) - e, which is the horizon arc at e = 0.
+ */
+export function groundArcAtElevationKm(altKm: number, minElevDeg: number = DEFAULT_MIN_ELEV_DEG): number {
+  const k = EARTH_RADIUS_KM / (EARTH_RADIUS_KM + Math.max(0, altKm));
+  const eps = rad(Math.min(90, Math.max(0, minElevDeg)));
+  return EARTH_RADIUS_KM * Math.max(0, Math.acos(Math.min(1, k * Math.cos(eps))) - eps);
+}
+
+/** Highest latitude that still sees a same-meridian equatorial satellite at or above minElevDeg. */
+export function maxLatitudeAtElevationDeg(altKm: number, minElevDeg: number = DEFAULT_MIN_ELEV_DEG): number {
+  return deg(groundArcAtElevationKm(altKm, minElevDeg) / EARTH_RADIUS_KM);
+}
+
+/** Diameter of the ground area a satellite at this altitude can serve at all. */
+export const footprintDiameterKm = (altKm: number): number => 2 * horizonGroundArcKm(altKm);
+
+/**
+ * Share of the Earth's surface visible from this altitude. The cap height of the
+ * visible cap is R*h/r, so the fraction of the sphere is h/(2r) -- 42.4% at GEO,
+ * under 4% at 550 km.
+ */
+export function visibleEarthFraction(altKm: number): number {
+  const r = EARTH_RADIUS_KM + Math.max(0, altKm);
+  return Math.max(0, altKm) / (2 * r);
+}
+
+/** Time one overhead pass stays above minElevDeg. */
+export function passDurationSec(altKm: number, minElevDeg: number = DEFAULT_MIN_ELEV_DEG): number {
+  return (2 * groundArcAtElevationKm(altKm, minElevDeg)) / Math.max(1e-6, orbitalSpeedKmS(altKm));
+}
+
+/** Evenly phased satellites in one polar shell needed for an unbroken link at the pole. */
+export function satellitesForContinuousCoverage(altKm: number, minElevDeg: number = DEFAULT_MIN_ELEV_DEG): number {
+  return Math.max(1, Math.ceil(orbitalPeriodSec(altKm) / passDurationSec(altKm, minElevDeg)));
+}
+
+/** Peak angular rate of a satellite crossing overhead, as seen from the ground. */
+export function maxAngularRateDegS(altKm: number): number {
+  return deg(orbitalSpeedKmS(altKm) / Math.max(1, altKm));
+}
+
+/** Peak Doppler shift on a carrier, from the line-of-sight speed of an overhead pass. */
+export function maxDopplerKhz(altKm: number, freqMhz: number): number {
+  return (orbitalSpeedKmS(altKm) / SPEED_OF_LIGHT_KM_S) * freqMhz * 1000;
+}
+
+/**
+ * Highest latitude a satellite at this altitude can ever appear at, given its
+ * orbital inclination. A 550 km satellite in a 53 deg plane tops out near 76 N
+ * even at zero elevation -- below Svalbard -- while a polar plane reaches 90.
+ */
+export function maxLatitudeForInclination(altKm: number, incDeg: number, minElevDeg: number = 0): number {
+  return Math.min(90, Math.abs(incDeg) + maxLatitudeAtElevationDeg(altKm, minElevDeg));
+}
+
+export type CoverageRow = {
+  id: string;
+  label: string;
+  altKm: number;
+  footprintKm: number;
+  visibleEarthPct: number;
+  maxLatitudeAt10Deg: number;
+  passSec: number | null;
+  satsForPole: number | null;
+  angularRateDegS: number | null;
+  dopplerKhz: number | null;
+};
+
+/**
+ * Per-band link figures. GEO keeps only the static columns: its sub-point is
+ * fixed, so a pass duration or satellite count would be meaningless there, and
+ * HEO speed varies over the ellipse, so a single pass figure is not honest.
+ */
+export function coverageRows(): CoverageRow[] {
+  return ORBIT_BANDS.map((b) => {
+    const moving = b.altKm <= 10000;
+    return {
+      id: b.id,
+      label: b.label,
+      altKm: b.altKm,
+      footprintKm: Math.round(footprintDiameterKm(b.altKm)),
+      visibleEarthPct: round(visibleEarthFraction(b.altKm) * 100, 2),
+      maxLatitudeAt10Deg: round(maxLatitudeAtElevationDeg(b.altKm)),
+      passSec: moving ? Math.round(passDurationSec(b.altKm)) : null,
+      satsForPole: moving ? satellitesForContinuousCoverage(b.altKm) : null,
+      angularRateDegS: moving ? round(maxAngularRateDegS(b.altKm), 2) : null,
+      dopplerKhz: moving ? round(maxDopplerKhz(b.altKm, 1575.42), 1) : null,
+    };
+  });
+}
+
+export type TerminalClass = {
+  id: string;
+  name: string;
+  tracking: string;
+  arcticNote: string;
+};
+
+/** Generic classes of receiver, not products: what the geometry does to each. */
+export const TERMINAL_CLASSES: TerminalClass[] = [
+  {
+    id: "handheld",
+    name: "Handheld phone (direct-to-cell)",
+    tracking: "None - omnidirectional antenna, no pointing.",
+    arcticNote:
+      "An omnidirectional antenna only closes the link when the satellite is high overhead, so it needs a dense LEO shell above it. A GEO satellite at Svalbard (~3 deg elevation) is unusable for it, and a LEO shell inclined 53 deg never rises above the Svalbard horizon at all.",
+  },
+  {
+    id: "flat-panel",
+    name: "Electronically steered flat panel",
+    tracking: "Electronic beam steering, effectively instant.",
+    arcticNote:
+      "The only class that follows a LEO pass at ~0.7 deg/s from the pole while handing over between satellites; it needs an unobstructed sky view and a heated aperture in winter.",
+  },
+  {
+    id: "maritime-vsat",
+    name: "Maritime VSAT (stabilised dish)",
+    tracking: "Mechanical, a few degrees per second.",
+    arcticNote:
+      "A stabilised dish is happy to hold a fixed GEO target, but in the Arctic GEO sits near the horizon and is often blocked by superstructure or ice; LEO instead forces frequent re-pointing and handover.",
+  },
+  {
+    id: "aviation",
+    name: "Aviation terminal",
+    tracking: "Mechanical or hybrid, full-sky sweep.",
+    arcticNote:
+      "Fast passes across the fuselage plus the Doppler shift (~40 kHz at L-band for a 550 km pass) put the burden on the modem rather than the antenna.",
+  },
+  {
+    id: "iot",
+    name: "IoT / AIS store-and-forward",
+    tracking: "None - small packets, tolerant of gaps.",
+    arcticNote:
+      "A polar LEO satellite is in view for a few minutes every ~95 min; for AIS and sensor packets that is enough, which is why these services reach the Arctic Ocean where broadband does not.",
+  },
+  {
+    id: "polar-downlink",
+    name: "Polar ground station (X/Ka-band dish)",
+    tracking: "Mechanical, every pass.",
+    arcticNote:
+      "Above the circle a station sees every polar pass, so the limit is antenna count and bandwidth, not geometry - the reason SvalSat and Inuvik exist.",
+  },
+];
 export const isArctic = (lat: number): boolean => Math.abs(lat) >= ARCTIC_CIRCLE_LAT;
 
 export const arcticAssets = (): SpaceAsset[] => SPACE_ASSETS.filter((a) => isArctic(a.lat));

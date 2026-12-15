@@ -15,7 +15,8 @@ import {
   SPACE_ASSETS,
   SPACE_NETWORKS,
   SPACE_UPDATED,
-  SVALBARD_LAT,
+  SVALBARD_LAT,  TERMINAL_CLASSES,
+  coverageRows,
   isArctic,
   orbitBandRows,
   spaceGeoJSON,
@@ -251,6 +252,27 @@ export function arcticSpacePage(lang = "en"): Response {
 <td class="num">${b.elevationAtSvalbardDeg}°</td></tr>`,
     )
     .join("");
+  const covRows = coverageRows()
+    .map((b) => {
+      const s = b.passSec === null ? null : Math.round(b.passSec);
+      const pass = s === null ? "—" : `${Math.floor(s / 60)} min ${String(s % 60).padStart(2, "0")} s`;
+      return `<tr><td>${esc(b.label)}</td>
+<td class="num">${b.footprintKm.toLocaleString("en-US")} km</td>
+<td class="num">${b.visibleEarthPct}%</td>
+<td class="num">${b.maxLatitudeAt10Deg}°</td>
+<td class="num">${pass}</td>
+<td class="num">${b.satsForPole ?? "—"}</td>
+<td class="num">${b.angularRateDegS === null ? "—" : `${b.angularRateDegS}°/s`}</td>
+<td class="num">${b.dopplerKhz === null ? "—" : `${b.dopplerKhz} kHz`}</td></tr>`;
+    })
+    .join("");
+
+  const termRows = TERMINAL_CLASSES.map(
+    (t) => `<tr><td><strong>${esc(t.name)}</strong></td>
+<td>${esc(t.link)}</td>
+<td>${esc(t.tracking)}</td>
+<td>${esc(t.arcticNote)}</td></tr>`,
+  ).join("");
 
   const pinData = SPACE_ASSETS.map((a) => ({ id: a.id, n: a.name, k: a.kind, la: a.lat, lo: a.lng, o: a.operator, cf: a.confidence }));
   const pinJson = JSON.stringify(pinData).replace(/</g, "\\u003c");
@@ -306,6 +328,25 @@ export function arcticSpacePage(lang = "en"): Response {
   </table>
   <p class="small mut" style="margin-top:8px">Equatorial-plane geometry: the numbers are limits, not coverage promises. A polar orbit passes overhead at any latitude, which is exactly why SvalSat can see every daily pass of a polar LEO satellite. Negative elevation means below the horizon.</p>
 </section>
+<section class="card" aria-labelledby="h-cov">
+  <h2 id="h-cov">Links, coverage and terminals <span class="small mut">computed at a 10° mask</span></h2>
+  <p>A terminal only sees a satellite while it sits above its masking angle. 10° is the usual planning floor, and in the Arctic terrain, buildings and ship superstructure cut the horizon further. Footprint and visible share are exact for a circular orbit; pass time, pole continuity and angular rate assume a meridional track, which is exact at the pole.</p>
+  <table class="grid">
+    <thead><tr><th>Orbit band</th><th>Footprint Ø</th><th>Earth in view</th><th>Max latitude at 10°</th><th>Time in view per pass</th><th>Sats for a continuous pole link</th><th>Peak angular rate</th><th>Peak Doppler (L1)</th></tr></thead>
+    <tbody>${covRows}</tbody>
+  </table>
+  <p class="small mut" style="margin-top:8px">GEO and HEO keep only the static columns: a geostationary sub-point does not move, and a highly elliptical satellite changes speed over the ellipse, so one pass figure would be dishonest. At Svalbard a geostationary satellite stands about 3° above the horizon, below a 10° mask, so it cannot serve the station. Inclination caps latitude just as hard: at 550 km even a zero-elevation horizon ends at 76°N for a 53°-inclination plane, so only polar shells reach the pole.</p>
+</section>
+
+<section class="card" aria-labelledby="h-term">
+  <h2 id="h-term">Terminals <span class="small mut">what the geometry does to each class</span></h2>
+  <table class="grid">
+    <thead><tr><th>Terminal</th><th>Link</th><th>Tracking</th><th>Arctic consequence</th></tr></thead>
+    <tbody>${termRows}</tbody>
+  </table>
+  <p class="small mut" style="margin-top:8px">6G is a target label, not a service: IMT-2030 is the ITU framework for it, and what exists in the Arctic today is 5G non-terrestrial networks and direct-to-device trials. All of them obey the geometry above: a handset's omnidirectional antenna only closes near zenith, a flat panel tracks a LEO pass in milliseconds, and a polar station dish can take every pass of a polar orbit because the orbit comes to it.</p>
+</section>
+
 
 <section class="card" aria-labelledby="h-gs">
   <h2 id="h-gs">Ground stations <span class="small mut">${stations.length}</span></h2>
@@ -418,7 +459,8 @@ export function arcticSpaceJson() {
     origin: SITE,
     docs: `${SITE}/space`,
     stats: spaceStats(),
-    orbitBands: orbitBandRows(),
+    orbitBands: orbitBandRows(),    coverage: coverageRows(),
+    terminals: TERMINAL_CLASSES,
     assets: SPACE_ASSETS,
     networks: SPACE_NETWORKS,
   };
