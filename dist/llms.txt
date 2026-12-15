@@ -13,6 +13,7 @@
 - [Arctic capital map](https://arctictradelanes.com/arctic-capital): Arctic shipping capital 2026 - container lines, energy and icebreaking infrastructure, banks, Korean shipping lenders, China P&I Club, 9 people, 14 organisations, 11 liquidity events, 4 ports. EN/RU/ZH/KO/JA, every entry labelled VERIFIED / LIKELY / UNVERIFIED with sources; each entry links to its UnicornsMap radar node.
 - [DP World network](https://arctictradelanes.com/dp-world): global port operator layer - terminals, logistics parks, rail nodes and shipping-line topology on one map.
 - [Edge compute](https://arctictradelanes.com/edge): local-first layer - device capability probe, offline BM25 search over embedded ATL pages (IndexedDB), and an OpenAI-compatible chat box that only talks to a local engine you run yourself (QVAC, WebLLM, llama.cpp, Ollama). Model ladder manifest at /slm/manifest.json; no weights bundled, nothing downloads without an explicit click. 22 locales.
+- [Arctic space layer](https://arctictradelanes.com/space): ground stations, launch sites and satellite networks serving the Arctic on one OpenFreeMap/MapLibre map - SvalSat, Inuvik ISSF, Poker Flat, Andøya, Esrange, SaxaVord, plus Iridium, OneWeb, ASBM, Starlink, IRIS2 and Telesat Lightspeed - each with a confidence label and public sources, and the orbital geometry (GEO at the horizon above ~81.3 N, MEO above ~63.7 N) that explains why polar LEO and HEO reach the pole. 23 locales; machine-readable: /api/arctic-space.json and /api/arctic-space.geojson.
 - [Agents](https://arctictradelanes.com/agents): the agent invitation - discovery endpoints, earn paths (verified edge-pool credits, x402 paid calls, language packs), quickstart snippets and the monitored registry of agentic OSS projects (data/agentic-projects.json, refreshed from GitHub).
 - [Sovereign AI](https://arctictradelanes.com/sovereign-ai): the 22-jurisdiction national AI registry - official sources, the publicly named people responsible per programme with VERIFIED/REPORTED labels, the Korean 모두의 AI launch layer (KO edition: /ko/sovereign-ai), invitation paths for local agents and HNWIs, and the x402 money path. Machine-readable: /api/sovereign-ai.json.
 
@@ -38,7 +39,7 @@
 - Alpha status: https://arctictradelanes.com/api/alpha/status
 - Route optimize (POST, paid or 10 free runs/day/IP): https://arctictradelanes.com/api/alpha/route-optimize
 - x402 rails: https://arctictradelanes.com/api/x402/status
-- Commercial offers catalog (JSON): https://arctictradelanes.com/api/commercial-offers.json (every SKU with price, deliverable, buyer and buy path; the same catalog /pricing renders)
+- Commercial offers catalog (JSON): https://arctictradelanes.com/api/commercial-offers.json (every SKU with price, deliverable, buyer and buy path; the same catalog /pricing renders)- Arctic GIS source registry (JSON): https://arctictradelanes.com/api/gis-sources.json (49 free Arctic spatial-data sources with access, licence class, update cadence, stream/archive role and Russia-coverage semantics; the $ATL GIS OSS foundation's source contract, human edition in the repo at docs/ARCTIC-GIS-DATA-FOUNDATION.md)
 
 ## Payments
 - 5 USDC on Base (chainId 8453) per route-intelligence run.
