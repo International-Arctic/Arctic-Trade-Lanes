@@ -46,6 +46,10 @@ const ASSETS = [
   "/manifest.webmanifest",
   "/slm/manifest.json",
   "/edge/edge-core.mjs",
+  "/edge/edge-contrib.js",
+  "/atl-map-icons.js",
+  "/sw.js",
+  "/offline.html",
   "/data/field-notes.json",
   "/arctic-funding-programs-2026.csv",
 ];

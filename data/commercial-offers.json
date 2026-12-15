@@ -103,7 +103,7 @@
   ],
   "notes": [
     "Every price here is the price published on the site; nothing is quoted privately lower or higher.",
-    "On-chain settlement proof is not yet wired: a well-formed x402-payment header unlocks the payload, and a paid response is an alpha contract, not a cryptographic receipt.",
+    "A well-formed x402-payment header unlocks the payload. Add ?tx=<Base transaction hash> and the Base receipt is checked for a USDC transfer of at least 5 USDC to the pay wallet before serving; without a hash the paid response is an alpha contract, not a cryptographic receipt.",
     "The $ATL token is not minted; there is no contract address to buy.",
     "Data is public records only, with the source stated per record."
   ],

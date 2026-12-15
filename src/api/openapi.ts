@@ -107,6 +107,16 @@ const OPS: Record<string, Op> = {
     method: "get", tags: ["paid"], summary: "Settlement rails, supported assets and x402 status.",
     response: { type: "object" }, responseDesc: "Status.",
   },
+  "/api/x402/fulfill": {
+    method: "get", tags: ["paid"],
+    summary: "Paid NSR window + FX waypoints with a localized receipt. Add ?tx=<Base tx hash> and the USDC transfer to the pay wallet is verified in the receipt.",
+    headers: { "x402-payment": { schema: { type: "string", example: "x402:0x211D…:5" }, description: "x402 v1 payment header." } },
+    response: { type: "object" }, responseDesc: "Waypoints, FX and a receipt in the negotiated locale; 402 carries the challenge or the settlement rejection.",
+  },
+  "/api/x402/metrics.json": {
+    method: "get", tags: ["data"], summary: "Aggregate demand for the paid rail: requests, settled, header-only, rejected, by SKU, receipt locale and day. No IPs, wallets or headers are stored.",
+    response: { type: "object" }, responseDesc: "Demand aggregates.",
+  },
   "/mcp": {
     method: "post", tags: ["agents"],
     summary: "MCP (JSON-RPC 2.0): initialize, tools/list, tools/call. Read-only tools: atl_contribute_contract, atl_pool_status, atl_languages, atl_atlas_search, atl_agent_card.",

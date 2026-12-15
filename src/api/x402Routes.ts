@@ -1,12 +1,83 @@
 import { Hono } from "hono";
-import { readFileSync } from "node:fs";
+import { appendFileSync, existsSync, mkdirSync, readFileSync, statSync } from "node:fs";
 import { loadFx } from "../home/v2/v2Routes";
+import { verifySettlement } from "../x402/settlement";
 
 export const X402_VERSION = "edge-v2026-09-01-atl-wellknown-x402";
 export const PAY_WALLET = "0x211D91beD006f7bB3Eaf97496260a8F905298Cea";
 export const BANKR_URL = "https://bankr.bot?ref=um-radar";
 export const BANKR_REF = "RN982CZZ-BNKR";
 const DOMAIN = "https://arctictradelanes.com";
+
+/* Demand record for the paid rail: one append-only row per paid request in the
+   same private intake dir as the edge-pool ledger. No IP, no wallet, no header
+   text -- the buyer is never identified, only the SKU and the receipt locale. */
+const DEMAND_DIR = process.env.ATL_X402_DEMAND_DIR || "/home/workspace/ArcticTradeLanes.com/_private-intake";
+const DEMAND_LOG = `${DEMAND_DIR}/x402-demand.ndjson`;
+
+export function logDemand(row: { slug: string; locale: string; proof: "onchain" | "header" | "rejected"; reason?: string }) {
+  try {
+    if (!existsSync(DEMAND_DIR)) mkdirSync(DEMAND_DIR, { recursive: true, mode: 0o700 });
+    appendFileSync(DEMAND_LOG, JSON.stringify({ t: Date.now(), ...row }) + "\n", { mode: 0o600 });
+  } catch {
+    /* demand logging must never break the paid path */
+  }
+}
+
+let demandCache: { key: string; value: ReturnType<typeof computeDemand> } | null = null;
+function computeDemand(days: number) {
+  const since = Date.now() - days * 864e5;
+  const out = {
+    ok: true,
+    windowDays: days,
+    generatedAt: new Date().toISOString(),
+    requests: 0,
+    settled: 0,
+    headerOnly: 0,
+    rejected: 0,
+    bySlug: {} as Record<string, number>,
+    byLocale: {} as Record<string, number>,
+    byDay: {} as Record<string, { requests: number; settled: number; rejected: number }>,
+    note: "Aggregate counts only: no IPs, wallets, header text or transaction hashes are stored.",
+  };
+  let text = "";
+  try {
+    const size = statSync(DEMAND_LOG).size;
+    text = readFileSync(DEMAND_LOG).subarray(Math.max(0, size - 2 * 1024 * 1024)).toString("utf8");
+  } catch {
+    return out;
+  }
+  for (const line of text.split("\n")) {
+    if (!line.trim()) continue;
+    let row: { t?: number; slug?: string; locale?: string; proof?: string } | null = null;
+    try { row = JSON.parse(line); } catch { continue; }
+    if (!row || typeof row.t !== "number" || row.t < since) continue;
+    out.requests++;
+    if (row.proof === "onchain") out.settled++;
+    else if (row.proof === "header") out.headerOnly++;
+    else out.rejected++;
+    const slug = String(row.slug || "?");
+    out.bySlug[slug] = (out.bySlug[slug] || 0) + 1;
+    const lc = String(row.locale || "en");
+    out.byLocale[lc] = (out.byLocale[lc] || 0) + 1;
+    const day = new Date(row.t).toISOString().slice(0, 10);
+    const d = out.byDay[day] || (out.byDay[day] = { requests: 0, settled: 0, rejected: 0 });
+    d.requests++;
+    if (row.proof === "onchain") d.settled++;
+    if (row.proof === "rejected") d.rejected++;
+  }
+  return out;
+}
+/** Aggregate demand over the last N days, re-read only when the log changed. */
+export function demandMetrics(days = 30) {
+  const d = Math.min(365, Math.max(1, Math.floor(days) || 30));
+  let key = `none:${d}`;
+  try { const st = statSync(DEMAND_LOG); key = `${st.size}:${st.mtimeMs}:${d}`; } catch { /* empty log */ }
+  if (demandCache && demandCache.key === key) return demandCache.value;
+  const value = computeDemand(d);
+  demandCache = { key, value };
+  return value;
+}
 
 /** Korea Panstar NSR corridor hubs — heuristic baseline. */
 const PANSTAR_WAYPOINTS = [
@@ -203,7 +274,12 @@ export function resolveReceiptLocale(acceptLanguage: string | null | undefined):
   return "en";
 }
 
-type ReceiptInput = { slug: string; txHash?: string | null; headerPreview?: string | null };
+type ReceiptInput = {
+  slug: string;
+  txHash?: string | null;
+  headerPreview?: string | null;
+  settlement?: { verified: boolean; reason?: string; amountUsdc?: number; from?: string; blockNumber?: number } | null;
+};
 
 export function receiptFor(locale: string, input: ReceiptInput) {
   const pack = loadReceiptPack(locale) ?? loadReceiptPack("en");
@@ -211,8 +287,15 @@ export function receiptFor(locale: string, input: ReceiptInput) {
   const txHash = (input.txHash ?? "").trim() || null;
   const amountText = "5.00 USDC";
   const network = "Base · chainId 8453";
-  const status = "alpha";
-  const statusText = pack?.receipt_status_alpha ?? "alpha contract — on-chain settlement proof is not wired yet";
+  /* A receipt is only as good as its settlement proof: when the Base
+     receipt of the supplied transaction hash carries a USDC transfer to the
+     pay wallet, the status says settled; otherwise it stays the honest alpha
+     contract. */
+  const settled = !!input.settlement?.verified;
+  const status = settled ? "settled" : "alpha";
+  const statusText = settled
+    ? pack?.receipt_status_settled ?? "settled on Base: USDC transfer confirmed in the transaction receipt"
+    : pack?.receipt_status_alpha ?? "alpha contract — on-chain settlement proof is not wired yet";
 
   const fill = (key: string, fallback: string, vars: Record<string, string>) => {
     const template = pack?.[key] ?? fallback;
@@ -248,7 +331,10 @@ export function receiptFor(locale: string, input: ReceiptInput) {
       chainId: 8453,
       payTo: PAY_WALLET,
       txHash,
-      verifiedOnchain: false,
+      verifiedOnchain: settled,
+      settledAmountUsdc: input.settlement?.amountUsdc ?? null,
+      settledFrom: input.settlement?.from ?? null,
+      blockNumber: input.settlement?.blockNumber ?? null,
       status,
       statusText,
       slug: input.slug,
@@ -260,7 +346,7 @@ export function receiptFor(locale: string, input: ReceiptInput) {
   };
 }
 
-function paymentRequired(slug: string): Response {
+function paymentRequired(slug: string, extra: Record<string, unknown> = {}): Response {
   return json(
     {
       ok: false,
@@ -274,14 +360,15 @@ function paymentRequired(slug: string): Response {
         refCode: BANKR_REF,
         method: "5 USDC via @bankrbot",
       },
-      how: `Pay 5 USDC on Base via Bankr, then retry with header x402-payment: x402:${PAY_WALLET}:5`,
-      note: "Header format mirrors /api/atlas and /api/agent — a well-formed x402: prefix unlocks waypoints. On-chain Bankr settlement proof is still optional.",
+      how: `Pay 5 USDC on Base via Bankr, then retry with header x402-payment: x402:${PAY_WALLET}:5 (add &tx=<transaction hash> for a verified receipt)`,
+      note: "Header format mirrors /api/atlas and /api/agent. A well-formed x402: prefix unlocks the alpha payload; a Base transaction hash in ?tx= is checked against its receipt for a real USDC transfer to the pay wallet.",
+      ...extra,
     },
     402,
   );
 }
 
-function fulfillPayload(slug: string, paymentHeader: string, fx: typeof PANSTAR_FX) {
+function fulfillPayload(slug: string, paymentHeader: string, fx: typeof PANSTAR_FX, settlement?: { verified: boolean } | null) {
   return {
     ok: true,
     service: "ArcticTradeLanes.com $ATL x402",
@@ -298,8 +385,10 @@ function fulfillPayload(slug: string, paymentHeader: string, fx: typeof PANSTAR_
     payment: {
       headerPresent: true,
       wellFormed: true,
-      verifiedOnchain: false,
-      note: "Accepted well-formed x402-payment header (site alpha/atlas pattern). Live Bankr on-chain settlement proof is not wired yet — do not treat as a cryptographic receipt.",
+      verifiedOnchain: !!settlement?.verified,
+      note: settlement?.verified
+        ? "Base transaction receipt checked: USDC transfer to the pay wallet confirmed."
+        : "Accepted well-formed x402-payment header (site alpha/atlas pattern). Supply ?tx=<hash> for an on-chain-verified receipt.",
       // The full header, never a slice: x402:<payTo>:<amount> is only 49 chars
       // and `slice(0, 48)` used to cut the amount off (0x…Cea: without the 5).
       headerPreview: paymentHeader,
@@ -355,7 +444,7 @@ export function x402DiscoveryDocument() {
         description: "Route optimize",
       },
     ],
-    note: "Legacy x402 v1 (custom x402-payment request header). x402 v2 is planned, not live. www.arctictradelanes.com stays a grey-cloud CNAME to Zo.",
+    note: "Legacy x402 v1 (custom x402-payment request header). x402 v2 is planned, not live. ?tx=<Base tx hash> settlement verification is live against the Base receipt (USDC transfer to payTo). www.arctictradelanes.com stays a grey-cloud CNAME to Zo.",
   };
 }
 
@@ -404,7 +493,11 @@ x402Router.get("/status", (c) =>
 );
 
 x402Router.get("/schema", (c) => c.json(x402SchemaDocument()));
-
+/* Demand aggregates for the paid rail: how many paid calls, how many carried
+   real on-chain settlement, which SKUs and receipt locales buyers use. */
+x402Router.get("/metrics.json", (c) =>
+  c.json(demandMetrics(Number(c.req.query("days")) || 30), 200, { "cache-control": "public, max-age=60" }),
+);
 const paidHandler = async (c: any) => {
   const slug = c.req.query("slug") || "panstar-korea-nsr";
   const paymentHeader = c.req.header("x402-payment") || null;
@@ -432,16 +525,35 @@ const paidHandler = async (c: any) => {
     ? resolveReceiptLocale(requested)
     : resolveReceiptLocale(c.req.header("accept-language"));
 
-  const txHash = c.req.query("tx") || null;
-  const receiptBlock = receiptFor(locale, { slug: bodySlug, txHash });
+  const txHash = (c.req.query("tx") || "").trim() || null;
+  let settlement: Awaited<ReturnType<typeof verifySettlement>> | null = null;
+  if (txHash) {
+    settlement = await verifySettlement(txHash, { payTo: PAY_WALLET, minAmount: 5 });
+    if (!settlement.verified) {
+      logDemand({ slug: bodySlug, locale, proof: "rejected", reason: settlement.reason });
+      return paymentRequired(bodySlug, {
+        error: "Settlement not verified",
+        settlement: { ...settlement, txHash },
+        hint: "The hash must be a successful Base transaction whose receipt contains a USDC transfer of at least 5 USDC to the pay wallet.",
+      });
+    }
+  }
+  const receiptBlock = receiptFor(locale, { slug: bodySlug, txHash, settlement });
   const fx = await panstarFx();
+  logDemand({ slug: bodySlug, locale, proof: settlement ? "onchain" : "header" });
 
-  return c.json({
-    ...fulfillPayload(bodySlug, paymentHeader as string, fx),
-    ts: receiptBlock.receipt.issuedAt,
-    locale,
-    ...receiptBlock,
-  });
+  /* A paid payload is per-buyer: a shared cache must never hand it to a
+     requester who sent no payment header. */
+  return c.json(
+    {
+      ...fulfillPayload(bodySlug, paymentHeader as string, fx, settlement),
+      ts: receiptBlock.receipt.issuedAt,
+      locale,
+      ...receiptBlock,
+    },
+    200,
+    { "cache-control": "private, no-store", vary: "x402-payment, accept-language" },
+  );
 };
 
 x402Router.get("/fulfill", paidHandler);
