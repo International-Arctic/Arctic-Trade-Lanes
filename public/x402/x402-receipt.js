@@ -107,7 +107,7 @@
         if (q) slug = q;
       } catch (e) { /* ignore */ }
 
-      fetch(boot.endpoint + "?slug=" + encodeURIComponent(slug) + "&lang=" + encodeURIComponent(boot.locale), {
+      fetch(boot.endpoint + "?slug=" + encodeURIComponent(slug) + "&lang=" + encodeURIComponent(boot.locale) + (suppliedTx ? "&tx=" + encodeURIComponent(suppliedTx) : ""), {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

@@ -417,6 +417,12 @@ export function x402DiscoveryDocument() {
       upload: "/api/x402/upload",
       routeOptimize: "/api/alpha/route-optimize",
       catalog: "/api/commercial-offers.json",
+      metrics: "/api/x402/metrics.json",
+    },
+    settlement: {
+      verify: "/api/x402/fulfill?tx=<Base transaction hash>",
+      check: "USDC Transfer to the pay wallet, summed amounts >= 5 USDC, receipt status 0x1",
+      rpc: "Base mainnet (chainId 8453)",
     },
     resources: [
       {
