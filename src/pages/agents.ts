@@ -274,7 +274,13 @@ x402-payment: x402:${PAY_WALLET}:5
 curl -s -X POST ${SITE}/api/alpha/route-optimize \\
   -H 'content-type: application/json' \\
   -H 'x402-payment: x402:${PAY_WALLET}:5' \\
-  -d '{"corridor":"NSR","origin":"Shanghai","destination":"Rotterdam"}'</code></pre>
+  -d '{"corridor":"NSR","origin":"Shanghai","destination":"Rotterdam"}'
+
+# after paying on Base, prove it: retry with the transaction hash
+curl -s "${SITE}/api/x402/fulfill?tx=0x&lt;base-tx-hash&gt;&amp;lang=ja" \\
+  -H 'x402-payment: x402:${PAY_WALLET}:5'
+# the receipt is checked for a USDC transfer of >= 5 USDC to the pay wallet;
+# aggregate demand (no IPs, wallets or hashes) is at /api/x402/metrics.json</code></pre>
 
 <h2 id="languages">3 · Languages</h2>
 ${languages ? `<p>${languages.served_locales} locales served today, <b>${languages.capacity}</b> languages declared by the local NMT catalog. ${esc(languages.note)}</p>
