@@ -13,7 +13,9 @@
     "test:agents": "bun test src/api",
     "test:surfaces": "bun test src/edge src/api",
     "qa:edge-core": "node scripts/edge-core-sync.mjs",    "qa:sovereign": "node scripts/sovereign-ai.mjs --check",
-    "sovereign:docs": "node scripts/sovereign-ai.mjs --docs"
+    "sovereign:docs": "node scripts/sovereign-ai.mjs --docs",
+    "qa:gis-sources": "node scripts/arctic-gis-sources.mjs --check",
+    "gis-sources:docs": "node scripts/arctic-gis-sources.mjs --docs"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",

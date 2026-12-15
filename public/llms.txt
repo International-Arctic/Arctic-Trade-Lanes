@@ -38,7 +38,7 @@
 - Alpha status: https://arctictradelanes.com/api/alpha/status
 - Route optimize (POST, paid or 10 free runs/day/IP): https://arctictradelanes.com/api/alpha/route-optimize
 - x402 rails: https://arctictradelanes.com/api/x402/status
-- Commercial offers catalog (JSON): https://arctictradelanes.com/api/commercial-offers.json (every SKU with price, deliverable, buyer and buy path; the same catalog /pricing renders)
+- Commercial offers catalog (JSON): https://arctictradelanes.com/api/commercial-offers.json (every SKU with price, deliverable, buyer and buy path; the same catalog /pricing renders)- Arctic GIS source registry (JSON): https://arctictradelanes.com/api/gis-sources.json (49 free Arctic spatial-data sources with access, licence class, update cadence, stream/archive role and Russia-coverage semantics; the $ATL GIS OSS foundation's source contract, human edition in the repo at docs/ARCTIC-GIS-DATA-FOUNDATION.md)
 
 ## Payments
 - 5 USDC on Base (chainId 8453) per route-intelligence run.

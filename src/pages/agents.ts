@@ -310,7 +310,7 @@ ${models ? `<p>${esc(models.openness)}</p>
 <div class="grid">
   <div class="card"><b><a href="/api/edge/pool/contract.json">Contribution contract</a></b><p>Every channel, endpoint, task schema, credit and privacy term in one JSON, generated live from the pool. Mirror: <code>/.well-known/agent-contribute.json</code>.</p></div>
   <div class="card"><b><a href="/mcp">MCP server</a></b><p>JSON-RPC 2.0, read-only, no key: <code>atl_contribute_contract</code>, <code>atl_pool_status</code>, <code>atl_languages</code>, <code>atl_atlas_search</code>, <code>atl_agent_card</code>.</p></div>
-  <div class="card"><b><a href="/openapi.json">OpenAPI 3.1</a></b><p>The public API as one document, so a client can be generated instead of guessed.</p></div>
+  <div class="card"><b><a href="/openapi.json">OpenAPI 3.1</a></b><p>The public API as one document, so a client can be generated instead of guessed.</p></div>  <div class="card"><b><a href="/api/gis-sources.json">Arctic GIS source registry</a></b><p>49 authoritative free Arctic spatial-data sources -- bathymetry, sea ice, AIS, charts, ports, population -- each with access level, licence class, update cadence and Russia-coverage semantics, so an agent knows what it may trust before it draws a map.</p></div>
 </div>
 </main>
 

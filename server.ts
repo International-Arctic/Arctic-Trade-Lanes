@@ -55,6 +55,7 @@ import { onchainPage, onchainJson, chainLiquidityJson, lpMmPlanJson, onchainSite
 import { commercialOffersJson } from "./src/api/commercialOffers";
 // SOVEREIGN-20261214: the sovereign AI registry surface -- 17 national programmes, named stakeholders, EN/KO editions.
 import { sovereignAiPage, sovereignAiJson, sovereignSitemap, SOVEREIGN_LOCALES } from "./src/pages/sovereignAi";
+import { gisSourcesJson } from "./src/api/gisSources";
 import { dpWorldPage } from "./src/pages/dpWorld";
 // ATL-V2-HOOK (2026-10-18): hubs, companies registry, sitemaps, hero/flags/logos/sprint, FX endpoint. Kill switch ATL_V2=0.
 import { v2HomeInject, v2Match, v2PageInject } from "./src/home/v2/atlV2";
@@ -354,6 +355,8 @@ app.get("/:lc/sovereign-ai", (c) => {
   return (SOVEREIGN_LOCALES as readonly string[]).includes(lc) ? sovereignAiPage(lc as any) : c.notFound();
 });
 app.get("/api/sovereign-ai.json", () => sovereignAiJson());
+// GIS-SOURCES-20261215: Arctic GIS source registry for the $ATL OSS foundation (machine-readable).
+app.get("/api/gis-sources.json", () => gisSourcesJson());
 app.get("/sitemap-sovereign.xml", () => sovereignSitemap());
 // AGENTS-20261213: the living registry as JSON for peer agents and community leaders.
 app.get("/api/agentic-network.json", (c) => {
