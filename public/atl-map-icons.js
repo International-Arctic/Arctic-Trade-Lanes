@@ -366,7 +366,9 @@
     for (var i = 0; i < els.length; i++) {
       if (els[i].querySelector && els[i].querySelector('input[placeholder^="Search"]')) return els[i];
     }
-    return els.length ? els[els.length - 1] : null;
+    /* Collapsed panel: no search box, no place for the button. The 3 s tick
+       re-runs mountPack(), so it appears as soon as the panel is opened. */
+    return null;
   }
   function setPackText(t) {
     if (packBtn) packBtn.textContent = t;
