@@ -700,6 +700,36 @@ type CompressOptions = { threshold?: number; maxBytes?: number; quality?: number
 const COMPRESSIBLE_TYPE = /^(?:text\/|application\/(?:json|xml|javascript|x-ndjson|ld\+json)|image\/svg)/i;
 
 /**
+ * Bounded content-addressed cache of compressed bodies.
+ *
+ * Keyed by sha1 of the raw bytes, so the same document served twice (the
+ * people map, a locale page) pays brotli once instead of per request. Only
+ * compressed bytes are stored; the cap bounds it regardless of traffic.
+ */
+const ENCODE_CACHE_MAX_ENTRIES = 128;
+const ENCODE_CACHE_MAX_BYTES = 32 * 1024 * 1024;
+const encodeCache = new Map<string, { br?: Uint8Array; gz?: Uint8Array }>();
+let encodeCacheBytes = 0;
+
+function rememberEncoded(key: string, br: Uint8Array | undefined, gz: Uint8Array | undefined): void {
+  const prev = encodeCache.get(key);
+  if (prev) {
+    encodeCacheBytes -= (prev.br?.byteLength ?? 0) + (prev.gz?.byteLength ?? 0);
+    encodeCache.delete(key);
+  }
+  const next = { br: br ?? prev?.br, gz: gz ?? prev?.gz };
+  encodeCache.set(key, next);
+  encodeCacheBytes += (next.br?.byteLength ?? 0) + (next.gz?.byteLength ?? 0);
+  while (encodeCache.size > ENCODE_CACHE_MAX_ENTRIES || encodeCacheBytes > ENCODE_CACHE_MAX_BYTES) {
+    const oldest = encodeCache.keys().next();
+    if (oldest.done) break;
+    const victim = encodeCache.get(oldest.value);
+    encodeCache.delete(oldest.value);
+    encodeCacheBytes -= (victim?.br?.byteLength ?? 0) + (victim?.gz?.byteLength ?? 0);
+  }
+}
+
+/**
  * Drop-in replacement for `hono/compress`, which this Bun runtime cannot run:
  * it needs a global `CompressionStream` and throws `ReferenceError` on every
  * response it touches, turning each request that carries an `Accept-Encoding`
@@ -748,22 +778,27 @@ export function atlCompress(options: CompressOptions = {}) {
       let encoding: string | null = null;
       if (raw.byteLength >= threshold && raw.byteLength <= maxBytes) {
         try {
-          if (wantsBr) {
-            const packed = new Uint8Array(
+          // Dynamic pages memoise their HTML but were re-compressed on every
+          // request (~4 ms of brotli for the 400 KB people map). Encoded bodies
+          // are content-addressed, so a repeated document is compressed once.
+          const key = createHash("sha1").update(raw).digest("base64");
+          const hit = encodeCache.get(key);
+          let br = hit?.br;
+          let gz = hit?.gz;
+          if (wantsBr && !br) {
+            br = new Uint8Array(
               brotliCompressSync(raw, { params: { [zlib.BROTLI_PARAM_QUALITY]: quality } }),
             );
-            if (packed.byteLength < raw.byteLength) {
-              body = packed;
-              encoding = "br";
-            }
           }
-          if (!encoding && wantsGzip) {
-            const packed = new Uint8Array(gzipSync(raw));
-            if (packed.byteLength < raw.byteLength) {
-              body = packed;
-              encoding = "gzip";
-            }
+          if (wantsGzip && !gz) gz = new Uint8Array(gzipSync(raw));
+          if (wantsBr && br && br.byteLength < raw.byteLength) {
+            body = br;
+            encoding = "br";
+          } else if (wantsGzip && gz && gz.byteLength < raw.byteLength) {
+            body = gz;
+            encoding = "gzip";
           }
+          if (br || gz) rememberEncoded(key, br, gz);
         } catch {
           body = raw;
           encoding = null;
