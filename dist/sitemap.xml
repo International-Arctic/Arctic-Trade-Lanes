@@ -776,6 +776,12 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://arctictradelanes.com/arctic-economic-atlas"/>
   </url>
   <url>
+    <loc>https://arctictradelanes.com/funds</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arctictradelanes.com/funds"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arctictradelanes.com/funds"/>
+  </url>
+  <url>
     <loc>https://arctictradelanes.com/ru/arctic-economic-atlas</loc>
     <lastmod>2026-10-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://arctictradelanes.com/arctic-economic-atlas"/>
