@@ -117,9 +117,14 @@ const OPS: Record<string, Op> = {
     method: "get", tags: ["data"], summary: "Aggregate demand for the paid rail: requests, settled, header-only, rejected, by SKU, receipt locale and day. No IPs, wallets or headers are stored.",
     response: { type: "object" }, responseDesc: "Demand aggregates.",
   },
+  "/api/platform.json": {
+    method: "get", tags: ["discovery"],
+    summary: "The platform manifest: every domain this origin answers for and every machine surface it publishes, with protocol, auth and kind.",
+    response: { type: "object" }, responseDesc: "Platform manifest (schema atl-platform/1).",
+  },
   "/mcp": {
     method: "post", tags: ["agents"],
-    summary: "MCP (JSON-RPC 2.0): initialize, tools/list, tools/call. Read-only tools: atl_contribute_contract, atl_pool_status, atl_languages, atl_atlas_search, atl_agent_card.",
+    summary: "MCP (JSON-RPC 2.0): initialize, tools/list, tools/call. Read-only tools: atl_contribute_contract, atl_pool_status, atl_languages, atl_atlas_search, atl_agent_card, atl_platform.",
     body: { $ref: "#/components/schemas/McpRequest" },
     response: { $ref: "#/components/schemas/McpResponse" }, responseDesc: "JSON-RPC response (202 for notifications).",
   },
@@ -129,7 +134,7 @@ const OPS: Record<string, Op> = {
   },
 };
 
-export function openapiDocument() {
+export function openapiDocument(origin: string = SITE) {
   const paths: Record<string, Record<string, unknown>> = {};
   for (const [path, op] of Object.entries(OPS)) {
     const responses: Record<string, unknown> = {
@@ -161,7 +166,7 @@ export function openapiDocument() {
       license: { name: "Apache-2.0", identifier: "Apache-2.0" },
       contact: { name: "ArcticTradeLanes.com", url: `${SITE}/collaborate` },
     },
-    servers: [{ url: SITE, description: "Production" }],
+    servers: [{ url: origin, description: origin === SITE ? "Production" : "Request origin" }],
     tags: [
       { name: "discovery", description: "Machine-readable entry points (agent card, x402, invitation)." },
       { name: "contribute", description: "Win-win contribution: verified work in, receipt + credits + coverage out." },

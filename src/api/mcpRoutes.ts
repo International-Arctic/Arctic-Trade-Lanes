@@ -21,6 +21,7 @@ import { fileURLToPath } from "node:url";
 import { agentCardDocument } from "./discoveryRoutes";
 import { contributeContract, languageCatalog } from "../edge/poolContract";
 import { poolSnapshot } from "../edge/poolCore";
+import { canonicalOrigin, platformManifest } from "../platform/registry";
 
 const PROTOCOL = "2025-06-18";
 const SUPPORTED_PROTOCOLS = [PROTOCOL, "2025-03-26", "2024-11-05"];
@@ -79,6 +80,13 @@ const TOOLS: Tool[] = [
     name: "atl_agent_card",
     title: "A2A agent card",
     description: "The Agent2Agent card: what this agent does, its interfaces and its documentation URL.",
+    inputSchema: { type: "object", properties: {}, additionalProperties: false },
+    annotations: { readOnlyHint: true, openWorldHint: false },
+  },
+  {
+    name: "atl_platform",
+    title: "Platform manifest",
+    description: "The domains this platform answers for and every machine surface it publishes (MCP, OpenAPI, x402, data packs, feeds, health), so a client can map the API without crawling it.",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
     annotations: { readOnlyHint: true, openWorldHint: false },
   },
@@ -162,6 +170,8 @@ function callTool(name: string, args: Record<string, unknown>) {
       return toolResult(atlasSearch(args));
     case "atl_agent_card":
       return toolResult(agentCardDocument());
+    case "atl_platform":
+      return toolResult(platformManifest());
     default:
       return toolResult(`Unknown tool: ${name}. See tools/list.`, true);
   }
@@ -212,21 +222,22 @@ export const mcpRoutes = new Hono();
 
 mcpRoutes.options("/", (c) => c.body(null, 204, CORS));
 
-mcpRoutes.get("/", (c) =>
-  c.json(
+mcpRoutes.get("/", (c) => {
+  const origin = canonicalOrigin(c.req.header("host"));
+  return c.json(
     {
       name: "arctictradelanes-atlas",
       title: "ArcticTradeLanes Atlas MCP",
       description: "Read-only MCP over the Arctic GIS atlas and the agent contribution contract. No key required.",
-      transport: { type: "streamable-http", endpoint: `${ORIGIN}/mcp`, methods: ["POST"] },
+      transport: { type: "streamable-http", endpoint: `${origin}/mcp`, methods: ["POST"] },
       protocol: SUPPORTED_PROTOCOLS,
       tools: TOOLS.map((t) => ({ name: t.name, title: t.title, description: t.description })),
-      docs: { contract: `${ORIGIN}/api/edge/pool/contract.json`, openapi: `${ORIGIN}/openapi.json`, llms: `${ORIGIN}/llms.txt` },
+      docs: { contract: `${origin}/api/edge/pool/contract.json`, openapi: `${origin}/openapi.json`, llms: `${origin}/llms.txt`, platform: `${origin}/api/platform.json` },
     },
     200,
-    { ...CORS, "cache-control": "public, max-age=300" },
-  ),
-);
+    { ...CORS, "cache-control": "public, max-age=300", vary: "Host" },
+  );
+});
 
 mcpRoutes.post("/", async (c: Context) => {
   if (Number(c.req.header("content-length") || "0") > MAX_BODY) return c.json(fail(null, -32600, "Body too large"), 413, CORS);

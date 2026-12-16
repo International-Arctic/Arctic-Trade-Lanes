@@ -41,7 +41,7 @@ describe("MCP server at /mcp", () => {
   test("tools/list exposes exactly the read-only tools", async () => {
     const { body } = await rpc({ jsonrpc: "2.0", id: 3, method: "tools/list" });
     const names = body.result.tools.map((t) => t.name).sort();
-    expect(names).toEqual(["atl_agent_card", "atl_atlas_search", "atl_contribute_contract", "atl_languages", "atl_pool_status"]);
+    expect(names).toEqual(["atl_agent_card", "atl_atlas_search", "atl_contribute_contract", "atl_languages", "atl_platform", "atl_pool_status"]);
     for (const t of body.result.tools) {
       expect(t.annotations.readOnlyHint).toBe(true);
       expect(t.inputSchema.type).toBe("object");

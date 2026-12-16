@@ -38,7 +38,8 @@ import { edgePoolRoutes } from "./src/edge/hardwarePool";
 // AGENT-CONTRIB-20261214: one machine-readable contribution contract + a read-only MCP server + OpenAPI.
 import { contributeContract } from "./src/edge/poolContract";
 import { mcpRoutes } from "./src/api/mcpRoutes";
-import { openapiDocument } from "./src/api/openapi";
+import { openapiDocument } from "./src/api/openapi";// PLATFORM-20261216: one registry of served domains + machine surfaces (also serialised for /api/platform.json).
+import { MANIFEST_ETAG, MANIFEST_JSON, canonicalOrigin } from "./src/platform/registry";
 // PEOPLE-MAP (2026-11-08): the money layer for the atlas. Server-rendered page +
 // same-origin proxy to the $UM-Radar people feed and its two paid intents.
 import { peopleMapJson, peopleMapPage } from "./src/pages/peopleMap";// ATLAS-MAP-20261214: the all-asset icon map behind /arctic-economic-atlas (ports, ships, tankers, planes, industry, rail, rescue, lanes).
@@ -198,7 +199,10 @@ app.get("/.well-known/agent-contribute.json", (c) =>
   c.json(contributeContract(), 200, { "cache-control": "public, max-age=60" }),
 );
 app.get("/openapi.json", (c) =>
-  c.json(openapiDocument(), 200, { "cache-control": "public, max-age=300" }),
+  c.json(openapiDocument(canonicalOrigin(c.req.header("host"))), 200, {
+    "cache-control": "public, max-age=300",
+    vary: "Host",
+  }),
 );
 app.get("/.well-known/agent-invite.json", (c) => {
   try {
@@ -283,6 +287,25 @@ setTimeout(() => { peopleMapPage().catch(() => {}); }, 800);
  * Health check endpoint
  */
 app.get("/api/health", (c) => c.json({ status: "ok" }));
+
+/**
+ * PLATFORM-20261216: the manifest is serialised and hashed once at module load,
+ * so a request is a header check plus a string reply -- no allocation, no I/O.
+ * A repeat client gets a 304 from the strong ETag.
+ */
+app.get("/api/platform.json", (c) => {
+  const headers: Record<string, string> = {
+    "content-type": "application/json; charset=utf-8",
+    "cache-control": "public, max-age=3600",
+    "access-control-allow-origin": "*",
+    etag: MANIFEST_ETAG,
+  };
+  const inm = c.req.header("if-none-match") ?? "";
+  if (inm.split(",").some((t) => t.trim() === MANIFEST_ETAG || t.trim() === `W/${MANIFEST_ETAG}`)) {
+    return new Response(null, { status: 304, headers });
+  }
+  return new Response(c.req.method === "HEAD" ? null : MANIFEST_JSON, { status: 200, headers });
+});
 
 /**
  * PEOPLE-MAP (2026-11-08). Assets on the map had no people; this adds the layer
