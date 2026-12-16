@@ -59,5 +59,14 @@
   "contact_heading": "Liên hệ",
   "contact_line": "collaborate@arctictradelanes.com · partners@arctictradelanes.com",
   "back_map": "Quay lại bản đồ trực tiếp",
-  "footer_tag": "ArcticTradeLanes.com · thanh toán x402 · 5.00 USDC trên Base"
+  "footer_tag": "ArcticTradeLanes.com · thanh toán x402 · 5.00 USDC trên Base",
+  "ladder_heading": "Chọn gói của bạn",
+  "ladder_note": "Một bảng giá: gói trả một lần và dùng từng lượt chạy.",
+  "ladder_per_run": "{n} USDC mỗi lượt",
+  "ladder_badge": "Tiết kiệm {pct}%",
+  "ladder_selected": "Đã chọn",
+  "ladder_err": "Bảng giá tạm thời không khả dụng; lượt chạy đơn vẫn có thể thanh toán.",
+  "ladder_need_tx": "Gói được cấp sau khi thanh toán: trả {amount}, rồi mở lại trang này với ?tx=<mã giao dịch>.",
+  "ladder_pass_token": "Mã gói (giữ kín): {token}",
+  "ladder_upsell": "Bậc tiếp theo: {name} với {price} USDC (tiết kiệm {pct}%)."
 }

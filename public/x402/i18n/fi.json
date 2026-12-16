@@ -59,5 +59,14 @@
   "contact_heading": "Yhteystiedot",
   "contact_line": "collaborate@arctictradelanes.com · partners@arctictradelanes.com",
   "back_map": "Takaisin live-kartalle",
-  "footer_tag": "ArcticTradeLanes.com · x402-kassa · 5.00 USDC Base-verkossa"
+  "footer_tag": "ArcticTradeLanes.com · x402-kassa · 5.00 USDC Base-verkossa",
+  "ladder_heading": "Valitse passisi",
+  "ladder_note": "Yksi hinnasto: passi maksetaan kerran ja käytetään ajo kerrallaan.",
+  "ladder_per_run": "{n} USDC per ajo",
+  "ladder_badge": "Säästä {pct}%",
+  "ladder_selected": "Valittu",
+  "ladder_err": "Hinnasto ei ole juuri nyt saatavilla; yksittäisen ajon voi yhä maksaa.",
+  "ladder_need_tx": "Passi myönnetään maksun jälkeen: maksa {amount} ja avaa sitten tämä sivu uudelleen osoitteella ?tx=<tapahtuman hash>.",
+  "ladder_pass_token": "Passin tunnus (pidä salassa): {token}",
+  "ladder_upsell": "Seuraava porras: {name} hintaan {price} USDC (säästö {pct} %)."
 }

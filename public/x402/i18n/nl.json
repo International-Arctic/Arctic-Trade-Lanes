@@ -59,5 +59,14 @@
   "contact_heading": "Contactgegevens",
   "contact_line": "collaborate@arctictradelanes.com · partners@arctictradelanes.com",
   "back_map": "Terug naar de live kaart",
-  "footer_tag": "ArcticTradeLanes.com · x402-afrekenen · 5.00 USDC op Base"
+  "footer_tag": "ArcticTradeLanes.com · x402-afrekenen · 5.00 USDC op Base",
+  "ladder_heading": "Kies je pas",
+  "ladder_note": "Eén prijslijst: een pas wordt één keer betaald en per run ingewisseld.",
+  "ladder_per_run": "{n} USDC per run",
+  "ladder_badge": "Bespaar {pct}%",
+  "ladder_selected": "Geselecteerd",
+  "ladder_err": "De prijslijst is nu niet beschikbaar; de losse run blijft te betalen.",
+  "ladder_need_tx": "Een pas wordt na betaling uitgegeven: betaal {amount} en open deze pagina opnieuw met ?tx=<transactiehash>.",
+  "ladder_pass_token": "Pas-token (geheim houden): {token}",
+  "ladder_upsell": "Volgende trede: {name} voor {price} USDC ({pct}% bespaard)."
 }

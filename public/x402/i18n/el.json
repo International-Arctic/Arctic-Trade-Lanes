@@ -59,5 +59,14 @@
   "contact_heading": "Επικοινωνία",
   "contact_line": "collaborate@arctictradelanes.com · partners@arctictradelanes.com",
   "back_map": "Επιστροφή στον ζωντανό χάρτη",
-  "footer_tag": "ArcticTradeLanes.com · ταμείο x402 · 5.00 USDC στο Base"
+  "footer_tag": "ArcticTradeLanes.com · ταμείο x402 · 5.00 USDC στο Base",
+  "ladder_heading": "Διαλέξτε το πακέτο σας",
+  "ladder_note": "Ένας τιμοκατάλογος: το πακέτο πληρώνεται μία φορά και χρησιμοποιείται εκτέλεση προς εκτέλεση.",
+  "ladder_per_run": "{n} USDC ανά εκτέλεση",
+  "ladder_badge": "Εξοικονομήστε {pct}%",
+  "ladder_selected": "Επιλέχθηκε",
+  "ladder_err": "Ο τιμοκατάλογος δεν είναι διαθέσιμος τώρα· η μεμονωμένη εκτέλεση εξακολουθεί να πληρώνεται.",
+  "ladder_need_tx": "Το πάσο εκδίδεται μετά την πληρωμή: πληρώστε {amount} και ανοίξτε ξανά τη σελίδα με ?tx=<hash συναλλαγής>.",
+  "ladder_pass_token": "Διακριτικό πάσου (κρατήστε το μυστικό): {token}",
+  "ladder_upsell": "Επόμενη βαθμίδα: {name} με {price} USDC ({pct}% οικονομία)."
 }

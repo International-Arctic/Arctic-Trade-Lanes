@@ -59,5 +59,14 @@
   "contact_heading": "联系方式",
   "contact_line": "collaborate@arctictradelanes.com · partners@arctictradelanes.com",
   "back_map": "返回实时地图",
-  "footer_tag": "ArcticTradeLanes.com · x402 结账 · Base 上的 5.00 USDC"
+  "footer_tag": "ArcticTradeLanes.com · x402 结账 · Base 上的 5.00 USDC",
+  "ladder_heading": "选择通行包",
+  "ladder_note": "统一价目：通行包一次支付，按次使用。",
+  "ladder_per_run": "每次 {n} USDC",
+  "ladder_badge": "省 {pct}%",
+  "ladder_selected": "已选择",
+  "ladder_err": "价目暂不可用；单次仍可支付。",
+  "ladder_need_tx": "通行证在付款后签发：先支付 {amount}，再用 ?tx=<交易哈希> 重新打开本页。",
+  "ladder_pass_token": "通行证令牌（请保密）：{token}",
+  "ladder_upsell": "下一档：{name}，{price} USDC（省 {pct}%）。"
 }

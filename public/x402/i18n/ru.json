@@ -59,5 +59,14 @@
   "contact_heading": "Контакты",
   "contact_line": "collaborate@arctictradelanes.com · partners@arctictradelanes.com",
   "back_map": "Вернуться к живой карте",
-  "footer_tag": "ArcticTradeLanes.com · касса x402 · 5.00 USDC в сети Base"
+  "footer_tag": "ArcticTradeLanes.com · касса x402 · 5.00 USDC в сети Base",
+  "ladder_heading": "Выберите пакет",
+  "ladder_note": "Единый прайс на все запуски: пакет оплачивается один раз и расходуется по одному запуску.",
+  "ladder_per_run": "{n} USDC за запуск",
+  "ladder_badge": "Экономия {pct}%",
+  "ladder_selected": "Выбрано",
+  "ladder_err": "Прайс сейчас недоступен; одиночный запуск по-прежнему можно оплатить.",
+  "ladder_need_tx": "Пакет выдаётся после оплаты: оплатите {amount}, затем откройте эту страницу с ?tx=<хеш транзакции>.",
+  "ladder_pass_token": "Токен пакета (храните в тайне): {token}",
+  "ladder_upsell": "Следующая ступень: {name} за {price} USDC (экономия {pct}%)."
 }

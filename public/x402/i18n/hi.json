@@ -59,5 +59,14 @@
   "contact_heading": "संपर्क",
   "contact_line": "collaborate@arctictradelanes.com · partners@arctictradelanes.com",
   "back_map": "लाइव मैप पर वापस जाएँ",
-  "footer_tag": "ArcticTradeLanes.com · x402 चेकआउट · Base पर 5.00 USDC"
+  "footer_tag": "ArcticTradeLanes.com · x402 चेकआउट · Base पर 5.00 USDC",
+  "ladder_heading": "अपना पास चुनें",
+  "ladder_note": "एक ही मूल्य सूची: पास एक बार भुगतान और हर रन पर उपयोग।",
+  "ladder_per_run": "प्रति रन {n} USDC",
+  "ladder_badge": "{pct}% बचत",
+  "ladder_selected": "चयनित",
+  "ladder_err": "मूल्य सूची अभी उपलब्ध नहीं; एकल रन का भुगतान अब भी संभव है।",
+  "ladder_need_tx": "पास भुगतान के बाद जारी होता है: {amount} भुगतान करें, फिर इस पृष्ठ को ?tx=<लेनदेन हैश> के साथ दोबारा खोलें।",
+  "ladder_pass_token": "पास टोकन (गुप्त रखें): {token}",
+  "ladder_upsell": "अगली श्रेणी: {name}, {price} USDC में ({pct}% बचत)।"
 }

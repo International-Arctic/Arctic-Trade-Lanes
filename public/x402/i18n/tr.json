@@ -59,5 +59,14 @@
   "contact_heading": "İletişim",
   "contact_line": "collaborate@arctictradelanes.com · partners@arctictradelanes.com",
   "back_map": "Canlı haritaya dön",
-  "footer_tag": "ArcticTradeLanes.com · x402 ödeme · Base üzerinde 5.00 USDC"
+  "footer_tag": "ArcticTradeLanes.com · x402 ödeme · Base üzerinde 5.00 USDC",
+  "ladder_heading": "Paketinizi seçin",
+  "ladder_note": "Tek fiyat listesi: paket bir kez ödenir ve her çalıştırmada kullanılır.",
+  "ladder_per_run": "çalıştırma başına {n} USDC",
+  "ladder_badge": "%{pct} tasarruf",
+  "ladder_selected": "Seçildi",
+  "ladder_err": "Fiyat listesi şu anda kullanılamıyor; tek çalıştırma ödenebilir.",
+  "ladder_need_tx": "Geçiş ödeme sonrası verilir: {amount} ödeyin, sonra bu sayfayı ?tx=<işlem özeti> ile yeniden açın.",
+  "ladder_pass_token": "Geçiş belirteci (gizli tutun): {token}",
+  "ladder_upsell": "Sonraki kademe: {price} USDC karşılığı {name} (%{pct} tasarruf)."
 }

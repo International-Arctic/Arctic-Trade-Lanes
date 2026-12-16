@@ -59,5 +59,14 @@
   "contact_heading": "التواصل",
   "contact_line": "collaborate@arctictradelanes.com · partners@arctictradelanes.com",
   "back_map": "العودة إلى الخريطة المباشرة",
-  "footer_tag": "ArcticTradeLanes.com · دفع x402 · 5.00 USDC على Base"
+  "footer_tag": "ArcticTradeLanes.com · دفع x402 · 5.00 USDC على Base",
+  "ladder_heading": "اختر الحزمة",
+  "ladder_note": "قائمة أسعار واحدة: تُدفع الحزمة مرة واحدة وتُستخدم تشغيلاً بتشغيل.",
+  "ladder_per_run": "{n} USDC لكل تشغيل",
+  "ladder_badge": "وفّر {pct}%",
+  "ladder_selected": "محدَّد",
+  "ladder_err": "قائمة الأسعار غير متاحة الآن؛ لا يزال التشغيل الواحد قابلاً للدفع.",
+  "ladder_need_tx": "يُصدر التصريح بعد الدفع: ادفع {amount} ثم أعد فتح هذه الصفحة مع ?tx=<بصمة المعاملة>.",
+  "ladder_pass_token": "رمز التصريح (احتفظ به سرًا): {token}",
+  "ladder_upsell": "المستوى التالي: {name} مقابل {price} USDC (توفير {pct}%)."
 }

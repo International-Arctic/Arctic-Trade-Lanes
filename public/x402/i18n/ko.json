@@ -59,5 +59,14 @@
   "contact_heading": "문의",
   "contact_line": "collaborate@arctictradelanes.com · partners@arctictradelanes.com",
   "back_map": "실시간 지도로 돌아가기",
-  "footer_tag": "ArcticTradeLanes.com · x402 결제 · Base의 5.00 USDC"
+  "footer_tag": "ArcticTradeLanes.com · x402 결제 · Base의 5.00 USDC",
+  "ladder_heading": "패스 선택",
+  "ladder_note": "하나의 가격표: 패스는 한 번 결제하고 실행마다 사용합니다.",
+  "ladder_per_run": "회당 {n} USDC",
+  "ladder_badge": "{pct}% 절약",
+  "ladder_selected": "선택됨",
+  "ladder_err": "가격표를 불러올 수 없습니다. 단일 실행은 계속 결제할 수 있습니다.",
+  "ladder_need_tx": "패스는 결제 후 발급됩니다: {amount}을 결제한 뒤 ?tx=<거래 해시>로 이 페이지를 다시 여세요.",
+  "ladder_pass_token": "패스 토큰(비공개로 보관): {token}",
+  "ladder_upsell": "다음 단계: {name}, {price} USDC ({pct}% 절약)."
 }

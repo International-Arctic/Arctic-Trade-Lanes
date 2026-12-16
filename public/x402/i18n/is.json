@@ -59,5 +59,14 @@
   "contact_heading": "Hafa samband",
   "contact_line": "collaborate@arctictradelanes.com · partners@arctictradelanes.com",
   "back_map": "Aftur á lifandi kortið",
-  "footer_tag": "ArcticTradeLanes.com · x402 greiðslusíða · 5.00 USDC á Base"
+  "footer_tag": "ArcticTradeLanes.com · x402 greiðslusíða · 5.00 USDC á Base",
+  "ladder_heading": "Veldu passa",
+  "ladder_note": "Eitt verðskrá: passi er greitt einu sinni og notað keyrslu fyrir keyrslu.",
+  "ladder_per_run": "{n} USDC á keyrslu",
+  "ladder_badge": "Sparaðu {pct}%",
+  "ladder_selected": "Valið",
+  "ladder_err": "Verðskráin er ekki tiltæk núna; ein keyrsla er enn greiðanleg.",
+  "ladder_need_tx": "Pass er gefið út eftir greiðslu: greiðið {amount} og opnið síðuna svo aftur með ?tx=<færsluhasi>.",
+  "ladder_pass_token": "Tákn pass (haltu leyndu): {token}",
+  "ladder_upsell": "Næsta þrep: {name} fyrir {price} USDC ({pct}% sparað)."
 }

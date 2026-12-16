@@ -59,5 +59,14 @@
   "contact_heading": "Kontakt",
   "contact_line": "collaborate@arctictradelanes.com · partners@arctictradelanes.com",
   "back_map": "Tillbaka till den live-kartan",
-  "footer_tag": "ArcticTradeLanes.com · x402-kassa · 5.00 USDC på Base"
+  "footer_tag": "ArcticTradeLanes.com · x402-kassa · 5.00 USDC på Base",
+  "ladder_heading": "Välj ditt pass",
+  "ladder_note": "En prislista för alla körningar: ett pass betalas en gång och löses in körning för körning.",
+  "ladder_per_run": "{n} USDC per körning",
+  "ladder_badge": "Spara {pct}%",
+  "ladder_selected": "Valt",
+  "ladder_err": "Prislistan är inte tillgänglig just nu; enstaka körningar går fortfarande att betala.",
+  "ladder_need_tx": "Ett pass utfärdas efter betalning: betala {amount} och öppna sedan sidan igen med ?tx=<transaktionshash>.",
+  "ladder_pass_token": "Pass-token (håll hemlig): {token}",
+  "ladder_upsell": "Nästa steg: {name} för {price} USDC ({pct} % sparat)."
 }

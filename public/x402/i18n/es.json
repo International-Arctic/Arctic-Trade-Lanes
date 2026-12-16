@@ -59,5 +59,14 @@
   "contact_heading": "Contacto",
   "contact_line": "collaborate@arctictradelanes.com · partners@arctictradelanes.com",
   "back_map": "Volver al mapa en vivo",
-  "footer_tag": "ArcticTradeLanes.com · pago x402 · 5.00 USDC en Base"
+  "footer_tag": "ArcticTradeLanes.com · pago x402 · 5.00 USDC en Base",
+  "ladder_heading": "Elige tu pase",
+  "ladder_note": "Una sola lista de precios: el pase se paga una vez y se canjea ejecución por ejecución.",
+  "ladder_per_run": "{n} USDC por ejecución",
+  "ladder_badge": "Ahorra {pct}%",
+  "ladder_selected": "Seleccionado",
+  "ladder_err": "La lista de precios no está disponible; la ejecución única sigue siendo pagable.",
+  "ladder_need_tx": "El pase se emite tras el pago: pague {amount} y vuelva a abrir esta página con ?tx=<hash de la transacción>.",
+  "ladder_pass_token": "Token del pase (manténgalo en secreto): {token}",
+  "ladder_upsell": "Siguiente nivel: {name} por {price} USDC (ahorre {pct}%)."
 }

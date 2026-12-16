@@ -2,6 +2,8 @@ import { Hono } from "hono";
 import { appendFileSync, existsSync, mkdirSync, readFileSync, statSync } from "node:fs";
 import { loadFx } from "../home/v2/v2Routes";
 import { verifySettlement } from "../x402/settlement";
+import { ladderRows, paymentHeader as x402Header, nextSku, savingsPct, singleSku, skuById, skuForAmount, type LadderSku } from "../x402/catalog";
+import { consumePass, encodePass, issuePass } from "../x402/passes";
 
 export const X402_VERSION = "edge-v2026-09-01-atl-wellknown-x402";
 export const PAY_WALLET = "0x211D91beD006f7bB3Eaf97496260a8F905298Cea";
@@ -15,7 +17,7 @@ const DOMAIN = "https://arctictradelanes.com";
 const DEMAND_DIR = process.env.ATL_X402_DEMAND_DIR || "/home/workspace/ArcticTradeLanes.com/_private-intake";
 const DEMAND_LOG = `${DEMAND_DIR}/x402-demand.ndjson`;
 
-export function logDemand(row: { slug: string; locale: string; proof: "onchain" | "header" | "rejected"; reason?: string }) {
+export function logDemand(row: { slug: string; locale: string; proof: "onchain" | "header" | "pass" | "rejected"; reason?: string; sku?: string }) {
   try {
     if (!existsSync(DEMAND_DIR)) mkdirSync(DEMAND_DIR, { recursive: true, mode: 0o700 });
     appendFileSync(DEMAND_LOG, JSON.stringify({ t: Date.now(), ...row }) + "\n", { mode: 0o600 });
@@ -34,8 +36,10 @@ function computeDemand(days: number) {
     requests: 0,
     settled: 0,
     headerOnly: 0,
+    passes: 0,
     rejected: 0,
     bySlug: {} as Record<string, number>,
+    bySkuId: {} as Record<string, number>,
     byLocale: {} as Record<string, number>,
     byDay: {} as Record<string, { requests: number; settled: number; rejected: number }>,
     note: "Aggregate counts only: no IPs, wallets, header text or transaction hashes are stored.",
@@ -49,15 +53,18 @@ function computeDemand(days: number) {
   }
   for (const line of text.split("\n")) {
     if (!line.trim()) continue;
-    let row: { t?: number; slug?: string; locale?: string; proof?: string } | null = null;
+    let row: { t?: number; slug?: string; locale?: string; proof?: string; sku?: string } | null = null;
     try { row = JSON.parse(line); } catch { continue; }
     if (!row || typeof row.t !== "number" || row.t < since) continue;
     out.requests++;
     if (row.proof === "onchain") out.settled++;
     else if (row.proof === "header") out.headerOnly++;
+    else if (row.proof === "pass") out.passes++;
     else out.rejected++;
     const slug = String(row.slug || "?");
     out.bySlug[slug] = (out.bySlug[slug] || 0) + 1;
+    const skuId = String(row.sku || "run-1");
+    out.bySkuId[skuId] = (out.bySkuId[skuId] || 0) + 1;
     const lc = String(row.locale || "en");
     out.byLocale[lc] = (out.byLocale[lc] || 0) + 1;
     const day = new Date(row.t).toISOString().slice(0, 10);
@@ -146,7 +153,7 @@ const X402_SCHEMA = {
     price: {
       type: "object",
       properties: {
-        amount: { type: "number", const: 5 },
+        amount: { type: "number", enum: ladderRows(PAY_WALLET).map((s) => s.price) },
         currency: { type: "string", const: "USDC" },
         network: { type: "string", const: "Base" },
       },
@@ -212,12 +219,20 @@ export function isWellFormedX402Payment(header: string | null): boolean {
   if (parts.length < 3) return false;
   const walletOrTag = parts[1] || "";
   const amount = parts[2] || "";
-  const amountOk = amount === "5" || amount.startsWith("5");
+  /* The amount must name a SKU exactly: 5, 20, 60, 75, 99. The old check was
+     `startsWith("5")`, so 50 passed as a 5-USDC payment. */
+  const amountOk = !!skuForAmount(amount);
   const walletOk =
     !walletOrTag ||
     walletOrTag.toLowerCase() === PAY_WALLET.toLowerCase() ||
     walletOrTag.length >= 4;
   return amountOk && walletOk;
+}
+
+/** The SKU a well-formed payment header names (falls back to the single run). */
+export function skuFromHeader(header: string | null): LadderSku {
+  const amount = (header || "").split(":")[2] || "";
+  return skuForAmount(amount) || singleSku();
 }
 
 /**
@@ -277,7 +292,7 @@ export function resolveReceiptLocale(acceptLanguage: string | null | undefined):
 type ReceiptInput = {
   slug: string;
   txHash?: string | null;
-  headerPreview?: string | null;
+  headerPreview?: string | null;  amountUsdc?: number;
   settlement?: { verified: boolean; reason?: string; amountUsdc?: number; from?: string; blockNumber?: number } | null;
 };
 
@@ -285,7 +300,8 @@ export function receiptFor(locale: string, input: ReceiptInput) {
   const pack = loadReceiptPack(locale) ?? loadReceiptPack("en");
   const issuedAt = new Date().toISOString();
   const txHash = (input.txHash ?? "").trim() || null;
-  const amountText = "5.00 USDC";
+  const amountUsdc = input.amountUsdc && input.amountUsdc > 0 ? input.amountUsdc : singleSku().price;
+  const amountText = `${amountUsdc.toFixed(2)} USDC`;
   const network = "Base · chainId 8453";
   /* A receipt is only as good as its settlement proof: when the Base
      receipt of the supplied transaction hash carries a USDC transfer to the
@@ -324,7 +340,7 @@ export function receiptFor(locale: string, input: ReceiptInput) {
       langName: pack?.lang_name ?? "English",
       dir: pack?.dir ?? "ltr",
       asset: "USDC",
-      amount: 5,
+      amount: amountUsdc,
       amountText,
       network: "Base",
       networkText: network,
@@ -346,36 +362,51 @@ export function receiptFor(locale: string, input: ReceiptInput) {
   };
 }
 
-function paymentRequired(slug: string, extra: Record<string, unknown> = {}): Response {
+function paymentRequired(slug: string, extra: Record<string, unknown> = {}, sku: LadderSku = singleSku()): Response {
   return json(
     {
       ok: false,
       error: "Payment Required",
       status: 402,
       slug,
-      price: { amount: 5, currency: "USDC", network: "Base" },
+      price: { amount: sku.price, currency: "USDC", network: "Base", sku: sku.id, runs: sku.runs },
       pay: {
         wallet: PAY_WALLET,
         bankr: BANKR_URL,
         refCode: BANKR_REF,
-        method: "5 USDC via @bankrbot",
+        method: `${sku.price} USDC via @bankrbot`,
       },
-      how: `Pay 5 USDC on Base via Bankr, then retry with header x402-payment: x402:${PAY_WALLET}:5 (add &tx=<transaction hash> for a verified receipt)`,
-      note: "Header format mirrors /api/atlas and /api/agent. A well-formed x402: prefix unlocks the alpha payload; a Base transaction hash in ?tx= is checked against its receipt for a real USDC transfer to the pay wallet.",
+      ladder: ladderRows(PAY_WALLET).map((s) => ({
+        id: s.id,
+        name: s.name,
+        price: s.price,
+        runs: s.runs,
+        unitPrice: s.unitPrice,
+        savePct: s.savePct,
+        badge: s.badge,
+        header: s.header,
+        buy: s.buy,
+      })),
+      passes: {
+        redeemHeader: "x402-pass: <pass token>",
+        note: "A multi-run SKU is issued as a signed pass after one verified Base settlement; each run redeems with the x402-pass header and no new transaction.",
+      },
+      how: `Pay ${sku.price} USDC on Base via Bankr, then retry with header x402-payment: x402:${PAY_WALLET}:${sku.price} (add &tx=<transaction hash> for a verified receipt)`,
+      note: "Header format mirrors /api/atlas and /api/agent. A well-formed x402: prefix naming a SKU amount unlocks the alpha payload; a Base transaction hash in ?tx= is checked against its receipt for a real USDC transfer to the pay wallet.",
       ...extra,
     },
     402,
   );
 }
 
-function fulfillPayload(slug: string, paymentHeader: string, fx: typeof PANSTAR_FX, settlement?: { verified: boolean } | null) {
+function fulfillPayload(slug: string, paymentHeader: string, fx: typeof PANSTAR_FX, settlement?: { verified: boolean } | null, sku: LadderSku = singleSku()) {
   return {
     ok: true,
     service: "ArcticTradeLanes.com $ATL x402",
     domain: DOMAIN,
     version: X402_VERSION,
     slug,
-    price: { amount: 5, currency: "USDC", network: "Base" },
+    price: { amount: sku.price, currency: "USDC", network: "Base", sku: sku.id, runs: sku.runs },
     format: "json",
     window: "2026 NSR summer (Jul–Oct ice window)",
     lane: "Korea Panstar Busan NSR",
@@ -449,8 +480,27 @@ export function x402DiscoveryDocument() {
         payTo: PAY_WALLET,
         description: "Route optimize",
       },
+      ...ladderRows(PAY_WALLET).map((s) => ({
+        path: "/api/x402/fulfill",
+        method: "GET",
+        price: `${s.price} USDC`,
+        network: "Base",
+        payTo: PAY_WALLET,
+        sku: s.id,
+        runs: s.runs,
+        unitPrice: s.unitPrice,
+        savePct: s.savePct,
+        header: s.header,
+        buy: s.buy,
+        description: s.name,
+      })),
     ],
-    note: "Legacy x402 v1 (custom x402-payment request header). x402 v2 is planned, not live. ?tx=<Base tx hash> settlement verification is live against the Base receipt (USDC transfer to payTo). www.arctictradelanes.com stays a grey-cloud CNAME to Zo.",
+    passes: {
+      redeemHeader: "x402-pass: <token>",
+      issue: "A multi-run SKU returns a signed pass after one verified Base settlement; each run redeems with the x402-pass header.",
+      note: "The pass is a bearer token: keep it secret. The redemption ledger enforces the run count; no buyer identity is stored.",
+    },
+    note: "Legacy x402 v1 (custom x402-payment request header). x402 v2 is planned, not live. ?tx=<Base tx hash> settlement verification is live against the Base receipt (USDC transfer to payTo, summed to at least the SKU price). www.arctictradelanes.com stays a grey-cloud CNAME to Zo.",
   };
 }
 
@@ -469,7 +519,7 @@ export function x402StatusDocument(slug: string) {
       wallet: PAY_WALLET,
       bankr: BANKR_URL,
       refCode: BANKR_REF,
-      method: "5 USDC via @bankrbot",
+      method: `${singleSku().price} USDC via @bankrbot`,
     },
     corridor: { lat: 76, lng: 128, hubs: ["Busan", "Vladivostok", "Korea Panstar NSR"] },
     endpoints: [
@@ -481,6 +531,20 @@ export function x402StatusDocument(slug: string) {
     fulfill: {
       requiresHeader: "x402-payment",
       example: `x402-payment: x402:${PAY_WALLET}:5`,
+    },
+    ladder: ladderRows(PAY_WALLET).map((s) => ({
+      id: s.id,
+      name: s.name,
+      price: s.price,
+      runs: s.runs,
+      unitPrice: s.unitPrice,
+      savePct: s.savePct,
+      header: s.header,
+      buy: s.buy,
+    })),
+    passes: {
+      redeemHeader: "x402-pass: <token>",
+      note: "Issued only after a verified Base settlement of a multi-run SKU; each redemption spends one run from the ledger.",
     },
   };
 }
@@ -507,7 +571,22 @@ x402Router.get("/metrics.json", (c) =>
 const paidHandler = async (c: any) => {
   const slug = c.req.query("slug") || "panstar-korea-nsr";
   const paymentHeader = c.req.header("x402-payment") || null;
-  if (!isWellFormedX402Payment(paymentHeader)) return paymentRequired(slug);
+  const passToken = (c.req.header("x402-pass") || "").trim() || null;
+
+  /* Two ways in: redeem a prepaid pass, or name one SKU's amount in the
+     payment header. A pass needs no new transaction per run. */
+  let sku = singleSku();
+  let redeemedPass: { remaining: number } | null = null;
+  if (passToken) {
+    const redeemed = consumePass(passToken);
+    if (!redeemed.ok) return paymentRequired(slug, { error: "Pass not redeemable", reason: redeemed.reason });
+    sku = skuById(redeemed.sku) || singleSku();
+    redeemedPass = { remaining: redeemed.remaining };
+  } else if (isWellFormedX402Payment(paymentHeader)) {
+    sku = skuFromHeader(paymentHeader);
+  } else {
+    return paymentRequired(slug);
+  }
 
   let bodySlug = slug;
   let bodyLocale = "";
@@ -534,27 +613,52 @@ const paidHandler = async (c: any) => {
   const txHash = (c.req.query("tx") || "").trim() || null;
   let settlement: Awaited<ReturnType<typeof verifySettlement>> | null = null;
   if (txHash) {
-    settlement = await verifySettlement(txHash, { payTo: PAY_WALLET, minAmount: 5 });
+    settlement = await verifySettlement(txHash, { payTo: PAY_WALLET, minAmount: sku.price });
     if (!settlement.verified) {
-      logDemand({ slug: bodySlug, locale, proof: "rejected", reason: settlement.reason });
+      logDemand({ slug: bodySlug, locale, proof: "rejected", reason: settlement.reason, sku: sku.id });
       return paymentRequired(bodySlug, {
         error: "Settlement not verified",
         settlement: { ...settlement, txHash },
-        hint: "The hash must be a successful Base transaction whose receipt contains a USDC transfer of at least 5 USDC to the pay wallet.",
-      });
+        hint: `The hash must be a successful Base transaction whose receipt contains a USDC transfer of at least ${sku.price} USDC to the pay wallet.`,
+      }, sku);
     }
   }
-  const receiptBlock = receiptFor(locale, { slug: bodySlug, txHash, settlement });
+  /* A multi-run SKU is prepaid value: its pass is issued only against a
+     verified settlement, never on a header alone, or anyone could mint
+     passes for free. */
+  let issuedPass: ReturnType<typeof issuePass> | null = null;
+  if (!redeemedPass && sku.runs > 1) {
+    if (!settlement?.verified) {
+      return paymentRequired(bodySlug, {
+        error: "Pack purchase requires a Base transaction hash",
+        sku: sku.id,
+        hint: `Pay ${sku.price} USDC, then retry with ?tx=<hash>: the pass is issued only after the receipt shows the transfer.`,
+      }, sku);
+    }
+    issuedPass = issuePass(sku);
+  }
+  const receiptBlock = receiptFor(locale, { slug: bodySlug, txHash, settlement, amountUsdc: sku.price });
   const fx = await panstarFx();
-  logDemand({ slug: bodySlug, locale, proof: settlement ? "onchain" : "header" });
+  logDemand({ slug: bodySlug, locale, proof: redeemedPass ? "pass" : settlement ? "onchain" : "header", sku: sku.id });
 
   /* A paid payload is per-buyer: a shared cache must never hand it to a
      requester who sent no payment header. */
   return c.json(
     {
-      ...fulfillPayload(bodySlug, paymentHeader as string, fx, settlement),
+      ...fulfillPayload(bodySlug, paymentHeader || `x402-pass:${sku.id}`, fx, settlement, sku),
       ts: receiptBlock.receipt.issuedAt,
       locale,
+      pass: redeemedPass
+        ? { redeemed: true, sku: sku.id, remaining: redeemedPass.remaining }
+        : issuedPass
+          ? { issued: true, sku: sku.id, runs: issuedPass.runs, expiresAt: new Date(issuedPass.expiresAt).toISOString(), token: encodePass(issuedPass), redeemHeader: "x402-pass: <token>" }
+          : null,
+      upsell: (() => {
+        const next = nextSku(sku);
+        return next
+          ? { sku: next.id, name: next.name, price: next.price, runs: next.runs, savePct: savingsPct(next), header: x402Header(PAY_WALLET, next.price), buy: `/x402/pay?sku=${encodeURIComponent(next.id)}` }
+          : null;
+      })(),
       ...receiptBlock,
     },
     200,

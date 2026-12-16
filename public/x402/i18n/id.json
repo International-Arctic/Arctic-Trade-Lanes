@@ -59,5 +59,14 @@
   "contact_heading": "Kontak",
   "contact_line": "collaborate@arctictradelanes.com · partners@arctictradelanes.com",
   "back_map": "Kembali ke peta langsung",
-  "footer_tag": "ArcticTradeLanes.com · pembayaran x402 · 5.00 USDC di Base"
+  "footer_tag": "ArcticTradeLanes.com · pembayaran x402 · 5.00 USDC di Base",
+  "ladder_heading": "Pilih paket Anda",
+  "ladder_note": "Satu daftar harga: paket dibayar sekali dan dipakai per eksekusi.",
+  "ladder_per_run": "{n} USDC per eksekusi",
+  "ladder_badge": "Hemat {pct}%",
+  "ladder_selected": "Dipilih",
+  "ladder_err": "Daftar harga tidak tersedia sekarang; eksekusi tunggal tetap bisa dibayar.",
+  "ladder_need_tx": "Pass diterbitkan setelah pembayaran: bayar {amount}, lalu buka lagi halaman ini dengan ?tx=<hash transaksi>.",
+  "ladder_pass_token": "Token pass (jaga kerahasiaannya): {token}",
+  "ladder_upsell": "Tingkat berikutnya: {name} seharga {price} USDC (hemat {pct}%)."
 }

@@ -59,5 +59,14 @@
   "contact_heading": "Kontakt",
   "contact_line": "collaborate@arctictradelanes.com · partners@arctictradelanes.com",
   "back_map": "Tilbage til livekortet",
-  "footer_tag": "ArcticTradeLanes.com · x402-checkout · 5.00 USDC på Base"
+  "footer_tag": "ArcticTradeLanes.com · x402-checkout · 5.00 USDC på Base",
+  "ladder_heading": "Vælg dit pass",
+  "ladder_note": "Én prisliste: et pass betales én gang og bruges kørsel for kørsel.",
+  "ladder_per_run": "{n} USDC pr. kørsel",
+  "ladder_badge": "Spar {pct}%",
+  "ladder_selected": "Valgt",
+  "ladder_err": "Prislisten er ikke tilgængelig lige nu; en enkelt kørsel kan stadig betales.",
+  "ladder_need_tx": "Et pas udstedes efter betaling: betal {amount}, og åbn derefter siden igen med ?tx=<transaktionshash>.",
+  "ladder_pass_token": "Pas-token (hold hemmeligt): {token}",
+  "ladder_upsell": "Næste trin: {name} for {price} USDC ({pct} % sparet)."
 }

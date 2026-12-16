@@ -59,5 +59,14 @@
   "contact_heading": "Kontakt",
   "contact_line": "collaborate@arctictradelanes.com · partners@arctictradelanes.com",
   "back_map": "Zpět na živou mapu",
-  "footer_tag": "ArcticTradeLanes.com · x402 pokladna · 5.00 USDC na Base"
+  "footer_tag": "ArcticTradeLanes.com · x402 pokladna · 5.00 USDC na Base",
+  "ladder_heading": "Vyberte si pass",
+  "ladder_note": "Jeden ceník: pass se platí jednou a čerpá se běh po běhu.",
+  "ladder_per_run": "{n} USDC za běh",
+  "ladder_badge": "Ušetřete {pct} %",
+  "ladder_selected": "Vybráno",
+  "ladder_err": "Ceník teď není dostupný; jeden běh lze stále zaplatit.",
+  "ladder_need_tx": "Průkaz se vydává po platbě: zaplaťte {amount} a znovu otevřete stránku s ?tx=<hash transakce>.",
+  "ladder_pass_token": "Token průkazu (uchovejte v tajnosti): {token}",
+  "ladder_upsell": "Další stupeň: {name} za {price} USDC (úspora {pct} %)."
 }

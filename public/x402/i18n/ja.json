@@ -59,5 +59,14 @@
   "contact_heading": "お問い合わせ",
   "contact_line": "collaborate@arctictradelanes.com · partners@arctictradelanes.com",
   "back_map": "ライブマップに戻る",
-  "footer_tag": "ArcticTradeLanes.com · x402 チェックアウト · Base 上の 5.00 USDC"
+  "footer_tag": "ArcticTradeLanes.com · x402 チェックアウト · Base 上の 5.00 USDC",
+  "ladder_heading": "パスを選択",
+  "ladder_note": "共通の価格表：パスは一度支払い、回ごとに利用します。",
+  "ladder_per_run": "1回 {n} USDC",
+  "ladder_badge": "{pct}% お得",
+  "ladder_selected": "選択中",
+  "ladder_err": "価格表を取得できません。単発の実行は引き続き支払えます。",
+  "ladder_need_tx": "パスは支払い後に発行されます：{amount} を支払い、?tx=<トランザクションハッシュ> を付けてこのページを開き直してください。",
+  "ladder_pass_token": "パストークン（厳重に保管）：{token}",
+  "ladder_upsell": "次の段階：{name} を {price} USDC で（{pct}% お得）。"
 }
