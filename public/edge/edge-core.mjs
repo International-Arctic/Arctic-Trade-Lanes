@@ -442,6 +442,36 @@ export class BM25Index {
     this.totalLen = 0;
     this.tombstones = new Set();
     this.ids = new Set(); // ids of rows physically present (tombstoned rows stay until compact)
+    this._post = null; // lazy inverted index: term -> Int32Array of doc row indices
+    this._scores = null; // scratch accumulators, reused across searches
+    this._kden = null;
+    this._stamp = null;
+    this._gen = 0;
+  }
+
+  /**
+   * Term -> row indices, built once per mutation generation. Search then
+   * touches only documents that contain a query term instead of scoring
+   * every row, which is what keeps a large index sub-millisecond.
+   */
+  postings() {
+    if (this._post) return this._post;
+    const post = new Map();
+    for (let i = 0; i < this.docs.length; i++) {
+      const doc = this.docs[i];
+      for (const [t, count] of doc.tf) {
+        let e = post.get(t);
+        if (!e) post.set(t, (e = { ids: [], tf: [], ttl: [] }));
+        e.ids.push(i);
+        e.tf.push(count);
+        e.ttl.push(doc.titleTf && doc.titleTf.has(t) ? 1 : 0);
+      }
+    }
+    for (const [t, e] of post) {
+      post.set(t, { ids: Int32Array.from(e.ids), tf: Float32Array.from(e.tf), ttl: Uint8Array.from(e.ttl) });
+    }
+    this._post = post;
+    return post;
   }
 
   /** Adds documents. Re-adding an id replaces its previous row (upsert, not duplicate). */
@@ -476,6 +506,7 @@ export class BM25Index {
       this.ids.add(String(doc.id));
       this.totalLen += toks.length;
     }
+    this._post = null;
     return this;
   }
 
@@ -509,6 +540,7 @@ export class BM25Index {
       this.totalLen += d.len;
       for (const t of d.tf.keys()) this.df.set(t, (this.df.get(t) || 0) + 1);
     }
+    this._post = null;
     return removed;
   }
 
@@ -536,6 +568,7 @@ export class BM25Index {
       this.totalLen += d.len;
       for (const t of d.tf.keys()) this.df.set(t, (this.df.get(t) || 0) + 1);
     }
+    this._post = null;
     return evicted;
   }
 
@@ -548,43 +581,108 @@ export class BM25Index {
     if (!q.length || !this.docs.length) return [];
     const n = this.docs.length;
     const avg = this.avgdl || 1;
-    const scored = [];
-    for (const doc of this.docs) {
-      if (this.tombstones.has(doc.id)) continue;
-      let score = 0;
-      for (const term of q) {
-        const tf = doc.tf.get(term) || 0;
-        if (!tf) continue;
-        const df = this.df.get(term) || 0;
-        const idf = Math.log(1 + (n - df + 0.5) / (df + 0.5));
-        const boosted = (doc.titleTf?.get(term) || 0) > 0 ? tf * this.titleBoost : tf;
-        score += idf * ((boosted * (this.k1 + 1)) / (boosted + this.k1 * (1 - this.b + this.b * (doc.len / avg))));
-      }
-      if (score > 0) scored.push({ id: doc.id, score, text: doc.text, meta: doc.meta });
+    const post = this.postings();
+    const terms = [];
+    for (const term of q) {
+      const e = post.get(term);
+      const df = this.df.get(term) || 0;
+      if (!e || !df) continue;
+      terms.push([e, Math.log(1 + (n - df + 0.5) / (df + 0.5))]);
     }
-    scored.sort((a, b) => b.score - a.score);
-    return scored.slice(0, k);
+    if (!terms.length) return [];
+    const nslots = Math.max(64, n);
+    const scores = this._scores && this._scores.length >= n ? this._scores : (this._scores = new Float64Array(nslots));
+    const kden = this._kden && this._kden.length >= n ? this._kden : (this._kden = new Float64Array(nslots));
+    const stamp = this._stamp && this._stamp.length >= n ? this._stamp : (this._stamp = new Int32Array(nslots));
+    const gen = ++this._gen;
+    const { k1, b, titleBoost } = this;
+    const docs = this.docs;
+    const tomb = this.tombstones.size ? this.tombstones : null;
+    for (const [e, idf] of terms) {
+      const ids = e.ids, tfs = e.tf, ttl = e.ttl;
+      for (let j = 0; j < ids.length; j++) {
+        const i = ids[j];
+        if (tomb && tomb.has(docs[i].id)) continue;
+        const doc = docs[i];
+        const kd = stamp[i] === gen ? kden[i] : (kden[i] = k1 * (1 - b + b * (doc.len / avg)), stamp[i] = gen, kden[i]);
+        const tf = tfs[j];
+        const boosted = ttl[j] ? tf * titleBoost : tf;
+        scores[i] += idf * ((boosted * (k1 + 1)) / (boosted + kd));
+      }
+    }
+    const out = [];
+    // One pass in row order collects and clears: ties keep document order,
+    // exactly like the previous stable sort, without a touched list or sort.
+    if (k > 0) {
+      const top = [];
+      for (let i = 0; i < n; i++) {
+        const s = scores[i];
+        if (s !== 0) scores[i] = 0;
+        if (!(s > 0)) continue;
+        if (top.length >= k && s <= top[top.length - 1].score) continue;
+        let pos = top.length;
+        while (pos > 0 && top[pos - 1].score < s) pos--;
+        top.splice(pos, 0, { i, score: s });
+        if (top.length > k) top.pop();
+      }
+      for (const t of top) {
+        const doc = docs[t.i];
+        out.push({ id: doc.id, score: t.score, text: doc.text, meta: doc.meta });
+      }
+    } else {
+      const all = [];
+      for (let i = 0; i < n; i++) {
+        const s = scores[i];
+        if (s !== 0) scores[i] = 0;
+        if (s > 0) all.push({ id: docs[i].id, score: s, text: docs[i].text, meta: docs[i].meta });
+      }
+      all.sort((a, b) => b.score - a.score);
+      out.push(...all.slice(0, k));
+    }
+    return out;
   }
 
+  /**
+   * v3 shares one vocabulary across all documents: each term string is
+   * written once and every tf row is a flat [termIdx, count, ...] pair list,
+   * which is a fraction of the v2 size that repeated the strings per doc.
+   * v2 payloads still load through fromJSON.
+   */
   toJSON() {
-    return {
-      v: 2,
-      k1: this.k1,
-      b: this.b,
-      titleBoost: this.titleBoost,
-      totalLen: this.totalLen,
-      tombstones: [...this.tombstones],
-      docs: this.docs.map((d) => ({ id: d.id, text: d.text, meta: d.meta, len: d.len, tf: [...d.tf], titleTf: [...(d.titleTf || new Map())] })),
+    const vocab = [];
+    const termIdx = new Map();
+    const index = (t) => {
+      let i = termIdx.get(t);
+      if (i === undefined) { i = vocab.length; vocab.push(t); termIdx.set(t, i); }
+      return i;
     };
+    const docs = this.docs.map((d) => {
+      const tf = [];
+      for (const [t, c] of d.tf) tf.push(index(t), c);
+      const titleTf = [];
+      for (const [t, c] of d.titleTf || new Map()) titleTf.push(index(t), c);
+      return { id: d.id, text: d.text, meta: d.meta, len: d.len, tf, titleTf };
+    });
+    return { v: 3, k1: this.k1, b: this.b, titleBoost: this.titleBoost, totalLen: this.totalLen, tombstones: [...this.tombstones], vocab, docs };
   }
 
   static fromJSON(json) {
     const idx = new BM25Index({ k1: json?.k1, b: json?.b, titleBoost: json?.titleBoost });
     idx.totalLen = json?.totalLen || 0;
     idx.tombstones = new Set(json?.tombstones || []);
+    const vocab = Array.isArray(json?.vocab) ? json.vocab : null;
+    const toMap = (pairs) => {
+      const m = new Map();
+      if (!pairs) return m;
+      if (vocab) for (let i = 0; i + 1 < pairs.length; i += 2) m.set(vocab[pairs[i]], pairs[i + 1]);
+      else for (const [t, c] of pairs) m.set(t, c);
+      return m;
+    };
     for (const d of json?.docs || []) {
-      idx.docs.push({ id: d.id, text: d.text, meta: d.meta, len: d.len, tf: new Map(d.tf), titleTf: new Map(d.titleTf || []) });
-      for (const t of d.tf) idx.df.set(t[0], (idx.df.get(t[0]) || 0) + 1);
+      const tf = toMap(d.tf);
+      idx.docs.push({ id: d.id, text: d.text, meta: d.meta, len: d.len, tf, titleTf: toMap(d.titleTf) });
+      idx.ids.add(String(d.id));
+      for (const t of tf.keys()) idx.df.set(t, (idx.df.get(t) || 0) + 1);
     }
     return idx;
   }
@@ -605,6 +703,22 @@ function fnv1a(text) {
   const s = String(text ?? "");
   for (let i = 0; i < s.length; i++) {
     h ^= s.charCodeAt(i);
+    h = Math.imul(h, 0x01000193);
+  }
+  return h >>> 0;
+}
+
+/** fnv1a over `a + " " + b` without building the string. */
+function fnv1aPair(a, b) {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < a.length; i++) {
+    h ^= a.charCodeAt(i);
+    h = Math.imul(h, 0x01000193);
+  }
+  h ^= 32;
+  h = Math.imul(h, 0x01000193);
+  for (let i = 0; i < b.length; i++) {
+    h ^= b.charCodeAt(i);
     h = Math.imul(h, 0x01000193);
   }
   return h >>> 0;
@@ -653,7 +767,7 @@ export function hashEmbedding(text, { dim = 256 } = {}) {
     acc[h % d] += (h >>> 16) & 1 ? -1 : 1;
   }
   for (let j = 0; j < toks.length - 1; j++) {
-    const h = fnv1a(`${toks[j]} ${toks[j + 1]}`);
+    const h = fnv1aPair(toks[j], toks[j + 1]);
     acc[h % d] += ((h >>> 16) & 1 ? -1 : 1) * 0.5;
   }
   let norm = 0;
@@ -719,6 +833,22 @@ export class VectorIndex {
     this.dim = dim | 0;
     this.docs = [];
     this.byId = new Map();
+    this._flat = null; // lazy contiguous copy for the scan: Int8Array rows + scales
+  }
+
+  /** Rows packed side by side, so a search scans contiguous memory. */
+  flatData() {
+    if (this._flat) return this._flat;
+    const dim = this.dim, m = this.docs.length;
+    const rows = new Int8Array(m * dim);
+    const scales = new Float64Array(m);
+    for (let r = 0; r < m; r++) {
+      const row = this.docs[r];
+      rows.set(row.q, r * dim);
+      scales[r] = row.scale;
+    }
+    this._flat = { rows, scales };
+    return this._flat;
   }
 
   get size() {
@@ -738,6 +868,7 @@ export class VectorIndex {
       const row = { id, q, scale, text: item.text || "", meta: item.meta || null };
       this.docs.push(row);
       this.byId.set(id, row);
+      this._flat = null;
       added++;
     }
     return added;
@@ -748,6 +879,7 @@ export class VectorIndex {
     if (!row) return false;
     this.byId.delete(String(id));
     this.docs = this.docs.filter((d) => d !== row);
+    this._flat = null;
     return true;
   }
 
@@ -762,10 +894,52 @@ export class VectorIndex {
   search(query, { k = 8, minScore = -1 } = {}) {
     const qv = normalizeVec(query);
     if (!qv || qv.length !== this.dim || !this.docs.length) return [];
+    const dim = this.dim;
+    const docs = this.docs;
+    if (k > 0) {
+      const cap = Math.floor(k);
+      if (!cap) return [];
+      const { rows, scales } = this.flatData();
+      // A hash embedding is mostly zeros: skip them, in ascending index order,
+      // so the sum is bit-identical to the full loop.
+      const nz = [];
+      for (let i = 0; i < dim; i++) if (qv[i] !== 0) nz.push(i);
+      const sparse = nz.length * 2 <= dim;
+      const top = [];
+      for (let r = 0; r < docs.length; r++) {
+        const off = r * dim;
+        let dot = 0;
+        if (sparse) {
+          for (let j = 0; j < nz.length; j++) {
+            const i = nz[j];
+            dot += rows[off + i] * qv[i];
+          }
+        } else {
+          for (let i = 0; i < dim; i++) dot += rows[off + i] * qv[i];
+        }
+        const score = dot * scales[r];
+        if (!(score >= minScore)) continue;
+        if (top.length >= cap) {
+          const last = top[top.length - 1];
+          if (score < last.score || (score === last.score && docs[r].id > last.id)) continue;
+        }
+        const id = docs[r].id;
+        let lo = 0, hi = top.length;
+        while (lo < hi) {
+          const mid = (lo + hi) >> 1;
+          const m = top[mid];
+          if (m.score > score || (m.score === score && m.id < id)) lo = mid + 1;
+          else hi = mid;
+        }
+        top.splice(lo, 0, { id, score, text: docs[r].text, meta: docs[r].meta });
+        if (top.length > cap) top.pop();
+      }
+      return top;
+    }
     const scored = [];
-    for (const row of this.docs) {
+    for (const row of docs) {
       let dot = 0;
-      for (let i = 0; i < this.dim; i++) dot += row.q[i] * qv[i];
+      for (let i = 0; i < dim; i++) dot += row.q[i] * qv[i];
       const score = dot * row.scale;
       if (score >= minScore) scored.push({ id: row.id, score, text: row.text, meta: row.meta });
     }

@@ -89,7 +89,27 @@ describe("BM25Index", () => {
     const idx = new BM25Index();
     idx.add(docs);
     expect(idx.search("   ")).toEqual([]);
+  });  test("serialises compactly with a shared vocabulary and still reads the v2 format", () => {
+    const idx = new BM25Index();
+    idx.add(docs);
+    const json = idx.toJSON();
+    expect(json.v).toBe(3);
+    expect(Array.isArray(json.vocab)).toBe(true);
+    expect(json.vocab).toContain("route");
+    const restored = BM25Index.fromJSON(JSON.parse(JSON.stringify(json)));
+    expect(restored.search("greek fleet", { k: 3 })).toEqual(idx.search("greek fleet", { k: 3 }));
+    const legacy = { v: 2, k1: idx.k1, b: idx.b, titleBoost: idx.titleBoost, totalLen: idx.totalLen, tombstones: [], docs: idx.docs.map((d) => ({ id: d.id, text: d.text, meta: d.meta, len: d.len, tf: [...d.tf], titleTf: [...d.titleTf] })) };
+    const fromV2 = BM25Index.fromJSON(legacy);
+    expect(fromV2.search("ice class Northern Sea Route Korea", { k: 2 })).toEqual(idx.search("ice class Northern Sea Route Korea", { k: 2 }));
   });
+  test("a restored index still deletes by id", () => {
+    const idx = new BM25Index();
+    idx.add(docs);
+    const restored = BM25Index.fromJSON(JSON.parse(JSON.stringify(idx.toJSON())));
+    expect(restored.delete("greek")).toBe(1);
+    expect(restored.search("greek fleet", { k: 3 }).some((h) => h.id === "greek")).toBe(false);
+  });
+
 });
 
 describe("detectCapabilities + chooseModel", () => {
