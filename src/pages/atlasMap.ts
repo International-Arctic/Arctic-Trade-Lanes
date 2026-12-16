@@ -51,6 +51,7 @@ const LAYERS: LayerCfg[] = [
   { id: "cities", label: "Cities", color: "#cbd5e1", group: "land", on: true },
   { id: "lanes", label: "Lanes", color: "#38bdf8", group: "land", on: true },
   { id: "programs", label: "Programmes", color: "#94a3b8", group: "programs", on: false },
+  { id: "funds", label: "Capital", color: "#fde047", group: "land", on: true },
 ];
 const BY_LAYER = new Map(LAYERS.map((l) => [l.id, l]));
 
@@ -91,6 +92,8 @@ const G: Record<string, string> = {
   grant:
     '<path d="M6 2 H16 L19 5 V22 H6 Z" fill="none" stroke-width="2"/><path d="M9 7 H16 M9 11 H16 M9 15 H13" fill="none" stroke-width="1.8"/><circle cx="15" cy="18" r="3.4" fill="none" stroke-width="1.8"/>',
   dot: '<circle cx="12" cy="12" r="5.5"/>',
+  bank:
+    '<path d="M2 9 L12 3 L22 9 Z"/><path d="M4 11 H20 V13 H4 Z"/><path d="M5 14 H7 V20 H5 Z"/><path d="M9 14 H11 V20 H9 Z"/><path d="M13 14 H15 V20 H13 Z"/><path d="M17 14 H19 V20 H17 Z"/><path d="M2 21 H22 V23 H2 Z"/>',
 };
 
 const TANKER_CARGO: Record<string, string> = {};
@@ -116,6 +119,7 @@ function glyphFor(layer: string, p: Record<string, any>): string {
   if (layer === "rescue") return "heli";
   if (layer === "cities") return "city";
   if (layer === "programs") return "grant";
+  if (layer === "funds") return "bank";
   return "dot";
 }
 
@@ -131,6 +135,7 @@ const KEEP: Record<string, string[]> = {
   rescue: ["type", "city", "capacity"],
   cities: ["region", "population", "gdp_usd"],
   programs: ["type", "status", "city"],
+  funds: ["AUM (USD bn)", "AUM (local)", "AUM as of", "Manager", "Founded", "Assets", "Arctic assets", "Arctic relevance", "Label", "Confidence"],
   lanes: ["difficulty", "distance_nm", "icebreaker_required", "season"],
 };
 
@@ -393,7 +398,7 @@ footer a{color:#7fa4b8;text-decoration:none}
 <div class="hero">
   <div>
     <h1>Arctic asset map</h1>
-    <p>Every atlas layer as a pictogram: ports and harbours, shipyards, icebreakers, tankers, airports and jets, industry, rail, rescue helicopters and cities, with the 27 trade lanes drawn underneath. Tap a pin for its sourced fields; the fact page is one click away.</p>
+    <p>Every atlas layer as a pictogram: ports and harbours, shipyards, icebreakers, tankers, airports and jets, industry, rail, rescue helicopters and cities, plus Arctic pension and sovereign wealth capital, with the 27 trade lanes drawn underneath, and the pension and sovereign wealth capital behind them. Tap a pin for its sourced fields; the fact page is one click away.</p>
   </div>
   <div class="sum"><b>${total}</b> mapped assets · ${Object.keys(counts).length} layers<br>OpenFreeMap / OpenStreetMap basemap</div>
 </div>
@@ -412,7 +417,7 @@ footer a{color:#7fa4b8;text-decoration:none}
   <div id="empty" hidden role="status"><span>No assets match this filter.</span><button type="button" id="emptyReset">Reset</button></div>
 </main>
 <footer>
-  <span>Atlas: <a href="/atlas/atlas.geojson">atlas.geojson</a> · <a href="/atlas/atlas.manifest.json">manifest</a> · <a href="/data/ports.csv">ports.csv</a> · <a href="/data/arctic_industrial_facilities.csv">facilities.csv</a></span>
+  <span>Atlas: <a href="/atlas/atlas.geojson">atlas.geojson</a> · <a href="/atlas/atlas.manifest.json">manifest</a> · <a href="/data/ports.csv">ports.csv</a> · <a href="/data/arctic_industrial_facilities.csv">facilities.csv</a> · <a href="/data/arctic_pension_sovereign_funds.csv">funds.csv</a></span>
   <span>Basemap OpenFreeMap / OpenStreetMap · icons are class badges, not photographs · every row is a sourced public record</span>
 </footer>
 <script>

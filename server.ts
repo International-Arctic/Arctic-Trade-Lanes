@@ -44,6 +44,7 @@ import { MANIFEST_ETAG, MANIFEST_JSON, canonicalOrigin } from "./src/platform/re
 // same-origin proxy to the $UM-Radar people feed and its two paid intents.
 import { peopleMapJson, peopleMapPage } from "./src/pages/peopleMap";// ATLAS-MAP-20261214: the all-asset icon map behind /arctic-economic-atlas (ports, ships, tankers, planes, industry, rail, rescue, lanes).
 import { atlasMapPage } from "./src/pages/atlasMap";
+import { fundsJson, fundsPage } from "./src/pages/fundsMap";
 import { joinPage, joinSitemap, JOIN_LOCALES } from "./src/pages/join";
 import { contributePage, contributeSitemap } from "./src/pages/contribute";
 // EDGE-20261212: local-first intelligence surface (capability probe, offline BM25 search, local OpenAI-compatible chat).
@@ -314,6 +315,7 @@ app.get("/api/platform.json", (c) => {
  * already advertises. All additive.
  */
 app.get("/people-map", () => peopleMapPage());app.get("/arctic-economic-atlas", () => atlasMapPage());
+app.get("/funds", (c) => c.html(fundsPage()));app.get("/api/funds.json", (c) => cachedJson(c, "funds", () => Response.json(fundsJson())));
 // DP-WORLD-20261207: DP World global port network layer (public/dpworld/* data).
 app.get("/dp-world", (c) => c.html(dpWorldPage()));
 app.get("/map/people", () => peopleMapPage());
