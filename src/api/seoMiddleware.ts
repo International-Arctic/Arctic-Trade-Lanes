@@ -95,6 +95,12 @@ const ROUTE_SEO: Record<string, RouteSeo> = {
       "The Arctic economic atlas: 155 ports, 27 lanes, 109 industry sites, 69 shipyards, 713 programmes, 103 cities and 51 tankers mapped on an EPSG:3996 polar projection with live GeoJSON export.",
     jsonLdType: "Dataset",
   },
+  "/funds": {
+    title: "Arctic pension and sovereign wealth funds — capital map · ArcticTradeLanes.com",
+    description:
+      "The Arctic capital map: pension funds and sovereign wealth funds with their assets under management, Arctic holdings, managers, HQ coordinates, confidence and sources, published as an open dataset and atlas layer.",
+    jsonLdType: "Dataset",
+  },
   "/china-polar-silk-road": {
     title: "China Polar Silk Road — route and capacity intelligence · ArcticTradeLanes.com",
     description:
@@ -483,6 +489,7 @@ export const SITEMAP_ROUTES = [
   "/opportunity",
   "/arctic-economic-atlas",
   "/china-polar-silk-road",
+  "/funds",
 ] as const;
 
 /**
