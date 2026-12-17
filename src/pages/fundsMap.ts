@@ -212,3 +212,261 @@ footer.top{border-top:1px solid var(--line);margin-top:30px;font-size:13px;color
 </body>
 </html>`;
 }
+
+export function fundPage(id: string): string | null {
+  const list = funds();
+  const f = list.find((x) => x.program_id.toLowerCase() === id.toLowerCase());
+  if (!f) return null;
+  const peers = list.filter((x) => x.program_id !== f.program_id && x.country === f.country);
+  const title = `${f.program_name} · ${usd(f.aum_usd_bn)} AUM · Arctic capital`;
+  const desc = `${f.program_name}: ${f.program_type} headquartered in ${f.city}, ${f.country}. ${usd(f.aum_usd_bn)} disclosed AUM${f.aum_local ? ` (${f.aum_local})` : ""}. Arctic relevance: ${f.arctic_relevance}`.slice(0, 300);
+  const url = `${ORIGIN}/funds/${f.program_id}`;
+  const ld = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        name: f.program_name,
+        url: f.official_url || url,
+        foundingDate: f.founded || undefined,
+        address: { "@type": "PostalAddress", addressLocality: f.city, addressCountry: f.country },
+      },
+      {
+        "@type": "WebPage",
+        name: title,
+        description: desc,
+        url,
+        isPartOf: { "@type": "WebSite", name: "ArcticTradeLanes", url: ORIGIN },
+        about: { "@type": "Organization", name: f.program_name },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "ArcticTradeLanes", item: `${ORIGIN}/` },
+          { "@type": "ListItem", position: 2, name: "Arctic pension and sovereign wealth funds", item: `${ORIGIN}/funds` },
+          { "@type": "ListItem", position: 3, name: f.program_name, item: url },
+        ],
+      },
+    ],
+  };
+
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(desc)}">
+<link rel="canonical" href="${url}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:url" content="${url}">
+<meta property="og:site_name" content="ArcticTradeLanes">
+<script type="application/ld+json">${JSON.stringify(ld)}</script>
+<style>
+:root{color-scheme:dark;--bg:#07121f;--fg:#e6eef7;--mut:#8fa6bb;--line:#18324d;--card:#0b1a2b;--acc:#7cc8ff;--gold:#fde047}
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--fg)}
+a{color:var(--acc)}header.top,main,footer.top{max-width:1100px;margin:0 auto;padding:14px 18px}
+header.top{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;border-bottom:1px solid var(--line)}
+header.top .brand{font-weight:700;color:var(--fg);text-decoration:none}nav a{margin-right:14px;text-decoration:none;font-size:15px}
+.crumbs{font-size:13px;color:var(--mut);margin:18px 0 0}.crumbs a{color:var(--mut)}
+h1{font-size:clamp(26px,4vw,40px);line-height:1.15;margin:10px 0 6px;text-wrap:balance}
+.sub{color:var(--mut);margin:0}
+.hero{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:flex-end;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:18px 20px;margin:20px 0}
+.hero .aum b{display:block;font-size:34px;color:var(--gold);line-height:1.1}.hero .aum span{font-size:13px;color:var(--mut)}
+.badge{font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;border:1px solid}
+.badge.ok{color:#86efac;border-color:#14532d;background:#052e16}.badge.mid{color:#fde047;border-color:#713f12;background:#1c1917}.badge.low{color:#fca5a5;border-color:#7f1d1d;background:#1f1315}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px 24px;margin:18px 0}
+dt{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}dd{margin:0}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.btn{color:var(--fg);background:#173550;border:1px solid var(--line);border-radius:8px;padding:8px 13px;text-decoration:none;font-size:14px}
+.btn.gold{border-color:#5a4a1d;color:var(--gold)}
+h2{font-size:20px;margin:26px 0 8px}
+ul.peers{list-style:none;padding:0;margin:0}ul.peers li{border-bottom:1px solid var(--line);padding:9px 0;display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between}
+ul.peers .m{color:var(--gold)}
+footer.top{border-top:1px solid var(--line);margin-top:30px;font-size:13px;color:var(--mut)}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/">ArcticTradeLanes</a>
+  <nav><a href="/arctic-economic-atlas">Atlas map</a><a href="/people-map">People map</a><a href="/funds">Funds</a><a href="/atlas/atlas.geojson">GeoJSON</a></nav>
+</header>
+<main>
+  <p class="crumbs"><a href="/">ArcticTradeLanes</a> / <a href="/funds">Arctic capital</a> / ${esc(f.program_name)}</p>
+  <h1>${esc(f.program_name)}</h1>
+  <p class="sub">${esc(f.program_type)} · ${esc(f.city)}, ${esc(f.country)} · founded ${esc(f.founded || "n/d")} · ${esc(f.program_id)}</p>
+  <div class="hero">
+    <div class="aum"><b>${esc(usd(f.aum_usd_bn))}</b><span>disclosed AUM${f.aum_local ? ` · ${esc(f.aum_local)}` : ""}${f.aum_as_of ? ` · as of ${esc(f.aum_as_of)}` : ""}</span></div>
+    <span class="badge ${tone(f.label)}">${esc(f.label || "UNRATED")} · confidence ${esc(f.confidence)}/100</span>
+  </div>
+  <dl>
+    <div><dt>Manager</dt><dd>${esc(f.operator)}</dd></div>
+    <div><dt>Headquarters</dt><dd>${esc(f.city)}, ${esc(f.country)} · ${esc(f.latitude)}, ${esc(f.longitude)}</dd></div>
+    <div><dt>Assets</dt><dd>${esc(f.key_benefits)}</dd></div>
+    <div><dt>Arctic assets</dt><dd>${esc(f.arctic_assets)}</dd></div>
+    <div><dt>Arctic relevance</dt><dd>${esc(f.arctic_relevance)}</dd></div>
+    <div><dt>Last verified</dt><dd>${esc(f.last_verified)}</dd></div>
+  </dl>
+  <div class="actions">
+    ${f.official_url ? `<a class="btn gold" href="${esc(f.official_url)}" rel="noopener" target="_blank">Official website →</a>` : ""}
+    <a class="btn" href="/arctic-economic-atlas?focus=${encodeURIComponent(f.program_id)}&amp;layer=funds#z=4">Show on the atlas map →</a>
+    <a class="btn" href="/funds">All 48 funds →</a>
+    <a class="btn" href="/data/arctic_pension_sovereign_funds.csv" download>CSV dataset →</a>
+    ${links(f.sources)}
+  </div>
+  <h2>${peers.length ? `Other ${esc(f.country)} funds on ArcticTradeLanes` : "Notes"}</h2>
+  ${peers.length ? `<ul class="peers">${peers.map((p) => `<li><a href="/funds/${esc(p.program_id)}">${esc(p.program_name)}</a><span class="m">${esc(usd(p.aum_usd_bn))}</span></li>`).join("")}</ul>` : `<p class="sub">Every figure is reproduced from public filings and official reports; see the sources above.</p>`}
+  <p class="sub" style="margin-top:20px">Method: publicly reported AUM only; USD is an approximate conversion where the source reports local currency only. Confidence follows the ATL scale (90-100 multi-source/official, 70-89 two sources, 40-69 single source, 0-39 speculative). Arctic assets list a holding only where a filing, project shareholder list or fund disclosure names it.</p>
+</main>
+<footer class="top">
+  <span>ArcticTradeLanes.com · Arctic GIS OSINT atlas · <a href="/funds">funds</a> · <a href="/data/arctic_pension_sovereign_funds.csv">CSV</a> · <a href="/api/funds.json">JSON</a></span>
+</footer>
+</body>
+</html>`;
+}
+
+export function fundsSitemap(): string {
+  const urls = [`${ORIGIN}/funds`, ...funds().map((f) => `${ORIGIN}/funds/${f.program_id}`)];
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.map((u) => `  <url><loc>${u}</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>${u.endsWith("/funds") ? "0.9" : "0.7"}</priority></url>`).join("\n")}
+</urlset>`;
+}
+
+/**
+ * /funds/<PROGRAM_ID> (2026-12-17) -- one permanent URL per mapped fund.
+ * Additive: the list page above is untouched. Each page carries its own
+ * canonical, title, description and JSON-LD so the 48 records are indexable
+ * individually, and links the fund's official website plus its ATL peers.
+ */
+const FUND_PAGE_CSS = `
+:root{color-scheme:dark;--bg:#07121f;--fg:#e6eef7;--mut:#8fa6bb;--line:#18324d;--card:#0b1a2b;--acc:#7cc8ff;--gold:#fde047}
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--fg)}
+a{color:var(--acc)}
+header.top,main,footer.top{max-width:1100px;margin:0 auto;padding:14px 18px}
+header.top{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;border-bottom:1px solid var(--line)}
+header.top .brand{font-weight:700;color:var(--fg);text-decoration:none}
+nav a{margin-right:14px;text-decoration:none;font-size:15px}
+.crumbs{font-size:13px;color:var(--mut);margin:18px 0 0}.crumbs a{color:var(--mut)}
+h1{font-size:clamp(26px,3.6vw,38px);line-height:1.15;margin:10px 0 6px;text-wrap:balance}
+.sub{color:var(--mut);margin:0}
+.hero{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between;margin:20px 0;padding:18px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.hero .big{font-size:34px;color:var(--gold);font-weight:600;line-height:1.1}
+.hero .loc{color:var(--mut);font-size:14px;margin-top:4px}
+.badge{font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;border:1px solid}
+.badge.ok{color:#86efac;border-color:#14532d;background:#052e16}.badge.mid{color:#fde047;border-color:#713f12;background:#1c1917}.badge.low{color:#fca5a5;border-color:#7f1d1d;background:#1f1315}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px 22px;margin:18px 0}
+dt{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}dd{margin:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0}
+.card h2{font-size:17px;margin:0 0 8px}
+.row{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+.btn{color:var(--fg);background:#173550;border:1px solid var(--line);border-radius:8px;padding:6px 11px;text-decoration:none;font-size:14px}
+ul.peers{margin:6px 0 0;padding-left:18px}ul.peers li{margin:4px 0}
+footer.top{border-top:1px solid var(--line);margin-top:30px;font-size:13px;color:var(--mut)}
+`;
+
+export function fundPage(idRaw: string): string | null {
+  const id = String(idRaw || "").trim().toUpperCase();
+  const all = funds();
+  const f = all.find((x) => String(x.program_id || "").toUpperCase() === id);
+  if (!f) return null;
+  const peers = all.filter((x) => x.country === f.country && x.program_id !== f.program_id);
+  const url = `${ORIGIN}/funds/${f.program_id}`;
+  const aumTxt = usd(f.aum_usd_bn);
+  const desc = `${f.program_name}: ${f.program_type} headquartered in ${f.city}, ${f.country}; ${aumTxt} disclosed AUM${f.aum_local ? ` (${f.aum_local})` : ""}. Manager ${f.operator}. Arctic holdings and relevance, sourced from public filings.`;
+  const ld = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: `${f.program_name} · Arctic capital`,
+    url,
+    description: desc,
+    isPartOf: { "@type": "Dataset", name: "Arctic pension and sovereign wealth funds", url: `${ORIGIN}/funds` },
+    mainEntity: {
+      "@type": "InvestmentFund",
+      name: f.program_name,
+      url: f.official_url,
+      sameAs: f.official_url,
+      fundManager: { "@type": "Organization", name: f.operator },
+      location: { "@type": "Place", name: `${f.city}, ${f.country}`, geo: { "@type": "GeoCoordinates", latitude: Number(f.latitude), longitude: Number(f.longitude) } },
+      foundingDate: f.founded,
+    },
+    breadcrumb: {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "ArcticTradeLanes", item: ORIGIN },
+        { "@type": "ListItem", position: 2, name: "Funds", item: `${ORIGIN}/funds` },
+        { "@type": "ListItem", position: 3, name: f.program_name, item: url },
+      ],
+    },
+  };
+
+  const peerLis = peers.length
+    ? peers.map((p) => `<li><a href="/funds/${esc(p.program_id)}">${esc(p.program_name)}</a> <span style="color:var(--mut)">· ${esc(usd(p.aum_usd_bn))}</span></li>`).join("")
+    : `<li style="color:var(--mut)">No other mapped fund is headquartered in ${esc(f.country)}.</li>`;
+
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(f.program_name)} · ${esc(f.country)} · Arctic capital</title>
+<meta name="description" content="${esc(desc.slice(0, 300))}">
+<link rel="canonical" href="${url}">
+<meta property="og:type" content="article">
+<meta property="og:title" content="${esc(f.program_name)} · Arctic capital">
+<meta property="og:description" content="${esc(desc.slice(0, 300))}">
+<meta property="og:url" content="${url}">
+<script type="application/ld+json">${JSON.stringify(ld)}</script>
+<style>${FUND_PAGE_CSS}</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/">ArcticTradeLanes</a>
+  <nav><a href="/arctic-economic-atlas">Atlas map</a><a href="/people-map">People map</a><a href="/funds">Funds</a><a href="/atlas/atlas.geojson">GeoJSON</a></nav>
+</header>
+<main>
+  <div class="crumbs"><a href="/">Home</a> / <a href="/funds">Arctic funds</a> / ${esc(f.program_id)}</div>
+  <h1>${esc(f.program_name)}</h1>
+  <p class="sub">${esc(f.program_type)} · ${esc(f.city)}, ${esc(f.country)} · founded ${esc(f.founded || "n/d")} · mapped as ${esc(f.program_id)}</p>
+  <div class="hero">
+    <div>
+      <div class="big">${esc(aumTxt)}</div>
+      <div class="loc">${esc(f.aum_local || "")}${f.aum_local && f.aum_as_of ? " · " : ""}${esc(f.aum_as_of || "")} · disclosed AUM, as of the date shown</div>
+    </div>
+    <span class="badge ${tone(f.label)}">${esc(f.label || "UNRATED")} · confidence ${esc(f.confidence)}/100</span>
+  </div>
+  <dl>
+    <div><dt>Manager</dt><dd>${esc(f.operator)}</dd></div>
+    <div><dt>Headquarters</dt><dd>${esc(f.city)}, ${esc(f.country)} · ${esc(f.latitude)}, ${esc(f.longitude)}</dd></div>
+    <div><dt>Assets</dt><dd>${esc(f.key_benefits)}</dd></div>
+    <div><dt>Arctic assets</dt><dd>${esc(f.arctic_assets)}</dd></div>
+    <div><dt>Arctic relevance</dt><dd>${esc(f.arctic_relevance)}</dd></div>
+    <div><dt>Last verified</dt><dd>${esc(f.last_verified)}</dd></div>
+  </dl>
+  <div class="card">
+    <h2>Official website and sources</h2>
+    <div class="row">
+      <a class="btn" href="${esc(f.official_url)}" rel="noopener" target="_blank">${esc(f.official_url)} →</a>
+      <a class="btn" href="/arctic-economic-atlas?focus=${encodeURIComponent(f.program_id)}&amp;layer=funds#z=4">Show on the Arctic atlas →</a>
+      <a class="btn" href="/data/arctic_pension_sovereign_funds.csv" download>Download the dataset (CSV)</a>
+    </div>
+    <p>${links(f.sources)}</p>
+  </div>
+  <div class="card">
+    <h2>Other mapped funds in ${esc(f.country)}</h2>
+    <ul class="peers">${peerLis}</ul>
+  </div>
+</main>
+<footer class="top">
+  <span>ArcticTradeLanes.com · Arctic GIS OSINT atlas · <a href="/funds">all 48 funds</a> · figures are reproduced as published; never estimated</span>
+</footer>
+</body>
+</html>`;
+}
+
+export function fundsSitemap(): string {
+  const rows = funds().map((f) => `  <url><loc>${ORIGIN}/funds/${encodeURIComponent(f.program_id)}</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>`).join("\n");
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>${ORIGIN}/funds</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>\n${rows}\n</urlset>\n`;
+}
