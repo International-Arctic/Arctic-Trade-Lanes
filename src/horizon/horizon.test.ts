@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
-import { CATEGORY_LABEL, horizonByYear, horizonCountries, horizonEntries, horizonFilterActive, horizonFiltered, horizonForFund, horizonHref, horizonJson, horizonYearCounts, horizonYears, parseHorizonFilter } from "./horizon";
+import { CATEGORY_LABEL, horizonAudienceCounts, horizonByYear, horizonCountries, horizonEntries, horizonFilterActive, horizonFiltered, horizonForFund, horizonHref, horizonJson, horizonYearCounts, horizonYears, parseHorizonFilter } from "./horizon";
 
 const DATA = JSON.parse(readFileSync(new URL("../../data/arctic-horizon.json", import.meta.url), "utf8")) as {
   schema: string;
@@ -67,8 +67,10 @@ describe("arctic horizon data", () => {
     const alaska = horizonForFund("United States", "ARC-FUND-005");
     expect(alaska.some((e) => e.funds.includes("ARC-FUND-005"))).toBe(true);
     expect(alaska.every((e) => e.countries.includes("United States") || e.funds.includes("ARC-FUND-005"))).toBe(true);
-    const none = horizonForFund("Kuwait", "ARC-FUND-040");
-    expect(none.length).toBe(0);
+    const kuwait = horizonForFund("Kuwait", "ARC-FUND-040");
+    expect(kuwait.every((e) => e.countries.includes("Kuwait") || e.funds.includes("ARC-FUND-040"))).toBe(true);
+    // Iceland has no dated entry yet; when one is added this flips, and the contract above still holds.
+    expect(horizonForFund("Iceland", "ARC-FUND-026").length).toBe(0);
   });
 
   test("machine view carries the contract", () => {
@@ -131,5 +133,36 @@ describe("horizon filter (the map rail)", () => {
     expect(horizonHref({ year: 2029 })).toBe("?hz_year=2029#horizon-map");
     expect(horizonHref({ cat: "route" })).toBe("?hz_cat=route#horizon-map");
     expect(horizonHref({ year: 2029, cat: "route" })).toBe("?hz_year=2029&hz_cat=route#horizon-map");
+  });
+});
+describe("horizon audience (who can act)", () => {
+  test("every entry names at least one audience from the published vocabulary", () => {
+    for (const e of horizonEntries()) {
+      expect(Array.isArray(e.audience)).toBe(true);
+      expect(e.audience!.length).toBeGreaterThan(0);
+      for (const a of e.audience!) expect(["retail", "b2b", "b2g"]).toContain(a);
+      expect(typeof e.access).toBe("string");
+      expect(e.access!.length).toBeGreaterThan(10);
+    }
+  });
+
+  test("the audience filter parses, intersects and counts honestly", () => {
+    expect(parseHorizonFilter({ aud: "b2b" })).toEqual({ aud: "b2b" });
+    expect(parseHorizonFilter({ aud: "nobody" })).toEqual({});
+    const all = horizonEntries();
+    for (const a of ["retail", "b2b", "b2g"] as const) {
+      const got = horizonFiltered({ aud: a });
+      expect(got).toEqual(all.filter((e) => e.audience!.includes(a)));
+      expect(horizonAudienceCounts({}).get(a)).toBe(got.length);
+    }
+    const both = horizonFiltered({ year: 2029, aud: "b2b" });
+    expect(both).toEqual(all.filter((e) => e.date.startsWith("2029") && e.audience!.includes("b2b")));
+    expect(horizonHref({ aud: "b2g" })).toBe("?hz_aud=b2g#horizon-map");
+  });
+
+  test("the machine view carries the audience counts as plain numbers", () => {
+    const j = horizonJson() as { audiences: Record<string, number> };
+    expect(JSON.stringify(j.audiences)).not.toContain("{}");
+    for (const a of ["retail", "b2b", "b2g"]) expect(typeof j.audiences[a]).toBe("number");
   });
 });

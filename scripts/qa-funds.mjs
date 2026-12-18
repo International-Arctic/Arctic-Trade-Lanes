@@ -18,7 +18,8 @@ import { readFileSync } from "node:fs";
 import { fundAssets, fundPage, fundsPage, fundsSitemap } from "../src/pages/fundsMap.ts";
 import { ARCTIC_CIRCLE_LAT, arcticDistanceKm, iceEdgeParts, iceEdgePath, insideLand, landPath, landRings, polarPx, projectPolar } from "../src/funds/polarMap.ts";
 import { HOME_LOCALES } from "../src/home/homeExtras.ts";
-import { CATEGORY_LABEL, horizonEntries } from "../src/horizon/horizon.ts";
+import { AUDIENCE_ORDER, CATEGORY_LABEL, horizonAudienceCounts, horizonEntries } from "../src/horizon/horizon.ts";
+import { fundLeaders } from "../src/funds/leaders.ts";
 
 const BASE = (process.argv.find((a) => /^https?:\/\//.test(a)) || "https://arctictradelanes.com").replace(/\/$/, "");
 const LIVE = process.argv.includes("--live");
@@ -122,9 +123,29 @@ for (const e of horizon) {
 }
 for (const cat of Object.keys(CATEGORY_LABEL)) check(horizon.some((e) => e.cat === cat), `horizon category ${cat} is populated`);
 check(horizon.every((e, i) => i === 0 || horizon[i - 1].date <= e.date), "horizon is sorted by date");
+for (const e of horizon) {
+  if (!Array.isArray(e.audience) || !e.audience.length) bad(`${e.id}: no audience`);
+  else for (const a of e.audience) if (!AUDIENCE_ORDER.includes(a)) bad(`${e.id}: unknown audience ${a}`);
+  if (!e.access) bad(`${e.id}: no access line`);
+}
+for (const a of AUDIENCE_ORDER) check((horizonAudienceCounts().get(a) || 0) > 0, `audience ${a} has at least one event`);
+const audPage = fundsPage("en", { aud: "retail" });
+const retailSet = new Set(horizon.filter((e) => (e.audience || []).includes("retail")));
+check(horizon.every((e) => audPage.includes(`id="${e.id}"`) === retailSet.has(e)), "the audience filter renders exactly the retail entries");
+check(audPage.includes('name="robots" content="noindex, follow"'), "a filtered view is noindex, follow");
 const explicit = horizon.filter((e) => e.funds.length);
 check(explicit.some((e) => e.funds.includes("ARC-FUND-005")) && explicit.some((e) => e.funds.includes("ARC-FUND-048")), "explicit fund links cover the Alaska Permanent Fund and Japan Arctic LNG");
 
+// ---------- Fund leadership (UnicornsMap.com register) ----------
+const leaders = fundLeaders();
+check(leaders.length >= 60, `fund-leaders carries ${leaders.length} named leaders`);
+check(new Set(leaders.map((l) => l.fund)).size === 48, "every one of the 48 funds has a named leader");
+for (const l of leaders) {
+  if (!fundIds.has(l.fund)) bad(`${l.fund}: leader ${l.name} sits on an unknown fund`);
+  if (!l.name || !l.title) bad(`${l.fund}: a leader without name or title`);
+  if (!Number.isFinite(l.lat) || !Number.isFinite(l.lng)) bad(`${l.fund}: ${l.name} has no numeric HQ coordinates`);
+  for (const k of Object.keys(l)) if (/mail|phone|contact|address|passport|birth/i.test(k)) bad(`${l.fund}: private field ${k}`);
+}
 // ---------- Projection invariants ----------
 const pole = projectPolar(90, 0);
 const circle = polarPx(ARCTIC_CIRCLE_LAT, 0);
@@ -142,6 +163,10 @@ const svgOf = (html) => html.match(/<svg class="pm-svg"[\s\S]*?<\/svg>/)?.[0] ||
 const en = fundsPage("en");
 check(new Set([...svgOf(en).matchAll(/<a href="\/funds\/(ARC-FUND-\d+)"/g)].map((m) => m[1])).size === 48, "the register map links all 48 funds");
 check((svgOf(en).match(/class="pm-pin pm-asset"/g) || []).length === pins, "the register map draws every registry pin");
+const personPins = (svg) => (svg.match(/class="pm-pin pm-person"/g) || []).length;
+check(personPins(svgOf(en)) === leaders.length, "the register map draws one pin per named leader");
+check(!svgOf(fundsPage("en", {}, false)).includes("pm-person"), "?people=0 removes the people pins from the map");
+check(fundPage("ARC-FUND-001").includes('id="people"'), "the fund page carries the key-people card");
 check(en.includes('id="fund-assets"') && en.includes('id="contribute"'), "the register carries the asset ledger and the GitHub block");
 check(en.includes('id="horizon"'), "the register carries the 2026-2036 horizon section");
 check(horizon.every((e) => en.includes(`id="${e.id}"`)), "every horizon entry is rendered on the register");
@@ -260,6 +285,14 @@ if (LIVE) {
   check(hz2029.status === 200 && hz2029.body.includes('data-year="2029"') && hz2029.body.includes('name="robots"'), "/funds?hz_year=2029 is live and filtered");
   const hzRu = await get("/ru/funds?hz_cat=icebreaker");
   check(hzRu.status === 200 && hzRu.body.includes('id="horizon-map"') && hzRu.body.includes('data-year="2027"'), "/ru/funds?hz_cat=icebreaker is live with the rail");
+  const hzAud = await get("/funds?hz_aud=retail");
+  check(hzAud.status === 200 && hzAud.body.includes('name="robots"') && [...retailSet].every((e) => hzAud.body.includes(`id="${e.id}"`)), "/funds?hz_aud=retail is live and filtered");
+  const lead = await get("/api/fund-leaders.json");
+  check(lead.status === 200 && JSON.parse(lead.body).count === leaders.length, `/api/fund-leaders.json serves ${leaders.length} leaders`);
+  const noPeople = await get("/funds?people=0");
+  check(noPeople.status === 200 && !(noPeople.body.match(/class="pm-pin pm-person"/g) || []).length && noPeople.body.includes("People · off"), "/funds?people=0 is live without the key-people pins");
+  const peopleFund = await get("/funds/ARC-FUND-001");
+  check(peopleFund.status === 200 && peopleFund.body.includes('id="people"'), "a fund page is live with its key-people card");
   let live = 0;
   for (const r of rows) {
     const p = await get(`/funds/${r.program_id}`);

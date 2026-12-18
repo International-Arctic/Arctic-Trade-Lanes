@@ -15,6 +15,7 @@ import { readFileSync } from "node:fs";
 import { HOME_LOCALES } from "../home/homeExtras";
 import { countryAlphaCard, countryAlphaCss, countryAlphaFor, gisUsps } from "../funds/countryAlpha";
 import { ARCTIC_CIRCLE_LAT, arcticDistanceKm, polarMapCss, polarMapSvg, type PolarPin } from "../funds/polarMap";
+import { leadersAsOf, leadersFor } from "../funds/leaders";
 import { horizonCountries, horizonFilterActive, horizonFiltered, parseHorizonFilter } from "../horizon/horizon";
 import { horizonCss, horizonRailHTML, horizonSectionAll, horizonSectionFund } from "../horizon/render";
 
@@ -199,7 +200,7 @@ function assetsFor(id: string): FundAssetEntry[] {
   return fundAssets().filter((e) => e.fund === id);
 }
 
-function polarPins(list: Fund[], horizon?: Map<string, number>): PolarPin[] {
+function polarPins(list: Fund[], horizon?: Map<string, number>, people = true): PolarPin[] {
   const funds: PolarPin[] = list.map((f) => {
     const n = horizon?.get(f.country);
     return {
@@ -218,7 +219,23 @@ function polarPins(list: Fund[], horizon?: Map<string, number>): PolarPin[] {
   const assets: PolarPin[] = list.flatMap((f) => assetsFor(f.program_id).flatMap((e) => e.assets
     .filter((a) => a.pin && Number.isFinite(a.lat) && Number.isFinite(a.lng))
     .map((a) => ({ id: `${f.program_id}:${a.atlas_id}`, name: `${a.name} · ${f.program_name}`, sub: a.atlas_id || "", lat: Number(a.lat), lng: Number(a.lng), kind: "asset" as const, linkedTo: f.program_id, href: `/funds/${f.program_id}#assets`, dimmed: horizon && !horizon.has(f.country) ? true : undefined }))));
-  return [...funds, ...assets];
+  const peoplePins: PolarPin[] = !people ? [] : list.flatMap((f) => {
+    const ls = leadersFor(f.program_id);
+    return ls.map((l, i) => ({
+      id: `${f.program_id}:person:${i}`,
+      name: l.name,
+      sub: `${l.title} · ${l.fund_name}`,
+      lat: Number(l.lat),
+      lng: Number(l.lng),
+      kind: "person" as const,
+      linkedTo: f.program_id,
+      ringIndex: i,
+      ringCount: ls.length,
+      href: `/funds/${f.program_id}#people`,
+      dimmed: horizon && !horizon.has(f.country) ? true : undefined,
+    }));
+  }).filter((p) => Number.isFinite(p.lat) && Number.isFinite(p.lng));
+  return [...funds, ...assets, ...peoplePins];
 }
 
 const POLAR_CSS = `
@@ -305,7 +322,18 @@ export function fundsJson() {
   }));
 }
 
-export function fundsPage(lang = "en", filterRaw: { year?: string; cat?: string } = {}): string {
+/** Named leaders of one fund, from the UnicornsMap.com register. Public figures, official titles. */
+function leadersCard(fundId: string, fundName: string, city: string, country: string): string {
+  const ls = leadersFor(fundId);
+  return `<div class="card" id="people">
+    <h2>Key people · ${ls.length}</h2>
+    <p class="sub">Named leaders of ${esc(fundName)}, from the UnicornsMap.com Arctic fund register (as of ${esc(leadersAsOf())}). Public figures with their official titles; the pin on the polar map is the fund's published ${esc(city)}, ${esc(country)} headquarters, not a personal address.</p>
+    ${ls.length ? `<ul class="peers">${ls.map((l) => `<li><b>${esc(l.name)}</b> -- ${esc(l.title)}${l.note && l.note !== l.title ? ` · ${esc(l.note)}` : ""}</li>`).join("")}</ul>` : `<p class="sub">No named leader is recorded for this fund yet.</p>`}
+    <p class="sub">Machine-readable: <a href="/api/fund-leaders.json">/api/fund-leaders.json</a></p>
+  </div>`;
+}
+
+export function fundsPage(lang = "en", filterRaw: { year?: string; cat?: string; aud?: string } = {}, people = true): string {
   const l = (LOCALES as readonly string[]).includes(lang) ? lang : "en";
   const copy = copyFor(l);
   const p = pre(l);
@@ -321,7 +349,9 @@ export function fundsPage(lang = "en", filterRaw: { year?: string; cat?: string 
   const countries = [...new Set(list.map((f) => f.country))].sort();
   const types = [...new Set(list.map((f) => f.program_type))].sort();
   const arcticLinked = list.filter((f) => /rosneft|yamal|arctic lng|polar seafood|alaska|svalbard|equinor|mowi|lerøy|lofotkraft|theil|greenland/i.test(f.arctic_assets || "")).length;
-  const mPins = polarPins(list, hzActive ? hzCountries : undefined);
+  const mPins = polarPins(list, hzActive ? hzCountries : undefined, people);
+  const personCount = mPins.filter((p) => p.kind === "person").length;
+  const leaderCount = list.reduce((n, f) => n + leadersFor(f.program_id).length, 0);
   const assetPinCount = mPins.filter((p) => p.kind === "asset").length;
   const polar = polarMapSvg({
     pins: mPins,
@@ -378,6 +408,7 @@ export function fundsPage(lang = "en", filterRaw: { year?: string; cat?: string 
     <div><dt>Arctic relevance</dt><dd>${esc(f.arctic_relevance)}</dd></div>
     <div><dt>HQ coordinates</dt><dd>${esc(f.latitude)}, ${esc(f.longitude)}</dd></div>
     <div><dt>Last verified</dt><dd>${esc(f.last_verified)}</dd></div>
+    <div id="people-${esc(f.program_id.toLowerCase())}"><dt>Key people (${leadersFor(f.program_id).length})</dt><dd>${leadersFor(f.program_id).map((l) => `<b>${esc(l.name)}</b> -- ${esc(l.title)}${l.note && l.note !== l.title ? ` <span class="sub">(${esc(l.note)})</span>` : ""}`).join("<br>") || `<span class="sub">no named leader recorded yet</span>`} <span class="sub">· from the UnicornsMap.com fund register, as of ${esc(leadersAsOf())}</span></dd></div>
   </dl>
   <footer>
     <span class="badge ${tone(f.label)}">${esc(f.label || "UNRATED")} · confidence ${esc(f.confidence)}/100</span>
@@ -471,6 +502,9 @@ ${POLAR_CSS}${polarMapCss()}${horizonCss()}
       <button type="button" data-cls="insurance"><span class="key"><i style="background:#f472b6"></i>Insurance &amp; managers</span></button>
       <a href="/api/funds.geojson">GeoJSON</a>
       <a href="/atlas/atlas.3996.geojson">EPSG:3996</a>
+      ${people
+        ? `<a href="?${[filter.year !== undefined ? `hz_year=${filter.year}` : "", filter.cat ? `hz_cat=${filter.cat}` : "", filter.aud ? `hz_aud=${filter.aud}` : "", "people=0"].filter(Boolean).join("&")}#polar-map" aria-label="Hide the ${personCount} key-people pins">People ${personCount} · on</a>`
+        : `<a href="?${[filter.year !== undefined ? `hz_year=${filter.year}` : "", filter.cat ? `hz_cat=${filter.cat}` : "", filter.aud ? `hz_aud=${filter.aud}` : ""].filter(Boolean).join("&")}#polar-map" aria-label="Show the key-people pins">People · off</a>`}
     </div>
     ${horizonRailHTML({ filter, clearHref: `${p}/funds#horizon-map`, fundsMatched, totalFunds: list.length })}
   </section>
@@ -662,6 +696,7 @@ export function fundPage(idRaw: string): string | null {
   <style>${countryAlphaCss()}</style>
   ${(() => { const a = countryAlphaFor(f.country); return a ? countryAlphaCard(a) : ""; })()}
   ${assetsSection}
+  ${leadersCard(f.program_id, f.program_name, f.city, f.country)}
   ${horizonSectionFund(f)}
   <div class="card">
     <h2>Official website and sources</h2>

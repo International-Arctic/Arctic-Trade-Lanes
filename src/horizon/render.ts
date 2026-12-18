@@ -9,8 +9,12 @@
  */
 
 import {
+  AUDIENCE_LABEL,
+  AUDIENCE_ORDER,
   CATEGORY_LABEL,
   CATEGORY_ORDER,
+  audienceDefs,
+  horizonAudienceCounts,
   horizonByYear,
   horizonCounts,
   horizonCountries,
@@ -70,14 +74,22 @@ export const HORIZON_CSS = `
 .hz-cats-rail span.hz-cat{opacity:.45}
 .hz-rail .hz-rail-sum{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
 .hz-clear{color:#fde047}
+.hz-aud{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;border:1px solid #2b4a66;border-radius:999px;padding:1px 8px;color:#a9cbe8;white-space:nowrap}
+.hz-aud.hz-retail{border-color:#7c3aed;color:#ddd6fe}.hz-aud.hz-b2b{border-color:#0e7490;color:#a5f3fc}.hz-aud.hz-b2g{border-color:#b45309;color:#fde68a}
+.hz-cats-rail a.hz-aud{text-decoration:none}
+.hz-cats-rail a.hz-aud.on{box-shadow:inset 0 0 0 1px currentColor;font-weight:700}
+.hz-cats-rail span.hz-aud{opacity:.45}
+.hz-access{margin:4px 0;font-size:13px;color:#a9cbe8}
+.hz-access b{color:#8fa6bb;font-weight:600;font-size:11.5px;text-transform:uppercase;letter-spacing:.04em}
 `;
 
 function entryItem(e: HorizonEntry, opts: { showCountries?: boolean } = {}): string {
   const srcs = e.sources.slice(0, 3).map((u, i) => `<a href="${esc(u)}" rel="noopener" target="_blank">source ${i + 1}</a>`).join("");
   return `<li class="hz-item" id="${esc(e.id)}">
-  <div class="hz-meta"><time datetime="${esc(e.date)}">${esc(horizonDateLabel(e))}</time><span class="hz-cat hz-${esc(e.cat)}">${CAT_ICON[e.cat] || ""} ${esc(CATEGORY_LABEL[e.cat])}</span><span class="hz-status">${esc(e.status)}</span>${opts.showCountries !== false ? e.countries.map((c) => `<span>${esc(c)}</span>`).join("") : ""}${e.amount ? `<span>${esc(e.amount)}</span>` : ""}</div>
+  <div class="hz-meta"><time datetime="${esc(e.date)}">${esc(horizonDateLabel(e))}</time><span class="hz-cat hz-${esc(e.cat)}">${CAT_ICON[e.cat] || ""} ${esc(CATEGORY_LABEL[e.cat])}</span><span class="hz-status">${esc(e.status)}</span>${opts.showCountries !== false ? e.countries.map((c) => `<span>${esc(c)}</span>`).join("") : ""}${e.amount ? `<span>${esc(e.amount)}</span>` : ""}${(e.audience || []).map((a) => `<span class="hz-aud hz-${esc(a)}">${esc(AUDIENCE_LABEL[a] || a)}</span>`).join("")}</div>
   <h4>${esc(e.title)}</h4>
   <p>${esc(e.summary)}</p>
+  ${e.access ? `<p class="hz-access"><b>How to act</b> · ${esc(e.access)}</p>` : ""}
   <div class="hz-src">${srcs}</div>
 </li>`;
 }
@@ -138,16 +150,28 @@ export function horizonRailHTML(o: HorizonRailOptions): string {
     }),
   ].join("");
 
+  const audCounts = horizonAudienceCounts({ year: filter.year, cat: filter.cat });
+  const audChips = AUDIENCE_ORDER.map((a) => {
+    const n = audCounts.get(a) || 0;
+    const on = filter.aud === a;
+    const next: HorizonFilter = { year: filter.year, cat: filter.cat, aud: on ? undefined : a };
+    const label = `${AUDIENCE_LABEL[a]} · ${n}`;
+    return n > 0
+      ? `<a class="hz-aud hz-${a}${on ? " on" : ""}" href="${esc(horizonHref(next))}"${on ? ' aria-current="true"' : ""} title="${esc(audienceDefs()[a].desc)}">${esc(label)}</a>`
+      : `<span class="hz-aud hz-${a}">${esc(label)}</span>`;
+  }).join("");
+
   const yearTxt = filter.year !== undefined ? ` in ${filter.year}` : "";
-  const catTxt = filter.cat ? ` · ${CATEGORY_LABEL[filter.cat]}` : "";
+  const catTxt = `${filter.cat ? ` · ${CATEGORY_LABEL[filter.cat]}` : ""}${filter.aud ? ` · ${AUDIENCE_LABEL[filter.aud]}` : ""}`;
   const summary = active
     ? `<span><b>${shown.length}</b> of ${total} events${yearTxt}${catTxt} · ${countryMap.size} ${countryMap.size === 1 ? "country" : "countries"} · <b>${o.fundsMatched}</b> of ${o.totalFunds} mapped funds in ${countryMap.size === 1 ? "that country" : "those countries"}</span><a class="hz-clear" href="${esc(o.clearHref)}">Clear filter</a><a href="#horizon">Matching entries ↓</a>`
-    : `<span>${total} dated events over ${horizonYears().length} years · select a year or a category to ring the matching headquarters on the map</span>`;
+    : `<span>${total} dated events over ${horizonYears().length} years · select a year, a category or an audience to ring the matching headquarters on the map</span>`;
 
   return `<aside class="hz-rail" id="horizon-map" aria-label="Arctic horizon 2026-2036 filter for the polar map">
   <div class="hz-rail-head"><b>Arctic horizon on the map · ${horizonWindow().from}-${horizonWindow().to}</b><span>icebreakers · working routes · financial · liquidity</span></div>
   <div class="hz-rail-scroll"><ol class="hz-years">${yearCells}</ol></div>
   <div class="hz-cats-rail" aria-label="Filter by category">${catChips}</div>
+  <div class="hz-cats-rail" aria-label="Filter by who can act">${audChips}</div>
   <p class="hz-sub hz-rail-sum">${summary}</p>
 </aside>`;
 }

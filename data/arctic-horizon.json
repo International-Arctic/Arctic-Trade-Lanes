@@ -5,7 +5,7 @@
     "from": 2026,
     "to": 2036
   },
-  "method": "Dated Arctic milestones only, each one stated by a public source. A target is labelled target, never presented as achieved. Countries use the same names as the funds CSV; a fund connects to an entry through its headquarters country or an explicit funds[] id, never through inference. Amounts are quoted as the source states them, in the source currency.",
+  "method": "Dated milestones and dated national plan horizons only, each one stated by a public source. A target is labelled target, never presented as achieved. Entries are Arctic events (vessels, routes, ports, licences, market access) and the dated strategy horizons of the countries that host a mapped fund, so every fund country has a time context. Countries use the same names as the funds CSV; a fund connects to an entry through its headquarters country or an explicit funds[] id, never through inference.",
   "categories": {
     "icebreaker": {
       "label": "Icebreakers & polar vessels",
@@ -50,7 +50,12 @@
       "sources": [
         "https://en.highnorthnews.com/business/stegra-secures-eur-14-billion-to-complete-green-steel-plant-in-northern-sweden/1114775",
         "https://en.highnorthnews.com/business/swedens-government-to-consider-bigger-state-role-in-steel-company-stegra/1126868"
-      ]
+      ],
+      "audience": [
+        "b2b",
+        "b2g"
+      ],
+      "access": "Suppliers and offtakers contract with Stegra; the Swedish state is weighing a larger role."
     },
     {
       "id": "HZ-FIN-2026-ARCTIC-LNG2",
@@ -71,7 +76,12 @@
         "https://bellona.org/news/arctic/2026-11-arctic-shipping-expands-as-chinese-and-korean-transit-ambitions-collide-with-chilly-realities",
         "https://inspenet.com/en/news/longkou-completes-construction-to-receive-arctic-lng-2-cargoes",
         "https://thediplomat.com/2026/12/russia-cant-escape-china-but-in-the-arctic-beijing-may-need-moscow"
-      ]
+      ],
+      "audience": [
+        "b2b",
+        "b2g"
+      ],
+      "access": "Yards and shippers serve the trains; sanctions policy decides who may trade the LNG."
     },
     {
       "id": "HZ-LIQ-2026-OURA",
@@ -89,7 +99,12 @@
       "sources": [
         "https://sahha.ai/blog/oura-ipo-health-data-business",
         "https://accessipos.com/upcoming-ipos"
-      ]
+      ],
+      "audience": [
+        "retail",
+        "b2b"
+      ],
+      "access": "If the listing returns, shares are subscribable through a broker; institutions price the book."
     },
     {
       "id": "HZ-ICE-US-2027-HSCM",
@@ -105,7 +120,12 @@
       "funds": [],
       "sources": [
         "https://shipsmonthly.com/uncategorised/us-coast-guard-outlines-competition-for-11-new-medium-icebreakers"
-      ]
+      ],
+      "audience": [
+        "b2g",
+        "b2b"
+      ],
+      "access": "US Coast Guard procurement; shipyards and suppliers bid for the build."
     },
     {
       "id": "HZ-LIQ-2027-ALASKA-PFD",
@@ -124,7 +144,11 @@
       "sources": [
         "https://www.alaskasnewssource.com/2026/12/15/proposed-pfd-unveiled-2028-proposed-budget",
         "https://www.juneauindependent.com/post/kreiss-tomkins-seeks-661-bsa-increase-cancellation-funds-for-cascade-point-terminal-in-first-budge"
-      ]
+      ],
+      "audience": [
+        "retail"
+      ],
+      "access": "Alaska residents receive the dividend directly; the legislature sets the amount."
     },
     {
       "id": "HZ-LIQ-2027-EU-LNG",
@@ -141,7 +165,12 @@
       "sources": [
         "https://ieefa.org/european-lng-tracker",
         "https://expro.com.ua/en/tidings/belgium-expects-final-tankers-carrying-russian-lng"
-      ]
+      ],
+      "audience": [
+        "b2b",
+        "b2g"
+      ],
+      "access": "LNG buyers and traders must reroute contracts; the EU sets the ban."
     },
     {
       "id": "HZ-LIQ-2027-KVANEFJELD",
@@ -159,7 +188,12 @@
       "sources": [
         "https://www.miningsee.eu/greenland-files-defence-in-kvanefjeld-rare-earths-dispute-denying-licence-right",
         "https://nordicprospector.com/news/energy-transition-minerals-advances-kvanefjeld-court-case-as-greenland-files-defence"
-      ]
+      ],
+      "audience": [
+        "b2b",
+        "b2g"
+      ],
+      "access": "The licence holder and its shareholders carry the case; Greenland decides the licence."
     },
     {
       "id": "HZ-ROUTE-2027-IRON-ORE",
@@ -176,7 +210,12 @@
       "funds": [],
       "sources": [
         "https://en.highnorthnews.com/politics/billion-investment-in-upgrading-the-iron-ore-line-in-northern-sweden-this-year/1127883"
-      ]
+      ],
+      "audience": [
+        "b2b",
+        "b2g"
+      ],
+      "access": "Rail users (miners, shippers) gain capacity; the Swedish state owns the line."
     },
     {
       "id": "HZ-ICE-RU-2027-CHUKOTKA",
@@ -193,7 +232,12 @@
       "sources": [
         "https://www.neimagazine.com/news/russia-expands-icebreaker-fleet",
         "https://www.bairdmaritime.com/work-boat-world/icebreaking/leningrad-nuclear-icebreaker-launch"
-      ]
+      ],
+      "audience": [
+        "b2g",
+        "b2b"
+      ],
+      "access": "Rosatom operates the fleet; shippers depend on the escort service."
     },
     {
       "id": "HZ-ROUTE-2027-NSR-YEARROUND",
@@ -209,7 +253,12 @@
       "funds": [],
       "sources": [
         "https://www.neimagazine.com/news/russia-expands-icebreaker-fleet"
-      ]
+      ],
+      "audience": [
+        "b2b",
+        "b2g"
+      ],
+      "access": "Shippers book the route; Rosatom sets escort and fees."
     },
     {
       "id": "HZ-ROUTE-2027-GREENLAND-AIR",
@@ -227,7 +276,12 @@
       "sources": [
         "https://www.euronews.com/2026/10/30/historic-milestone-for-greenland-as-new-international-airport-opens-in-ilulissat",
         "https://aviationweek.com/air-transport/airports-networks/airport-updates-latest-news-global-market-wc-nov-2-2026"
-      ]
+      ],
+      "audience": [
+        "b2b",
+        "b2g"
+      ],
+      "access": "Airlines and operators use the airports; Naalakkersuisut owns the network."
     },
     {
       "id": "HZ-ROUTE-2027-CAX",
@@ -245,7 +299,11 @@
       "sources": [
         "https://www.marineinsight.com/china-completes-8-northern-sea-route-sailings-transporting-14000-teus-before-winter-closure",
         "https://www.xindemarinenews.com/news/2080682043257425922"
-      ]
+      ],
+      "audience": [
+        "b2b"
+      ],
+      "access": "Container lines decide whether to run the season; cargo owners book slots."
     },
     {
       "id": "HZ-ICE-US-2028-ASC",
@@ -264,7 +322,12 @@
         "https://www.news.uscg.mil/Press-Releases/Article/4403354/us-coast-guard-completes-the-presidents-contract-awards-for-11-arctic-security",
         "https://www.marinelink.com/news/update-plans-uss-icebreaking-fleet-543020",
         "https://en.portnews.ru/news/400996"
-      ]
+      ],
+      "audience": [
+        "b2g",
+        "b2b"
+      ],
+      "access": "Coast Guard procurement; yards in Finland and the United States build."
     },
     {
       "id": "HZ-ROUTE-2028-QIKIQTARJUAQ",
@@ -280,7 +343,12 @@
       "funds": [],
       "sources": [
         "https://nunatsiaq.com/stories/article/trumps-greenland-threats-show-canadas-need-for-arctic-port-proponent-says"
-      ]
+      ],
+      "audience": [
+        "b2g",
+        "b2b"
+      ],
+      "access": "Development corporations fund it; contractors bid on construction."
     },
     {
       "id": "HZ-ICE-RU-2028-ROSSIYA",
@@ -298,7 +366,12 @@
         "https://en.portnews.ru/news/385643",
         "https://www.gisreportsonline.com/r/icebreakers-arctic-power",
         "https://interestingengineering.com/transportation/icebreaker-russia-completes-fuel-120-mw-ship"
-      ]
+      ],
+      "audience": [
+        "b2g",
+        "b2b"
+      ],
+      "access": "State-led build at Zvezda; suppliers follow the contract."
     },
     {
       "id": "HZ-ICE-RU-2028-LENINGRAD",
@@ -315,7 +388,12 @@
       "sources": [
         "https://www.bairdmaritime.com/work-boat-world/icebreaking/leningrad-nuclear-icebreaker-launch",
         "https://www.neimagazine.com/news/russia-expands-icebreaker-fleet"
-      ]
+      ],
+      "audience": [
+        "b2g",
+        "b2b"
+      ],
+      "access": "Atomflot takes delivery; the Baltic Shipyard builds."
     },
     {
       "id": "HZ-ICE-SE-2029-BREAKER",
@@ -333,7 +411,12 @@
       "sources": [
         "https://gcaptain.com/hd-hyundai-heavy-wins-landmark-swedish-icebreaker-order-marking-strategic-arctic-push",
         "https://maritime-executive.com/article/hd-hyundai-finalizes-its-first-international-contract-for-an-icebreaker"
-      ]
+      ],
+      "audience": [
+        "b2g",
+        "b2b"
+      ],
+      "access": "Swedish Maritime Administration contract; HD Hyundai builds."
     },
     {
       "id": "HZ-ICE-FI-2029-BREAKER",
@@ -350,7 +433,12 @@
       "sources": [
         "https://www.imarinenews.com/41266.html",
         "https://csbnews.us/news-detail/4720/finland-signs-agreement-build-new-icebreaker"
-      ]
+      ],
+      "audience": [
+        "b2g",
+        "b2b"
+      ],
+      "access": "Finnish Transport Infrastructure Agency contract; Helsinki and Sata shipyards build."
     },
     {
       "id": "HZ-ROUTE-2029-NOME",
@@ -367,7 +455,12 @@
       "sources": [
         "https://www.enr.com/articles/61213-kiewit-wins-400m-contract-for-alaska-port-upgrade",
         "https://www.highergov.com/contract-opportunity/port-of-nome-phase-2-dredging-nome-alaska-w911kb27ba004-p-15b4b"
-      ]
+      ],
+      "audience": [
+        "b2g",
+        "b2b"
+      ],
+      "access": "Corps of Engineers and Alaska fund it; dredging and construction are tendered."
     },
     {
       "id": "HZ-ICE-CA-2030-POLAR-MAX",
@@ -386,7 +479,12 @@
         "https://www.ship-technology.com/news/canada-davie-seaspan-polar-icebreakers",
         "https://www.workboat.com/canada-awards-polar-icebreaker-contracts-to-davie-and-seaspan",
         "https://splash247.com/canada-doubles-down-on-shipbuilding-with-8-2bn-quebec-icebreaker-order"
-      ]
+      ],
+      "audience": [
+        "b2g",
+        "b2b"
+      ],
+      "access": "Canadian Coast Guard contract; Davie delivers."
     },
     {
       "id": "HZ-ICE-RU-2030-STALINGRAD",
@@ -402,7 +500,118 @@
       "funds": [],
       "sources": [
         "https://www.shipping-now.com/article/227194/russia-launches-10th-nuclear-icebreaker-eyes-yearround-arctic-shipping"
-      ]
+      ],
+      "audience": [
+        "b2g",
+        "b2b"
+      ],
+      "access": "Atomflot takes delivery; the Baltic Shipyard builds."
+    },
+    {
+      "id": "HZ-LIQ-2030-NL-POLAR",
+      "cat": "liquidity",
+      "date": "2030-01-01",
+      "precision": "year",
+      "status": "target",
+      "title": "Dutch Polar Strategy 2026-2030 horizon",
+      "summary": "The Netherlands' Polar Strategy 2026-2030 (published 17 September 2026) sets the Dutch Arctic programme to 2030. It is a policy horizon of a fund country, not an Arctic market event.",
+      "countries": [
+        "Netherlands"
+      ],
+      "funds": [],
+      "sources": [
+        "https://www.government.nl/documents/2026/09/17/dutch-polar-strategy-2026-2030"
+      ],
+      "audience": [
+        "b2g",
+        "b2b"
+      ],
+      "access": "The programme is run by the Dutch government and its polar institutes; partners join through public programmes."
+    },
+    {
+      "id": "HZ-LIQ-2030-QA-NDS",
+      "cat": "liquidity",
+      "date": "2030-01-01",
+      "precision": "year",
+      "status": "target",
+      "title": "Qatar's Third National Development Strategy runs to 2030",
+      "summary": "Qatar National Vision 2030 and the Third National Development Strategy 2024-2030 set the horizon for the country that hosts a mapped sovereign fund. It is a policy horizon, not an Arctic event.",
+      "countries": [
+        "Qatar"
+      ],
+      "funds": [],
+      "sources": [
+        "https://www.gco.gov.qa/en/state-of-qatar/qatar-national-vision-2030/our-story",
+        "https://cm.gov.qa/en/Pages/Third-Qatar-National-Development-Strategy-2024-2030.aspx"
+      ],
+      "audience": [
+        "b2g",
+        "b2b"
+      ],
+      "access": "Government-led diversification; companies and investors participate through the Qatar Free Zones and procurement."
+    },
+    {
+      "id": "HZ-LIQ-2030-SA-VISION",
+      "cat": "liquidity",
+      "date": "2030-01-01",
+      "precision": "year",
+      "status": "target",
+      "title": "Saudi Vision 2030 milestone year",
+      "summary": "Saudi Vision 2030 is the horizon of the country that hosts a mapped sovereign fund. It is a policy horizon, not an Arctic event.",
+      "countries": [
+        "Saudi Arabia"
+      ],
+      "funds": [],
+      "sources": [
+        "https://www.vision2030.gov.sa/en"
+      ],
+      "audience": [
+        "b2g",
+        "b2b"
+      ],
+      "access": "Sovereign programmes and giga-projects procure from companies; the PIF invests through its own portfolios."
+    },
+    {
+      "id": "HZ-LIQ-2030-SG-GREEN",
+      "cat": "liquidity",
+      "date": "2030-01-01",
+      "precision": "year",
+      "status": "target",
+      "title": "Singapore Green Plan 2030",
+      "summary": "Singapore's Green Plan 2030 sets the horizon of the country that hosts a mapped sovereign investor. It is a policy horizon, not an Arctic event.",
+      "countries": [
+        "Singapore"
+      ],
+      "funds": [],
+      "sources": [
+        "https://www.greenplan.gov.sg/targets"
+      ],
+      "audience": [
+        "b2g",
+        "b2b"
+      ],
+      "access": "Public-private transition projects; GIC and Temasek invest globally from Singapore."
+    },
+    {
+      "id": "HZ-ROUTE-2030-FO-ENERGY",
+      "cat": "route",
+      "date": "2030-01-01",
+      "precision": "year",
+      "status": "target",
+      "title": "Faroe Islands: 100% green electricity by 2030",
+      "summary": "The Faroe Islands target 100% green electricity by 2030, the horizon of a fund country. It is a policy horizon, not an Arctic shipping event.",
+      "countries": [
+        "Faroe Islands"
+      ],
+      "funds": [],
+      "sources": [
+        "https://www.faroeislands.fo/economy-business/energy"
+      ],
+      "audience": [
+        "b2g",
+        "b2b"
+      ],
+      "access": "Energy projects are procured by SEV and the Faroese government; local pension funds invest domestically."
     },
     {
       "id": "HZ-ROUTE-2030-NSR-CARGO",
@@ -420,7 +629,12 @@
         "https://www.ispionline.it/en/publication/moscows-arctic-projects-amidst-the-war-sanctions-lng-projects-icebreakers-and-the-northern-sea-route-178452",
         "https://en.highnorthnews.com/business/russia-says-northern-sea-route-to-transport-270m-tons-by-2035/222790",
         "https://russiaspivottoasia.com/russia-sets-out-its-long-term-eurasian-connectivity-ambitions-with-a-us909-billion-plan"
-      ]
+      ],
+      "audience": [
+        "b2b",
+        "b2g"
+      ],
+      "access": "Shippers sign volume agreements; Rosatom reports against the plan."
     },
     {
       "id": "HZ-ICE-US-2031-ASC",
@@ -438,7 +652,117 @@
       "sources": [
         "https://www.marinelink.com/news/update-plans-uss-icebreaking-fleet-543020",
         "https://news.usni.org/2026/07/02/bollinger-quietly-cut-steel-for-first-arctic-security-cutter-in-april-ahead-of-2-2b-award"
-      ]
+      ],
+      "audience": [
+        "b2g",
+        "b2b"
+      ],
+      "access": "Coast Guard procurement; Bollinger and Rauma build."
+    },
+    {
+      "id": "HZ-LIQ-2031-AE-VISION",
+      "cat": "liquidity",
+      "date": "2031-01-01",
+      "precision": "year",
+      "status": "target",
+      "title": "We the UAE 2031 horizon",
+      "summary": "We the UAE 2031 sets the horizon of the country that hosts a mapped sovereign fund. It is a policy horizon, not an Arctic event.",
+      "countries": [
+        "United Arab Emirates"
+      ],
+      "funds": [],
+      "sources": [
+        "https://u.ae/en/about-the-uae/strategies-initiatives-and-awards/strategies-plans-and-visions/innovation-and-future-shaping/we-the-uae-2031-vision"
+      ],
+      "audience": [
+        "b2g",
+        "b2b"
+      ],
+      "access": "Government programmes and free-zone procurement; ADIA, Mubadala and ADQ invest globally."
+    },
+    {
+      "id": "HZ-FIN-2031-JP-DBP",
+      "cat": "financial",
+      "date": "2031-03-31",
+      "precision": "year",
+      "status": "announced",
+      "title": "Japan's Defence Buildup Program FY2027-2031 closes",
+      "summary": "Japan's second five-year defence buildup, budgeted at about USD 413bn by the Nikkei report on the FY2027-2031 plan, ends in March 2031. Procurement and research lines inside it are Arctic-relevant for space, surveillance and maritime capability.",
+      "countries": [
+        "Japan"
+      ],
+      "funds": [],
+      "sources": [
+        "https://asia.nikkei.com/politics/defense/japan-ramps-5-year-defense-budget-to-413bn-under-dual-us-china-pressure"
+      ],
+      "audience": [
+        "b2g",
+        "b2b"
+      ],
+      "access": "The Ministry of Defense sets the budget and tenders; contractors bid on the programs."
+    },
+    {
+      "id": "HZ-LIQ-2032-US-NSAR",
+      "cat": "liquidity",
+      "date": "2032-01-01",
+      "precision": "year",
+      "status": "in-progress",
+      "title": "US Arctic strategy horizon recorded to 2032",
+      "summary": "The 2022 National Strategy for the Arctic Region is recorded by ATL as a 2022-2032 horizon. It is a policy frame for Arctic investment, ports, and security decisions across the ten-year window, not a single event.",
+      "countries": [
+        "United States"
+      ],
+      "funds": [],
+      "sources": [
+        "https://bidenwhitehouse.archives.gov/wp-content/uploads/2022/10/National-Strategy-for-the-Arctic-Region.pdf"
+      ],
+      "audience": [
+        "b2g",
+        "b2b"
+      ],
+      "access": "Agencies set procurement under it; contractors and investors read it as the policy direction."
+    },
+    {
+      "id": "HZ-FIN-2033-DK-DEFENCE",
+      "cat": "financial",
+      "date": "2033-01-01",
+      "precision": "year",
+      "status": "in-progress",
+      "title": "Danish Defence Agreement 2024-2033 horizon",
+      "summary": "Denmark's ten-year defence agreement runs to 2033 and funds Arctic and North Atlantic capabilities alongside the rest of the armed forces. Procurement under it is public and tendered.",
+      "countries": [
+        "Denmark"
+      ],
+      "funds": [],
+      "sources": [
+        "https://www.fmn.dk/en/topics/agreements-and-economi/2024-2033-danish-defence-agreement"
+      ],
+      "audience": [
+        "b2g",
+        "b2b"
+      ],
+      "access": "The Danish state funds and procures; industry bids on the materiel programs."
+    },
+    {
+      "id": "HZ-LIQ-2033-GL-POLICY",
+      "cat": "liquidity",
+      "date": "2033-01-01",
+      "precision": "year",
+      "status": "in-progress",
+      "title": "Greenland's foreign, security and defence policy 2024-2033",
+      "summary": "Greenland's own foreign, security and defence policy runs to 2033. Mineral licences, security arrangements and the airport network all sit inside this window, and the policy is a stated horizon, not a forecast.",
+      "countries": [
+        "Greenland"
+      ],
+      "funds": [],
+      "sources": [
+        "https://www.cgai.ca/greenland_gets_its_own_strategy_for_foreign_security_and_defence_policy_nothing_about_us_without_us"
+      ],
+      "audience": [
+        "b2g",
+        "b2b"
+      ],
+      "access": "Naalakkersuisut sets policy; licence holders and contractors follow its decisions."
     },
     {
       "id": "HZ-ICE-US-2033-PSC",
@@ -455,7 +779,54 @@
       "sources": [
         "https://gcaptain.com/u-s-polar-security-cutter-delayed-to-2033-as-costs-top-6-billion-gao-warns",
         "https://www.marinelink.com/news/update-plans-uss-icebreaking-fleet-543020"
-      ]
+      ],
+      "audience": [
+        "b2g",
+        "b2b"
+      ],
+      "access": "Coast Guard procurement; the shipyard delivers the lead cutter."
+    },
+    {
+      "id": "HZ-LIQ-2035-KW-VISION",
+      "cat": "liquidity",
+      "date": "2035-01-01",
+      "precision": "year",
+      "status": "in-progress",
+      "title": "Kuwait Vision 2035 horizon",
+      "summary": "Kuwait's New Kuwait plan targets 2035 for its transformation goals. Kuwait Investment Authority capital is part of the country's long-term investment capacity.",
+      "countries": [
+        "Kuwait"
+      ],
+      "funds": [],
+      "sources": [
+        "https://www.newkuwait.gov.kw/defaultlang.aspx?lang=2&pagename=L2hvbWUuYXNweA%3D%3D"
+      ],
+      "audience": [
+        "b2g",
+        "b2b"
+      ],
+      "access": "The state executes the plan through projects and tenders; contractors and funds participate."
+    },
+    {
+      "id": "HZ-LIQ-2035-RU-ARCTIC",
+      "cat": "liquidity",
+      "date": "2035-01-01",
+      "precision": "year",
+      "status": "in-progress",
+      "title": "Russia's Arctic development strategy horizon 2035",
+      "summary": "Russia's Arctic Zone development and national security strategy is stated to 2035. It frames Northern Sea Route cargo targets, social goals and defence goals in one document.",
+      "countries": [
+        "Russia"
+      ],
+      "funds": [],
+      "sources": [
+        "https://library.arcticportal.org/2986/1/Russia_Arctic_Strategy.pdf"
+      ],
+      "audience": [
+        "b2g",
+        "b2b"
+      ],
+      "access": "The Russian state sets the goals; companies deliver under state plans."
     },
     {
       "id": "HZ-ROUTE-2035-GRAYS-BAY",
@@ -473,7 +844,12 @@
         "https://cabinradio.ca/189976/news/economy/infrastructure/company-restarting-environmental-assessment-of-grays-bay-project",
         "https://nunatsiaq.com/stories/article/grays-bay-road-and-port-could-be-open-by-2035-proponent",
         "https://www.newswire.ca/news-releases/atco-invests-in-west-kitikmeot-resources-to-advance-grays-bay-road-and-port-project-and-link-canada-to-new-global-markets-899007839.html"
-      ]
+      ],
+      "audience": [
+        "b2b",
+        "b2g"
+      ],
+      "access": "Mining users and investors back the route; regulators permit it."
     },
     {
       "id": "HZ-ROUTE-2035-NSR-CARGO",
@@ -490,7 +866,12 @@
       "sources": [
         "https://www.ispionline.it/en/publication/moscows-arctic-projects-amidst-the-war-sanctions-lng-projects-icebreakers-and-the-northern-sea-route-178452",
         "https://en.highnorthnews.com/business/russia-says-northern-sea-route-to-transport-270m-tons-by-2035/222790"
-      ]
+      ],
+      "audience": [
+        "b2b",
+        "b2g"
+      ],
+      "access": "Shippers sign the volumes; the state sets the plan."
     },
     {
       "id": "HZ-ICE-US-2035-DAVIE",
@@ -508,7 +889,67 @@
       "sources": [
         "https://www.marinelink.com/news/update-plans-uss-icebreaking-fleet-543020",
         "https://www.navalnews.com/naval-news/2026/02/davie-defense-awarded-uscg-contract-to-build-five-arctic-security-cutters"
-      ]
+      ],
+      "audience": [
+        "b2g",
+        "b2b"
+      ],
+      "access": "Coast Guard contract; Davie builds in Helsinki and Galveston."
+    },
+    {
+      "id": "HZ-FIN-2036-NO-DEFENCE",
+      "cat": "financial",
+      "date": "2036-01-01",
+      "precision": "year",
+      "status": "in-progress",
+      "title": "Norway's Forsvarsløftet horizon 2036",
+      "summary": "Norway's long-term plan for the defence sector runs 2025-2036 and is the largest defence buildup in its history. It funds northern capabilities that matter for Svalbard, the High North and the Arctic sea lanes.",
+      "countries": [
+        "Norway"
+      ],
+      "funds": [],
+      "sources": [
+        "https://www.forsvaret.no/aktuelt-og-presse/publikasjoner/forsvarets-langtidsplan"
+      ],
+      "audience": [
+        "b2g",
+        "b2b"
+      ],
+      "access": "The Norwegian state funds it; defence industry and suppliers bid."
+    },
+    {
+      "id": "HZ-LIQ-2036-RU-GOALS",
+      "cat": "liquidity",
+      "date": "2036-01-01",
+      "precision": "year",
+      "status": "announced",
+      "title": "Russian national development goals to 2036",
+      "summary": "Russia's national development goals run to 2030 with a further horizon to 2036, including goals that touch the Arctic regions. The document is a policy horizon, not an achieved result.",
+      "countries": [
+        "Russia"
+      ],
+      "funds": [],
+      "sources": [
+        "https://tvbrics.com/en/news/vladimir-putin-defines-national-goals-and-development-prospects-until-2036"
+      ],
+      "audience": [
+        "b2g"
+      ],
+      "access": "The federal government sets and reports the goals."
     }
-  ]
+  ],
+  "audiences": {
+    "retail": {
+      "label": "Retail",
+      "desc": "An individual investor can act directly: an IPO book through a broker, a dividend or a distribution."
+    },
+    "b2b": {
+      "label": "B2B",
+      "desc": "A company, fund or trading desk can act: a shipping slot, an offtake, a licence, a financing."
+    },
+    "b2g": {
+      "label": "B2G",
+      "desc": "A government, agency or state procurement can act: vessel orders, port works, policy, sanctions."
+    }
+  }
 }
