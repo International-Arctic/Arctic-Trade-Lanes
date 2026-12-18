@@ -119,7 +119,7 @@ export function countryAlphaCard(a: CountryAlpha, opts: { funds?: { id: string; 
   const plans = (a.plans || []).map((p) => `<li><span class="t">${esc(p.title)}</span>${p.window ? ` <span class="win">${esc(p.window)}</span>` : ""}<div class="s">${esc(p.summary)} ${src(p.source, "source →")}</div></li>`).join("");
   return `<section class="c-alpha" id="country-${esc(String(a.iso2 || "").toLowerCase())}" data-country="${esc(a.country)}">
 <details${funds.length ? "" : " open"}>
-<summary><span class="fl" aria-hidden="true">${esc(a.flag)}</span> <b>${esc(a.country)}</b> <span class="nat">${esc(a.native_name)}</span> <span class="meta">${esc(c.code)} ${esc(c.symbol)} · ${(a.languages || []).length} language${(a.languages || []).length === 1 ? "" : "s"}${funds.length ? ` · ${funds.length} fund${funds.length === 1 ? "" : "s"}` : ""}</span></summary>
+<summary><span class="fl" aria-hidden="true">${esc(a.flag)}</span> <b>${esc(a.country)}</b> <span class="nat">${esc(a.native_name)}</span> <span class="meta"><bdi>${esc(c.code)} ${esc(c.symbol)}</bdi> · <bdi>${(a.languages || []).length} language${(a.languages || []).length === 1 ? "" : "s"}</bdi>${funds.length ? ` · <bdi>${funds.length} fund${funds.length === 1 ? "" : "s"}</bdi>` : ""}</span></summary>
 <div class="body">
 <div><dt>Languages</dt><dd>${langs || "not recorded"}</dd></div>
 <div><dt>Currency</dt><dd><span class="chip">${esc(c.code)} ${esc(c.symbol)}</span> ${esc(c.name)} · ${esc(c.native)}</dd></div>

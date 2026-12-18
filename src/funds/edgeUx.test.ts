@@ -19,6 +19,13 @@ describe("funds device-class layer", () => {
       "@media (prefers-reduced-motion:reduce)",
       "@media (prefers-contrast:more)",
       "@media print",
+      "@media (min-width:601px) and (max-width:1100px)",
+      "@media (min-width:2200px)",
+      "@media (max-width:340px)",
+      "@media (prefers-reduced-data:reduce)",
+      "@media (update:slow)",
+      "@media (monochrome)",
+      "@supports(padding:max(0px))",
     ]) {
       expect(css).toContain(block);
     }

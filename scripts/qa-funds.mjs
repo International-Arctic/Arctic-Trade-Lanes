@@ -277,9 +277,37 @@ check(en.includes("content-visibility:auto"), "the 48-card list defers off-scree
 check(en.includes('class="tbl-wrap"'), "the asset table sits in its own scroll container (phones)");
 const countOf = (s, re) => (s.match(re) || []).length;
 check(countOf(en, /rel="manifest"/g) === 1 && countOf(oneFund, /rel="manifest"/g) === 1, "both funds surfaces link the web-app manifest exactly once");
-check(countOf(en, /atl-edge\.js/g) === 1 && countOf(oneFund, /atl-edge\.js/g) === 1, "both funds surfaces boot the offline worker exactly once");
+check(countOf(en, /atl-edge\.js/g) === 1 && countOf(oneFund, /atl-edge\.js/g) === 1, "both funds surfaces boot the offline worker exactly once");check(countOf(en, /class="atl-bar"/g) === 1 && countOf(oneFund, /class="atl-bar"/g) === 1, "both funds surfaces carry the site bar exactly once");
+check(en.includes('class="atl-jump"') && ["#polar-map", "#countries", "#horizon", "#list", "#contribute"].every((h) => en.includes(`href="${h}"`)), "the register carries the in-page jump rail");
+check(countOf(en, /class="atl-facts"/g) === 1 && en.includes("named leaders"), "the register hero carries the fact rail");
+check(oneFund.includes('class="atl-kpis"') && (oneFund.includes("north of the Arctic Circle") || oneFund.includes("south of the Arctic Circle")), "the fund page carries its KPI line with the polar distance");
 
-// ---------- Render budget ----------// ---------- Render budget ----------
+// ---------- Homepage-grade chrome ----------
+check(en.includes('class="atl-bar"') && oneFund.includes('class="atl-bar"'), "both funds surfaces carry the site bar");
+check(en.includes('aria-current="page"') && oneFund.includes('aria-current="page"'), "the bar marks the current section");
+check((en.match(/<h1>/g) || []).length === 1 && (oneFund.match(/<h1>/g) || []).length === 1, "each surface carries exactly one h1");
+check(en.includes('class="atl-hero"') && oneFund.includes('class="atl-hero atl-hero-fund"'), "the register has a hero and the fund page a class-coloured dossier hero");
+check(en.includes('id="shown"') && en.includes(`${rows.length} of ${rows.length} funds`), "the toolbar carries a live result count");
+check(en.includes('class="controls atl-toolbar"'), "the filter toolbar is sticky above the list");
+check((en.match(/class="aul"/g) || []).length === rows.length, "every card carries its AUM meter");
+check(en.includes('class="atl-facts"') && oneFund.includes('class="atl-kpis"'), "fact rail on the register, KPI row on fund pages");
+check((en.match(/class="atl-h2"/g) || []).length >= 2, "section headings use the homepage idiom");
+check(en.includes('id="none"') && en.includes("No fund matches this filter"), "an empty filter result has an explicit state");
+
+// ---------- Homepage-grade chrome (FUNDS-CHROME-20261218) ----------
+const countIn = (s, re) => (s.match(re) || []).length;
+check(countIn(en, /class="atl-bar"/g) === 1 && countIn(oneFund, /class="atl-bar"/g) === 1, "both funds surfaces carry the site bar exactly once");
+check(en.includes('aria-current="page"') && oneFund.includes('aria-current="page"'), "the bar marks the current section");
+check(countIn(en, /class="atl-eyebrow"/g) === 1 && oneFund.includes('class="atl-eyebrow"'), "both surfaces carry one eyebrow trail");
+check(en.includes('class="atl-facts"') && en.includes("named leaders") && en.includes("horizon events"), "the register hero carries the fact rail");
+check(countIn(en, /<h1>/g) === 1 && countIn(oneFund, /<h1>/g) === 1, "each surface has exactly one h1");
+check(en.includes('class="controls atl-toolbar"') && en.includes('id="shown"'), "the register carries the sticky toolbar with a live count");
+check(en.includes('class="atl-maphead"') && oneFund.includes('class="atl-maphead"'), "both map cards carry a header strip with an atlas link");
+check(countIn(en, /data-cls="(sovereign|pension|insurance)"/g) >= 48, "every fund card carries its map class");
+check(oneFund.includes('class="atl-kpis"') && oneFund.includes("horizon events"), "the fund page hero carries its KPI line");
+check(oneFund.includes("north of the Arctic Circle") || oneFund.includes("south of the Arctic Circle"), "the fund KPI line carries the polar distance");
+
+// ---------- Render budget ----------
 for (let i = 0; i < 5; i++) fundsPage("ru");
 const t0 = performance.now();
 const N = 20;
@@ -294,7 +322,9 @@ if (LIVE) {
     return { status: res.status, body: await res.text() };
   };
   const home = await get("/funds");
-  check(home.status === 200 && svgOf(home.body).includes("pm-svg"), "/funds is live with the polar map");  check(countOf(home.body, /rel="manifest"/g) === 1 && home.body.includes("atl-edge.js") && home.body.includes("@media (min-width:1600px)"), "/funds is live with the installable edge head and the device-class CSS");
+  check(home.status === 200 && svgOf(home.body).includes("pm-svg"), "/funds is live with the polar map");
+  check(home.body.includes('class="atl-bar"') && home.body.includes('atl-toolbar') && home.body.includes('id="shown"'), "/funds is live with the site bar and the sticky toolbar");
+  check(countOf(home.body, /rel="manifest"/g) === 1 && home.body.includes("atl-edge.js") && home.body.includes("@media (min-width:1600px)"), "/funds is live with the installable edge head and the device-class CSS");
   for (const p of ["/ru/funds", "/nn/funds", "/kl/funds", "/ja/funds"]) {
     const r = await get(p);
     check(r.status === 200 && svgOf(r.body), `${p} is live with the polar map`);
