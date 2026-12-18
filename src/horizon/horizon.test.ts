@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
-import { CATEGORY_LABEL, horizonByYear, horizonEntries, horizonForFund, horizonJson } from "./horizon";
+import { CATEGORY_LABEL, horizonByYear, horizonCountries, horizonEntries, horizonFilterActive, horizonFiltered, horizonForFund, horizonHref, horizonJson, horizonYearCounts, horizonYears, parseHorizonFilter } from "./horizon";
 
 const DATA = JSON.parse(readFileSync(new URL("../../data/arctic-horizon.json", import.meta.url), "utf8")) as {
   schema: string;
@@ -76,5 +76,60 @@ describe("arctic horizon data", () => {
     expect(j.schema).toBe("atl-arctic-horizon/1");
     expect(j.count).toBe(DATA.entries.length);
     expect(Object.values(j.categories).reduce((a, b) => a + b, 0)).toBe(DATA.entries.length);
+  });
+});
+
+describe("horizon filter (the map rail)", () => {
+  test("only an in-window year and a known category survive parsing", () => {
+    expect(parseHorizonFilter({ year: "2029", cat: "route" })).toEqual({ year: 2029, cat: "route" });
+    expect(parseHorizonFilter({ year: "1999" })).toEqual({});
+    expect(parseHorizonFilter({ year: "2029.5" })).toEqual({});
+    expect(parseHorizonFilter({ year: "nope" })).toEqual({});
+    expect(parseHorizonFilter({ cat: "bogus" })).toEqual({});
+    expect(parseHorizonFilter({})).toEqual({});
+    expect(parseHorizonFilter({ year: null, cat: null })).toEqual({});
+  });
+
+  test("a filter keeps exactly the matching entries, and both dimensions intersect", () => {
+    const all = horizonEntries();
+    expect(horizonFiltered({})).toEqual(all);
+    for (const y of horizonYears()) {
+      const got = horizonFiltered({ year: y });
+      expect(got.every((e) => e.date.startsWith(String(y)))).toBe(true);
+      expect(got.length).toBe(all.filter((e) => e.date.startsWith(String(y))).length);
+    }
+    for (const c of ["icebreaker", "route", "financial", "liquidity"] as const) {
+      expect(horizonFiltered({ cat: c }).every((e) => e.cat === c)).toBe(true);
+      expect(horizonFiltered({ year: 2029, cat: c })).toEqual(all.filter((e) => e.date.startsWith("2029") && e.cat === c));
+    }
+    expect(horizonFilterActive({})).toBe(false);
+    expect(horizonFilterActive({ year: 2029 })).toBe(true);
+  });
+
+  test("the rail covers the whole window, empty years included", () => {
+    expect(horizonYears()).toEqual([2026, 2027, 2028, 2029, 2030, 2031, 2032, 2033, 2034, 2035, 2036]);
+  });
+
+  test("rail bars sum to the set a click on that year would show", () => {
+    const counts = horizonYearCounts({});
+    expect([...counts.values()].reduce((s, c) => s + Object.values(c).reduce((a, b) => a + b, 0), 0)).toBe(horizonEntries().length);
+    const ice = horizonYearCounts({ cat: "icebreaker" });
+    expect([...ice.values()].reduce((s, c) => s + c.icebreaker, 0)).toBe(horizonFiltered({ cat: "icebreaker" }).length);
+    expect([...ice.values()].every((c) => c.route + c.financial + c.liquidity === 0)).toBe(true);
+  });
+
+  test("country counts are distinct per entry and cover the set", () => {
+    const set = horizonFiltered({ year: 2029 });
+    const map = horizonCountries(set);
+    expect(map.size).toBeGreaterThan(0);
+    expect([...map.values()].reduce((a, b) => a + b, 0)).toBe(set.reduce((s, e) => s + new Set(e.countries).size, 0));
+    for (const c of map.keys()) expect(set.some((e) => e.countries.includes(c))).toBe(true);
+  });
+
+  test("links are query-only so a filter stays on the locale edition", () => {
+    expect(horizonHref({})).toBe("#horizon-map");
+    expect(horizonHref({ year: 2029 })).toBe("?hz_year=2029#horizon-map");
+    expect(horizonHref({ cat: "route" })).toBe("?hz_cat=route#horizon-map");
+    expect(horizonHref({ year: 2029, cat: "route" })).toBe("?hz_year=2029&hz_cat=route#horizon-map");
   });
 });

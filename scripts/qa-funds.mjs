@@ -145,6 +145,44 @@ check((svgOf(en).match(/class="pm-pin pm-asset"/g) || []).length === pins, "the 
 check(en.includes('id="fund-assets"') && en.includes('id="contribute"'), "the register carries the asset ledger and the GitHub block");
 check(en.includes('id="horizon"'), "the register carries the 2026-2036 horizon section");
 check(horizon.every((e) => en.includes(`id="${e.id}"`)), "every horizon entry is rendered on the register");
+// ---------- Horizon x GIS ----------
+const railOf = (html) => html.match(/<aside class="hz-rail"[\s\S]*?<\/aside>/)?.[0] || "";
+const yearCells = (html) => [...railOf(html).matchAll(/data-year="(\d{4})"/g)].map((m) => Number(m[1]));
+const halos = (html) => (svgOf(html).match(/class="pm-halo"/g) || []).length;
+const dimmedPins = (html) => (svgOf(html).match(/pm-pin pm-dim/g) || []).length;
+const countriesOf = (entries) => new Set(entries.flatMap((e) => e.countries));
+const fundsIn = (set) => rows.filter((r) => set.has(r.country)).length;
+
+check(yearCells(en).join(",") === "2026,2027,2028,2029,2030,2031,2032,2033,2034,2035,2036", "the map rail carries one cell per year of the window");
+check(en.indexOf('id="horizon-map"') > en.indexOf('id="polar-map"') && en.indexOf('id="horizon-map"') < en.indexOf('id="horizon"'), "the rail sits inside the GIS card, above the timeline");
+check(!en.includes('name="robots"'), "the unfiltered register stays indexable");
+
+const y2029 = fundsPage("en", { year: "2029" });
+const y2029Set = new Set(horizon.filter((e) => e.date.startsWith("2029")));
+check(y2029Set.size === 3, `2029 carries ${y2029Set.size} events in the register`);
+check(horizon.every((e) => y2029.includes(`id="${e.id}"`) === y2029Set.has(e)), "the year filter renders exactly the 2029 entries");
+check(halos(y2029) === fundsIn(countriesOf([...y2029Set])), `the map rings ${halos(y2029)} headquarters in the countries of 2029`);
+check(dimmedPins(y2029) > 0, "a filter dims the funds outside its countries instead of dropping them");
+check(y2029.includes('<meta name="robots" content="noindex, follow">'), "a filtered view is noindex, follow");
+check(y2029.includes('<link rel="canonical" href="https://arctictradelanes.com/funds">'), "a filtered view canonicalises to the clean register");
+
+const icePage = fundsPage("en", { cat: "icebreaker" });
+const iceSet = new Set(horizon.filter((e) => e.cat === "icebreaker"));
+check(horizon.every((e) => icePage.includes(`id="${e.id}"`) === iceSet.has(e)), "the category filter renders exactly the icebreaker entries");
+check(halos(icePage) === fundsIn(countriesOf([...iceSet])), `the map rings ${halos(icePage)} headquarters for the icebreaker entries`);
+
+const both = fundsPage("en", { year: "2029", cat: "route" });
+const bothSet = new Set(horizon.filter((e) => e.date.startsWith("2029") && e.cat === "route"));
+check(bothSet.size >= 1 && horizon.every((e) => both.includes(`id="${e.id}"`) === bothSet.has(e)), "year and category combine in one URL");
+
+const bogus = fundsPage("en", { year: "1999", cat: "bogus" });
+check(!bogus.includes('name="robots"') && horizon.every((e) => bogus.includes(`id="${e.id}"`)), "an unknown filter falls back to the unfiltered register");
+
+const ruFiltered = fundsPage("ru", { year: "2029" });
+const railLinks = [...railOf(ruFiltered).matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
+check(railLinks.filter((h) => h.startsWith("?")).length >= 10 && !railLinks.some((h) => h.startsWith("/funds")), "rail links are query-only, so a filter never leaves the locale edition");
+check(railLinks.includes("/ru/funds#horizon-map"), "the clear link returns to the locale edition");
+check(ruFiltered.includes('<link rel="canonical" href="https://arctictradelanes.com/ru/funds">'), "a filtered locale view keeps its locale canonical");
 for (const l of HOME_LOCALES) {
   const html = fundsPage(l);
   if (!svgOf(html)) bad(`/${l}/funds has no polar map`);
@@ -218,7 +256,10 @@ if (LIVE) {
   const hz = await get("/api/arctic-horizon.json");
   check(hz.status === 200 && JSON.parse(hz.body).count === horizon.length, `/api/arctic-horizon.json serves ${horizon.length} entries`);
   const hzFunds = await get("/funds");
-  check(hzFunds.status === 200 && hzFunds.body.includes('id="horizon"'), "/funds is live with the horizon section");
+  check(hzFunds.status === 200 && hzFunds.body.includes('id="horizon"'), "/funds is live with the horizon section");  const hz2029 = await get("/funds?hz_year=2029");
+  check(hz2029.status === 200 && hz2029.body.includes('data-year="2029"') && hz2029.body.includes('name="robots"'), "/funds?hz_year=2029 is live and filtered");
+  const hzRu = await get("/ru/funds?hz_cat=icebreaker");
+  check(hzRu.status === 200 && hzRu.body.includes('id="horizon-map"') && hzRu.body.includes('data-year="2027"'), "/ru/funds?hz_cat=icebreaker is live with the rail");
   let live = 0;
   for (const r of rows) {
     const p = await get(`/funds/${r.program_id}`);

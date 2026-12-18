@@ -88,6 +88,18 @@ describe("polar map SVG contract", () => {
     expect(focused).toContain("pm-dim");
   });
 
+  test("a halo pin carries country context in its tooltip and a dimmed pin stays linked", () => {
+    const filtered = polarMapSvg({ ariaLabel: "hz", pins: [
+      { id: "f1", name: "One", lat: 64, lng: 10, href: "/funds/f1", halo: "2 Arctic horizon events in Norway" },
+      { id: "f2", name: "Two", lat: 68, lng: 20, href: "/funds/f2", dimmed: true },
+    ] });
+    expect(filtered).toContain('class="pm-halo"');
+    expect(filtered).toContain("2 Arctic horizon events in Norway");
+    expect(filtered).toContain('<a href="/funds/f1">');
+    expect(filtered).toContain('class="pm-pin pm-dim"');
+    expect(filtered).toContain('<a href="/funds/f2">');
+  });
+
   test("no pin coordinate leaks NaN into the markup", () => {
     expect(svg).not.toContain("NaN");
   });

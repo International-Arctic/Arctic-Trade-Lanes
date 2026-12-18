@@ -167,6 +167,10 @@ export type PolarPin = {
   /** asset pins draw a tether to this fund pin */
   linkedTo?: string;
   sub?: string;
+  /** dashed halo for country-level context (e.g. a horizon filter), text goes in the tooltip */
+  halo?: string;
+  /** force the pin into the background layer (an active filter that excludes it) */
+  dimmed?: boolean;
 };
 
 export type PolarMapOptions = {
@@ -216,7 +220,7 @@ export function polarMapSvg(o: PolarMapOptions): string {
 
   const pin = (p: PolarPin, isAsset: boolean) => {
     const xy = polarPx(p.lat, p.lng);
-    const dim = o.focus && p.id !== o.focus && p.linkedTo !== o.focus;
+    const dim = (o.focus && p.id !== o.focus && p.linkedTo !== o.focus) || p.dimmed;
     const r = isAsset ? 4.2 : Math.max(2.5, Math.min(12, p.radius ?? 4));
     const color = p.color || (isAsset ? "#34d399" : "#7cc8ff");
     const shape = isAsset
@@ -224,8 +228,10 @@ export function polarMapSvg(o: PolarMapOptions): string {
       : `<circle cx="${xy.x}" cy="${xy.y}" r="${r}" fill="${esc(color)}" stroke="#03111f" stroke-width="1.2"/>`;
     const halo = !isAsset && o.focus === p.id
       ? `<circle cx="${xy.x}" cy="${xy.y}" r="${round(r + 5)}" fill="none" stroke="${esc(color)}" stroke-width="1.6" stroke-dasharray="3 3"/>`
-      : "";
-    const body = `<g class="pm-pin${dim ? " pm-dim" : ""}${isAsset ? " pm-asset" : ""}">${halo}${shape}<title>${esc(p.name)}${p.sub ? ` -- ${esc(p.sub)}` : ""}</title></g>`;
+      : !isAsset && p.halo
+        ? `<circle class="pm-halo" cx="${xy.x}" cy="${xy.y}" r="${round(r + 4)}" fill="none" stroke="#fde047" stroke-width="1.2" stroke-dasharray="2 3" opacity=".85"/>`
+        : "";
+    const body = `<g class="pm-pin${dim ? " pm-dim" : ""}${isAsset ? " pm-asset" : ""}">${halo}${shape}<title>${esc(p.name)}${p.sub ? ` -- ${esc(p.sub)}` : ""}${p.halo ? ` -- ${esc(p.halo)}` : ""}</title></g>`;
     return p.href ? `<a href="${esc(p.href)}">${body}</a>` : body;
   };
 

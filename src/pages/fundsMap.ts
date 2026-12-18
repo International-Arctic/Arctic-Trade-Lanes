@@ -14,7 +14,9 @@
 import { readFileSync } from "node:fs";
 import { HOME_LOCALES } from "../home/homeExtras";
 import { countryAlphaCard, countryAlphaCss, countryAlphaFor, gisUsps } from "../funds/countryAlpha";
-import { ARCTIC_CIRCLE_LAT, arcticDistanceKm, polarMapCss, polarMapSvg, type PolarPin } from "../funds/polarMap";import { horizonCss, horizonSectionAll, horizonSectionFund } from "../horizon/render";
+import { ARCTIC_CIRCLE_LAT, arcticDistanceKm, polarMapCss, polarMapSvg, type PolarPin } from "../funds/polarMap";
+import { horizonCountries, horizonFilterActive, horizonFiltered, parseHorizonFilter } from "../horizon/horizon";
+import { horizonCss, horizonRailHTML, horizonSectionAll, horizonSectionFund } from "../horizon/render";
 
 const ORIGIN = "https://arctictradelanes.com";
 const CSV_URL = new URL("../../dataset/arctic_pension_sovereign_funds.csv", import.meta.url);
@@ -197,20 +199,25 @@ function assetsFor(id: string): FundAssetEntry[] {
   return fundAssets().filter((e) => e.fund === id);
 }
 
-function polarPins(list: Fund[]): PolarPin[] {
-  const funds: PolarPin[] = list.map((f) => ({
-    id: f.program_id,
-    name: f.program_name,
-    sub: `${usd(f.aum_usd_bn)} · ${f.city}, ${f.country}`,
-    lat: Number(f.latitude),
-    lng: Number(f.longitude),
-    radius: Math.round((3.5 + (Math.sqrt(Number(f.aum_usd_bn) || 0) / Math.sqrt(2270)) * 8) * 10) / 10,
-    color: CLASS_COLOR[fundClass(f)],
-    href: `/funds/${f.program_id}`,
-  })).filter((p) => Number.isFinite(p.lat) && Number.isFinite(p.lng));
+function polarPins(list: Fund[], horizon?: Map<string, number>): PolarPin[] {
+  const funds: PolarPin[] = list.map((f) => {
+    const n = horizon?.get(f.country);
+    return {
+      id: f.program_id,
+      name: f.program_name,
+      sub: `${usd(f.aum_usd_bn)} · ${f.city}, ${f.country}`,
+      lat: Number(f.latitude),
+      lng: Number(f.longitude),
+      radius: Math.round((3.5 + (Math.sqrt(Number(f.aum_usd_bn) || 0) / Math.sqrt(2270)) * 8) * 10) / 10,
+      color: CLASS_COLOR[fundClass(f)],
+      href: `/funds/${f.program_id}`,
+      halo: n ? `${n} Arctic horizon event${n === 1 ? "" : "s"} in ${f.country}` : undefined,
+      dimmed: horizon && !n ? true : undefined,
+    };
+  }).filter((p) => Number.isFinite(p.lat) && Number.isFinite(p.lng));
   const assets: PolarPin[] = list.flatMap((f) => assetsFor(f.program_id).flatMap((e) => e.assets
     .filter((a) => a.pin && Number.isFinite(a.lat) && Number.isFinite(a.lng))
-    .map((a) => ({ id: `${f.program_id}:${a.atlas_id}`, name: `${a.name} · ${f.program_name}`, sub: a.atlas_id || "", lat: Number(a.lat), lng: Number(a.lng), kind: "asset" as const, linkedTo: f.program_id, href: `/funds/${f.program_id}#assets` }))));
+    .map((a) => ({ id: `${f.program_id}:${a.atlas_id}`, name: `${a.name} · ${f.program_name}`, sub: a.atlas_id || "", lat: Number(a.lat), lng: Number(a.lng), kind: "asset" as const, linkedTo: f.program_id, href: `/funds/${f.program_id}#assets`, dimmed: horizon && !horizon.has(f.country) ? true : undefined }))));
   return [...funds, ...assets];
 }
 
@@ -298,18 +305,23 @@ export function fundsJson() {
   }));
 }
 
-export function fundsPage(lang = "en"): string {
+export function fundsPage(lang = "en", filterRaw: { year?: string; cat?: string } = {}): string {
   const l = (LOCALES as readonly string[]).includes(lang) ? lang : "en";
   const copy = copyFor(l);
   const p = pre(l);
+  const filter = parseHorizonFilter(filterRaw);
+  const hzActive = horizonFilterActive(filter);
+  const hzEntries = horizonFiltered(filter);
+  const hzCountries = horizonCountries(hzEntries);
   const canonical = `${ORIGIN}${p}/funds`;
   const alts = LOCALES.map((x) => `<link rel="alternate" hreflang="${x}" href="${ORIGIN}${pre(x)}/funds">`).join("\n");
   const list = funds();
+  const fundsMatched = list.filter((f) => hzCountries.has(f.country)).length;
   const total = list.reduce((s, f) => s + (Number(f.aum_usd_bn) || 0), 0);
   const countries = [...new Set(list.map((f) => f.country))].sort();
   const types = [...new Set(list.map((f) => f.program_type))].sort();
   const arcticLinked = list.filter((f) => /rosneft|yamal|arctic lng|polar seafood|alaska|svalbard|equinor|mowi|lerøy|lofotkraft|theil|greenland/i.test(f.arctic_assets || "")).length;
-  const mPins = polarPins(list);
+  const mPins = polarPins(list, hzActive ? hzCountries : undefined);
   const assetPinCount = mPins.filter((p) => p.kind === "asset").length;
   const polar = polarMapSvg({
     pins: mPins,
@@ -390,6 +402,7 @@ export function fundsPage(lang = "en"): string {
 <meta name="twitter:card" content="summary">
 <meta name="twitter:site" content="@alexdolbun">
 <link rel="canonical" href="${canonical}">
+${hzActive ? '<meta name="robots" content="noindex, follow">' : ""}
 ${alts}
 <link rel="alternate" hreflang="x-default" href="${ORIGIN}/funds">
 <link rel="alternate" type="application/geo+json" href="/atlas/atlas.geojson" title="Atlas GeoJSON">
@@ -449,7 +462,7 @@ ${POLAR_CSS}${polarMapCss()}${horizonCss()}
   <section class="map-card" id="polar-map" aria-label="Arctic projection map of fund headquarters and mapped Arctic assets">
     <figure class="pm-figure">
       ${polar}
-      <figcaption>North-polar stereographic projection, EPSG:3996 parameters (lat_0 90, lat_ts 71, lon_0 0) · Arctic Circle dashed · cyan dotted line is the September median sea-ice edge, 1981-2010 (NSIDC Sea Ice Index v4.0) · circles are fund headquarters, sized by disclosed AUM · diamonds are mapped Arctic assets or regional anchors · <a href="/api/fund-arctic-assets.json">asset registry JSON</a> · drawn as inline SVG with no tile server, so it survives crawlers and offline reads.</figcaption>
+      <figcaption>North-polar stereographic projection, EPSG:3996 parameters (lat_0 90, lat_ts 71, lon_0 0) · Arctic Circle dashed · cyan dotted line is the September median sea-ice edge, 1981-2010 (NSIDC Sea Ice Index v4.0) · circles are fund headquarters, sized by disclosed AUM · diamonds are mapped Arctic assets or regional anchors · <a href="/api/fund-arctic-assets.json">asset registry JSON</a> · drawn as inline SVG with no tile server, so it survives crawlers and offline reads.${hzActive ? " Gold dashed rings mark headquarters countries with a matching 2026-2036 horizon event; they are country-level context, not event locations." : ""}</figcaption>
     </figure>
     <div class="map-legend" id="map-legend">
       <button type="button" data-cls="" class="on">All ${list.length}</button>
@@ -459,6 +472,7 @@ ${POLAR_CSS}${polarMapCss()}${horizonCss()}
       <a href="/api/funds.geojson">GeoJSON</a>
       <a href="/atlas/atlas.3996.geojson">EPSG:3996</a>
     </div>
+    ${horizonRailHTML({ filter, clearHref: `${p}/funds#horizon-map`, fundsMatched, totalFunds: list.length })}
   </section>
   <div class="controls">
     <input id="q" type="search" placeholder="Filter by fund, country, city, manager…" aria-label="Filter funds">
@@ -475,7 +489,7 @@ ${POLAR_CSS}${polarMapCss()}${horizonCss()}
     ${gisUsps()}
   </section>
   ${assetTable}
-  ${horizonSectionAll()}
+  ${horizonSectionAll(filter, `${p}/funds#horizon`)}
   <div id="list">${list.map(card).join("")}</div>
   ${contributeBlock()}
   <p class="lede" style="margin-top:22px">Method: publicly reported AUM only; a fund is never given an invented figure. Confidence follows the ATL scale (90-100 multi-source/official, 70-89 two sources, 40-69 single source, 0-39 speculative). Arctic assets list a holding only where a filing, project shareholder list or fund disclosure names it.</p>
