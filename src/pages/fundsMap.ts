@@ -17,6 +17,7 @@ import { FUNDS_EDGE_HEAD, edgeCss, fundsEdgeBoot } from "../funds/edgeUx";
 import { fundsChromeCss, fundsH2, fundsHero, fundsMapHead, fundsTopBar } from "../funds/fundsChrome";
 import { countryAlphaCard, countryAlphaCss, countryAlphaFor, gisUsps } from "../funds/countryAlpha";
 import { ARCTIC_CIRCLE_LAT, arcticDistanceKm, polarMapCss, polarMapSvg, type PolarPin } from "../funds/polarMap";
+import { fundsLiveMapAssets, fundsLiveMapCss, fundsLiveMapHtml, shortFundName, type LiveAsset, type LiveData, type LiveFund, type LivePerson } from "../funds/fundsLiveMap";
 import { leadersAsOf, leadersFor } from "../funds/leaders";
 import { horizonCountries, horizonFilterActive, horizonFiltered, horizonForFund, parseHorizonFilter } from "../horizon/horizon";
 import { horizonCss, horizonRailHTML, horizonSectionAll, horizonSectionFund } from "../horizon/render";
@@ -239,6 +240,33 @@ function polarPins(list: Fund[], horizon?: Map<string, number>, people = true): 
   }).filter((p) => Number.isFinite(p.lat) && Number.isFinite(p.lng));
   return [...funds, ...assets, ...peoplePins];
 }
+/**
+ * LIVE-MAP-20261218: the same records as the polar pins, reshaped for the
+ * interactive OpenFreeMap/MapLibre map. One row per fund, per named leader and
+ * per mapped asset; a leader sits at the fund's published HQ, never at a
+ * personal address.
+ */
+function liveMapData(list: Fund[], opts: { focus?: string; mode?: "register" | "fund"; peopleOn?: boolean } = {}): LiveData {
+  const funds: LiveFund[] = list.map((f) => ({
+    id: f.program_id,
+    n: f.program_name,
+    s: shortFundName(f.program_name),
+    c: fundClass(f),
+    a: Number(f.aum_usd_bn) || 0,
+    ci: f.city,
+    co: f.country,
+    la: Number(f.latitude),
+    lo: Number(f.longitude),
+    h: `/funds/${f.program_id}`,
+  })).filter((f) => Number.isFinite(f.la) && Number.isFinite(f.lo));
+  const people: LivePerson[] = list.flatMap((f) => leadersFor(f.program_id).map((l, i, arr) => ({
+    f: f.program_id, n: l.name, t: l.title, i, c: arr.length, la: Number(l.lat), lo: Number(l.lng),
+  }))).filter((p) => Number.isFinite(p.la) && Number.isFinite(p.lo));
+  const assets: LiveAsset[] = list.flatMap((f) => assetsFor(f.program_id).flatMap((e) => e.assets
+    .filter((a) => a.pin && Number.isFinite(a.lat) && Number.isFinite(a.lng))
+    .map((a) => ({ f: f.program_id, n: a.name, la: Number(a.lat), lo: Number(a.lng) }))));
+  return { funds, people, assets, focus: opts.focus ?? null, mode: opts.mode || "register", peopleOn: opts.peopleOn };
+}
 
 const POLAR_CSS = `
 .map-card{margin:18px 0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
@@ -425,6 +453,7 @@ export function fundsPage(lang = "en", filterRaw: { year?: string; cat?: string;
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 ${FUNDS_EDGE_HEAD}
+${fundsLiveMapAssets()}
 <title>${esc(copy.title)} · ArcticTradeLanes</title>
 <meta name="description" content="${esc(copy.lede)}">
 <meta property="og:type" content="website">
@@ -476,7 +505,7 @@ dt{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)
 footer.top{border-top:1px solid var(--line);margin-top:30px;font-size:13px;color:var(--mut)}
 .langs{display:flex;flex-wrap:wrap;gap:6px 10px;margin-top:10px;font-size:12.5px}
 .langs a{color:var(--mut);text-decoration:none}.langs a:hover{color:var(--fg)}.langs a[aria-current]{color:var(--fg);font-weight:700}
-${POLAR_CSS}${polarMapCss()}${horizonCss()}${edgeCss()}${fundsChromeCss()}
+${POLAR_CSS}${polarMapCss()}${fundsLiveMapCss()}${horizonCss()}${edgeCss()}${fundsChromeCss()}
 </style>
 </head>
 <body>
@@ -499,19 +528,23 @@ ${POLAR_CSS}${polarMapCss()}${horizonCss()}${edgeCss()}${fundsChromeCss()}
       hzActive ? `${hzEntries.length} horizon events in this filter` : "Retail · B2B · B2G access lines on every horizon entry",
     ],
   })}
-  <section class="map-card" id="polar-map" aria-label="Arctic projection map of fund headquarters and mapped Arctic assets">  <nav class="atl-jump" aria-label="On this page">
-    <a href="#polar-map">Polar map</a>
+  <section class="map-card" id="polar-map" aria-label="Arctic capital map: fund headquarters, named leaders and mapped Arctic assets">  <nav class="atl-jump" aria-label="On this page">
+    <a href="#polar-map">Fund map</a>
     <a href="#countries">Countries · ${countries.length}</a>
     <a href="#fund-assets">Assets · ${assetRows.length}</a>
     <a href="#horizon">Horizon · ${horizonFiltered({}).length}</a>
     <a href="#list">Fund records · ${list.length}</a>
     <a href="#contribute">GitHub</a>
   </nav>
-    ${fundsMapHead({ title: "Polar projection", sub: "EPSG:3996 · stereographic · every pin links to its fund", href: "/arctic-economic-atlas?layer=funds", label: "Open the Capital layer" })}
+    ${fundsMapHead({ title: "Arctic capital map", sub: "OpenFreeMap · live pins · funds, named leaders, mapped assets", href: "/arctic-economic-atlas?layer=funds", label: "Open the Capital layer" })}
+    ${fundsLiveMapHtml(liveMapData(list, { peopleOn: people }))}
+    <details class="pm-details">
+    <summary>Static polar projection · no-JS · crawler-safe · ${personCount} people pins</summary>
     <figure class="pm-figure">
       ${polar}
       <figcaption>North-polar stereographic projection, EPSG:3996 parameters (lat_0 90, lat_ts 71, lon_0 0) · Arctic Circle dashed · cyan dotted line is the September median sea-ice edge, 1981-2010 (NSIDC Sea Ice Index v4.0) · circles are fund headquarters, sized by disclosed AUM · diamonds are mapped Arctic assets or regional anchors · <a href="/api/fund-arctic-assets.json">asset registry JSON</a> · drawn as inline SVG with no tile server, so it survives crawlers and offline reads.${hzActive ? " Gold dashed rings mark headquarters countries with a matching 2026-2036 horizon event; they are country-level context, not event locations." : ""}</figcaption>
     </figure>
+    </details>
     <div class="map-legend" id="map-legend">
       <button type="button" data-cls="" class="on">All ${list.length}</button>
       <button type="button" data-cls="sovereign"><span class="key"><i style="background:#fde047"></i>Sovereign &amp; state</span></button>
@@ -676,6 +709,7 @@ export function fundPage(idRaw: string): string | null {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 ${FUNDS_EDGE_HEAD}
+${fundsLiveMapAssets()}
 <title>${esc(f.program_name)} · ${esc(f.country)} · Arctic capital</title>
 <meta name="description" content="${esc(desc.slice(0, 300))}">
 <link rel="canonical" href="${url}">
@@ -684,7 +718,7 @@ ${FUNDS_EDGE_HEAD}
 <meta property="og:description" content="${esc(desc.slice(0, 300))}">
 <meta property="og:url" content="${url}">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
-<style>${FUND_PAGE_CSS}${horizonCss()}${edgeCss()}${fundsChromeCss()}</style>
+<style>${FUND_PAGE_CSS}${fundsLiveMapCss()}${horizonCss()}${edgeCss()}${fundsChromeCss()}</style>
 </head>
 <body>
   ${fundsTopBar({ current: "fund", trail: [f.program_id] })}
@@ -708,12 +742,16 @@ ${FUNDS_EDGE_HEAD}
     <li><b>${Math.round(Math.abs(arcticDistanceKm(Number(f.latitude)))).toLocaleString("en-US")} km</b> ${arcticDistanceKm(Number(f.latitude)) >= 0 ? "north of" : "south of"} the Arctic Circle</li>
   </ul>
   </section>
-  <section class="map-card" id="polar-map" aria-label="Arctic projection map for ${esc(f.program_name)}">
-    ${fundsMapHead({ title: "Polar projection", sub: "EPSG:3996 · this fund ringed · assets tethered", href: "/arctic-economic-atlas?focus=" + encodeURIComponent(f.program_id) + "&layer=funds#z=4", label: "Open on the atlas" })}
+  <section class="map-card" id="polar-map" aria-label="Arctic capital map for ${esc(f.program_name)}">
+    ${fundsMapHead({ title: "Focus map", sub: "OpenFreeMap · this fund · its named leaders · mapped assets", href: "/arctic-economic-atlas?focus=" + encodeURIComponent(f.program_id) + "&layer=funds#z=4", label: "Open on the atlas" })}
+    ${fundsLiveMapHtml(liveMapData(all, { focus: f.program_id, mode: "fund" }))}
+    <details class="pm-details">
+    <summary>Static polar projection · no-JS · crawler-safe</summary>
     <figure class="pm-figure">
       ${polar}
       <figcaption>North-polar stereographic projection, EPSG:3996 parameters · Arctic Circle dashed · cyan dotted line is the September median sea-ice edge, 1981-2010 (NSIDC) · this fund is ringed and its mapped Arctic assets are diamonds tethered to it · every circle links to its fund page.</figcaption>
     </figure>
+    </details>
   </section>
   <dl>
     <div><dt>Manager</dt><dd>${esc(f.operator)}</dd></div>

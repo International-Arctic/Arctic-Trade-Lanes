@@ -166,7 +166,22 @@ check((svgOf(en).match(/class="pm-pin pm-asset"/g) || []).length === pins, "the 
 const personPins = (svg) => (svg.match(/class="pm-pin pm-person"/g) || []).length;
 check(personPins(svgOf(en)) === leaders.length, "the register map draws one pin per named leader");
 check(!svgOf(fundsPage("en", {}, false)).includes("pm-person"), "?people=0 removes the people pins from the map");
-check(fundPage("ARC-FUND-001").includes('id="people"'), "the fund page carries the key-people card");
+check(fundPage("ARC-FUND-001").includes('id="people"'), "the fund page carries the key-people card");// ---------- Live map (FUNDS-LIVE-MAP-20261218) ----------
+const liveOf = (html) => {
+  const m = html.match(/<script type="application\/json" id="fm-data">([\s\S]*?)<\/script>/);
+  return m ? JSON.parse(m[1].replace(/\\u003c/g, "<")) : null;
+};
+const live = liveOf(en);
+check(live && live.funds.length === rows.length, "the live map carries one fund pin per register row");
+check(live && live.people.length === leaders.length, `the live map carries one pin per named leader (${live ? live.people.length : 0})`);
+check(live && live.assets.length === pins, "the live map carries every registry asset pin");
+check(live && live.people.every((p) => live.funds.some((f) => f.id === p.f) && p.c > 0 && p.i < p.c), "every leader pin belongs to a mapped fund with its ring index in range");
+check(live && live.funds.every((f) => Number.isFinite(f.la) && Number.isFinite(f.lo) && f.h === `/funds/${f.id}`), "every live fund pin has coordinates and links its fund page");
+check(liveOf(fundsPage("en", {}, false)).peopleOn === false && fundsPage("en", {}, false).includes("People · off"), "?people=0 starts the live leader layer off");
+const liveFund = liveOf(fundPage("ARC-FUND-001"));
+check(liveFund && liveFund.mode === "fund" && liveFund.focus === "ARC-FUND-001", "a fund page focuses the live map on that fund");
+check(en.includes("/vendor/maplibre/maplibre-gl.js") && (en.match(/id="fm-map"/g) || []).length === 1, "the register loads MapLibre once for one live map");
+check(en.includes('id="fm-map"') && en.includes('class="pm-svg"') && en.includes('<details class="pm-details">'), "the live map keeps the polar SVG as the no-JS fallback");
 check(en.includes('id="fund-assets"') && en.includes('id="contribute"'), "the register carries the asset ledger and the GitHub block");
 check(en.includes('id="horizon"'), "the register carries the 2026-2036 horizon section");
 check(horizon.every((e) => en.includes(`id="${e.id}"`)), "every horizon entry is rendered on the register");
