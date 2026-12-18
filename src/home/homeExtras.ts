@@ -9,6 +9,7 @@
  * neutral data file home-extras.data.json. No per-page prose. Kill switch: ATL_HOME_EXTRAS=0.
  */
 import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { capitalPeopleHtml, type CapCopy } from "./capitalPeople";
 import { joinBand } from "../pages/join";
 import { DEF_CUR } from "./currency";
 import { readFieldNotes } from "./intakeRoutes";
@@ -481,7 +482,7 @@ export function homeExtrasHtml(lang: string, now = Date.now()): string {
   const rtl = L === "ar";
   const msgAttrs = `data-ok="${esc(s.msg_ok)}" data-err="${esc(s.msg_err)}" data-rate="${esc(s.msg_rate)}"`;
 
-  const nav = [["atlx-offers", O.nav], ["atlx-star", s.nav_star], ["atlx-routes", s.nav_routes], ["atlx-corridor", s.nav_corridor], ["atlx-audiences", s.nav_audiences], ["atlx-vessels", s.nav_vessels], ["atlx-atlas", s.nav_atlas], ["atlx-funding", s.nav_funding], ["atlx-token", s.nav_token], ["atlx-events", s.nav_events], ["atlx-people", s.nav_people], ["atlx-contribute", s.nav_contrib], ["atlx-support", s.nav_support], ["atlx-diligence", s.nav_diligence || "Diligence"], ["atlx-population", s.nav_population || "Population"]]
+  const nav = [["atlx-offers", O.nav], ["atlx-star", s.nav_star], ["atlx-routes", s.nav_routes], ["atlx-corridor", s.nav_corridor], ["atlx-audiences", s.nav_audiences], ["atlx-vessels", s.nav_vessels], ["atlx-atlas", s.nav_atlas], ["atlx-funding", s.nav_funding], ["atlx-token", s.nav_token], ["atlx-events", s.nav_events], ["atlx-people", s.nav_people],["atlx-capital", s.nav_capital || "Capital people"], ["atlx-contribute", s.nav_contrib], ["atlx-support", s.nav_support], ["atlx-diligence", s.nav_diligence || "Diligence"], ["atlx-population", s.nav_population || "Population"]]
     .map(([id, label]) => `<li><a href="#${id}">${esc(label)}</a></li>`).join("");
 
   const facts = DATA.fact_indexes.map((k) => `<a href="${p}/${k}">${esc(s[`fx_${k}`] || k)}</a>`).join("");
@@ -788,6 +789,9 @@ ${past.length ? `<h3 class="x-sub">${esc(s.ev_past)}</h3><ul class="x-ev">${past
   }
 })();`;
 
+  // CAPITAL-PEOPLE-20261218: fund leaders joined to their fund rows, filterable on the client.
+  const capitalPeople = capitalPeopleHtml(L, s as CapCopy, (l) => (l === "en" ? "" : `/${l}`));
+
   return `<!-- ATL-HOME-EXTRAS 2026-10-18 -->
 <style id="atlx-css">${CSS}</style>
 <style>.atl-skip{position:absolute;left:-9999px;top:0;z-index:99}.atl-skip:focus{left:8px;top:8px;background:#fff;color:#0b1220;padding:8px 12px;border-radius:6px}</style><a class="atl-skip" href="#atl-x">Skip to content</a><div id="atl-x" role="main" lang="${L}" dir="${rtl ? "rtl" : "ltr"}" data-atlx-locale="${L}">
@@ -809,6 +813,7 @@ ${population}
 ${token}
 ${events}
 ${people}
+${capitalPeople}
 ${contribute}
 <div class="x-wrap">${adSlot("atl-ad-home-inc-4", s.ad_label)}${netUnit("atl-net-home-1", s.ad_label)}</div>
 ${support}
