@@ -15,6 +15,10 @@
     "qa:edge-core": "node scripts/edge-core-sync.mjs",    "qa:sovereign": "node scripts/sovereign-ai.mjs --check",
     "sovereign:docs": "node scripts/sovereign-ai.mjs --docs",
     "qa:gis-sources": "node scripts/arctic-gis-sources.mjs --check",
+    "qa:funds": "bun scripts/qa-funds.mjs",
+    "qa:funds:live": "bun scripts/qa-funds.mjs --live",
+    "build:arctic-land": "node scripts/build-arctic-land.mjs",
+    "build:fund-assets": "node scripts/build-fund-arctic-assets.mjs",
     "gis-sources:docs": "node scripts/arctic-gis-sources.mjs --docs"
   },
   "dependencies": {

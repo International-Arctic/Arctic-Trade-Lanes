@@ -1,0 +1,42 @@
+# Funds register gate: dataset shape, asset registry integrity, projection
+# invariants, the polar map on every locale edition and fund page, and the
+# sitemap rows. Read-only, no secrets; runs only when funds data or its code changes.
+name: funds-data
+on:
+  pull_request:
+    paths:
+      - "dataset/arctic_pension_sovereign_funds.csv"
+      - "data/fund-arctic-assets.json"
+      - "public/atlas/arctic-land-110m.json"
+      - "src/funds/**"
+      - "src/pages/fundsMap.ts"
+      - "scripts/qa-funds.mjs"
+      - "scripts/build-fund-arctic-assets.mjs"
+      - "scripts/build-arctic-land.mjs"
+      - "package.json"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: funds-data-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: ".bun-version"
+      - name: Restore bun install cache
+        uses: actions/cache@v6
+        with:
+          path: ~/.bun/install/cache
+          key: ${{ runner.os }}-bun-${{ hashFiles('bun.lock') }}
+          restore-keys: ${{ runner.os }}-bun-
+      - run: bun install --frozen-lockfile
+      - name: Funds, assets and polar-map contract
+        run: bun run qa:funds
+      - name: Asset registry is reproducible from its sources
+        run: node scripts/build-fund-arctic-assets.mjs --check

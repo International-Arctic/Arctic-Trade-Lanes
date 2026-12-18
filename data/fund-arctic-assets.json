@@ -1,0 +1,788 @@
+{
+  "schema": "atl-fund-arctic-assets/1",
+  "as_of": "2026-12-18",
+  "generated_from": [
+    "dataset/arctic_pension_sovereign_funds.csv (arctic_assets, sources, official_url)",
+    "public/atlas/atlas.4326.geojson (atlas_id coordinates)"
+  ],
+  "relations": [
+    "direct-stake",
+    "listed-exposure",
+    "regional-anchor",
+    "holding",
+    "mandate",
+    "partnership"
+  ],
+  "entries": [
+    {
+      "fund": "ARC-FUND-001",
+      "name": "Government Pension Fund Global (GPFG)",
+      "country": "Norway",
+      "kind": "holding",
+      "evidence": "Holds Arctic-listed Equinor, Aker BP, Var Energi, TGS through its global equity book; NBIM publishes every holding.",
+      "sources": [
+        "https://scihub101.com/finance/countries-with-the-largest-sovereign-wealth-funds",
+        "https://www.macrodiscovery.com/largest-sovereign-wealth-funds",
+        "https://www.nbim.no"
+      ],
+      "official_url": "https://www.nbim.no",
+      "assets": [
+        {
+          "name": "Equinor",
+          "stake": "listed equity holding",
+          "atlas_id": "ARC-PORT-016",
+          "relation": "listed-exposure",
+          "basis": "The row lists Equinor in the fund's global equity book; ARC-PORT-016 Hammerfest LNG Terminal carries Equinor in its operator field.",
+          "source": "https://www.nbim.no",
+          "pin": true,
+          "lat": 70.686924,
+          "lng": 23.598135
+        },
+        {
+          "name": "Aker BP, Var Energi, TGS",
+          "stake": "listed equity holdings",
+          "relation": "holding",
+          "basis": "Named as Arctic-listed holdings in the row; the atlas has no facility record for these companies, so they stay unpinned.",
+          "source": "https://www.nbim.no",
+          "pin": false
+        }
+      ]
+    },
+    {
+      "fund": "ARC-FUND-002",
+      "name": "Government Pension Fund Norway (Folketrygdfondet)",
+      "country": "Norway",
+      "kind": "holding",
+      "evidence": "Top owner in Mowi (8.66%) and Leroy Seafood (4.3%) at Q3 2026, both Arctic salmon farmers; holds many northern Norwegian companies.",
+      "sources": [
+        "https://www.folketrygdfondet.no/en/publications/news/new-record-and-excess-return-both-funds",
+        "https://mowi.com/wp-content/uploads/2026/05/Mowi_Q3_2026_Report.pdf",
+        "https://www.leroyseafood.com/globalassets/02--documents/rapporter/kvartalsrapporter/2026-rapport/lsg-q3-2026-report.pdf"
+      ],
+      "official_url": "https://www.folketrygdfondet.no",
+      "assets": [
+        {
+          "name": "Northern Norwegian companies",
+          "stake": "portfolio holdings",
+          "atlas_id": "ARC-CITY-015",
+          "relation": "regional-anchor",
+          "basis": "The row names northern Norwegian holdings; ARC-CITY-015 Tromso is the atlas' city record for Northern Norway. A regional anchor, not a facility location.",
+          "source": "https://www.folketrygdfondet.no",
+          "pin": true,
+          "lat": 69.6492,
+          "lng": 18.9553
+        },
+        {
+          "name": "Mowi",
+          "stake": "8.66%",
+          "relation": "holding",
+          "basis": "Top-owner stake named in the row; no atlas facility record for the company, so it stays unpinned.",
+          "source": "https://mowi.com/wp-content/uploads/2026/05/Mowi_Q3_2026_Report.pdf",
+          "pin": false
+        },
+        {
+          "name": "Leroy Seafood",
+          "stake": "4.3%",
+          "relation": "holding",
+          "basis": "Top-owner stake named in the row; no atlas facility record for the company, so it stays unpinned.",
+          "source": "https://www.leroyseafood.com/globalassets/02--documents/rapporter/kvartalsrapporter/2026-rapport/lsg-q3-2026-report.pdf",
+          "pin": false
+        }
+      ]
+    },
+    {
+      "fund": "ARC-FUND-003",
+      "name": "KLP (Kommunal Landspensjonskasse)",
+      "country": "Norway",
+      "kind": "holding",
+      "evidence": "Norwegian equity mandates hold Arctic seafood and energy names; added NOK 700m to Lofotkraft (Oct 2026), a northern-Norway power group.",
+      "sources": [
+        "https://www.europeanpensions.net/ep/Norway-s-KLP-returns-5-7-in-first-nine-months-of-2026.php",
+        "https://www.finn.no/465059437",
+        "https://finanswatch.no/nyheter/pensjon/article18937342.ece"
+      ],
+      "official_url": "https://www.klp.no",
+      "assets": [
+        {
+          "name": "Lofotkraft",
+          "stake": "NOK 700m added (Oct 2026)",
+          "relation": "holding",
+          "basis": "Direct northern-Norway power investment named in the row; the atlas carries no Lofotkraft record (HQ Leknes), so it stays unpinned rather than be misplaced on another Lofoten node.",
+          "source": "https://www.finn.no/465059437",
+          "pin": false
+        }
+      ]
+    },
+    {
+      "fund": "ARC-FUND-004",
+      "name": "Storebrand",
+      "country": "Norway",
+      "kind": "holding",
+      "evidence": "Norwegian equity index mandates hold Arctic-listed seafood and energy companies (e.g. Mowi at 0.82% via Storebrand Indeks).",
+      "sources": [
+        "https://newsweb.oslobors.no/message/678199",
+        "https://mowi.com/wp-content/uploads/2026/05/Mowi_Q3_2026_Report.pdf"
+      ],
+      "official_url": "https://www.storebrand.no",
+      "assets": [
+        {
+          "name": "Mowi",
+          "stake": "0.82% via Storebrand Indeks",
+          "relation": "holding",
+          "basis": "Index weight named in the row; no atlas facility record for the company, so it stays unpinned.",
+          "source": "https://mowi.com/wp-content/uploads/2026/05/Mowi_Q3_2026_Report.pdf",
+          "pin": false
+        }
+      ]
+    },
+    {
+      "fund": "ARC-FUND-005",
+      "name": "Alaska Permanent Fund",
+      "country": "United States",
+      "kind": "revenue",
+      "evidence": "Constitutional savings of Alaska oil and mineral royalties; the POMV draw is the state's main financial resource and pays the Alaska Permanent Fund Dividend.",
+      "sources": [
+        "https://apfc.org/wp-content/uploads/2026/09/2026-APFC-Annual-Report.pdf",
+        "https://www.universalassetowners.com/registry/institution/alaska-permanent-fund-corporation",
+        "https://tradersunion.com/news/financial-news/show/3547776-alaska-permanent-fund-2026-annual-report"
+      ],
+      "official_url": "https://apfc.org",
+      "assets": [
+        {
+          "name": "Alaska oil and mineral royalties",
+          "stake": "constitutional revenue source",
+          "atlas_id": "ARC-CITY-029",
+          "relation": "regional-anchor",
+          "basis": "The row names oil and mineral royalties; ARC-CITY-029 Prudhoe Bay is the atlas' North Slope oil-province city record. A regional anchor for the revenue base, not a fund-owned facility.",
+          "source": "https://apfc.org/wp-content/uploads/2026/09/2026-APFC-Annual-Report.pdf",
+          "pin": true,
+          "lat": 70.2554,
+          "lng": -148.3816
+        }
+      ]
+    },
+    {
+      "fund": "ARC-FUND-006",
+      "name": "Alaska Retirement Management Board",
+      "country": "United States",
+      "kind": "mandate",
+      "evidence": "Pension assets of Alaska public employees, firefighters, police and teachers; no dedicated Arctic-project mandate disclosed.",
+      "sources": [
+        "https://lprolodex.com/lps/alaska-armb",
+        "https://treasury.dor.alaska.gov/docs/treasurydivisionlibraries/armb/meetings-minutes/committees/education-working-group/meeting-packets/2026-07-08_armb_srac_packet_v-f-2_w-page-s.pdf"
+      ],
+      "official_url": "https://treasury.dor.alaska.gov",
+      "assets": []
+    },
+    {
+      "fund": "ARC-FUND-007",
+      "name": "CPP Investments (CPPIB)",
+      "country": "Canada",
+      "kind": "none",
+      "evidence": "No verified direct Arctic holding in this scan; invests through global mandates.",
+      "sources": [
+        "https://www.cppinvestments.com/newsroom/cpp-investments-net-assets-total-793-3-billion-at-2026-fiscal-year-end",
+        "https://www.universalassetowners.com/cpp-investments-vs-calpers"
+      ],
+      "official_url": "https://www.cppinvestments.com",
+      "assets": []
+    },
+    {
+      "fund": "ARC-FUND-008",
+      "name": "CDPQ (La Caisse)",
+      "country": "Canada",
+      "kind": "none",
+      "evidence": "No verified direct Arctic holding in this scan.",
+      "sources": [
+        "https://www.universalassetowners.com/canadian-pension-giants-compared",
+        "https://globalswf.com/ranking"
+      ],
+      "official_url": "https://www.cdpq.com",
+      "assets": []
+    },
+    {
+      "fund": "ARC-FUND-009",
+      "name": "Ontario Teachers' Pension Plan (OTPP)",
+      "country": "Canada",
+      "kind": "none",
+      "evidence": "No verified direct Arctic holding in this scan.",
+      "sources": [
+        "https://www.edgepedia.org/ontario-teachers-pension-plan",
+        "https://globalswf.com/ranking"
+      ],
+      "official_url": "https://www.otpp.com",
+      "assets": []
+    },
+    {
+      "fund": "ARC-FUND-010",
+      "name": "AIMCo",
+      "country": "Canada",
+      "kind": "holding",
+      "evidence": "Alberta-focused mandate; no verified direct Arctic holding in this scan.",
+      "sources": [
+        "https://www.wealthprofessional.ca/news/industry-news/alberta-and-ontario-pension-funds-post-strong-mid-year-gains/393392",
+        "https://globalswf.com/ranking"
+      ],
+      "official_url": "https://www.aimco.alberta.ca",
+      "assets": []
+    },
+    {
+      "fund": "ARC-FUND-011",
+      "name": "BCI (British Columbia Investment Management)",
+      "country": "Canada",
+      "kind": "none",
+      "evidence": "No verified direct Arctic holding in this scan.",
+      "sources": [
+        "https://globalswf.com/ranking"
+      ],
+      "official_url": "https://www.bci.ca",
+      "assets": []
+    },
+    {
+      "fund": "ARC-FUND-012",
+      "name": "PSP Investments",
+      "country": "Canada",
+      "kind": "none",
+      "evidence": "No verified direct Arctic holding in this scan.",
+      "sources": [
+        "https://www.edgepedia.org/ontario-teachers-pension-plan",
+        "https://globalswf.com/ranking"
+      ],
+      "official_url": "https://www.investpsp.com",
+      "assets": []
+    },
+    {
+      "fund": "ARC-FUND-013",
+      "name": "OMERS",
+      "country": "Canada",
+      "kind": "none",
+      "evidence": "No verified direct Arctic holding in this scan.",
+      "sources": [
+        "https://www.universalassetowners.com/canadian-pension-giants-compared"
+      ],
+      "official_url": "https://www.omers.com",
+      "assets": []
+    },
+    {
+      "fund": "ARC-FUND-014",
+      "name": "AP2 (Andra AP-fonden)",
+      "country": "Sweden",
+      "kind": "holding",
+      "evidence": "Owns Swedish listed shares; no dedicated Arctic mandate.",
+      "sources": [
+        "https://globalswf.com/news/fund-of-the-month-feb-25-sweden-s-andra-ap-fonden-ap2-",
+        "https://whoownsai.org/who-owns-ai.pdf"
+      ],
+      "official_url": "https://www.ap2.se",
+      "assets": []
+    },
+    {
+      "fund": "ARC-FUND-015",
+      "name": "AP3 (Tredje AP-fonden)",
+      "country": "Sweden",
+      "kind": "holding",
+      "evidence": "Owns Swedish listed shares; no dedicated Arctic mandate.",
+      "sources": [
+        "https://pipelineroad.com/directory/ap3-sweden",
+        "https://www.ap4.se/en/news/press-releases-and-news/press-releases/the-consolidation-of-the-ap-funds---successfully-completed-by-the-stockholm-based-funds"
+      ],
+      "official_url": "https://www.ap3.se",
+      "assets": []
+    },
+    {
+      "fund": "ARC-FUND-016",
+      "name": "AP4 (Fjarde AP-fonden)",
+      "country": "Sweden",
+      "kind": "holding",
+      "evidence": "Owns Swedish listed shares; no dedicated Arctic mandate.",
+      "sources": [
+        "https://pipelineroad.com/directory/ap1-sweden",
+        "https://www.ap4.se/globalassets/rapporter-och-innehav/2026/ap4-interim_report_2026.pdf"
+      ],
+      "official_url": "https://www.ap4.se",
+      "assets": []
+    },
+    {
+      "fund": "ARC-FUND-017",
+      "name": "AP7 (Sjalte AP-fonden)",
+      "country": "Sweden",
+      "kind": "note",
+      "evidence": "Global listed equity exposure only.",
+      "sources": [
+        "https://whoownsai.org/who-owns-ai.pdf"
+      ],
+      "official_url": "https://www.ap7.se",
+      "assets": []
+    },
+    {
+      "fund": "ARC-FUND-018",
+      "name": "Keva",
+      "country": "Finland",
+      "kind": "mandate",
+      "evidence": "Covers Finnish Arctic (Lapland) public-sector pension obligations; portfolio is globally diversified.",
+      "sources": [
+        "https://www.keva.fi/en/news/kevas-interim-report-1-january30-september-2026-strong-equity-market-performance-boosted-kevas-investment-returns",
+        "https://www.etk.fi/en/topical-issues/international-comparison-of-pension-funds-investment-performance-another-strong-year-for-finnish-investors"
+      ],
+      "official_url": "https://www.keva.fi",
+      "assets": [
+        {
+          "name": "Finnish Arctic (Lapland) public-sector pensions",
+          "stake": "mandate",
+          "atlas_id": "ARC-CITY-035",
+          "relation": "regional-anchor",
+          "basis": "The row names Lapland; ARC-CITY-035 Rovaniemi is the atlas' Lapland city record (region field). A regional anchor, not a facility location.",
+          "source": "https://www.keva.fi/en/news/kevas-interim-report-1-january30-september-2026-strong-equity-market-performance-boosted-kevas-investment-returns",
+          "pin": true,
+          "lat": 66.5039,
+          "lng": 25.7294
+        }
+      ]
+    },
+    {
+      "fund": "ARC-FUND-019",
+      "name": "Varma",
+      "country": "Finland",
+      "kind": "none",
+      "evidence": "No dedicated Arctic mandate; Finnish equity holdings include northern companies.",
+      "sources": [
+        "https://www.varma.fi/globalassets/tama-on-varma/varmas-interim-report-q3-2026.pdf"
+      ],
+      "official_url": "https://www.varma.fi",
+      "assets": []
+    },
+    {
+      "fund": "ARC-FUND-020",
+      "name": "Ilmarinen",
+      "country": "Finland",
+      "kind": "none",
+      "evidence": "No dedicated Arctic mandate; globally diversified.",
+      "sources": [
+        "https://www.ilmarinen.fi/en/current-topics/news-and-articles/2026/ilmarinens-interim-report-2-2026",
+        "https://www.europeanpensions.net/ep/Largest-Finnish-pension-companies-investments-total-184bn-n-H1.php"
+      ],
+      "official_url": "https://www.ilmarinen.fi",
+      "assets": []
+    },
+    {
+      "fund": "ARC-FUND-021",
+      "name": "VER (State Pension Fund of Finland)",
+      "country": "Finland",
+      "kind": "none",
+      "evidence": "No dedicated Arctic mandate.",
+      "sources": [
+        "https://www.europeanpensions.net/ep/Largest-Finnish-pension-companies-investments-total-184bn-n-H1.php"
+      ],
+      "official_url": "https://www.ver.fi",
+      "assets": []
+    },
+    {
+      "fund": "ARC-FUND-022",
+      "name": "ATP (Arbejdsmarkedets Tillaegspension)",
+      "country": "Denmark",
+      "kind": "mandate",
+      "evidence": "Danish statutory scheme with global hedge and investment portfolios; no dedicated Arctic mandate.",
+      "sources": [
+        "https://www.atp.dk/en/foreign-equities-lift-atp-through-first-half-year",
+        "https://www.universalassetowners.com/registry/institution/atp",
+        "https://pipelineroad.com/directory/atp"
+      ],
+      "official_url": "https://www.atp.dk",
+      "assets": []
+    },
+    {
+      "fund": "ARC-FUND-023",
+      "name": "PFA Pension",
+      "country": "Denmark",
+      "kind": "none",
+      "evidence": "No verified direct Arctic holding in this scan.",
+      "sources": [
+        "https://globalswf.com/ranking"
+      ],
+      "official_url": "https://www.pfa.dk",
+      "assets": []
+    },
+    {
+      "fund": "ARC-FUND-024",
+      "name": "SISA Pension",
+      "country": "Greenland",
+      "kind": "stake",
+      "evidence": "5% of Polar Seafood Greenland (plans +5%); about 50% of the portfolio in US assets; growing domestic Greenland investments.",
+      "sources": [
+        "https://www.ipe.com/news/greenlands-only-pension-fund-holds-tight-to-strategy/10134506.article",
+        "https://weareaquaculture.com/news/finance/greenlands-largest-pension-fund-to-co-own-polar-seafood",
+        "https://www.benefitsandpensionsmonitor.com/investments/esg-investing/nordic-pensions-quietly-test-how-much-us-risk-they-can-stomach/393019"
+      ],
+      "official_url": "https://www.sisa.gl",
+      "assets": [
+        {
+          "name": "Polar Seafood Greenland",
+          "stake": "5% (plans +5%)",
+          "relation": "holding",
+          "basis": "Named domestic stake; the atlas has no Polar Seafood record and Royal Greenland is a different company, so it stays unpinned.",
+          "source": "https://weareaquaculture.com/news/finance/greenlands-largest-pension-fund-to-co-own-polar-seafood",
+          "pin": false
+        }
+      ]
+    },
+    {
+      "fund": "ARC-FUND-025",
+      "name": "LIV (Tryggingarfelagid LIV)",
+      "country": "Faroe Islands",
+      "kind": "none",
+      "evidence": "Domestic Faroese pension capital; detailed asset list not public in this scan.",
+      "sources": [
+        "https://www.liv.fo/en",
+        "https://www.taks.fo/en/individuals/pension/pension-providers-in-the-faroe-islands"
+      ],
+      "official_url": "https://www.liv.fo/en",
+      "assets": []
+    },
+    {
+      "fund": "ARC-FUND-026",
+      "name": "LSR (Pension Fund for State Employees, Iceland)",
+      "country": "Iceland",
+      "kind": "stake",
+      "evidence": "Domestic Icelandic equities, bonds and mortgage lending; Icelandic pension funds own 58% of outstanding government securities.",
+      "sources": [
+        "https://www.europeanpensions.net/ep/Total-assets-at-Iceland-LSR-hit-all-time-high-of-ISK-1664bn.php",
+        "https://chamber.is/opinions/oversized-piggy-bank-pension-system"
+      ],
+      "official_url": "https://www.lsr.is",
+      "assets": []
+    },
+    {
+      "fund": "ARC-FUND-027",
+      "name": "LV (Lifeyrissjodur verzlunarmanna)",
+      "country": "Iceland",
+      "kind": "note",
+      "evidence": "Domestic Icelandic equities, bonds and mortgage lending.",
+      "sources": [
+        "https://www.live.is/media/aqzi4lup/_arsreikningur-eng_2025_200326_net.pdf",
+        "https://www.ipe.com/news/talks-to-create-icelands-biggest-pension-fund-stall-after-number-crunching/10136742.article"
+      ],
+      "official_url": "https://www.live.is",
+      "assets": []
+    },
+    {
+      "fund": "ARC-FUND-028",
+      "name": "Birta Pension Fund",
+      "country": "Iceland",
+      "kind": "note",
+      "evidence": "Domestic Icelandic equities, bonds and mortgage lending.",
+      "sources": [
+        "https://www.europeanpensions.net/ep/Birta-Pension-Fund-reports-asset-growth-but-deficit-position-in-2025.php"
+      ],
+      "official_url": "https://www.birta.is",
+      "assets": []
+    },
+    {
+      "fund": "ARC-FUND-029",
+      "name": "National Wealth Fund (Russia)",
+      "country": "Russia",
+      "kind": "note",
+      "evidence": "Federal infrastructure spending includes Arctic-zone projects; no separate Arctic allocation is disclosed.",
+      "sources": [
+        "https://www.bignewsnetwork.com/news/279230424/russia-national-wealth-fund-totals-1593-bn-finance-ministry",
+        "https://www.bofit.fi/en/monitoring/weekly/2026/vw202647_1"
+      ],
+      "official_url": "https://minfin.gov.ru",
+      "assets": []
+    },
+    {
+      "fund": "ARC-FUND-030",
+      "name": "RDIF (Russian Direct Investment Fund)",
+      "country": "Russia",
+      "kind": "stake",
+      "evidence": "Co-invests in Russian energy and infrastructure; no verified Arctic-specific fund stake in this scan.",
+      "sources": [
+        "https://tavily.com/knowledge/company/ajmbGmRYeINd",
+        "https://russiaspivottoasia.com/russias-direct-investment-fund-brics-pay-india-agree-on-developing-cross-border-payment-services",
+        "https://www.rferl.org/a/russia-rdif-investment-dmitriev-ukraine-negotiations/33886754.html"
+      ],
+      "official_url": "https://www.rdif.ru",
+      "assets": []
+    },
+    {
+      "fund": "ARC-FUND-031",
+      "name": "GPIF (Government Pension Investment Fund)",
+      "country": "Japan",
+      "kind": "holding",
+      "evidence": "Global passive equity and bond holdings; no direct Arctic mandate.",
+      "sources": [
+        "https://www.bny.com/corporate/global/en/solutions/platforms/execution-services/iflow/fx-g10-em/gpif-the-lead-ship-in-apac-pension-super-tankers.html",
+        "https://www.yxinsights.com/p/how-pension-funds-invest"
+      ],
+      "official_url": "https://www.gpif.go.jp",
+      "assets": []
+    },
+    {
+      "fund": "ARC-FUND-032",
+      "name": "NPS (National Pension Service)",
+      "country": "South Korea",
+      "kind": "holding",
+      "evidence": "Global equity and bond holdings; no direct Arctic mandate.",
+      "sources": [
+        "https://www.bny.com/corporate/global/en/solutions/platforms/execution-services/iflow/fx-g10-em/gpif-the-lead-ship-in-apac-pension-super-tankers.html",
+        "https://theplanetbrief.com/invest/worlds-largest-pension-funds-esg"
+      ],
+      "official_url": "https://www.nps.or.kr",
+      "assets": []
+    },
+    {
+      "fund": "ARC-FUND-033",
+      "name": "KIC (Korea Investment Corporation)",
+      "country": "South Korea",
+      "kind": "none",
+      "evidence": "No verified direct Arctic holding in this scan.",
+      "sources": [
+        "https://globalswf.com/ranking",
+        "https://www.macrodiscovery.com/largest-sovereign-wealth-funds"
+      ],
+      "official_url": "https://www.kic.go.kr",
+      "assets": []
+    },
+    {
+      "fund": "ARC-FUND-034",
+      "name": "CIC (China Investment Corporation)",
+      "country": "China",
+      "kind": "none",
+      "evidence": "No verified direct Arctic holding in this scan.",
+      "sources": [
+        "https://globalswf.com/ranking",
+        "https://www.macrodiscovery.com/largest-sovereign-wealth-funds"
+      ],
+      "official_url": "https://www.china-inv.cn",
+      "assets": []
+    },
+    {
+      "fund": "ARC-FUND-035",
+      "name": "SAFE Investment Company",
+      "country": "China",
+      "kind": "none",
+      "evidence": "No verified direct Arctic holding in this scan.",
+      "sources": [
+        "https://www.macrodiscovery.com/largest-sovereign-wealth-funds",
+        "https://x.com/EmmanuelMotelin/status/2051304067025207502"
+      ],
+      "official_url": "https://www.safe.gov.cn",
+      "assets": []
+    },
+    {
+      "fund": "ARC-FUND-036",
+      "name": "National Social Security Fund (NSSF)",
+      "country": "China",
+      "kind": "mandate",
+      "evidence": "Global equities and bonds through external managers; no direct Arctic mandate.",
+      "sources": [
+        "https://la.china-embassy.gov.cn/eng/news/202609/t20260902_12014909.htm",
+        "https://pipelineroad.com/directory/national-council-social-security-china"
+      ],
+      "official_url": "https://www.ssf.gov.cn",
+      "assets": []
+    },
+    {
+      "fund": "ARC-FUND-037",
+      "name": "ADIA (Abu Dhabi Investment Authority)",
+      "country": "United Arab Emirates",
+      "kind": "none",
+      "evidence": "No verified direct Arctic holding in this scan.",
+      "sources": [
+        "https://www.macrodiscovery.com/largest-sovereign-wealth-funds",
+        "https://globalswf.com/ranking"
+      ],
+      "official_url": "https://www.adia.ae",
+      "assets": []
+    },
+    {
+      "fund": "ARC-FUND-038",
+      "name": "Mubadala Investment Company",
+      "country": "United Arab Emirates",
+      "kind": "partnership",
+      "evidence": "Has at least USD 3bn exposure to Russian assets and partners with RDIF (Bloomberg-reported, 2022; held for now).",
+      "sources": [
+        "https://www.arabnews.com/business/abu-dhabis-mubadala-and-qatar-investment-authority-holding-on-to-russian-assets-for-now-bloomberg-2033906",
+        "https://globalswf.com/ranking"
+      ],
+      "official_url": "https://www.mubadala.com",
+      "assets": [
+        {
+          "name": "RDIF partnership / Russian asset exposure",
+          "stake": ">= USD 3bn exposure",
+          "relation": "partnership",
+          "basis": "Partnership named in the row (Bloomberg-reported, 2022). RDIF's Moscow HQ is outside the Arctic, so it stays unpinned on the Arctic map.",
+          "source": "https://www.arabnews.com/business/abu-dhabis-mubadala-and-qatar-investment-authority-holding-on-to-russian-assets-for-now-bloomberg-2033906",
+          "pin": false
+        }
+      ]
+    },
+    {
+      "fund": "ARC-FUND-039",
+      "name": "QIA (Qatar Investment Authority)",
+      "country": "Qatar",
+      "kind": "stake",
+      "evidence": "18.93% of Rosneft, held as of 2022-2026 reports; Rosneft operates Arctic oil fields and the Vostok Oil project.",
+      "sources": [
+        "https://dohanews.co/qatar-investment-authority-holding-onto-its-russian-assets-for-now",
+        "https://www.arabnews.com/business/qatar-investment-authority-cannot-exit-russian-market-says-official",
+        "https://www.macrodiscovery.com/largest-sovereign-wealth-funds"
+      ],
+      "official_url": "https://www.qia.qa",
+      "assets": [
+        {
+          "name": "Rosneft",
+          "stake": "18.93%",
+          "atlas_id": "ARC-PORT-118",
+          "relation": "direct-stake",
+          "basis": "The row says Rosneft operates Arctic oil fields and Vostok Oil; ARC-PORT-118 Bukhta Sever Oil Terminal is operated by OOO Vostok Oil (Rosneft group).",
+          "source": "https://dohanews.co/qatar-investment-authority-holding-onto-its-russian-assets-for-now",
+          "pin": true,
+          "lat": 73.160544,
+          "lng": 80.440377
+        }
+      ]
+    },
+    {
+      "fund": "ARC-FUND-040",
+      "name": "KIA (Kuwait Investment Authority)",
+      "country": "Kuwait",
+      "kind": "none",
+      "evidence": "No verified direct Arctic holding in this scan.",
+      "sources": [
+        "https://globalswf.com/ranking",
+        "https://www.macrodiscovery.com/largest-sovereign-wealth-funds"
+      ],
+      "official_url": "https://www.kia.gov.kw",
+      "assets": []
+    },
+    {
+      "fund": "ARC-FUND-041",
+      "name": "PIF (Public Investment Fund)",
+      "country": "Saudi Arabia",
+      "kind": "none",
+      "evidence": "No verified direct Arctic holding in this scan.",
+      "sources": [
+        "https://globalswf.com/ranking",
+        "https://www.macrodiscovery.com/largest-sovereign-wealth-funds"
+      ],
+      "official_url": "https://www.pif.gov.sa",
+      "assets": []
+    },
+    {
+      "fund": "ARC-FUND-042",
+      "name": "GIC (Government of Singapore Investment Corporation)",
+      "country": "Singapore",
+      "kind": "none",
+      "evidence": "No verified direct Arctic holding in this scan.",
+      "sources": [
+        "https://globalswf.com/ranking",
+        "https://www.macrodiscovery.com/largest-sovereign-wealth-funds"
+      ],
+      "official_url": "https://www.gic.com.sg",
+      "assets": []
+    },
+    {
+      "fund": "ARC-FUND-043",
+      "name": "Temasek",
+      "country": "Singapore",
+      "kind": "none",
+      "evidence": "No verified direct Arctic holding in this scan.",
+      "sources": [
+        "https://www.dakota.com/resources/blog/top-10-sovereign-wealth-funds-in-asia-pacific-2026-guide",
+        "https://globalswf.com/ranking"
+      ],
+      "official_url": "https://www.temasek.com.sg",
+      "assets": []
+    },
+    {
+      "fund": "ARC-FUND-044",
+      "name": "ABP (Algemeen Burgerlijk Pensioenfonds)",
+      "country": "Netherlands",
+      "kind": "none",
+      "evidence": "No dedicated Arctic mandate; global equities include Arctic companies.",
+      "sources": [
+        "https://publicpensionfunds.com/funds/abp-netherlands",
+        "https://www.marketsgroup.org/news/abp-expands-its-venture-capital-allocation-with-e250-million-bet"
+      ],
+      "official_url": "https://www.abp.nl",
+      "assets": []
+    },
+    {
+      "fund": "ARC-FUND-045",
+      "name": "PFZW (Pensioenfonds Zorg en Welzijn)",
+      "country": "Netherlands",
+      "kind": "none",
+      "evidence": "No dedicated Arctic mandate.",
+      "sources": [
+        "https://www.universalassetowners.com/registry/institution/pggm-pfzw",
+        "https://rankiapro.com/en/insights/dutch-pension-reform-2027-transition"
+      ],
+      "official_url": "https://www.pfzw.nl",
+      "assets": []
+    },
+    {
+      "fund": "ARC-FUND-046",
+      "name": "Thrift Savings Plan (TSP)",
+      "country": "United States",
+      "kind": "mandate",
+      "evidence": "Global index exposure only; no dedicated Arctic mandate.",
+      "sources": [
+        "https://business20channel.tv/top-10-pension-funds-in-the-world-in-2026-uk-europe-north-america-asia-and-mena-05-01-2026"
+      ],
+      "official_url": "https://www.tsp.gov",
+      "assets": []
+    },
+    {
+      "fund": "ARC-FUND-047",
+      "name": "Silk Road Fund",
+      "country": "China",
+      "kind": "stake",
+      "evidence": "9.9% of Yamal LNG (Novatek 50.1%, TotalEnergies 20%, CNPC 20%).",
+      "sources": [
+        "https://www.oxfordenergy.org/wpcms/wp-content/uploads/2024/10/Arctic-LNG-2.pdf",
+        "https://www.bakerinstitute.org/research/future-russian-gas-tale-two-cities",
+        "https://www.offshore-energy.biz/novatek-sells-yamal-lng-stake-to-chinas-silk-road-fund"
+      ],
+      "official_url": "https://www.silkroadfund.com.cn",
+      "assets": [
+        {
+          "name": "Yamal LNG",
+          "stake": "9.9%",
+          "atlas_id": "ARC-PORT-004",
+          "relation": "direct-stake",
+          "basis": "The row names a 9.9% Yamal LNG stake; ARC-PORT-004 Sabetta LNG Terminal has AO Yamal LNG in its operator field (export route: ARC-LANE-012).",
+          "source": "https://www.offshore-energy.biz/novatek-sells-yamal-lng-stake-to-chinas-silk-road-fund",
+          "pin": true,
+          "lat": 71.28047,
+          "lng": 72.061166
+        }
+      ]
+    },
+    {
+      "fund": "ARC-FUND-048",
+      "name": "Japan Arctic LNG B.V.",
+      "country": "Japan",
+      "kind": "stake",
+      "evidence": "10% of Arctic LNG 2 (Novatek 60%, TotalEnergies 10%, CNPC 10%, CNOOC 10%).",
+      "sources": [
+        "https://www.jogmec.go.jp/english/news/release/release_00278.html",
+        "https://www.mitsui.com/jp/en/release/2019/1229585_11219.html",
+        "https://journal.jogmec.go.jp/content/300512163.pdf"
+      ],
+      "official_url": "https://www.jogmec.go.jp",
+      "assets": [
+        {
+          "name": "Arctic LNG 2",
+          "stake": "10%",
+          "atlas_id": "ARC-PORT-137",
+          "relation": "direct-stake",
+          "basis": "The row names a 10% Arctic LNG 2 stake; ARC-PORT-137 is the Utrenniy LNG Export Terminal (Arctic LNG 2, Gydan Peninsula).",
+          "source": "https://www.jogmec.go.jp/english/news/release/release_00278.html",
+          "pin": true,
+          "lat": 71.009373,
+          "lng": 73.789169
+        }
+      ]
+    }
+  ]
+}

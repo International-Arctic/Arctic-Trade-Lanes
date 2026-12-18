@@ -1,0 +1,94 @@
+/**
+ * POLAR-MAP-20261218: the Arctic projection is the one map every funds page
+ * shares, so its geometry and its SVG contract are pinned here: the pole is the
+ * centre, radius falls monotonically towards the pole, the map is symmetric in
+ * longitude, the Arctic Circle distance is honest, and a pin is always a real
+ * link with escaped text.
+ */
+import { describe, expect, test } from "bun:test";
+import { ARCTIC_CIRCLE_LAT, arcticDistanceKm, polarMapSvg, polarPx, projectPolar } from "./polarMap";
+
+describe("polar stereographic projection (EPSG:3996 parameters)", () => {
+  test("the pole is the origin and the map is centred on it", () => {
+    const pole = projectPolar(90, 0);
+    expect(pole.x).toBeCloseTo(0, 12);
+    expect(pole.y).toBeCloseTo(0, 12);
+    const px = polarPx(90, 0);
+    expect(px.x).toBe(320);
+    expect(px.y).toBe(320);
+  });
+
+  test("radius decreases monotonically towards the pole", () => {
+    let prev = Infinity;
+    for (let lat = 45; lat <= 89; lat += 2) {
+      const r = projectPolar(lat, 0).r;
+      expect(r).toBeLessThan(prev);
+      prev = r;
+    }
+  });
+
+  test("longitude is symmetric and rotates around the pole", () => {
+    const a = projectPolar(70, 40);
+    const b = projectPolar(70, -40);
+    expect(a.r).toBeCloseTo(b.r, 12);
+    expect(a.x).toBeCloseTo(-b.x, 12);
+    expect(a.y).toBeCloseTo(b.y, 12);
+    const quarter = projectPolar(70, 90);
+    expect(quarter.x).toBeGreaterThan(0);
+    expect(quarter.y).toBeCloseTo(0, 12);
+  });
+
+  test("latitude 45 sits exactly on the drawn edge", () => {
+    const edge = polarPx(45, 0);
+    expect(Math.hypot(edge.x - 320, edge.y - 320)).toBeCloseTo(300, 1);
+  });
+
+  test("the Arctic Circle distance is zero on the circle", () => {
+    expect(arcticDistanceKm(ARCTIC_CIRCLE_LAT)).toBe(0);
+    expect(arcticDistanceKm(70)).toBeGreaterThan(0);
+    expect(arcticDistanceKm(60)).toBeLessThan(0);
+  });
+});
+
+describe("polar map SVG contract", () => {
+  const svg = polarMapSvg({
+    ariaLabel: "test map",
+    pins: [
+      { id: "f1", name: "Fund <One>", lat: 64.1, lng: -21.9, href: "/funds/f1", radius: 6 },
+      { id: "a1", name: "Asset", lat: 71.2, lng: 72.0, kind: "asset", linkedTo: "f1", href: "/funds/f1#assets" },
+    ],
+  });
+
+  test("it is one accessible SVG with a title", () => {
+    expect(svg.startsWith('<svg class="pm-svg"')).toBe(true);
+    expect(svg).toContain('role="img"');
+    expect(svg).toContain('aria-label="test map"');
+    expect(svg).toContain("<title>test map</title>");
+    expect(svg.trim().endsWith("</svg>")).toBe(true);
+  });
+
+  test("every pin is a link and the text is escaped", () => {
+    expect(svg).toContain('<a href="/funds/f1">');
+    expect(svg).toContain('<a href="/funds/f1#assets">');
+    expect(svg).toContain("Fund &lt;One&gt;");
+    expect(svg).not.toContain("Fund <One>");
+  });
+
+  test("an asset pin is tethered to its fund and drawn as a diamond", () => {
+    expect(svg).toContain('class="pm-tether"');
+    expect(svg).toContain('class="pm-pin pm-asset"');
+  });
+
+  test("focus rings the selected fund and dims the others", () => {
+    const focused = polarMapSvg({ ariaLabel: "f", focus: "f1", pins: [
+      { id: "f1", name: "One", lat: 64, lng: 10 },
+      { id: "f2", name: "Two", lat: 68, lng: 20 },
+    ] });
+    expect(focused).toContain('stroke-dasharray="3 3"');
+    expect(focused).toContain("pm-dim");
+  });
+
+  test("no pin coordinate leaks NaN into the markup", () => {
+    expect(svg).not.toContain("NaN");
+  });
+});

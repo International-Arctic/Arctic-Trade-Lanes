@@ -1,0 +1,181 @@
+#!/usr/bin/env bun
+/**
+ * QA-FUNDS -- the funds register, the Arctic asset registry and the polar map
+ * are one contract; this script proves it before anything ships.
+ *
+ * Static (default): CSV shape and ranges, registry integrity (every asset is
+ * backed by a verbatim substring of its fund row, every source is one of the
+ * row's sources, every atlas id and coordinate matches the published atlas),
+ * projection invariants, the SVG on every locale edition and every fund page,
+ * the GitHub contribution path and the sitemap rows.
+ *
+ * --live URL: additionally fetches the register, every fund page and the
+ * machine-readable asset registry from a running server.
+ *
+ * Usage: bun scripts/qa-funds.mjs [--live]
+ */
+import { readFileSync } from "node:fs";
+import { fundAssets, fundPage, fundsPage, fundsSitemap } from "../src/pages/fundsMap.ts";
+import { ARCTIC_CIRCLE_LAT, arcticDistanceKm, polarPx, projectPolar } from "../src/funds/polarMap.ts";
+import { HOME_LOCALES } from "../src/home/homeExtras.ts";
+
+const BASE = (process.argv.find((a) => /^https?:\/\//.test(a)) || "https://arctictradelanes.com").replace(/\/$/, "");
+const LIVE = process.argv.includes("--live");
+let fails = 0;
+let passes = 0;
+const ok = (m) => { passes++; console.log("OK", m); };
+const bad = (m) => { fails++; console.error("FAIL", m); };
+const check = (cond, m) => (cond ? ok(m) : bad(m));
+
+function parseCsv(text) {
+  const rows = [];
+  let row = [], cell = "", quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (quoted) {
+      if (ch === '"' && text[i + 1] === '"') { cell += '"'; i++; }
+      else if (ch === '"') quoted = false;
+      else cell += ch;
+    } else if (ch === '"') quoted = true;
+    else if (ch === ",") { row.push(cell); cell = ""; }
+    else if (ch === "\n" || ch === "\r") {
+      if (ch === "\r" && text[i + 1] === "\n") i++;
+      row.push(cell); cell = "";
+      if (row.some((c) => c.length)) rows.push(row);
+      row = [];
+    } else cell += ch;
+  }
+  if (cell.length || row.length) { row.push(cell); if (row.some((c) => c.length)) rows.push(row); }
+  const head = rows.shift() || [];
+  return rows.map((r) => Object.fromEntries(head.map((h, i) => [h, r[i] ?? ""])));
+}
+
+// ---------- CSV ----------
+const rows = parseCsv(readFileSync(new URL("../dataset/arctic_pension_sovereign_funds.csv", import.meta.url), "utf8"));
+const required = ["program_id", "program_name", "country", "city", "latitude", "longitude", "program_type", "operator", "aum_usd_bn", "arctic_assets", "confidence", "label", "official_url", "sources", "last_verified"];
+check(rows.length === 48, `fund dataset has 48 rows (${rows.length})`);
+const byId = new Map(rows.map((r) => [r.program_id, r]));
+check(byId.size === rows.length, "program_id is unique");
+check(rows.every((r) => required.every((k) => k in r)), "every required column exists");
+check(rows.every((r) => /^ARC-FUND-\d{3}$/.test(r.program_id)), "every program_id matches ARC-FUND-NNN");
+check(rows.every((r) => Number.isFinite(Number(r.latitude)) && Math.abs(Number(r.latitude)) <= 90), "every latitude is numeric and in range");
+check(rows.every((r) => Number.isFinite(Number(r.longitude)) && Math.abs(Number(r.longitude)) <= 180), "every longitude is numeric and in range");
+check(rows.every((r) => Number.isFinite(Number(r.aum_usd_bn))), "every aum_usd_bn is numeric");
+check(rows.every((r) => r.official_url.startsWith("https://")), "every official_url is https");
+check(rows.every((r) => r.sources.split(/\s+/).filter(Boolean).every((u) => u.startsWith("https://"))), "every source URL is https");
+check(rows.every((r) => /^\d{4}-\d{2}-\d{2}$/.test(r.last_verified)), "every last_verified is a date");
+check(rows.every((r) => ["VERIFIED", "LIKELY", "SPECULATIVE", "UNRATED"].includes(r.label)), "every label is from the published scale");
+check(rows.every((r) => Number(r.confidence) >= 0 && Number(r.confidence) <= 100), "every confidence is 0-100");
+
+// ---------- Atlas anchors ----------
+const atlas = JSON.parse(readFileSync(new URL("../public/atlas/atlas.4326.geojson", import.meta.url), "utf8"));
+const atlasById = new Map(atlas.features.filter((f) => f.properties?.id).map((f) => [f.properties.id, f]));
+check(atlasById.size > 1000, `atlas carries ${atlasById.size} identified features`);
+
+// ---------- Asset registry ----------
+const entries = fundAssets();
+check(entries.length === rows.length, `asset registry has one entry per fund (${entries.length})`);
+check(new Set(entries.map((e) => e.fund)).size === entries.length, "asset registry has no duplicate fund");
+const KINDS = new Set(["stake", "holding", "mandate", "domestic", "revenue", "partnership", "note", "none"]);
+let assets = 0, pins = 0;
+for (const e of entries) {
+  const row = byId.get(e.fund);
+  if (!row) { bad(`registry fund ${e.fund} is not in the CSV`); continue; }
+  if (!KINDS.has(e.kind)) bad(`${e.fund}: unknown kind ${e.kind}`);
+  if (!row.arctic_assets.includes(e.evidence)) bad(`${e.fund}: evidence is not a verbatim substring of the row`);
+  if (!e.sources.length) bad(`${e.fund}: no sources`);
+  const rowSources = new Set(row.sources.split(/\s+/).filter(Boolean).concat(row.official_url));
+  for (const s of e.sources) if (!rowSources.has(s)) bad(`${e.fund}: source ${s} is not one of the row's sources`);
+  if (!Array.isArray(e.assets)) { bad(`${e.fund}: assets is not an array`); continue; }
+  assets += e.assets.length;
+  for (const a of e.assets) {
+    if (!a.name) bad(`${e.fund}: asset without a name`);
+    if (!a.pin) continue;
+    pins++;
+    if (a.pin && (!Number.isFinite(a.lat) || !Number.isFinite(a.lng))) bad(`${e.fund}: ${a.name} is pinned without numeric coordinates`);
+    const f = atlasById.get(a.atlas_id);
+    if (!f) { bad(`${e.fund}: atlas id ${a.atlas_id} does not exist`); continue; }
+    const [lng, lat] = f.geometry.coordinates;
+    if (f.geometry.type !== "Point") bad(`${e.fund}: atlas id ${a.atlas_id} is not a point`);
+    if (!Number.isFinite(a.lat) || !Number.isFinite(a.lng)) bad(`${e.fund}: ${a.atlas_id} is pinned without numeric lat/lng`);
+    else if (Math.abs(a.lat - lat) > 1e-6 || Math.abs(a.lng - lng) > 1e-6) bad(`${e.fund}: ${a.atlas_id} coordinates drift from the atlas (${a.lat},${a.lng} vs ${lat},${lng})`);
+  }
+}
+ok(`${assets} named assets, ${pins} polar pins validated against the atlas`);
+
+// ---------- Projection invariants ----------
+const pole = projectPolar(90, 0);
+const circle = polarPx(ARCTIC_CIRCLE_LAT, 0);
+const edge = polarPx(45, 0);
+check(Math.abs(pole.r) < 1e-12 && Math.abs(pole.x) < 1e-12 && Math.abs(pole.y) < 1e-12, "the pole projects to the origin");
+check(Math.abs(Math.hypot(circle.x - 320, circle.y - 320) - 300 * (projectPolar(ARCTIC_CIRCLE_LAT, 0).r / projectPolar(45, 0).r)) < 0.2, "the Arctic Circle radius follows the stereographic formula");
+check(Math.abs(Math.hypot(edge.x - 320, edge.y - 320) - 300) < 0.2, "latitude 45 sits on the map edge");
+let monotonic = true;
+for (let lat = 50; lat < 89; lat += 5) if (projectPolar(lat, 0).r <= projectPolar(lat + 5, 0).r) monotonic = false;
+check(monotonic, "radius decreases monotonically towards the pole");
+check(arcticDistanceKm(70) === Math.round((70 - ARCTIC_CIRCLE_LAT) * 111.32 * 10) / 10 && arcticDistanceKm(66.5622) === 0, "distance to the Arctic Circle is consistent");
+
+// ---------- Pages ----------
+const svgOf = (html) => html.match(/<svg class="pm-svg"[\s\S]*?<\/svg>/)?.[0] || "";
+const en = fundsPage("en");
+check(new Set([...svgOf(en).matchAll(/<a href="\/funds\/(ARC-FUND-\d+)"/g)].map((m) => m[1])).size === 48, "the register map links all 48 funds");
+check((svgOf(en).match(/class="pm-pin pm-asset"/g) || []).length === pins, "the register map draws every registry pin");
+check(en.includes('id="fund-assets"') && en.includes('id="contribute"'), "the register carries the asset ledger and the GitHub block");
+for (const l of HOME_LOCALES) {
+  const html = fundsPage(l);
+  if (!svgOf(html)) bad(`/${l}/funds has no polar map`);
+  if (!html.includes('hreflang="x-default"')) bad(`/${l}/funds has no x-default alternate`);
+}
+ok(`polar map present on all ${HOME_LOCALES.length} locale editions`);
+check(en.includes(`href="https://github.com/International-Arctic/Arctic-Trade-Lanes"`), "the GitHub block links the real repository");
+check(readFileSync(new URL("../server.ts", import.meta.url), "utf8").includes('"/api/fund-arctic-assets.json"'), "server.ts exposes /api/fund-arctic-assets.json");
+const land = JSON.parse(readFileSync(new URL("../public/atlas/arctic-land-110m.json", import.meta.url), "utf8"));
+check(land.source.startsWith("Natural Earth 110m land") && land.rings.length > 20, `land silhouette is Natural Earth (${land.rings.length} rings)`);
+let fundPages = 0;
+for (const r of rows) {
+  const html = fundPage(r.program_id);
+  if (!html) { bad(`${r.program_id}: fund page missing`); continue; }
+  fundPages++;
+  if (!svgOf(html)) bad(`${r.program_id}: no polar map`);
+  if (!html.includes('id="contribute"')) bad(`${r.program_id}: no GitHub block`);
+  if (!html.includes(`<link rel="canonical" href="https://arctictradelanes.com/funds/${r.program_id}">`)) bad(`${r.program_id}: canonical wrong`);
+  if (!html.includes("Polar position")) bad(`${r.program_id}: no polar position`);
+}
+ok(`${fundPages} fund pages carry the polar map, the polar position and the GitHub block`);
+const xml = fundsSitemap();
+check((xml.match(/<loc>https:\/\/arctictradelanes\.com\/funds\/ARC-FUND-/g) || []).length === 48, "the sitemap lists all 48 fund pages");
+check((xml.match(/<loc>https:\/\/arctictradelanes\.com\/[a-z]{2}\/funds<\/loc>/g) || []).length === 27, "the sitemap lists the 27 non-English editions");
+
+// ---------- Render budget ----------
+for (let i = 0; i < 5; i++) fundsPage("ru");
+const t0 = performance.now();
+const N = 20;
+for (let i = 0; i < N; i++) fundsPage("ru");
+const ms = (performance.now() - t0) / N;
+check(ms < 50, `one locale edition renders in ${ms.toFixed(1)} ms (budget 50 ms)`);
+
+// ---------- Live ----------
+if (LIVE) {
+  const get = async (path) => {
+    const res = await fetch(BASE + path, { headers: { "user-agent": "ATL-QA-Funds/1.0" } });
+    return { status: res.status, body: await res.text() };
+  };
+  const home = await get("/funds");
+  check(home.status === 200 && svgOf(home.body).includes("pm-svg"), "/funds is live with the polar map");
+  for (const p of ["/ru/funds", "/nn/funds", "/kl/funds", "/ja/funds"]) {
+    const r = await get(p);
+    check(r.status === 200 && svgOf(r.body), `${p} is live with the polar map`);
+  }
+  const reg = await get("/api/fund-arctic-assets.json");
+  check(reg.status === 200 && JSON.parse(reg.body).entries?.length === 48, "/api/fund-arctic-assets.json serves 48 entries");
+  let live = 0;
+  for (const r of rows) {
+    const p = await get(`/funds/${r.program_id}`);
+    if (p.status === 200 && svgOf(p.body)) live++;
+    else bad(`/funds/${r.program_id} live status ${p.status}`);
+  }
+  ok(`${live}/48 fund pages are live`);
+}
+
+console.log(`\n${passes} PASS / ${fails} FAIL`);
+process.exit(fails ? 1 : 0);
