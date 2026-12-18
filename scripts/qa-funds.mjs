@@ -256,7 +256,30 @@ const xml = fundsSitemap();
 check((xml.match(/<loc>https:\/\/arctictradelanes\.com\/funds\/ARC-FUND-/g) || []).length === 48, "the sitemap lists all 48 fund pages");
 check((xml.match(/<loc>https:\/\/arctictradelanes\.com\/[a-z]{2}\/funds<\/loc>/g) || []).length === 27, "the sitemap lists the 27 non-English editions");
 
-// ---------- Render budget ----------
+// ---------- Device-class UX layer (EDGE-UX-20261218) ----------
+// The register is read on phones, foldables, tablets, handhelds, laptops, TV
+// walls, e-ink and offline. Nothing here needs more JavaScript: media queries
+// plus the site-wide installable identity and offline worker boot.
+const oneFund = fundPage("ARC-FUND-001") || "";
+const DEVICE_RULES = [
+  [/@media \(max-width:600px\)/, "a phone breakpoint"],
+  [/@media \(pointer:coarse\)/, "a coarse-pointer (touch) block"],
+  [/@media \(min-width:1600px\)/, "a TV-wall breakpoint"],
+  [/@media \(max-height:640px\) and \(orientation:landscape\)/, "a handheld landscape cap"],
+  [/@media \(prefers-reduced-motion:reduce\)/, "a reduced-motion block"],
+  [/@media \(prefers-contrast:more\)/, "a high-contrast block"],
+  [/@media print/, "a print sheet"],
+  [/:focus-visible\{outline:3px/, "a visible focus ring for remotes and keyboards"],
+  [/min-height:44px/, "44px touch targets"],
+];
+for (const [re, what] of DEVICE_RULES) check(re.test(en) && re.test(oneFund), `both funds surfaces carry ${what}`);
+check(en.includes("content-visibility:auto"), "the 48-card list defers off-screen layout (low-power devices)");
+check(en.includes('class="tbl-wrap"'), "the asset table sits in its own scroll container (phones)");
+const countOf = (s, re) => (s.match(re) || []).length;
+check(countOf(en, /rel="manifest"/g) === 1 && countOf(oneFund, /rel="manifest"/g) === 1, "both funds surfaces link the web-app manifest exactly once");
+check(countOf(en, /atl-edge\.js/g) === 1 && countOf(oneFund, /atl-edge\.js/g) === 1, "both funds surfaces boot the offline worker exactly once");
+
+// ---------- Render budget ----------// ---------- Render budget ----------
 for (let i = 0; i < 5; i++) fundsPage("ru");
 const t0 = performance.now();
 const N = 20;
@@ -271,7 +294,7 @@ if (LIVE) {
     return { status: res.status, body: await res.text() };
   };
   const home = await get("/funds");
-  check(home.status === 200 && svgOf(home.body).includes("pm-svg"), "/funds is live with the polar map");
+  check(home.status === 200 && svgOf(home.body).includes("pm-svg"), "/funds is live with the polar map");  check(countOf(home.body, /rel="manifest"/g) === 1 && home.body.includes("atl-edge.js") && home.body.includes("@media (min-width:1600px)"), "/funds is live with the installable edge head and the device-class CSS");
   for (const p of ["/ru/funds", "/nn/funds", "/kl/funds", "/ja/funds"]) {
     const r = await get(p);
     check(r.status === 200 && svgOf(r.body), `${p} is live with the polar map`);
@@ -281,7 +304,8 @@ if (LIVE) {
   const hz = await get("/api/arctic-horizon.json");
   check(hz.status === 200 && JSON.parse(hz.body).count === horizon.length, `/api/arctic-horizon.json serves ${horizon.length} entries`);
   const hzFunds = await get("/funds");
-  check(hzFunds.status === 200 && hzFunds.body.includes('id="horizon"'), "/funds is live with the horizon section");  const hz2029 = await get("/funds?hz_year=2029");
+  check(hzFunds.status === 200 && hzFunds.body.includes('id="horizon"'), "/funds is live with the horizon section");
+  const hz2029 = await get("/funds?hz_year=2029");
   check(hz2029.status === 200 && hz2029.body.includes('data-year="2029"') && hz2029.body.includes('name="robots"'), "/funds?hz_year=2029 is live and filtered");
   const hzRu = await get("/ru/funds?hz_cat=icebreaker");
   check(hzRu.status === 200 && hzRu.body.includes('id="horizon-map"') && hzRu.body.includes('data-year="2027"'), "/ru/funds?hz_cat=icebreaker is live with the rail");

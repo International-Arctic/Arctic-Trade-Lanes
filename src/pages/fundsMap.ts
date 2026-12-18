@@ -13,6 +13,7 @@
 
 import { readFileSync } from "node:fs";
 import { HOME_LOCALES } from "../home/homeExtras";
+import { FUNDS_EDGE_HEAD, edgeCss, fundsEdgeBoot } from "../funds/edgeUx";
 import { countryAlphaCard, countryAlphaCss, countryAlphaFor, gisUsps } from "../funds/countryAlpha";
 import { ARCTIC_CIRCLE_LAT, arcticDistanceKm, polarMapCss, polarMapSvg, type PolarPin } from "../funds/polarMap";
 import { leadersAsOf, leadersFor } from "../funds/leaders";
@@ -422,6 +423,7 @@ export function fundsPage(lang = "en", filterRaw: { year?: string; cat?: string;
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+${FUNDS_EDGE_HEAD}
 <title>${esc(copy.title)} · ArcticTradeLanes</title>
 <meta name="description" content="${esc(copy.lede)}">
 <meta property="og:type" content="website">
@@ -473,7 +475,7 @@ dt{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)
 footer.top{border-top:1px solid var(--line);margin-top:30px;font-size:13px;color:var(--mut)}
 .langs{display:flex;flex-wrap:wrap;gap:6px 10px;margin-top:10px;font-size:12.5px}
 .langs a{color:var(--mut);text-decoration:none}.langs a:hover{color:var(--fg)}.langs a[aria-current]{color:var(--fg);font-weight:700}
-${POLAR_CSS}${polarMapCss()}${horizonCss()}
+${POLAR_CSS}${polarMapCss()}${horizonCss()}${edgeCss()}
 </style>
 </head>
 <body>
@@ -542,6 +544,7 @@ ${POLAR_CSS}${polarMapCss()}${horizonCss()}
   btns.forEach(function(b){b.addEventListener('click',function(){cls=b.getAttribute('data-cls')||'';btns.forEach(function(x){x.classList.toggle('on',x===b);});f();});});
 })();
 </script>
+${fundsEdgeBoot()}
 </body>
 </html>`;
 }
@@ -652,6 +655,7 @@ export function fundPage(idRaw: string): string | null {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+${FUNDS_EDGE_HEAD}
 <title>${esc(f.program_name)} · ${esc(f.country)} · Arctic capital</title>
 <meta name="description" content="${esc(desc.slice(0, 300))}">
 <link rel="canonical" href="${url}">
@@ -660,7 +664,7 @@ export function fundPage(idRaw: string): string | null {
 <meta property="og:description" content="${esc(desc.slice(0, 300))}">
 <meta property="og:url" content="${url}">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
-<style>${FUND_PAGE_CSS}${horizonCss()}</style>
+<style>${FUND_PAGE_CSS}${horizonCss()}${edgeCss()}</style>
 </head>
 <body>
 <header class="top">
@@ -716,6 +720,7 @@ export function fundPage(idRaw: string): string | null {
 <footer class="top">
   <span>ArcticTradeLanes.com · Arctic GIS OSINT atlas · <a href="/funds">all 48 funds</a> · figures are reproduced as published; never estimated</span>
 </footer>
+${fundsEdgeBoot()}
 </body>
 </html>`;
 }
