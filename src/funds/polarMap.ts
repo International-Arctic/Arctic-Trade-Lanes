@@ -7,8 +7,8 @@
  * crawlers and offline reads, and every pin is a real <a href>.
  *
  * Coordinates: fund headquarters and the `atlas_id` anchors come from the
- * published WGS84 atlas; the land silhouette is Natural Earth 110m land
- * (public domain), clipped north of 45 N and simplified by
+ * published WGS84 atlas; the land silhouette is Natural Earth 50m land
+ * (public domain), clipped north of 45 N, simplified and area-filtered by
  * scripts/build-arctic-land.mjs. Graticule and Arctic Circle are computed,
  * not drawn by hand.
  */
@@ -57,6 +57,30 @@ function esc(s: unknown): string {
 }
 
 let LAND_PATH: string | null = null;
+let LAND_RINGS: number[][][] | null = null;
+
+/** The published land rings (lon, lat), read once per process. */
+export function landRings(): number[][][] {
+  if (LAND_RINGS === null) {
+    const fc = JSON.parse(readFileSync(new URL("../../public/atlas/arctic-land-50m.json", import.meta.url), "utf8"));
+    LAND_RINGS = fc.rings as number[][][];
+  }
+  return LAND_RINGS;
+}
+
+/** Even-odd point-in-polygon over the silhouette; holes are separate rings too. */
+export function insideLand(lat: number, lon: number): boolean {
+  const x = ((lon + 180) % 360 + 360) % 360 - 180;
+  let inside = false;
+  for (const ring of landRings()) {
+    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+      const [xi, yi] = ring[i];
+      const [xj, yj] = ring[j];
+      if ((yi > lat) !== (yj > lat) && x < ((xj - xi) * (lat - yi)) / (yj - yi) + xi) inside = !inside;
+    }
+  }
+  return inside;
+}
 
 /** Stable 32-bit FNV-1a hash, used for deterministic SVG ids (no mutable counter). */
 function hash32(s: string): string {
@@ -68,21 +92,67 @@ function hash32(s: string): string {
   return (h >>> 0).toString(36);
 }
 
-/** Land silhouette path, projected once per server process. */
+/**
+ * Land silhouette path, projected once per server process.
+ *
+ * Relative integer commands with error feedback: every vertex is rounded to
+ * the nearest pixel but the rounding residue is carried into the next one, so
+ * the path never drifts more than half a pixel from the projected coastline
+ * while the path text stays short enough to inline on every funds page.
+ */
 export function landPath(): string {
   if (LAND_PATH !== null) return LAND_PATH;
-  const fc = JSON.parse(readFileSync(new URL("../../public/atlas/arctic-land-110m.json", import.meta.url), "utf8"));
   const parts: string[] = [];
-  for (const ring of fc.rings as number[][][]) {
-    let d = "";
+  for (const ring of landRings()) {
+    let errX = 0, errY = 0, px = 0, py = 0, d = "";
     for (let i = 0; i < ring.length; i++) {
       const p = polarPx(ring[i][1], ring[i][0]);
-      d += `${i ? "L" : "M"}${p.x} ${p.y}`;
+      const tx = p.x + errX, ty = p.y + errY;
+      const qx = Math.round(tx), qy = Math.round(ty);
+      errX = tx - qx; errY = ty - qy;
+      if (i === 0) d = `M${qx} ${qy}`;
+      else if (qx !== px || qy !== py) d += `l${qx - px} ${qy - py}`;
+      px = qx; py = qy;
     }
     parts.push(d + "Z");
   }
   LAND_PATH = parts.join("");
   return LAND_PATH;
+}
+let ICE_PARTS: number[][][] | null = null;
+let ICE_PATH: string | null = null;
+
+/**
+ * The NSIDC September median sea-ice edge (climatology 1981-2010), read once
+ * per process. It is a reference line, not a forecast or a navigation limit.
+ */
+export function iceEdgeParts(): number[][][] {
+  if (ICE_PARTS === null) {
+    const fc = JSON.parse(readFileSync(new URL("../../public/atlas/arctic-ice-sept-median.json", import.meta.url), "utf8"));
+    ICE_PARTS = fc.parts as number[][][];
+  }
+  return ICE_PARTS;
+}
+
+/** Ice-edge polylines, projected with the same error-feedback integer encoding as the land. */
+export function iceEdgePath(): string {
+  if (ICE_PATH !== null) return ICE_PATH;
+  const parts: string[] = [];
+  for (const line of iceEdgeParts()) {
+    let errX = 0, errY = 0, px = 0, py = 0, d = "";
+    for (let i = 0; i < line.length; i++) {
+      const p = polarPx(line[i][1], line[i][0]);
+      const tx = p.x + errX, ty = p.y + errY;
+      const qx = Math.round(tx), qy = Math.round(ty);
+      errX = tx - qx; errY = ty - qy;
+      if (i === 0) d = `M${qx} ${qy}`;
+      else if (qx !== px || qy !== py) d += `l${qx - px} ${qy - py}`;
+      px = qx; py = qy;
+    }
+    if (d) parts.push(d);
+  }
+  ICE_PATH = parts.join("");
+  return ICE_PATH;
 }
 
 export type PolarPin = {
@@ -125,6 +195,13 @@ export function polarMapSvg(o: PolarMapOptions): string {
     meridians.push(`<line x1="${CX}" y1="${CY}" x2="${p.x}" y2="${p.y}"/>`);
   }
   const circle = polarPx(ARCTIC_CIRCLE_LAT, 0);
+
+  // Latitude labels along the 180-degree meridian (the bottom of the map),
+  // where no compass label sits.
+  const latLabels = [60, 70, 80].map((lat) => {
+    const p = polarPx(lat, 180);
+    return `<text class="pm-glat" x="${p.x}" y="${round(p.y - 3)}" text-anchor="middle">${lat}&deg;N</text>`;
+  }).join("");
 
   const fundPins = o.pins.filter((p) => (p.kind || "fund") === "fund");
   const assetPins = o.pins.filter((p) => p.kind === "asset");
@@ -169,7 +246,9 @@ export function polarMapSvg(o: PolarMapOptions): string {
 <g clip-path="url(#${clipId})">
 <g class="pm-grat">${parallels.join("")}${meridians.join("")}</g>
 <path class="pm-land" d="${landPath()}"/>
+<path class="pm-ice" d="${iceEdgePath()}"><title>September median sea-ice edge, 1981-2010 (NSIDC Sea Ice Index v4.0)</title></path>
 </g>
+${latLabels}
 <circle cx="${CX}" cy="${CY}" r="${round(Math.hypot(circle.x - CX, circle.y - CY))}" class="pm-circle"/>
 ${compass}
 ${tethers}
@@ -185,11 +264,13 @@ export function polarMapCss(): string {
 .pm-grat circle,.pm-grat line{fill:none;stroke:#14304a;stroke-width:.7}
 .pm-circle{fill:none;stroke:#5eead4;stroke-width:1;stroke-dasharray:5 5;opacity:.75}
 .pm-land{fill:#12314a;stroke:#2a5677;stroke-width:.6;stroke-linejoin:round}
+.pm-ice{fill:none;stroke:#7dd3fc;stroke-width:1;stroke-dasharray:4 3;opacity:.55}
 .pm-tether{stroke:#34d399;stroke-width:.8;stroke-dasharray:2 3;opacity:.55}
 .pm-pin{transition:opacity .15s}
 .pm-dim{opacity:.28}
 .pm-pin:hover{opacity:1}
 .pm-svg text{fill:#7f9cb5;font:11px system-ui,sans-serif}
+.pm-svg .pm-glat{fill:#6f8ea8;font-size:9px;opacity:.85;paint-order:stroke;stroke:#04101c;stroke-width:2px}
 .pm-svg a:focus .pm-pin{outline:none;opacity:1}
 a:focus-visible .pm-pin circle,a:focus-visible .pm-pin rect{stroke:#fff;stroke-width:2}`;
 }

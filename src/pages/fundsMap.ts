@@ -449,7 +449,7 @@ ${POLAR_CSS}${polarMapCss()}
   <section class="map-card" id="polar-map" aria-label="Arctic projection map of fund headquarters and mapped Arctic assets">
     <figure class="pm-figure">
       ${polar}
-      <figcaption>North-polar stereographic projection, EPSG:3996 parameters (lat_0 90, lat_ts 71, lon_0 0) · Arctic Circle dashed · circles are fund headquarters, sized by disclosed AUM · diamonds are mapped Arctic assets or regional anchors · <a href="/api/fund-arctic-assets.json">asset registry JSON</a> · drawn as inline SVG with no tile server, so it survives crawlers and offline reads.</figcaption>
+      <figcaption>North-polar stereographic projection, EPSG:3996 parameters (lat_0 90, lat_ts 71, lon_0 0) · Arctic Circle dashed · cyan dotted line is the September median sea-ice edge, 1981-2010 (NSIDC Sea Ice Index v4.0) · circles are fund headquarters, sized by disclosed AUM · diamonds are mapped Arctic assets or regional anchors · <a href="/api/fund-arctic-assets.json">asset registry JSON</a> · drawn as inline SVG with no tile server, so it survives crawlers and offline reads.</figcaption>
     </figure>
     <div class="map-legend" id="map-legend">
       <button type="button" data-cls="" class="on">All ${list.length}</button>
@@ -632,7 +632,7 @@ export function fundPage(idRaw: string): string | null {
   <section class="map-card" id="polar-map" aria-label="Arctic projection map for ${esc(f.program_name)}">
     <figure class="pm-figure">
       ${polar}
-      <figcaption>North-polar stereographic projection, EPSG:3996 parameters · Arctic Circle dashed · this fund is ringed and its mapped Arctic assets are diamonds tethered to it · every circle links to its fund page.</figcaption>
+      <figcaption>North-polar stereographic projection, EPSG:3996 parameters · Arctic Circle dashed · cyan dotted line is the September median sea-ice edge, 1981-2010 (NSIDC) · this fund is ringed and its mapped Arctic assets are diamonds tethered to it · every circle links to its fund page.</figcaption>
     </figure>
   </section>
   <dl>

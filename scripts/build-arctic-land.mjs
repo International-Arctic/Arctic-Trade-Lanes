@@ -1,19 +1,34 @@
 #!/usr/bin/env node
 /**
- * Builds public/atlas/arctic-land-110m.json: Natural Earth 110m land, kept at
- * the rings that reach north of 45 N, simplified (Douglas-Peucker, 0.4 deg)
- * and rounded to 1 decimal for the polar fund map. Natural Earth is public
- * domain; the output is a derived schematic basemap, not a navigational chart.
+ * Builds public/atlas/arctic-land-50m.json for the polar funds map.
  *
- *   node scripts/build-arctic-land.mjs <path-to-ne_110m_land.geojson>
+ * Natural Earth land (public domain) is kept only for the rings that reach
+ * north of 45 N, simplified with Douglas-Peucker, and rings whose simplified
+ * bbox is smaller than --min-area are dropped (they are specks at 640 px).
+ * The output is a schematic basemap, not a navigational chart.
+ *
+ *   node scripts/build-arctic-land.mjs <path-to-ne_50m_land.geojson>
+ *     [--tol 0.12] [--min-area 0.01] [--out public/atlas/arctic-land-50m.json]
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
-const src = process.argv[2];
-if (!src) { console.error("usage: node scripts/build-arctic-land.mjs ne_110m_land.geojson"); process.exit(2); }
-const MIN_LAT = 45, TOL = 0.4;
-const out = fileURLToPath(new URL("../public/atlas/arctic-land-110m.json", import.meta.url));
+const argv = process.argv.slice(2);
+const opt = (name, fallback) => {
+  const i = argv.indexOf(`--${name}`);
+  return i >= 0 ? argv[i + 1] : fallback;
+};
+const src = argv.find((a, i) => !a.startsWith("--") && !argv[i - 1]?.startsWith("--"));
+if (!src) {
+  console.error("usage: node scripts/build-arctic-land.mjs ne_50m_land.geojson [--tol 0.12] [--min-area 0.01]");
+  process.exit(2);
+}
+const MIN_LAT = 45;
+const TOL = Number(opt("tol", 0.12));
+const MIN_AREA = Number(opt("min-area", 0.01));
+const out = opt("out")
+  ? fileURLToPath(new URL(`../${opt("out")}`, import.meta.url))
+  : fileURLToPath(new URL("../public/atlas/arctic-land-50m.json", import.meta.url));
 
 function simplify(pts, tol) {
   if (pts.length < 3) return pts;
@@ -38,16 +53,34 @@ function simplify(pts, tol) {
   return pts.filter((_, i) => keep[i]);
 }
 
+function bboxArea(ring) {
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  for (const [x, y] of ring) {
+    if (x < x0) x0 = x; if (x > x1) x1 = x;
+    if (y < y0) y0 = y; if (y > y1) y1 = y;
+  }
+  return (x1 - x0) * (y1 - y0);
+}
+
 const j = JSON.parse(readFileSync(src, "utf8"));
 const rings = [];
+let dropped = 0;
 for (const f of j.features || []) {
   const g = f.geometry || {};
   const polys = g.type === "Polygon" ? [g.coordinates] : g.type === "MultiPolygon" ? g.coordinates : [];
   for (const poly of polys) for (const ring of poly) {
     if (!ring.some((c) => c[1] >= MIN_LAT)) continue;
     const s = simplify(ring, TOL).map(([lon, lat]) => [Math.round(lon * 10) / 10, Math.round(lat * 10) / 10]);
-    if (s.length >= 4) rings.push(s);
+    if (s.length < 4 || bboxArea(s) < MIN_AREA) { dropped++; continue; }
+    rings.push(s);
   }
 }
-writeFileSync(out, JSON.stringify({ source: "Natural Earth 110m land (public domain)", minLat: MIN_LAT, toleranceDeg: TOL, rings }));
-console.log(`${out}: ${rings.length} rings, ${rings.reduce((s, r) => s + r.length, 0)} points`);
+const points = rings.reduce((n, r) => n + r.length, 0);
+writeFileSync(out, JSON.stringify({
+  source: "Natural Earth 50m land (public domain)",
+  minLat: MIN_LAT,
+  toleranceDeg: TOL,
+  minRingAreaDeg2: MIN_AREA,
+  rings,
+}));
+console.log(`${out}: ${rings.length} rings, ${points} points, ${dropped} dropped (${TOL} deg tolerance)`);

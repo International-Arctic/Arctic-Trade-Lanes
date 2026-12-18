@@ -6,7 +6,7 @@
  * link with escaped text.
  */
 import { describe, expect, test } from "bun:test";
-import { ARCTIC_CIRCLE_LAT, arcticDistanceKm, polarMapSvg, polarPx, projectPolar } from "./polarMap";
+import { ARCTIC_CIRCLE_LAT, arcticDistanceKm, insideLand, landPath, landRings, polarMapSvg, polarPx, projectPolar } from "./polarMap";import { iceEdgeParts, iceEdgePath } from "./polarMap";
 
 describe("polar stereographic projection (EPSG:3996 parameters)", () => {
   test("the pole is the origin and the map is centred on it", () => {
@@ -90,5 +90,38 @@ describe("polar map SVG contract", () => {
 
   test("no pin coordinate leaks NaN into the markup", () => {
     expect(svg).not.toContain("NaN");
+  });
+});
+
+describe("land silhouette (Natural Earth 50m, public domain)", () => {
+  test("the Arctic is in the silhouette and the ocean is not", () => {
+    expect(insideLand(78.7, 16)).toBe(true); // Svalbard
+    expect(insideLand(80.8, 50)).toBe(true); // Franz Josef Land (absent from the old 110m cut)
+    expect(insideLand(72, -40)).toBe(true); // Greenland
+    expect(insideLand(85, 0)).toBe(false); // Arctic Ocean
+    expect(insideLand(75, 40)).toBe(false); // Barents Sea
+  });
+
+  test("the path is compact relative SVG and stays within the page budget", () => {
+    const d = landPath();
+    expect(d.length).toBeLessThanOrEqual(40_000);
+    expect(d.startsWith("M")).toBe(true);
+    expect(d).not.toMatch(/[ML][-\d.]+\s[-\d.]+[ML]/);
+    expect(landRings().length).toBeGreaterThanOrEqual(200);
+  });
+});
+describe("sea-ice reference edge (NSIDC Sea Ice Index v4.0)", () => {
+  test("the September median edge is sourced and stays inside the Arctic", () => {
+    const parts = iceEdgeParts();
+    expect(parts.length).toBeGreaterThanOrEqual(5);
+    for (const part of parts) for (const [, lat] of part) expect(lat).toBeGreaterThan(ARCTIC_CIRCLE_LAT - 0.5);
+    expect(iceEdgePath().startsWith("M")).toBe(true);
+  });
+
+  test("the map draws the ice edge under the pins with a source credit", () => {
+    const svg = polarMapSvg({ ariaLabel: "ice map", pins: [] });
+    expect(svg).toContain('class="pm-ice"');
+    expect(svg).toContain("NSIDC");
+    expect(svg.indexOf('class="pm-ice"')).toBeLessThan(svg.indexOf('class="pm-circle"'));
   });
 });

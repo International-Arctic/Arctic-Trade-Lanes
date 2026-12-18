@@ -16,7 +16,7 @@
  */
 import { readFileSync } from "node:fs";
 import { fundAssets, fundPage, fundsPage, fundsSitemap } from "../src/pages/fundsMap.ts";
-import { ARCTIC_CIRCLE_LAT, arcticDistanceKm, polarPx, projectPolar } from "../src/funds/polarMap.ts";
+import { ARCTIC_CIRCLE_LAT, arcticDistanceKm, iceEdgeParts, iceEdgePath, insideLand, landPath, landRings, polarPx, projectPolar } from "../src/funds/polarMap.ts";
 import { HOME_LOCALES } from "../src/home/homeExtras.ts";
 
 const BASE = (process.argv.find((a) => /^https?:\/\//.test(a)) || "https://arctictradelanes.com").replace(/\/$/, "");
@@ -129,8 +129,28 @@ for (const l of HOME_LOCALES) {
 ok(`polar map present on all ${HOME_LOCALES.length} locale editions`);
 check(en.includes(`href="https://github.com/International-Arctic/Arctic-Trade-Lanes"`), "the GitHub block links the real repository");
 check(readFileSync(new URL("../server.ts", import.meta.url), "utf8").includes('"/api/fund-arctic-assets.json"'), "server.ts exposes /api/fund-arctic-assets.json");
-const land = JSON.parse(readFileSync(new URL("../public/atlas/arctic-land-110m.json", import.meta.url), "utf8"));
-check(land.source.startsWith("Natural Earth 110m land") && land.rings.length > 20, `land silhouette is Natural Earth (${land.rings.length} rings)`);
+// ---------- Land silhouette ----------
+const rings = landRings();
+const landPoints = rings.reduce((s, r) => s + r.length, 0);
+check(rings.length >= 200 && landPoints >= 4000, `land silhouette carries Arctic detail (${rings.length} rings, ${landPoints} points)`);
+check(landPath().length <= 40_000, `the inlined land path stays within 40 KB (${landPath().length} B)`);
+// A silhouette is only Arctic if the Arctic is actually in it: one probe per sea,
+// island group and mainland coast, plus three open-water probes that must miss.
+const landProbes = [
+  ["Svalbard", 78.7, 16], ["Novaya Zemlya", 74, 56], ["Severnaya Zemlya", 79.5, 97],
+  ["Franz Josef Land", 80.8, 50], ["New Siberian Islands", 75, 140], ["Wrangel Island", 71.2, 179.5],
+  ["Banks Island", 73, -121], ["Victoria Island", 70, -110], ["Baffin Island", 69, -71],
+  ["Ellesmere Island", 80, -75], ["Greenland", 72, -40], ["Iceland", 65, -18],
+  ["Yamal", 69.5, 69], ["Chukotka", 66, 175],
+];
+for (const [name, lat, lon] of landProbes) check(insideLand(lat, lon), `land silhouette contains ${name}`);
+for (const [name, lat, lon] of [["Arctic Ocean", 85, 0], ["Barents Sea", 75, 40], ["Beaufort Sea", 72, -145]]) check(!insideLand(lat, lon), `land silhouette leaves ${name} open`);// ---------- Sea-ice reference edge ----------
+const ice = iceEdgeParts();
+const iceLats = ice.flat().map((p) => p[1]);
+check(ice.length >= 5 && iceLats.length >= 250, `September ice edge carries ${ice.length} polylines, ${iceLats.length} points`);
+check(Math.min(...iceLats) > ARCTIC_CIRCLE_LAT && Math.max(...iceLats) < 86, `September ice edge stays inside the Arctic (${Math.min(...iceLats).toFixed(1)}-${Math.max(...iceLats).toFixed(1)} N)`);
+check(iceEdgePath().startsWith("M") && new Set([...iceEdgePath().matchAll(/M/g)]).size === ice.length, "every ice-edge polyline is a separate subpath");
+check(en.includes("NSIDC Sea Ice Index v4.0"), "the register caption credits the ice-edge source");
 let fundPages = 0;
 for (const r of rows) {
   const html = fundPage(r.program_id);
