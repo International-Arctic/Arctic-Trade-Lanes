@@ -19,6 +19,9 @@ export type FundLeader = {
   name: string;
   title: string;
   note: string;
+  /** Optional local portrait (/img/faces/funds/<slug>.webp), only when a public Wikipedia/Wikimedia image resolved. */
+  portrait?: string;
+  portrait_page?: string;
 };
 
 type LeadersFile = {

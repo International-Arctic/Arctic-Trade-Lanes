@@ -9,6 +9,9 @@
 - [Explore](https://arctictradelanes.com/explore): the do-follow index of every public surface, in all 22 home locales (/ru/explore, /ar/explore, /ja/explore ...). Each link opens the edition in that language when one exists; the x402 price ladder is shown in the visitor's currency from ECB reference rates (Bank of Russia for RUB/AED), settlement stays in USDC. Sitemaps: /sitemap-index.xml.
 - [Arctic funds](https://arctictradelanes.com/funds): 48 pension and sovereign wealth funds with HQ, AUM in USD and local currency, managers and verified Arctic holdings - each with its own page (/funds/ARC-FUND-001 ... 048, /sitemap-funds.xml). Machine-readable: /api/funds.json and /data/arctic_pension_sovereign_funds.csv.
 - [Collaborate](https://arctictradelanes.com/collaborate): corridor partnerships (RU / CA-AK / KR-JP-CN).
+- [Partner programme](https://arctictradelanes.com/partners): the 2026-2036 partner sprint - do-follow backlinks, reviews, traffic and co-published company/people pages.
+- [Regolith partner page](https://arctictradelanes.com/partners/regolith): Regolith.com counters, the exchange terms and the do-follow graph with UnicornsMap $UM-Radar.
+- [Regolith partner sprint](https://arctictradelanes.com/partners/regolith): the 2026-2036 partner programme - do-follow links, reviews, traffic and co-published pages; Regolith.com counters and the UnicornsMap $UM-Radar graph. Hub: https://arctictradelanes.com/partners
 - [Pricing](https://arctictradelanes.com/pricing): x402 USDC settlement and enterprise corridor feed.
 - [Join](https://arctictradelanes.com/join): contributor and partner onboarding - what you can run, what you can earn.
 - [Contribute](https://arctictradelanes.com/contribute): send a field note, tip or correction; approved notes publish at /data/field-notes.json.

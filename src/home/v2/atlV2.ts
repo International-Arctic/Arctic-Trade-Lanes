@@ -8,6 +8,7 @@
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { DEF_CUR, SW_CUR } from "../currency";
 import { LOCALE_NAMES } from "../homeExtras";
+import { regolithPartnerHeader, regolithSpaBootstrap, regolithPartnerStrip } from "./regolithPartner";
 
 type Dict = Record<string, string>;
 const ROOT = new URL("../../../", import.meta.url);
@@ -123,8 +124,19 @@ dl.kv{display:grid;grid-template-columns:minmax(110px,38%) minmax(0,1fr);gap:6px
 .ex-i{background:#111a2b;border:1px solid #1f2d44;border-radius:12px;padding:12px 14px;min-width:0}.ex-i[hidden]{display:none}
 .ex-a{font-size:12px;color:#22d3ee;word-break:break-all}.ex-t{display:block;font-weight:600;margin-top:2px}.ex-i p{margin:4px 0 0;color:#9fb0c6;font-size:13.5px}
 .ex-cur{margin:26px 0}.ex-lad{list-style:none;padding:0;margin:10px 0}.ex-lad li{display:flex;gap:10px;justify-content:space-between;align-items:baseline;border-bottom:1px dashed #1f2d44;padding:7px 0;flex-wrap:wrap}.ex-lad b{white-space:nowrap}.fxn{color:#fde047;font-variant-numeric:tabular-nums}
-.ex-faq h3{margin:16px 0 4px;font-size:15px}.ex-faq p{margin:0;color:#9fb0c6}`;
+.ex-faq h3{margin:16px 0 4px;font-size:15px}.ex-faq p{margin:0;color:#9fb0c6}
+.v2skip{position:absolute;left:8px;top:-60px;z-index:50;background:#fde047;color:#07121f;font-weight:700;padding:10px 16px;border-radius:0 0 10px 0;transition:top .15s ease}.v2skip:focus{top:0;text-decoration:none}
+header.v2h .v2nav{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;font-size:14px}header.v2h .v2nav a{color:#e5edf7}header.v2h .v2nav a[aria-current]{color:#fde047;text-decoration:underline;text-underline-offset:4px}
+footer.v2f .v2f-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px 28px;padding:2px 0 16px}
+.v2f-grid h2{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#7cc8ff;margin:0 0 6px;border:0;padding:0}
+.v2f-grid ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}.v2f-grid a{color:#e5edf7;font-size:13.5px}.v2f-grid a:hover{color:#22d3ee}
+.v2f-note{margin:18px 0 0;font-size:12.5px;color:#9fb0c6}
+@media (max-width:600px){header.v2h .w{padding:10px 12px;gap:8px}header.v2h .v2nav{width:100%;flex-wrap:nowrap;overflow-x:auto;gap:4px 16px;padding-bottom:2px;-webkit-overflow-scrolling:touch;scrollbar-width:none}header.v2h .v2nav::-webkit-scrollbar{display:none}header.v2h .v2nav a{white-space:nowrap;min-height:40px;display:inline-flex;align-items:center}footer.v2f{padding:16px 0 32px}footer.v2f .v2f-grid{gap:14px 18px}}`;
 
+function curNav(path: string, href: string): string {
+  const p = String(path || "/").split("?")[0];
+  return p === href || (href !== "/" && p.startsWith(href + "/")) ? ' aria-current="page"' : "";
+}
 function flagStrip(lang: string, current = ""): string {
   const t = tr(lang);
   const li = (iso: string) => `<li><a href="${pre(lang)}/country/${iso}" hreflang="${lang}"${iso === current ? ' aria-current="page"' : ""}><span class="fl" aria-hidden="true">${flag(iso === "gl" ? "gl" : iso)}</span><span>${esc(countryName(iso, lang))}</span></a></li>`;
@@ -133,8 +145,34 @@ function flagStrip(lang: string, current = ""): string {
   return `<div class="v2fl"><p class="v2flt">${esc(t.flags_council)}</p><ul class="v2flags">${council.map(li).join("")}</ul>
 <p class="v2flt">${esc(t.flags_observers)}</p><ul class="v2flags">${rest.map(li).join("")}</ul></div>`;
 }
+/* NAV-UX-20261218: one footer menu and one skip link for every v2 surface. The
+   labels are section/product names; the three column headings are translated
+   where a native review exists and fall back to English like the tables do. */
+const SKIP_LBL: Dict = { en: "Skip to content", ru: "Перейти к содержимому", de: "Zum Inhalt springen", fr: "Aller au contenu", es: "Saltar al contenido", ja: "本文へ", zh: "跳到正文", ar: "تخطَّ إلى المحتوى", pt: "Ir para o conteúdo", it: "Vai al contenuto", nl: "Naar inhoud", sv: "Hoppa till innehållet", nb: "Hopp til innhold", da: "Gå til indhold", fi: "Siirry sisältöön", pl: "Przejdź do treści", tr: "İçeriğe geç", hi: "सामग्री पर जाएँ", ko: "본문으로", el: "Μετάβαση στο περιεχόμενο", is: "Fara í efni", cs: "Přeskočit na obsah", nn: "Gå til innhald" };
+const F_NAV: Record<string, [string, string, string, string]> = {
+  en: ["Explore", "Capital & data", "Platform", "Languages"],
+  ru: ["Обзор", "Капитал и данные", "Платформа", "Языки"],
+  de: ["Entdecken", "Kapital & Daten", "Plattform", "Sprachen"],
+  fr: ["Explorer", "Capital & données", "Plateforme", "Langues"],
+  es: ["Explorar", "Capital y datos", "Plataforma", "Idiomas"],
+  ja: ["探索", "資本とデータ", "プラットフォーム", "言語"],
+  zh: ["探索", "资本与数据", "平台", "语言"],
+  ar: ["استكشف", "رأس المال والبيانات", "المنصة", "اللغات"],
+};
+function footerMenu(lang: string): string {
+  const t = tr(lang);
+  const p = pre(lang);
+  const h = F_NAV[lang] || F_NAV.en;
+  const col = (title: string, links: [string, string][]) =>
+    `<section><h2>${esc(title)}</h2><ul>${links.map(([href, label]) => `<li><a href="${href}">${esc(label)}</a></li>`).join("")}</ul></section>`;
+  return `<div class="v2f-grid">
+${col(h[0], [[`${p}/explore`, t.ex_title], [`${p}/funds`, "Funds"], [`${p}/fx`, "FX desk"], [`${p}/companies`, t.co_index_title], [`/arctic-economic-atlas`, "Arctic atlas"], [`/people-map`, "People map"]])}
+${col(h[1], [[`${p}/arctic-capital`, "Arctic capital"], [`${p}/funding`, t.hub_funding_all], [`/api/funds.json`, "Funds JSON"], [`/api/atl-fx`, "FX rates JSON"], [`/sitemap.xml`, "Sitemap"]])}
+${col(h[2], [[`${p}/space`, "Space"], [`${p}/edge`, "Edge"], [`${p}/sovereign-ai`, "Sovereign AI"], [`${p}/onchain`, "Onchain"], [`${p}/x402/pay`, "x402 pay"], [`${p}/join`, "Join"], [`${p}/contribute`, "Contribute"], [`/agents`, "Agents"]])}
+</div>`;
+}
 
-function shell(lang: string, o: { title: string; desc: string; path: string; body: string; ld: unknown[]; noindex?: boolean }): string {
+export function shell(lang: string, o: { title: string; desc: string; path: string; body: string; ld: unknown[]; noindex?: boolean }): string {
   const t = tr(lang);
   const dir = RTL.has(lang) ? "rtl" : "ltr";
   const canonical = `${SITE}${pre(lang)}${o.path}`;
@@ -144,14 +182,15 @@ function shell(lang: string, o: { title: string; desc: string; path: string; bod
 ${o.noindex ? '<meta name="robots" content="noindex,follow">' : '<meta name="robots" content="index,follow,max-image-preview:large">'}
 <link rel="canonical" href="${canonical}">
 ${hreflangs(o.path)}
-<meta property="og:type" content="website"><meta property="og:site_name" content="Arctic Trade Lanes"><meta property="og:title" content="${esc(o.title)}"><meta property="og:description" content="${esc(o.desc)}"><meta property="og:url" content="${canonical}"><meta property="og:image" content="${SITE}/atl-hero/shipping.webp">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Arctic Trade Lanes"><meta property="og:title" content="${esc(o.title)}"><meta property="og:description" content="${esc(o.desc)}"><meta property="og:url" content="${canonical}"><meta property="og:image" content="${SITE}/og/funds/v2-default.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Arctic Trade Lanes: Arctic capital, trade lanes and the people behind them"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@alexdolbun"><meta name="twitter:image" content="${SITE}/og/funds/v2-default.png">
 ${verifyMeta()}<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<style>${PAGE_CSS}</style>
+<style>${PAGE_CSS}</style><link rel="stylesheet" href="/atl-regolith-partner.css?v=20261218b">
 <script type="application/ld+json">${JSON.stringify(o.ld.length === 1 ? o.ld[0] : { "@context": "https://schema.org", "@graph": o.ld }).replace(/</g, "\\u003c")}</script>
 </head><body>
-<header class="v2h"><div class="w"><a href="${pre(lang) || "/"}"><b>Arctic Trade Lanes</b></a><span><a href="${pre(lang)}/companies">${esc(t.co_index_title)}</a> · <a href="${pre(lang)}/funding">${esc(t.hub_funding_all)}</a> · <a href="${pre(lang)}/explore">${esc(t.ex_nav)}</a></span></div></header>
-<main class="w">${o.body}</main>
-<footer class="v2f"><div class="w"><p>${esc(t.flags_title)}</p>${flagStrip(lang)}<p style="margin-top:16px">${esc(t.co_note)} <a href="${GH}/data/arctic-brands/README.md" rel="noopener">GitHub</a></p></div></footer>
+<a class="v2skip" href="#main">${esc(SKIP_LBL[lang] || SKIP_LBL.en)}</a>
+<header class="v2h"><div class="w"><a class="v2brand" href="${pre(lang) || "/"}"><b>Arctic Trade Lanes</b></a><nav class="v2nav" aria-label="Sections"><a href="${pre(lang)}/companies"${curNav(o.path, "/companies")}>${esc(t.co_index_title)}</a><a href="${pre(lang)}/funds"${curNav(o.path, "/funds")}>Funds</a><a href="${pre(lang)}/fx"${curNav(o.path, "/fx")}>FX</a><a href="${pre(lang)}/explore"${curNav(o.path, "/explore")}>${esc(t.ex_nav)}</a></nav>${regolithPartnerHeader(lang)}</div></header>
+<main class="w" id="main">${o.body}</main>
+<footer class="v2f"><div class="w">${footerMenu(lang)}<div class="v2fl"><p class="v2flt">${esc(t.flags_title)}</p>${flagStrip(lang)}</div><p class="v2f-note">${esc(t.co_note)} <a href="${GH}/data/arctic-brands/README.md" rel="noopener">GitHub</a> · <a href="#main">Top</a></p></div></footer>
 </body></html>`;
 }
 
@@ -288,6 +327,7 @@ export const EXPLORE_GROUPS: ExGroup[] = [
   { id: "capital", k: "ex_g_capital", items: [
     { h: "/arctic-capital", l: AC_LOCS, t: "Arctic capital map", d: "Who funds Arctic shipping, energy and icebreaking - with a source for every entry." },
     { h: "/funds", t: "Funds register", d: "Sovereign, pension and insurance managers with AUM and Arctic exposure." },
+    { h: "/fx", l: "all", t: "FX desk", d: "Every published rate in one place: a two-way converter, the full ECB/CBR table, x402 prices and fund AUM read in your own currency - with a feedback loop that tunes the layout." },
     { h: "/funding", l: "all", f: true, t: "Arctic funding programmes", d: "Open calls and grants for Arctic SMEs, projects and researchers, maintained in 21 languages." },
     { h: "/api/funds.json", t: "Funds JSON", d: "The same funds as machine-readable JSON for agents and spreadsheets." },
     { h: "/api/arctic-capital-2026.geojson", t: "Capital GeoJSON", d: "Every capital entry as GeoJSON, ready for your own map." },
@@ -316,7 +356,9 @@ export const EXPLORE_GROUPS: ExGroup[] = [
     { h: "/pricing", t: "Pricing", d: "x402 USDC settlement and the enterprise corridor feed, with the full offer catalogue." },
     { h: "/x402/pay", l: "all", t: "x402 pay sheet", d: "Pay a route-intel run or a multi-run pass in USDC on Base and get a signed pass in return." },
     { h: "/collaborate", t: "Collaborate", d: "Corridor partnerships across Russia, Canada-Alaska and Korea-Japan-China." },
+    { h: "/partners/regolith", t: "Regolith partner sprint", d: "The 2026-2036 partner programme: do-follow links, reviews, traffic and co-published pages, with the Regolith.com dossier and the UnicornsMap $UM-Radar graph." },
     { h: "/advertise", l: "all", f: true, t: "Advertise", d: "Reach Arctic business readers - placements are labelled, never disguised as content." },
+    { h: "/partners", t: "Partner programme", d: "Backlink, review, traffic and co-published-page exchanges, with the quarterly ledger." },
   ] },
   { id: "registry", k: "ex_g_registry", items: [
     { h: "/companies", l: "all", t: "Arctic companies registry", d: "Every registered Arctic and sub-Arctic company by country, with sourced facts and HQ pins." },
@@ -402,7 +444,7 @@ export function renderExplore(lang: string): string {
     { "@context": "https://schema.org", "@type": "FAQPage", inLanguage: "en", mainEntity: EXPLORE_FAQ.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
   ];
   const filterScript = `<script>(function(){var box=document.getElementById("ex-q");if(!box)return;var items=[].slice.call(document.querySelectorAll(".ex-i")),groups=[].slice.call(document.querySelectorAll(".ex-g")),out=document.getElementById("ex-shown"),empty=document.getElementById("ex-empty"),total=items.length;function run(){var q=box.value.trim().toLowerCase(),n=0;items.forEach(function(li){var m=!q||(li.getAttribute("data-q")||"").indexOf(q)>-1;li.hidden=!m;if(m)n++;});groups.forEach(function(g){var any=false;[].forEach.call(g.querySelectorAll(".ex-i"),function(li){if(!li.hidden)any=true;});g.hidden=!any;});if(empty)empty.hidden=n>0;if(out)out.textContent=out.getAttribute("data-fmt").replace("{n}",n).replace("{total}",total);}box.addEventListener("input",run);})();</script>`;
-  const fxScript = `<script>(function(){var box=document.getElementById("ex-cur");if(!box)return;var sel=box.querySelector("select"),note=box.querySelector(".note"),L=box.dataset.lang,NA=box.dataset.na,fx=null,ld=0;try{var uq=new URLSearchParams(location.search).get("cur"),sv=localStorage.getItem("atlx-cur");[uq,sv].forEach(function(v){if(v&&sel.querySelector('option[value="'+v+'"]'))sel.value=v;});}catch(e){}function f(v,c){try{return new Intl.NumberFormat(L,{style:"currency",currency:c,maximumFractionDigits:0}).format(v);}catch(e){return Math.round(v)+" "+c;}}function cv(usd,to){var r=fx.rates,u=r.USD||1,y=r[to];return y?usd/u*y:null;}function paint(){if(!fx)return;var to=sel.value,miss=0;[].forEach.call(box.querySelectorAll("[data-usd]"),function(el){var y=cv(+el.dataset.usd,to);if(y==null){el.textContent="";miss=1;return;}el.textContent="≈ "+f(y,to);});var src="ECB",d=fx.sources.ECB.date;if(fx.sources.CBR&&(to==="RUB"||to==="AED")){src="ECB / CBR";d=d+" / "+fx.sources.CBR.date;}note.textContent=miss?NA:box.dataset.note.replace("{source}",src).replace("{date}",d);}function addCur(j){var have={};[].forEach.call(sel.options,function(o){have[o.value]=1;});Object.keys(j.rates||{}).concat(["EUR"]).forEach(function(c){if(!have[c]){var o=document.createElement("option");o.value=c;o.textContent=c;sel.appendChild(o);}});}function load(){if(ld)return;ld=1;fetch("/api/atl-fx").then(function(r){return r.ok?r.json():null;}).then(function(j){if(j&&j.rates){fx=j;addCur(j);paint();}else{note.textContent=NA;}}).catch(function(){note.textContent=NA;});}sel.addEventListener("change",function(){try{localStorage.setItem("atlx-cur",sel.value);var u=new URLSearchParams(location.search);u.set("cur",sel.value);history.replaceState(null,"",location.pathname+"?"+u.toString()+location.hash);}catch(e){}paint();});if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){if(es.some(function(x){return x.isIntersecting;})){io.disconnect();load();}},{rootMargin:"400px"});io.observe(box);}else{load();}})();</script>`;
+  const fxScript = `<script>(function(){var box=document.getElementById("ex-cur");if(!box)return;var sel=box.querySelector("select"),note=box.querySelector(".note"),L=box.dataset.lang,NA=box.dataset.na,fx=null,ld=0;try{var uq=new URLSearchParams(location.search).get("cur"),sv=localStorage.getItem("atlx-cur");[uq,sv].forEach(function(v){if(v&&sel.querySelector('option[value="'+v+'"]'))sel.value=v;});}catch(e){}function f(v,c){try{return new Intl.NumberFormat(L,{style:"currency",currency:c,maximumFractionDigits:0}).format(v);}catch(e){return Math.round(v)+" "+c;}}function cv(usd,to){var r=fx.rates,u=r.USD||1,y=r[to];return y?usd/u*y:null;}function paint(){if(!fx)return;var to=sel.value,miss=0;[].forEach.call(box.querySelectorAll("[data-usd]"),function(el){var y=cv(+el.dataset.usd,to);if(y==null){el.textContent="";miss=1;return;}el.textContent="≈ "+f(y,to);});var src="ECB",d=fx.sources.ECB.date;if(fx.sources.CBR&&(to==="RUB"||to==="AED")){src="ECB / CBR";d=d+" / "+fx.sources.CBR.date;}note.textContent=miss?NA:box.dataset.note.replace("{source}",src).replace("{date}",d+(fx.stale?" (cached)":""));}function addCur(j){var have={};[].forEach.call(sel.options,function(o){have[o.value]=1;});Object.keys(j.rates||{}).concat(["EUR"]).forEach(function(c){if(!have[c]){var o=document.createElement("option");o.value=c;o.textContent=c;sel.appendChild(o);}});}function fb(){var c=null;try{c=JSON.parse(localStorage.getItem("atlx-fx")||"null");}catch(e){}if(c&&c.rates){c.stale=1;fx=c;addCur(c);paint();}else{note.textContent=NA;}}function load(){if(ld)return;ld=1;fetch("/api/atl-fx").then(function(r){return r.ok?r.json():null;}).then(function(j){if(j&&j.rates){try{localStorage.setItem("atlx-fx",JSON.stringify(j));}catch(e){}fx=j;addCur(j);paint();}else{fb();}}).catch(fb);}sel.addEventListener("change",function(){try{localStorage.setItem("atlx-cur",sel.value);var u=new URLSearchParams(location.search);u.set("cur",sel.value);history.replaceState(null,"",location.pathname+"?"+u.toString()+location.hash);}catch(e){}paint();});if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){if(es.some(function(x){return x.isIntersecting;})){io.disconnect();load();}},{rootMargin:"400px"});io.observe(box);}else{load();}})();</script>`;
   const body = `<nav class="bc"><a href="${p || "/"}">${esc(t.nav_home)}</a> › ${esc(t.ex_title)}</nav>
 <h1>${esc(t.ex_title)}</h1><p class="mute">${esc(t.ex_lede)}</p>
 ${langs}
@@ -433,11 +475,12 @@ function sitemapLang(lang: string): string {
   for (const iso of HUBDATA.order) if (hubWeight(HUBDATA.hubs[iso]) >= 3) urls.push(`${SITE}${p}/country/${iso}`);
   urls.push(`${SITE}${p}/companies`);
   urls.push(`${SITE}${p}/explore`);
+  urls.push(`${SITE}${p}/fx`);
   for (const b of brands()) urls.push(`${SITE}${p}/company/${b.slug}`);
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `<url><loc>${u}</loc><lastmod>${BUILD_DATE}</lastmod></url>`).join("\n")}\n</urlset>\n`;
 }
 function sitemapIndex(): string {
-  const maps = ["/sitemap.xml", "/sitemap-people.xml", "/sitemap-greece-people.xml", "/sitemap-join.xml", "/sitemap-contribute.xml", "/sitemap-arctic-capital.xml", "/sitemap-edge.xml", "/sitemap-space.xml", "/sitemap-funds.xml", "/rss.xml", "/atom.xml", "/mrss.xml", ...factShards(), ...V2_LOCALES.map((l) => `/sitemaps/atl-v2-${l}.xml`)];
+  const maps = ["/sitemap.xml", "/sitemap-people.xml", "/sitemap-greece-people.xml", "/sitemap-join.xml", "/sitemap-contribute.xml", "/sitemap-arctic-capital.xml", "/sitemap-edge.xml", "/sitemap-space.xml", "/sitemap-funds.xml", "/sitemap-fx.xml", "/rss.xml", "/atom.xml", "/mrss.xml", ...factShards(), ...V2_LOCALES.map((l) => `/sitemaps/atl-v2-${l}.xml`)];
   return `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${maps.map((m) => `<sitemap><loc>${SITE}${m}</loc><lastmod>${BUILD_DATE}</lastmod></sitemap>`).join("\n")}\n</sitemapindex>\n`;
 }
 
@@ -550,9 +593,9 @@ try{var uq=new URLSearchParams(location.search).get("cur"),sv=localStorage.getIt
 function f(v,c){try{return new Intl.NumberFormat(L,{style:"currency",currency:c,maximumFractionDigits:0}).format(v)}catch(e){return Math.round(v)+" "+c}}
 function cv(v,a,b){var r=fx.rates,x=a==="EUR"?1:r[a],y=b==="EUR"?1:r[b];return x&&y?v/x*y:null}
 function paint(){if(!fx)return;var to=sel.value,miss=0,cbr=to==="RUB"||to==="AED";s.querySelectorAll("data[data-amt]").forEach(function(el){var q=el.dataset.amt.split("|"),lo=+q[0],hi=+q[1],c=q[2];if(c==="RUB"||c==="AED")cbr=1;var y=cv(hi,c,to),x=cv(lo,c,to);if(y==null){el.textContent="";miss=1;return}el.textContent=c===to?"":"≈ "+(q[3]?"≤ "+f(y,to):lo===hi?f(y,to):f(x,to)+" – "+f(y,to))});
-var src="ECB",d=fx.sources.ECB.date;if(cbr&&fx.sources.CBR){src="ECB / CBR";d=d+" / "+fx.sources.CBR.date}note.textContent=miss?s.dataset.na:s.dataset.note.replace("{source}",src).replace("{date}",d)}
+var src="ECB",d=fx.sources.ECB.date;if(cbr&&fx.sources.CBR){src="ECB / CBR";d=d+" / "+fx.sources.CBR.date}note.textContent=miss?s.dataset.na:s.dataset.note.replace("{source}",src).replace("{date}",d+(fx.stale?" (cached)":""))}
 function addCur(j){var have={};[].forEach.call(sel.options,function(o){have[o.value]=1});Object.keys(j.rates||{}).concat(["EUR"]).forEach(function(c){if(!have[c]){var o=document.createElement("option");o.value=c;o.textContent=c;sel.appendChild(o)}});try{var uq2=new URLSearchParams(location.search).get("cur"),sv2=localStorage.getItem("atlx-cur");[uq2,sv2].forEach(function(v){if(v&&sel.querySelector('option[value="'+v+'"]'))sel.value=v})}catch(e){}}
-function load(){if(ld)return;ld=1;fetch("/api/atl-fx").then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.rates){fx=j;addCur(j);paint()}else note.textContent=s.dataset.na}).catch(function(){note.textContent=s.dataset.na})}
+function fb(){var c=null;try{c=JSON.parse(localStorage.getItem("atlx-fx")||"null")}catch(e){}if(c&&c.rates){c.stale=1;fx=c;addCur(c);paint()}else note.textContent=s.dataset.na}function load(){if(ld)return;ld=1;fetch("/api/atl-fx").then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.rates){try{localStorage.setItem("atlx-fx",JSON.stringify(j))}catch(e){}fx=j;addCur(j);paint()}else fb()}).catch(fb)}
 sel.addEventListener("change",function(){try{localStorage.setItem("atlx-cur",sel.value);var u=new URLSearchParams(location.search);u.set("cur",sel.value);history.replaceState(null,"",location.pathname+"?"+u.toString()+location.hash)}catch(e){}paint()});
 if("IntersectionObserver"in window){var io=new IntersectionObserver(function(e){if(e.some(function(x){return x.isIntersecting})){io.disconnect();load()}},{rootMargin:"400px"});io.observe(s)}else load()})();</script>`;
 }
@@ -580,7 +623,7 @@ export function v2HomeInject(html: string, lang: string): string {
     if (out.includes('<section id="atlx-star"')) out = out.replace('<section id="atlx-star"', `${top}<section id="atlx-star"`);
     if (out.includes('<section id="atlx-events"')) out = out.replace('<section id="atlx-events"', `${sprintBlock(L)}<section id="atlx-events"`);
     if (out.includes('<section id="atlx-support"')) out = out.replace('<section id="atlx-support"', `${netPlaceholders()}<section id="atlx-support"`);
-    if (out.includes("<!-- /ATL-HOME-EXTRAS -->")) out = out.replace("<!-- /ATL-HOME-EXTRAS -->", `${creditLine(L)}<!-- /ATL-HOME-EXTRAS -->`);
+    if (out.includes("<!-- /ATL-HOME-EXTRAS -->")) out = out.replace("<!-- /ATL-HOME-EXTRAS -->", `${regolithSpaBootstrap()}${regolithPartnerStrip(L)}${creditLine(L)}<!-- /ATL-HOME-EXTRAS -->`);
     return out;
   } catch (err) {
     console.error(`[atl-v2] home inject: ${err instanceof Error ? err.message : String(err)}`);

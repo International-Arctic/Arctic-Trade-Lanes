@@ -14,7 +14,7 @@
 import { readFileSync } from "node:fs";
 import { HOME_LOCALES } from "../home/homeExtras";
 import { FUNDS_EDGE_HEAD, edgeCss, fundsEdgeBoot } from "../funds/edgeUx";
-import { fundsChromeCss, fundsH2, fundsHero, fundsMapHead, fundsTopBar } from "../funds/fundsChrome";
+import { fundsChromeCss, fundsFooter, fundsH2, fundsHero, fundsMapHead, fundsTopBar } from "../funds/fundsChrome";
 import { countryAlphaCard, countryAlphaCss, countryAlphaFor, gisUsps } from "../funds/countryAlpha";
 import { ARCTIC_CIRCLE_LAT, arcticDistanceKm, polarMapCss, polarMapSvg, type PolarPin } from "../funds/polarMap";
 import { fundsLiveMapAssets, fundsLiveMapCss, fundsLiveMapHtml, shortFundName, type LiveAsset, type LiveData, type LiveFund, type LivePerson } from "../funds/fundsLiveMap";
@@ -203,6 +203,17 @@ function assetsFor(id: string): FundAssetEntry[] {
   return fundAssets().filter((e) => e.fund === id);
 }
 
+const INFRASTRUCTURE_URL = new URL("../../data/arctic-infrastructure.json", import.meta.url);
+let infrastructureMemo: any = null;
+
+/** The Arctic infrastructure document (data/arctic-infrastructure.json) behind the funds map icons. */
+export function arcticInfrastructureJson(): any {
+  if (infrastructureMemo) return infrastructureMemo;
+  try { infrastructureMemo = JSON.parse(readFileSync(INFRASTRUCTURE_URL, "utf8")); }
+  catch { infrastructureMemo = { schema: "atl-arctic-infrastructure/1", entries: [], lanes: [], ice: { parts: [] } }; }
+  return infrastructureMemo;
+}
+
 function polarPins(list: Fund[], horizon?: Map<string, number>, people = true): PolarPin[] {
   const funds: PolarPin[] = list.map((f) => {
     const n = horizon?.get(f.country);
@@ -260,11 +271,11 @@ function liveMapData(list: Fund[], opts: { focus?: string; mode?: "register" | "
     h: `/funds/${f.program_id}`,
   })).filter((f) => Number.isFinite(f.la) && Number.isFinite(f.lo));
   const people: LivePerson[] = list.flatMap((f) => leadersFor(f.program_id).map((l, i, arr) => ({
-    f: f.program_id, n: l.name, t: l.title, i, c: arr.length, la: Number(l.lat), lo: Number(l.lng),
+    f: f.program_id, n: l.name, t: l.title, i, c: arr.length, la: Number(l.lat), lo: Number(l.lng), p: l.portrait,
   }))).filter((p) => Number.isFinite(p.la) && Number.isFinite(p.lo));
   const assets: LiveAsset[] = list.flatMap((f) => assetsFor(f.program_id).flatMap((e) => e.assets
     .filter((a) => a.pin && Number.isFinite(a.lat) && Number.isFinite(a.lng))
-    .map((a) => ({ f: f.program_id, n: a.name, la: Number(a.lat), lo: Number(a.lng) }))));
+    .map((a) => ({ f: f.program_id, n: a.name, la: Number(a.lat), lo: Number(a.lng), id: a.atlas_id || undefined }))));
   return { funds, people, assets, focus: opts.focus ?? null, mode: opts.mode || "register", peopleOn: opts.peopleOn };
 }
 
@@ -309,6 +320,14 @@ function usd(v: string): string {
   if (!v || !Number.isFinite(n)) return "not disclosed in this scan";
   if (n >= 1000) return `$${(n / 1000).toFixed(2)} trillion`;
   return `$${n.toFixed(1)} bn`;
+}
+/** The same disclosed AUM as a machine-marked figure, painted in the visitor's
+ *  currency by public/atl-fx.js. Empty when the scan disclosed nothing -- no
+ *  invented zero. */
+function fxAum(v: string): string {
+  const n = Number(v);
+  if (!v || !Number.isFinite(n) || n <= 0) return "";
+  return `<data class="fxlocal" data-usd="${Math.round(n * 1e9)}" data-fx-compact="1"></data>`;
 }
 function links(src: string): string {
   const urls = String(src || "").split(/[\s,;]+/).filter((u) => /^https?:\/\//.test(u));
@@ -429,7 +448,7 @@ export function fundsPage(lang = "en", filterRaw: { year?: string; cat?: string;
       <h3><a href="${esc(f.official_url)}" rel="noopener" target="_blank">${esc(f.program_name)}</a></h3>
       <p class="sub">${esc(f.program_type)} · ${esc(f.city)}, ${esc(f.country)} · founded ${esc(f.founded || "n/d")}</p>
     </div>
-    <div class="aum"><b>${esc(usd(f.aum_usd_bn))}</b><span class="aul" aria-hidden="true"><span style="width:${Math.round(Math.sqrt((Number(f.aum_usd_bn) || 0) / maxAum) * 100)}%"></span></span><span>${esc(f.aum_local || "")}${f.aum_local && f.aum_as_of ? " · " : ""}${esc(f.aum_as_of || "")}</span></div>
+    <div class="aum"><b>${esc(usd(f.aum_usd_bn))}</b>${fxAum(f.aum_usd_bn)}<span class="aul" aria-hidden="true"><span style="width:${Math.round(Math.sqrt((Number(f.aum_usd_bn) || 0) / maxAum) * 100)}%"></span></span><span>${esc(f.aum_local || "")}${f.aum_local && f.aum_as_of ? " · " : ""}${esc(f.aum_as_of || "")}</span></div>
   </header>
   <dl>
     <div><dt>Manager</dt><dd>${esc(f.operator)}</dd></div>
@@ -462,8 +481,15 @@ ${fundsLiveMapAssets()}
 <meta property="og:description" content="${esc(copy.lede)}">
 <meta property="og:url" content="${canonical}">
 <meta property="og:locale" content="${l}">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="${ORIGIN}/og/funds/index.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="Arctic pension and sovereign wealth capital: 48 funds, disclosed AUM, 19 countries on the Arctic Trade Lanes register">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@alexdolbun">
+<meta name="twitter:image" content="${ORIGIN}/og/funds/index.png">
+<meta name="twitter:image:alt" content="Arctic pension and sovereign wealth capital: 48 funds, disclosed AUM, 19 countries on the Arctic Trade Lanes register">
 <link rel="canonical" href="${canonical}">
 ${hzActive ? '<meta name="robots" content="noindex, follow">' : ""}
 ${alts}
@@ -495,7 +521,7 @@ h1{font-size:clamp(24px,3.6vw,36px);line-height:1.2;margin:22px 0 8px;text-wrap:
 .card header{display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:space-between;align-items:flex-start}
 .card h3{margin:0;font-size:20px}.card h3 a{color:var(--fg);text-decoration:none}.card h3 a:hover{text-decoration:underline}
 .sub{margin:2px 0 0;color:var(--mut);font-size:14px}
-.aum{text-align:right}.aum b{display:block;font-size:19px;color:var(--gold)}.aum span{font-size:12px;color:var(--mut)}
+.aum{text-align:right}.aum b{display:block;font-size:19px;color:var(--gold)}.aum span{font-size:12px;color:var(--mut)}.aum .fxlocal,.hero .fxlocal{display:block;font-size:12.5px;color:var(--acc);font-variant-numeric:tabular-nums}
 dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px 22px;margin:14px 0 0}
 dt{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}dd{margin:0}
 .card footer{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:14px}
@@ -581,10 +607,7 @@ ${POLAR_CSS}${polarMapCss()}${fundsLiveMapCss()}${horizonCss()}${edgeCss()}${fun
   ${contributeBlock()}
   <p class="lede" style="margin-top:22px">Method: publicly reported AUM only; a fund is never given an invented figure. Confidence follows the ATL scale (90-100 multi-source/official, 70-89 two sources, 40-69 single source, 0-39 speculative). Arctic assets list a holding only where a filing, project shareholder list or fund disclosure names it.</p>
 </main>
-<footer class="top">
-  <span>ArcticTradeLanes.com · Arctic GIS OSINT atlas · data <a href="/data/arctic_pension_sovereign_funds.csv">arctic_pension_sovereign_funds.csv</a> · map <a href="/arctic-economic-atlas">/arctic-economic-atlas</a></span>
-  <nav class="langs" aria-label="Languages">${LOCALES.map((x) => `<a href="${pre(x)}/funds" hreflang="${x}" lang="${x}"${x === l ? ' aria-current="page"' : ""}>${x.toUpperCase()}</a>`).join("")}</nav>
-</footer>
+${fundsFooter({ current: "funds", lang: l, extra: `<nav class="langs" aria-label="Languages">${LOCALES.map((x) => `<a href="${pre(x)}/funds" hreflang="${x}" lang="${x}"${x === l ? ' aria-current="page"' : ""}>${x.toUpperCase()}</a>`).join("")}</nav>` })}
 <script>
 (function(){
   var q=document.getElementById('q'),t=document.getElementById('t'),cls='',cards=[].slice.call(document.querySelectorAll('#list .card'));
@@ -714,9 +737,19 @@ ${fundsLiveMapAssets()}
 <meta name="description" content="${esc(desc.slice(0, 300))}">
 <link rel="canonical" href="${url}">
 <meta property="og:type" content="article">
+<meta property="og:site_name" content="ArcticTradeLanes.com">
 <meta property="og:title" content="${esc(f.program_name)} · Arctic capital">
 <meta property="og:description" content="${esc(desc.slice(0, 300))}">
 <meta property="og:url" content="${url}">
+<meta property="og:locale" content="en">
+<meta property="og:image" content="${ORIGIN}/og/funds/${esc(f.program_id)}.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="${esc(f.program_name)}, ${esc(f.city)}, ${esc(f.country)}: ${esc(aumTxt)} disclosed AUM, Arctic capital dossier">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@alexdolbun">
+<meta name="twitter:image" content="${ORIGIN}/og/funds/${esc(f.program_id)}.png">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 <style>${FUND_PAGE_CSS}${fundsLiveMapCss()}${horizonCss()}${edgeCss()}${fundsChromeCss()}</style>
 </head>
@@ -730,6 +763,7 @@ ${fundsLiveMapAssets()}
   <div class="hero">
     <div>
       <div class="big">${esc(aumTxt)}</div>
+      ${fxAum(f.aum_usd_bn)}
       <div class="loc">${esc(f.aum_local || "")}${f.aum_local && f.aum_as_of ? " · " : ""}${esc(f.aum_as_of || "")} · disclosed AUM, as of the date shown</div>
     </div>
     <span class="badge ${tone(f.label)}">${esc(f.label || "UNRATED")} · confidence ${esc(f.confidence)}/100</span>
@@ -782,9 +816,7 @@ ${fundsLiveMapAssets()}
   </div>
   ${contributeBlock()}
 </main>
-<footer class="top">
-  <span>ArcticTradeLanes.com · Arctic GIS OSINT atlas · <a href="/funds">all 48 funds</a> · figures are reproduced as published; never estimated</span>
-</footer>
+${fundsFooter({ current: "fund", extra: `<nav class="langs" aria-label="Languages"><a href="/funds">all 48 funds</a></nav>` })}
 ${fundsEdgeBoot()}
 </body>
 </html>`;

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#06101b"/><stop offset="1" stop-color="#0b2238"/></linearGradient>
+<radialGradient id="glow" cx="0.86" cy="0.06" r="0.75"><stop offset="0" stop-color="#fde047" stop-opacity="0.14"/><stop offset="0.55" stop-color="#fde047" stop-opacity="0"/></radialGradient>
+<radialGradient id="glow2" cx="0.05" cy="0.95" r="0.6"><stop offset="0" stop-color="#7cc8ff" stop-opacity="0.10"/><stop offset="1" stop-color="#7cc8ff" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="1200" height="630" fill="url(#bg)"/>
+<rect width="1200" height="630" fill="url(#glow)"/>
+<rect width="1200" height="630" fill="url(#glow2)"/>
+<g fill="none" stroke="#18324d" stroke-opacity="0.55">
+  <circle cx="1035" cy="80" r="150"/><circle cx="1035" cy="80" r="230"/><circle cx="1035" cy="80" r="310"/>
+  <circle cx="1035" cy="80" r="390" stroke-dasharray="3 9"/>
+</g>
+<g stroke="#18324d" stroke-opacity="0.35">
+  <line x1="1455" y1="80" x2="1185" y2="80"/><line x1="1398.7306695894642" y1="290" x2="1164.903810567666" y2="155"/><line x1="1245" y1="443.7306695894642" x2="1110" y2="209.9038105676658"/><line x1="1035" y1="500" x2="1035" y2="230"/><line x1="825.0000000000001" y1="443.73066958946424" x2="960" y2="209.9038105676658"/><line x1="671.2693304105358" y1="290" x2="905.0961894323342" y2="155"/><line x1="615" y1="80.00000000000006" x2="885" y2="80.00000000000001"/><line x1="671.2693304105358" y1="-129.9999999999999" x2="905.0961894323342" y2="5.000000000000043"/><line x1="824.9999999999998" y1="-283.7306695894642" x2="959.9999999999999" y2="-49.90381056766577"/><line x1="1035" y1="-340" x2="1035" y2="-70"/><line x1="1245" y1="-283.7306695894642" x2="1110" y2="-49.9038105676658"/><line x1="1398.730669589464" y1="-130.0000000000002" x2="1164.9038105676657" y2="4.999999999999929"/>
+</g>
+<g font-family="Noto Sans,DejaVu Sans,sans-serif">
+<path d="M64 54 l7 7 -7 7 -7 -7 z" fill="#fde047"/>
+<text x="86" y="66" font-size="15" font-weight="700" letter-spacing="3.4" fill="#e6eef7">ARCTIC TRADE LANES</text>
+<text x="1136" y="66" text-anchor="end" font-size="13" letter-spacing="2.2" fill="#8fa6bb">48 funds · $20.6T disclosed · 19 countries</text>
+<line x1="64" y1="88" x2="1136" y2="88" stroke="#18324d"/>
+</g>
+<g font-family="Noto Sans,DejaVu Sans,sans-serif">
+<text x="64" y="142" font-size="15" font-weight="700" letter-spacing="3" fill="#fde047">FUND DOSSIER · ARC-FUND-027 · ICELAND</text>
+<text x="64" y="210" font-size="62" font-weight="700" fill="#e6eef7">LV (Lifeyrissjodur</text><text x="64" y="283.15999999999997" font-size="62" font-weight="700" fill="#e6eef7">verzlunarmanna)</text>
+<text x="64" y="404" font-size="74" font-weight="700" fill="#fde047">$12.4B</text>
+<text x="326.5" y="404" font-size="24" fill="#c9d8e6">ISK 1,566bn · disclosed</text>
+<rect x="64" y="466" width="126.6" height="34" rx="17" fill="#0d2539" stroke="#18324d"/><text x="127.3" y="489" text-anchor="middle" font-size="16" fill="#c9d8e6">Pension fund</text><rect x="200.64" y="466" width="173.8" height="34" rx="17" fill="#0d2539" stroke="#18324d"/><text x="287.6" y="489" text-anchor="middle" font-size="16" fill="#c9d8e6">Reykjavik, Iceland</text><rect x="384.48" y="466" width="155.9" height="34" rx="17" fill="#0d2539" stroke="#18324d"/><text x="462.4" y="489" text-anchor="middle" font-size="16" fill="#c9d8e6">as of 2025-12-31</text><rect x="550.4000000000001" y="466" width="171.0" height="34" rx="17" fill="#0d2539" stroke="#18324d"/><text x="635.9" y="489" text-anchor="middle" font-size="16" fill="#c9d8e6">confidence 80/100</text>
+</g>
+<g font-family="Noto Sans,DejaVu Sans,sans-serif">
+<line x1="64" y1="556" x2="1136" y2="556" stroke="#18324d"/>
+<line x1="64" y1="556" x2="180" y2="556" stroke="#fde047" stroke-width="2"/>
+<text x="64" y="588" font-size="19" fill="#7cc8ff">arctictradelanes.com/funds/ARC-FUND-027</text>
+<text x="1136" y="588" text-anchor="end" font-size="17" fill="#8fa6bb">48 funds · $20.6T disclosed · 19 countries</text>
+</g>
+</svg>

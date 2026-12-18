@@ -12,7 +12,33 @@ const CBR_URL = "https://www.cbr.ru/scripts/XML_daily.asp";
 const CACHE_FILE = process.env.ATL_FX_CACHE || "/tmp/atl-fx-cache.json";
 const TTL = 6 * 3600 * 1000;
 
-interface Fx { base: "EUR"; rates: Record<string, number>; sources: Record<string, { name: string; url: string; date: string; currencies?: string[] }>; fetched_at: string }
+interface Fx { base: "EUR"; rates: Record<string, number>; sources: Record<string, { name: string; url: string; date: string; currencies?: string[] }>; fetched_at: string; stale?: boolean }
+
+// Last-resort dated reference table: the USD-based snapshot shipped with the repo.
+// It is never presented as live -- `stale: true` and the snapshot date ride along.
+const BAKED = (() => {
+  try { return JSON.parse(readFileSync(new URL("../fx.data.json", import.meta.url), "utf8")); } catch { return null; }
+})();
+
+export function bakedFx(baked: { as_of?: string; rates?: Record<string, number>; sources?: string[] } | null = BAKED): Fx | null {
+  const usdRates = baked?.rates;
+  if (!usdRates || !Object.keys(usdRates).length) return null;
+  const usdPerEur = Number(usdRates.EUR) || 1;
+  const rates: Record<string, number> = {};
+  for (const [code, usd] of Object.entries(usdRates)) {
+    const v = Number(usd);
+    if (v > 0) rates[code] = Number((usdPerEur / v).toFixed(6));
+  }
+  rates.EUR = 1;
+  const date = baked?.as_of ?? "unknown";
+  return {
+    base: "EUR",
+    rates,
+    sources: { ECB: { name: "Baked ECB-based snapshot (last resort)", url: String(baked?.sources?.[0] ?? ECB_URL), date } },
+    fetched_at: `${date}T00:00:00.000Z`,
+    stale: true,
+  };
+}
 let mem: { at: number; data: Fx } | null = null;
 let inflight: Promise<Fx | null> | null = null;
 
@@ -66,7 +92,7 @@ export async function loadFx(): Promise<Fx | null> {
     try { const tmp = `${CACHE_FILE}.${process.pid}`; writeFileSync(tmp, JSON.stringify(mem)); renameSync(tmp, CACHE_FILE); } catch { /* ignore */ }
     return data;
   }
-  return mem?.data ?? null;
+  return mem?.data ?? bakedFx();
 }
 
 const v2Routes = new Hono();
@@ -75,4 +101,70 @@ v2Routes.get("/api/atl-fx", async (c) => {
   if (!fx) return c.json({ error: "reference rates unavailable" }, 503, { "Cache-Control": "no-store" });
   return c.json(fx, 200, { "Cache-Control": "public, max-age=1800, s-maxage=3600, stale-while-revalidate=3600" });
 });
+/* FX-FEEDBACK-20261218: aggregate-only feedback for the FX desk A/B experiment.
+   No PII, no cookies: the desk queues votes on the device first and drains them
+   here. Counters live in memory and on disk (/tmp by default) so a restart keeps
+   them; a private entry never blocks a page. */
+const FX_FB_FILE = process.env.ATL_FX_FEEDBACK || "/tmp/atl-fx-feedback.json";
+const FX_VARIANTS = ["A", "B", "C"];
+const FX_REASONS = new Set(["rates", "layout", "language", "conversion", "speed", "agent", "other"]);
+type FxVariantCount = { up: number; down: number; exposures: number };
+type FxFeedbackState = { variants: Record<string, FxVariantCount>; reasons: Record<string, number>; updated: string | null; writes: number };
+let fxFeedback: FxFeedbackState | null = null;
+function fxFeedbackState(): FxFeedbackState {
+  if (fxFeedback) return fxFeedback;
+  try {
+    const disk = JSON.parse(readFileSync(FX_FB_FILE, "utf8"));
+    if (disk && disk.variants) {
+      fxFeedback = { variants: disk.variants, reasons: disk.reasons || {}, updated: disk.updated || null, writes: Number(disk.writes) || 0 };
+      return fxFeedback;
+    }
+  } catch { /* first run: no file yet */ }
+  fxFeedback = { variants: {}, reasons: {}, updated: null, writes: 0 };
+  return fxFeedback;
+}
+function fxFeedbackSave(s: FxFeedbackState) {
+  try { const tmp = `${FX_FB_FILE}.${process.pid}`; writeFileSync(tmp, JSON.stringify(s)); renameSync(tmp, FX_FB_FILE); } catch { /* counters are best-effort */ }
+}
+const fxHits = new Map<string, number[]>();
+function fxAllowed(ip: string): boolean {
+  const now = Date.now();
+  const win = (fxHits.get(ip) || []).filter((t) => now - t < 60_000);
+  if (win.length >= 30) { fxHits.set(ip, win); return false; }
+  win.push(now);
+  fxHits.set(ip, win);
+  if (fxHits.size > 5000) for (const [k, v] of fxHits) if (!v.some((t) => now - t < 60_000)) fxHits.delete(k);
+  return true;
+}
+const FX_CORS = { "access-control-allow-origin": "*", "access-control-allow-methods": "GET, POST, OPTIONS", "access-control-allow-headers": "content-type" };
+v2Routes.options("/api/fx/feedback", (c) => c.body(null, 204, FX_CORS));
+v2Routes.get("/api/fx/feedback", (c) => {
+  const s = fxFeedbackState();
+  const totalVotes = Object.values(s.variants).reduce((n, v) => n + v.up + v.down, 0);
+  return c.json({ ok: true, service: "ArcticTradeLanes FX desk feedback", store: true, summary: { totalVotes, variants: s.variants, reasons: s.reasons, updated: s.updated } }, 200, { ...FX_CORS, "cache-control": "no-store" });
+});
+v2Routes.post("/api/fx/feedback", async (c) => {
+  const ip = c.req.header("cf-connecting-ip") || (c.req.header("x-forwarded-for") || "").split(",")[0].trim() || "local";
+  if (!fxAllowed(ip)) return c.json({ ok: false, error: "rate_limited" }, 429, { ...FX_CORS, "cache-control": "no-store" });
+  let body: Record<string, unknown>;
+  try { body = await c.req.json(); } catch { return c.json({ ok: false, error: "invalid_json" }, 400, { ...FX_CORS, "cache-control": "no-store" }); }
+  if (!body || typeof body !== "object" || Array.isArray(body)) return c.json({ ok: false, error: "invalid_body" }, 400, FX_CORS);
+  const variant = String(body.v ?? "").toUpperCase();
+  if (!FX_VARIANTS.includes(variant)) return c.json({ ok: false, error: "invalid_variant" }, 400, FX_CORS);
+  const s = fxFeedbackState();
+  if (!s.variants[variant]) s.variants[variant] = { up: 0, down: 0, exposures: 0 };
+  if (body.e === "exposure") s.variants[variant].exposures += 1;
+  else if (body.e === "vote") {
+    const vote = body.vote === "up" ? "up" : body.vote === "down" ? "down" : null;
+    if (!vote) return c.json({ ok: false, error: "invalid_vote" }, 400, FX_CORS);
+    s.variants[variant][vote] += 1;
+    const reason = String(body.reason || "");
+    if (FX_REASONS.has(reason)) s.reasons[reason] = (s.reasons[reason] || 0) + 1;
+  } else return c.json({ ok: false, error: "invalid_event" }, 400, FX_CORS);
+  s.writes += 1;
+  s.updated = new Date().toISOString();
+  fxFeedbackSave(s);
+  return c.json({ ok: true }, 202, { ...FX_CORS, "cache-control": "no-store" });
+});
+
 export default v2Routes;

@@ -15,7 +15,10 @@
       "lng": 10.7522,
       "name": "Nicolai Tangen",
       "title": "CEO",
-      "note": "Norges Bank Investment Management"
+      "note": "Norges Bank Investment Management",
+      "portrait": "/img/faces/funds/nicolai-tangen.webp",
+      "portrait_credit": "https://commons.wikimedia.org/wiki/File:NicolaiTangen.jpg",
+      "portrait_wiki": "https://no.wikipedia.org/wiki/Nicolai_Tangen"
     },
     {
       "fund": "ARC-FUND-002",
@@ -48,7 +51,10 @@
       "lng": 10.635,
       "name": "Odd Arild Grefstad",
       "title": "Group CEO",
-      "note": "Storebrand"
+      "note": "Storebrand",
+      "portrait": "/img/faces/funds/odd-arild-grefstad.webp",
+      "portrait_credit": "https://commons.wikimedia.org/wiki/File:Odd_Arild_Grefstad_p%C3%A5_sentralbanksjefens_%C3%A5rstale_2017_Norges_Bank_(174357).jpg",
+      "portrait_wiki": "https://no.wikipedia.org/wiki/Odd_Arild_Grefstad"
     },
     {
       "fund": "ARC-FUND-005",
@@ -191,7 +197,10 @@
       "lng": -79.3832,
       "name": "Blake Hutcheson",
       "title": "President & CEO",
-      "note": "OMERS"
+      "note": "OMERS",
+      "portrait": "/img/faces/funds/blake-hutcheson.webp",
+      "portrait_credit": "https://commons.wikimedia.org/wiki/File:Blake_Hutcheson_2023.jpg",
+      "portrait_wiki": "https://en.wikipedia.org/wiki/Blake_Hutcheson"
     },
     {
       "fund": "ARC-FUND-014",
@@ -279,7 +288,10 @@
       "lng": 24.9384,
       "name": "Jaakko Kiander",
       "title": "CEO",
-      "note": "Keva"
+      "note": "Keva",
+      "portrait": "/img/faces/funds/jaakko-kiander.webp",
+      "portrait_credit": "https://commons.wikimedia.org/wiki/File:Jaakko_Kiander_1.jpg",
+      "portrait_wiki": "https://fi.wikipedia.org/wiki/Jaakko_Kiander"
     },
     {
       "fund": "ARC-FUND-018",
@@ -477,7 +489,10 @@
       "lng": 37.6173,
       "name": "Anton Siluanov",
       "title": "Finance Minister",
-      "note": "Ministry of Finance"
+      "note": "Ministry of Finance",
+      "portrait": "/img/faces/funds/anton-siluanov.webp",
+      "portrait_credit": "https://commons.wikimedia.org/wiki/File:Anton_Siluanov_(2019-09-25).jpg",
+      "portrait_wiki": "https://en.wikipedia.org/wiki/Anton_Siluanov"
     },
     {
       "fund": "ARC-FUND-029",
@@ -488,7 +503,10 @@
       "lng": 37.6173,
       "name": "Elvira Nabiullina",
       "title": "Governor",
-      "note": "Bank of Russia"
+      "note": "Bank of Russia",
+      "portrait": "/img/faces/funds/elvira-nabiullina.webp",
+      "portrait_credit": "https://commons.wikimedia.org/wiki/File:Nabiullina_Federation_Council_2023.jpg",
+      "portrait_wiki": "https://en.wikipedia.org/wiki/Elvira_Nabiullina"
     },
     {
       "fund": "ARC-FUND-030",
@@ -499,7 +517,10 @@
       "lng": 37.6173,
       "name": "Kirill Dmitriev",
       "title": "CEO",
-      "note": "RDIF"
+      "note": "RDIF",
+      "portrait": "/img/faces/funds/kirill-dmitriev.webp",
+      "portrait_credit": "https://commons.wikimedia.org/wiki/File:Kirill_Dmitriev_2026.jpg",
+      "portrait_wiki": "https://en.wikipedia.org/wiki/Kirill_Dmitriev"
     },
     {
       "fund": "ARC-FUND-031",
@@ -587,7 +608,10 @@
       "lng": 116.4074,
       "name": "Liu Kun",
       "title": "Chairman",
-      "note": "National Council for Social Security Fund"
+      "note": "National Council for Social Security Fund",
+      "portrait": "/img/faces/funds/liu-kun.webp",
+      "portrait_credit": "https://commons.wikimedia.org/wiki/File:Liu_Kun_2019.png",
+      "portrait_wiki": "https://en.wikipedia.org/wiki/Liu_Kun"
     },
     {
       "fund": "ARC-FUND-037",
@@ -609,7 +633,10 @@
       "lng": 54.3773,
       "name": "Khaldoon Khalifa Al Mubarak",
       "title": "Managing Director & Group CEO",
-      "note": "Mubadala"
+      "note": "Mubadala",
+      "portrait": "/img/faces/funds/khaldoon-khalifa-al-mubarak.webp",
+      "portrait_credit": "https://commons.wikimedia.org/wiki/File:Khaldoon_Al_Mubarak_-_The_White_House_-_54410779860_(cropped)_2.jpg",
+      "portrait_wiki": "https://en.wikipedia.org/wiki/Khaldoon_Al_Mubarak"
     },
     {
       "fund": "ARC-FUND-039",
@@ -642,7 +669,10 @@
       "lng": 46.6753,
       "name": "Yasir Al-Rumayyan",
       "title": "Governor",
-      "note": "PIF"
+      "note": "PIF",
+      "portrait": "/img/faces/funds/yasir-al-rumayyan.webp",
+      "portrait_credit": "https://commons.wikimedia.org/wiki/File:Yasir_Al-Rumayyan_Argentina_v_Spain_19_July_2026-285.jpg",
+      "portrait_wiki": "https://en.wikipedia.org/wiki/Yasir_Al-Rumayyan"
     },
     {
       "fund": "ARC-FUND-042",
@@ -787,5 +817,6 @@
       "title": "Chairman & CEO",
       "note": "JOGMEC"
     }
-  ]
+  ],
+  "portraits": 10
 }

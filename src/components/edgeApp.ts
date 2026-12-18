@@ -1,4 +1,5 @@
 import { FX_BOOT } from "../home/fxModule";
+import { deviceUxHead } from "./deviceUx";
 
 /**
  * Edge-first app shell (2026-12-08).
@@ -21,6 +22,7 @@ export const EDGE_HEAD = [
   '<link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>',
   '<link rel="dns-prefetch" href="https://tiles.openfreemap.org">',
   '<link rel="dns-prefetch" href="https://unicornsmap.com">',
+  deviceUxHead(),
 ].join("\n");
 
 // ?v=3 busts a long-lived edge copy of the boot script; bump together with the

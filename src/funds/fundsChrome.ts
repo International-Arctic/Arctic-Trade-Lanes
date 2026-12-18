@@ -59,6 +59,33 @@ export function fundsH2(label: string, note = ""): string {
   return `<h2 class="atl-h2">${esc(label)}${note ? `<em>${esc(note)}</em>` : ""}</h2>`;
 }
 
+/**
+ * The register's bottom menu (2026-12-18): one compact nav shared by /funds and
+ * every fund page -- the same sections as the top pills, so a reader who
+ * reaches the end never has to scroll back up to keep going.
+ */
+export function fundsFooter(o: { current?: string; lang?: string; extra?: string } = {}): string {
+  const l = o.lang || "en";
+  const pre = l === "en" ? "" : `/${l}`;
+  const on = (k: string) => (o.current === k ? ' aria-current="page"' : "");
+  const link = (href: string, label: string, k?: string) => `<a href="${href}"${k ? on(k) : ""}>${label}</a>`;
+  return `<footer class="top atl-foot">
+  <nav class="atl-foot-nav" aria-label="Site">
+    ${link(`${pre}/funds`, "Funds", "funds")}
+    ${link(`${pre}/fx`, "FX desk", "fx")}
+    ${link("/arctic-economic-atlas?layer=funds", "Atlas")}
+    ${link("/people-map", "People map")}
+    ${link("/arctic-capital", "Capital")}
+    ${link(`${pre}/space`, "Space")}
+    ${link(`${pre}/edge`, "Edge")}
+    ${link("/agents", "Agents")}
+    ${link("/x402/pay", "x402")}
+  </nav>
+  ${o.extra || ""}
+  <p class="atl-foot-line">ArcticTradeLanes.com \u00b7 Arctic GIS OSINT atlas \u00b7 figures reproduced as published, never estimated \u00b7 <a href="/api/funds.json">/api/funds.json</a> \u00b7 <a href="/data/arctic_pension_sovereign_funds.csv">CSV</a></p>
+</footer>`;
+}
+
 export function fundsChromeCss(): string {
   return `
 .atl-bar{border-bottom:1px solid var(--line);background:linear-gradient(180deg,#081624,#06101b)}
@@ -112,5 +139,13 @@ export function fundsChromeCss(): string {
 .atl-pill:hover{border-color:var(--line);color:#b9cbdd}
 #list .card:hover{border-color:var(--line);box-shadow:none}
 }
+.atl-foot{margin-top:26px;border-top:1px solid var(--line);padding-top:14px}
+.atl-foot-nav{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;margin:0 0 10px}
+.atl-foot-nav a{color:#b9cbdd;text-decoration:none;border-bottom:1px dotted transparent;padding-bottom:1px}
+.atl-foot-nav a:hover{color:var(--fg);border-bottom-color:#2b4a66}
+.atl-foot-nav a[aria-current]{color:var(--gold);border-bottom-color:var(--gold)}
+.atl-foot-line{font-size:12px;color:var(--mut);margin:6px 0 0}
+.atl-foot-line a{color:var(--acc)}
+@media (pointer:coarse){.atl-foot-nav a{min-height:44px;display:inline-flex;align-items:center}}
 `;
 }

@@ -26,6 +26,7 @@
  *    register is readable offline on a phone, a handheld or a router).
  */
 import { EDGE_BOOT } from "../components/edgeApp";
+import { deviceUxHead } from "../components/deviceUx";
 
 export const FUNDS_EDGE_HEAD = [
   '<meta name="theme-color" content="#07121f">',
@@ -34,6 +35,7 @@ export const FUNDS_EDGE_HEAD = [
   '<meta name="apple-mobile-web-app-capable" content="yes">',
   '<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">',
   '<meta name="apple-mobile-web-app-title" content="Arctic Trade Lanes">',
+  deviceUxHead(),
 ].join("\n");
 
 export function fundsEdgeBoot(): string {

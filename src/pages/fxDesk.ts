@@ -381,9 +381,13 @@ ${alts}
 <meta property="og:title" content="${esc(copy.t)}">
 <meta property="og:description" content="${esc(copy.l)}">
 <meta property="og:url" content="${canonical}">
-<meta property="og:image" content="${ORIGIN}/atl-hero/shipping.webp">
+<meta property="og:image" content="${ORIGIN}/og/funds/fx-desk.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Arctic Trade Lanes FX desk: every figure in your own currency">
 <meta property="og:locale" content="${l}">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="${ORIGIN}/og/funds/fx-desk.png">
 <meta name="twitter:site" content="@alexdolbun">
 <link rel="alternate" type="application/json" href="/api/atl-fx" title="Reference rates JSON">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">

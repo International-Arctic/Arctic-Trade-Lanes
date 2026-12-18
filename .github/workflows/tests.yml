@@ -9,6 +9,8 @@ on:
       - "src/**"
       - "server.ts"
       - "public/edge/**"
+      - "public/atl-fx.js"
+      - "public/og/**"
       - "scripts/**"
       - "package.json"
       - "bun.lock"
@@ -43,5 +45,7 @@ jobs:
       - run: bun install --frozen-lockfile
       - name: Full test suite
         run: bun test
+      - name: Multicurrency + social-card rails
+        run: bun run qa:fx && bun run qa:ogp
       - name: Production build
         run: bun build server.ts --target bun --outdir /tmp/atl-build

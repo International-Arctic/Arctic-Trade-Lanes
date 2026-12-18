@@ -752,6 +752,8 @@ ${past.length ? `<h3 class="x-sub">${esc(s.ev_past)}</h3><ul class="x-ev">${past
     fetch('/api/atl-fx',{headers:{accept:'application/json'}})
       .then(function(x){return x.ok?x.json():null})
       .then(function(fx){
+        if(fx&&fx.rates&&fx.rates.USD){try{localStorage.setItem('atlx-fx',JSON.stringify(fx))}catch(e){}}
+        else{try{fx=JSON.parse(localStorage.getItem('atlx-fx')||'null')}catch(e){fx=null}}
         if(!fx||!fx.rates||!fx.rates.USD)return;
         for(var i=0;i<S.length;i++){
           var el=S[i],usd=+el.getAttribute('data-usd');

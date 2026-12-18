@@ -326,9 +326,14 @@ function render(): string {
 <meta property="og:title" content="Arctic asset map — every port, ship, tanker and icebreaker as an icon">
 <meta property="og:description" content="${total} assets from the Arctic Trade Lanes atlas, drawn as class icons with sourced details.">
 <meta property="og:url" content="${ORIGIN}/arctic-economic-atlas">
-<meta property="og:image" content="${ORIGIN}/favicon.svg">
+<meta property="og:image" content="${ORIGIN}/og/funds/atlas-funds.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="Arctic economic atlas: every Arctic asset as an icon, with the pension and sovereign wealth capital behind it">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@alexdolbun">
+<meta name="twitter:image" content="${ORIGIN}/og/funds/atlas-funds.png">
 <link rel="alternate" type="application/geo+json" href="/atlas/atlas.geojson" title="Atlas GeoJSON">
 <link rel="alternate" type="application/json" href="/atlas/atlas.manifest.json" title="Atlas manifest">
 <link rel="stylesheet" href="/vendor/maplibre/maplibre-gl.css">

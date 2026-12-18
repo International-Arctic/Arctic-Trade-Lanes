@@ -14,7 +14,7 @@
  *
  * Usage: bun scripts/qa-funds.mjs [--live]
  */
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync, statSync } from "node:fs";
 import { fundAssets, fundPage, fundsPage, fundsSitemap } from "../src/pages/fundsMap.ts";
 import { ARCTIC_CIRCLE_LAT, arcticDistanceKm, iceEdgeParts, iceEdgePath, insideLand, landPath, landRings, polarPx, projectPolar } from "../src/funds/polarMap.ts";
 import { HOME_LOCALES } from "../src/home/homeExtras.ts";
@@ -145,7 +145,21 @@ for (const l of leaders) {
   if (!l.name || !l.title) bad(`${l.fund}: a leader without name or title`);
   if (!Number.isFinite(l.lat) || !Number.isFinite(l.lng)) bad(`${l.fund}: ${l.name} has no numeric HQ coordinates`);
   for (const k of Object.keys(l)) if (/mail|phone|contact|address|passport|birth/i.test(k)) bad(`${l.fund}: private field ${k}`);
+}// A portrait is only shipped when a public Wikipedia/Wikimedia image resolved; it must be a local WebP with its credit.
+const portraitRoot = new URL("../public/", import.meta.url);
+for (const l of leaders.filter((x) => x.portrait)) {
+  if (!/^\/img\/faces\/funds\/[a-z0-9-]+\.webp$/.test(l.portrait)) bad(`${l.fund}: odd portrait path ${l.portrait}`);
+  const file = new URL("." + l.portrait, portraitRoot);
+  if (!existsSync(file)) { bad(`${l.fund}: ${l.name} portrait file is missing (${l.portrait})`); continue; }
+  const size = statSync(file).size;
+  if (size > 90 * 1024) bad(`${l.fund}: ${l.name} portrait is ${size} bytes (cap 90 KB)`);
+  const head = readFileSync(file).subarray(0, 12).toString("latin1");
+  if (!(head.startsWith("RIFF") && head.endsWith("WEBP"))) bad(`${l.fund}: ${l.name} portrait is not a WebP`);
+  if (!/^https:\/\/(commons\.wikimedia\.org|\w+\.wikipedia\.org)\//.test(l.portrait_credit || l.portrait_page || l.portrait_wiki || "")) bad(`${l.fund}: ${l.name} portrait has no Wikimedia credit`);
 }
+const leadersMeta = JSON.parse(readFileSync(new URL("../data/fund-leaders.json", import.meta.url), "utf8"));
+check(Number.isInteger(leadersMeta.portraits) && leadersMeta.portraits === leaders.filter((l) => l.portrait).length, `the portraits count ${leadersMeta.portraits} matches the shipped portraits`);
+check(leaders.filter((l) => l.portrait).length >= 1 && leaders.filter((l) => !l.portrait).every((l) => !l.portrait_credit), "only leaders with a resolved portrait carry a credit");
 // ---------- Projection invariants ----------
 const pole = projectPolar(90, 0);
 const circle = polarPx(ARCTIC_CIRCLE_LAT, 0);
@@ -189,6 +203,25 @@ check(en.includes("className:'fm-hover'") && en.includes("map.on('mousemove',id"
 check(en.includes("syncUrl") && en.includes("history.replaceState"), "map filters stay in the URL so a view is shareable");
 check(en.includes("fm-diamond") && en.includes("dx.rotate"), "mapped assets draw as diamonds like the polar legend");
 check(en.includes("fm-p-bg"), "leader pins carry a class-coloured bubble behind their initials");
+check(en.includes("infraUrl") && en.includes("/api/arctic-infrastructure.json"), "the live map loads the Arctic infrastructure register");
+check(en.includes("id:'fm-p-face'") && en.includes("fm-face-"), "leader pins render a public portrait when one resolved");
+check(live && live.people.some((p) => typeof p.p === "string" && p.p.startsWith("/img/faces/funds/")), "the payload carries at least one local leader portrait");
+check(en.includes("id:'fm-towers'") && en.includes("fill-extrusion"), "fund headquarters draw 3D AUM towers on the globe");
+check(en.includes("id:'fm-rings'") && en.includes("function ringData"), "each fund's leader ring is drawn as a connection ring");
+check(en.includes('data-fm="tilt"') && en.includes("data-fm')==='tilt'"), "the map carries a working 3D tilt control");
+check(en.includes("id:'fm-ice'") && en.includes("id:'fm-lanes'"), "sea lanes and the NSIDC ice edge draw under the pins");
+const infra = JSON.parse(readFileSync("data/arctic-infrastructure.json", "utf8"));
+check(infra.entries.length >= 300, `the infrastructure register carries ${infra.entries.length} Arctic nodes`);
+check(new Set(infra.entries.map((e) => e.id)).size === infra.entries.length, "every infrastructure node has a unique atlas id");
+check(infra.entries.every((e) => Number.isFinite(e.la) && Number.isFinite(e.lo) && Math.abs(e.la) <= 90 && Math.abs(e.lo) <= 180), "every infrastructure node has finite coordinates");
+check(infra.entries.filter((e) => e.la >= 60).length >= 250, "the infrastructure register centres on the Arctic (250+ nodes north of 60N)");
+check(infra.entries.every((e) => e.href.startsWith("/arctic-economic-atlas?layers=")), "every infrastructure node deep-links into the atlas");
+check(infra.lanes.length >= 20 && infra.ice.parts.length >= 5, "the document carries the sea lanes and the NSIDC ice edge");const infraCats = {};
+for (const e of infra.entries) infraCats[e.cat] = (infraCats[e.cat] || 0) + 1;
+check(Object.keys(infra.counts).sort().join(",") === Object.keys(infraCats).sort().join(",") && Object.entries(infra.counts).every(([k, v]) => infraCats[k] === v), "the infrastructure counts agree with the entries");
+const INFRA_ICON_CATS = ["port", "mine", "nuclear", "hydro", "power", "energy", "industry", "shipyard", "rail", "airport", "rescue", "data"];
+check(Object.keys(infraCats).every((c) => INFRA_ICON_CATS.includes(c)), "every infrastructure category has an icon glyph");
+check(infra.ice.parts.every((p) => p.every(([lo, la]) => la > 66 && la < 90 && Math.abs(lo) <= 180)), "the ice edge stays inside the Arctic");
 check(horizon.every((e) => en.includes(`id="${e.id}"`)), "every horizon entry is rendered on the register");
 // ---------- Horizon x GIS ----------
 const railOf = (html) => html.match(/<aside class="hz-rail"[\s\S]*?<\/aside>/)?.[0] || "";

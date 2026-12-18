@@ -1,0 +1,47 @@
+/* Regolith.com partner block - ArcticTradeLanes.com (do-follow affiliate + interlinks).
+   Shared by the server-rendered v2 header/strip and the homepage SPA nav injector. */
+.rgp-wrap{position:relative;display:inline-flex;align-items:center}
+.rgp-chip{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(103,232,249,.45);border-radius:8px;padding:4px 9px;font-size:12px;font-weight:600;line-height:1.4;color:#a5f3fc;background:linear-gradient(135deg,#082f49,#0e4f63 60%,#082f49);text-decoration:none;white-space:nowrap;transition:border-color .15s,box-shadow .15s}
+.rgp-chip:hover,.rgp-chip:focus-visible{text-decoration:none;border-color:#67e8f9;box-shadow:0 0 16px rgba(34,211,238,.45);outline:none}
+.rgp-ico{color:#e0f2fe;font-size:13px;line-height:1}
+.rgp-stat{font-weight:500;color:#e0f2fe;font-variant-numeric:tabular-nums;max-width:140px;overflow:hidden;text-overflow:ellipsis}
+.rgp-card{display:none;position:absolute;top:calc(100% + 8px);right:0;width:326px;max-width:calc(100vw - 20px);z-index:90;border:1px solid rgba(103,232,249,.4);border-radius:14px;background:linear-gradient(180deg,#0b1e2e,#07131f);box-shadow:0 24px 60px -12px rgba(34,211,238,.35);padding:14px;text-align:left;color:#e2f3ff}
+.rgp-wrap:hover .rgp-card,.rgp-wrap:focus-within .rgp-card{display:block}
+.rgp-portal{position:fixed;z-index:2147483000}
+.rgp-portal[hidden]{display:none}
+.rgp-portal .rgp-card{display:block;position:static;width:auto;max-width:none}
+.rgp-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding-bottom:8px;border-bottom:1px solid rgba(103,232,249,.18);margin-bottom:8px}
+.rgp-head b{font-size:13px;color:#fff}
+.rgp-ok{color:#22d3ee;font-size:11px;border:1px solid rgba(34,211,238,.5);border-radius:999px;padding:0 4px}
+.rgp-kicker{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:#67e8f9;width:100%}
+.rgp-body{margin:0 0 8px;font-size:11px;line-height:1.5;color:#c9e6f5}
+.rgp-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:8px 0}
+.rgp-grid div{border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.04);border-radius:8px;padding:5px 2px;text-align:center}
+.rgp-grid b{display:block;font-size:12px;color:#a5f3fc;font-variant-numeric:tabular-nums}
+.rgp-grid span{font-size:8px;text-transform:uppercase;letter-spacing:.06em;color:#7c9cb0}
+.rgp-list{list-style:none;margin:8px 0;padding:0}
+.rgp-list li{position:relative;padding-left:12px;font-size:10px;line-height:1.5;color:#b9d6e8;margin:4px 0}
+.rgp-list li::before{content:"\2744";position:absolute;left:0;top:0;color:#22d3ee;font-size:9px}
+.rgp-cta{display:flex;min-height:40px;align-items:center;justify-content:center;border-radius:8px;background:linear-gradient(135deg,#67e8f9,#0891b2);color:#04141d !important;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
+.rgp-cta:hover{filter:brightness(1.08);text-decoration:none}
+.rgp-links{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:8px}
+.rgp-links a{display:flex;min-height:30px;align-items:center;justify-content:center;border:1px solid rgba(103,232,249,.3);border-radius:6px;background:rgba(103,232,249,.06);color:#a5f3fc !important;font-size:9.5px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;text-decoration:none;padding:0 4px;text-align:center}
+.rgp-links a:hover{border-color:#67e8f9;background:rgba(103,232,249,.16);text-decoration:none}
+.rgp-note{margin:8px 0 0;text-align:center;font-size:8.5px;color:#6b8ea3}
+.rgp-mini{display:none}
+.rgp-strip{margin:0;border:1px solid rgba(103,232,249,.3);border-radius:14px;background:linear-gradient(135deg,#081420,#0b2433 55%,#081420);padding:16px 18px;color:#dbeafe}
+.rgp-strip h3{margin:0 0 6px;font-size:15px;color:#a5f3fc}
+.rgp-strip p{margin:0 0 10px;font-size:13px;line-height:1.6;color:#b9d6e8}
+.rgp-strip-links{display:flex;flex-wrap:wrap;gap:8px}
+.rgp-strip-links a{display:inline-flex;align-items:center;min-height:34px;border:1px solid rgba(103,232,249,.35);border-radius:8px;padding:0 12px;font-size:12px;color:#a5f3fc;text-decoration:none}
+.rgp-strip-links a:first-child{background:linear-gradient(135deg,#67e8f9,#0891b2);color:#04141d;font-weight:700;border-color:transparent}
+.rgp-strip-links a:hover{text-decoration:none;border-color:#67e8f9}
+@media (max-width:639px){
+  .rgp-mini{display:inline-flex;padding:4px 7px;font-size:11px}
+  .rgp-card{width:300px}
+  .rgp-strip{padding:13px}
+}
+@media (prefers-reduced-motion:reduce){
+  .rgp-chip{transition:none}
+}
+[dir=rtl] .rgp-card{right:auto;left:0}

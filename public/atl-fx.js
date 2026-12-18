@@ -40,12 +40,13 @@
   function del(k) { try { W.localStorage.removeItem(k); } catch (e) { /* ignore */ } }
   function logErr(e) { if (W.console && W.console.warn) W.console.warn("[atl-fx]", e && e.message ? e.message : e); }
 
-  var snap = null, cur = "USD", loaded = false, pillEl = null, noteEl = null, selEl = null;
+  var snap = null, cur = "USD", loaded = false, pillEl = null, noteEl = null, selEl = null, rateEl = null;
   try {
     var q = new URLSearchParams(W.location.search).get("cur");
     if (q && /^[A-Za-z]{3}$/.test(q)) cur = q.toUpperCase();
     else { var sv = get(KEY_CUR); if (sv && /^[A-Za-z]{3}$/.test(sv)) cur = sv.toUpperCase(); else cur = DEF[BASE_LANG] || "USD"; }
     if (new URLSearchParams(W.location.search).get("fx") === "1") del(KEY_OFF);
+    if (cur === "USDC") cur = DEF[BASE_LANG] || "USD";
   } catch (e) { cur = DEF[BASE_LANG] || "USD"; }
 
   function rawRate(code) {
@@ -91,7 +92,12 @@
 
   function paintOne(el, srcCode, value, compact) {
     if (!isFinite(value)) return;
-    var to = cur, v = convert(value, srcCode, to);
+    var to = cur;
+    /* USDC is the settlement asset, not a display money: a figure already in USD
+       must not be "converted" to USDC at 1:1 and painted twice. */
+    var toCmp = String(to).toUpperCase() === "USDC" ? "USD" : String(to).toUpperCase();
+    if (String(srcCode).toUpperCase() === toCmp) { el.textContent = ""; el.removeAttribute("data-fx-missing"); return; }
+    var v = convert(value, srcCode, to);
     if (v == null) {
       el.textContent = "";
       el.setAttribute("data-fx-missing", to);
@@ -115,6 +121,67 @@
     el.textContent = "";
     el.appendChild(bdi(text));
   }
+  /* AUTO-MARK (ATL-FX-AUTO-20261218): the engine only paints figures that carry a
+     marker, and most page copy is written long before a currency exists. This
+     walks text nodes once (plus anything a mutation adds) and appends an empty
+     [data-usd]/[data-usdc] span after every money figure -- the original text is
+     never removed, so a page without a rate still reads exactly as before. It
+     skips code, scripts, SVG and anything already marked, and is off on the
+     x402 / receipt money path where settlement must stay literal. */
+  var UNIT = { t: 1e12, tn: 1e12, trillion: 1e12, b: 1e9, bn: 1e9, billion: 1e9, m: 1e6, million: 1e6, k: 1e3, thousand: 1e3 };
+  var SKIP = { SCRIPT: 1, STYLE: 1, NOSCRIPT: 1, TEXTAREA: 1, CODE: 1, PRE: 1, SVG: 1, MATH: 1, TEMPLATE: 1, KBD: 1, SAMP: 1, TITLE: 1 };
+  var MONEY = /\$ ?(\d[\d,]*(?:\.\d+)?)\s*(trillion|billion|million|thousand|tn|bn|[TBMK])?\b|(\d[\d,]*(?:\.\d+)?)\s*USDC\b/g;
+  function autoOff() {
+    try { if (D.documentElement.hasAttribute("data-atl-fx-off")) return true; } catch (e) { return true; }
+    if (D.body && D.body.getAttribute("data-atl-fx-auto") === "off") return true;
+    return /(?:^|\/)(?:x402|receipt)(?:\/|$)/.test(W.location.pathname);
+  }
+  function markNode(node) {
+    var text = node.nodeValue || "", frag = null, last = 0, m;
+    MONEY.lastIndex = 0;
+    while ((m = MONEY.exec(text))) {
+      var val, attr;
+      if (m[3] != null) { val = Number(m[3].replace(/,/g, "")); attr = "data-usdc"; }
+      else { val = Number(m[1].replace(/,/g, "")) * (function (u) { return u === undefined ? 1 : u; })(UNIT[String(m[2] || "").toLowerCase()]); attr = "data-usd"; }
+      if (!isFinite(val) || val <= 0) continue;
+      if (!frag) frag = D.createDocumentFragment();
+      if (m.index > last) frag.appendChild(D.createTextNode(text.slice(last, m.index)));
+      var s = D.createElement("span");
+      s.className = "atl-fx-alt";
+      s.setAttribute("data-fx-compact", "");
+      s.setAttribute(attr, String(val));
+      frag.appendChild(s);
+      last = m.index + m[0].length;
+    }
+    if (!frag) return;
+    if (last < text.length) frag.appendChild(D.createTextNode(text.slice(last)));
+    node.parentNode.replaceChild(frag, node);
+  }
+  function markTree(root) {
+    if (!root || autoOff()) return;
+    var host = root.nodeType === 3 ? root.parentNode : root;
+    if (!host || host.nodeType !== 1) return;
+    if (SKIP[host.tagName] || host.closest("[data-usd],[data-usdc],[data-amt],[data-no-fx],.atl-fx")) return;
+    if (root.nodeType === 3) { markNode(root); return; }
+    var walker = D.createTreeWalker(host, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) {
+        var v = n.nodeValue || "";
+        if (v.indexOf("$") < 0 && v.indexOf("USDC") < 0) return NodeFilter.FILTER_REJECT;
+        var p = n.parentNode;
+        while (p && p !== host.parentNode) {
+          if (p.nodeType === 1) {
+            if (SKIP[p.tagName] || p.hasAttribute("data-usd") || p.hasAttribute("data-usdc") || p.hasAttribute("data-amt") || p.hasAttribute("data-no-fx") || (p.classList && p.classList.contains("atl-fx"))) return NodeFilter.FILTER_REJECT;
+          }
+          p = p.parentNode;
+        }
+        return NodeFilter.FILTER_ACCEPT;
+      },
+    });
+    var queue = [], n;
+    while ((n = walker.nextNode())) queue.push(n);
+    queue.forEach(markNode);
+  }
+
   function paint(root) {
     if (!snap) return;
     var host = root && root.querySelectorAll ? root : D;
@@ -123,6 +190,10 @@
     host.querySelectorAll("[data-usdc]").forEach(function (el) { paintOne(el, "USD", Number(el.getAttribute("data-usdc")), el.getAttribute("data-fx-compact") != null); });
     host.querySelectorAll("[data-amt]").forEach(paintAmt);
     host.querySelectorAll("[data-fx-missing]").forEach(function () { miss++; });
+    if (rateEl) {
+      var one = snap && cur !== "USD" ? convert(1, "USD", cur) : null;
+      rateEl.textContent = one == null ? "" : "1 USD = " + fmt(one, cur);
+    }
     var src = sourceLine();
     note(miss ? "Rate unavailable for " + cur + " -- figures stay in their original currency." + (src ? " (" + src + ")" : "") : src ? src + (snap.stale ? " \u00b7 cached" : "") + " \u00b7 settles in USDC" : "");
   }
@@ -132,8 +203,9 @@
     function add(c) { c = String(c || "").toUpperCase(); if (/^[A-Z]{3}$/.test(c) && !have[c]) { have[c] = 1; list.push(c); } }
     SEED.forEach(add);
     if (snap && snap.rates) Object.keys(snap.rates).forEach(add);
-    add("EUR"); add("USD"); add(cur);
-    return list.sort();
+    add("EUR"); add("USD");
+    if (list.indexOf(cur) < 0) add(cur);
+    return list.filter(function (c) { return c !== "USDC"; }).sort();
   }
   function name(code) {
     try { return new Intl.DisplayNames([LANG, "en"], { type: "currency" }).of(code) || code; } catch (e) { return code; }
@@ -212,6 +284,8 @@
       ".atl-fx-panel label{display:block;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:#8fa6bb;margin:0 0 6px}" +
       ".atl-fx-panel select{width:100%;background:#0f1a2c;color:#e6eef7;border:1px solid #18324d;border-radius:8px;padding:9px 10px;font:inherit;min-height:40px}" +
       ".atl-fx-note{font-size:12px;color:#8fa6bb;margin:8px 0 0;min-height:1em}" +
+      ".atl-fx-rate{font-size:13px;color:#cfe0ee;margin:8px 0 0;font-variant-numeric:tabular-nums}" +
+      ".atl-fx-alt{opacity:.8;font-size:.92em;margin-inline-start:.3em;font-variant-numeric:tabular-nums;white-space:nowrap}" +
       ".atl-fx-links{margin:10px 0 0;font-size:12.5px;display:flex;gap:10px;justify-content:space-between;align-items:center}.atl-fx-links a{color:#7cc8ff;text-decoration:none}.atl-fx-links button{background:none;border:0;color:#8fa6bb;cursor:pointer;font:inherit;padding:4px 2px;min-height:32px}" +
       "[data-fx-missing]{opacity:.55}" +
       "@media print{.atl-fx{display:none}}@media (prefers-reduced-motion:reduce){.atl-fx *{transition:none!important;animation:none!important}}";
@@ -229,6 +303,7 @@
     var lbl = CUR_LBL[BASE_LANG] || CUR_LBL.en;
     d.innerHTML = '<summary aria-label="' + lbl + '"><span class="atl-fx-globe" aria-hidden="true">FX</span><span class="atl-fx-code"></span></summary>' +
       '<div class="atl-fx-panel"><label for="atl-fx-sel"></label><select id="atl-fx-sel"></select>' +
+      '<p class="atl-fx-rate" aria-live="polite"></p>' +
       '<p class="atl-fx-note" aria-live="polite"></p>' +
       '<p class="atl-fx-links"><a class="atl-fx-desk" href="/fx">FX \u2192</a><button type="button" class="atl-fx-hide"></button></p></div>';
     d.querySelector("label").textContent = lbl;
@@ -238,6 +313,11 @@
     pillEl = d;
     selEl = d.querySelector("select");
     noteEl = d.querySelector(".atl-fx-note");
+    rateEl = d.querySelector(".atl-fx-rate");
+    D.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && d.open) { d.open = false; var s = d.querySelector("summary"); if (s) s.focus(); }
+    });
+    D.addEventListener("click", function (e) { if (d.open && !d.contains(e.target)) d.open = false; });
     d.querySelector(".atl-fx-code").textContent = cur;
     selEl.addEventListener("change", function () { adopt(selEl.value); });
     d.querySelector(".atl-fx-hide").addEventListener("click", function () {
@@ -251,7 +331,7 @@
   function boot() {
     try { if (new URLSearchParams(W.location.search).get("fx") === "0") set(KEY_OFF, "1"); } catch (e) { /* ignore */ }
     buildPill();
-    W.atlFx = { set: adopt, currency: function () { return cur; }, snapshot: function () { return snap; } };
+    W.atlFx = { set: adopt, currency: function () { return cur; }, snapshot: function () { return snap; }, mark: markTree };
     D.addEventListener("atl:fx-set", function (e) { var d = e && e.detail && e.detail.currency; if (d) adopt(d); });
     D.addEventListener("atl:fx-set", function (e) { var d = e.detail && e.detail.currency; if (d) adopt(d); });
     var c = loadSnapshot();
@@ -262,9 +342,13 @@
       if (e.key === KEY_CUR && e.newValue) adopt(e.newValue);
       if (e.key === KEY_FX && e.newValue) { var s = loadSnapshot(); if (s) { snap = s.data; paint(D); } }
     });
+    try { markTree(D.body); } catch (e) { logErr(e); }
     if (W.MutationObserver) {
       var pending = false;
-      var mo = new MutationObserver(function () {
+      var mo = new MutationObserver(function (records) {
+        records.forEach(function (r) {
+          for (var i = 0; i < r.addedNodes.length; i++) markTree(r.addedNodes[i]);
+        });
         if (pending) return;
         pending = true;
         (W.requestAnimationFrame || setTimeout)(function () { pending = false; if (snap) paint(D); }, 250);

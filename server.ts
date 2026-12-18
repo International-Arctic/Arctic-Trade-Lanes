@@ -32,6 +32,8 @@ import { factNotFound, factResponse, factStats } from "./src/api/factRoutes";
 import { isKnownRoutePath, LOCALES, seoHtml } from "./src/api/seoMiddleware";
 // ATL-HOME-EXTRAS-HOOK (2026-10-18): additive homepage sections + private intake queues.
 import { injectHomeExtras, HOME_LOCALES } from "./src/home/homeExtras";
+import { fxBoot } from "./src/home/fxModule";
+import { fxDeskPage, fxDeskSitemap } from "./src/pages/fxDesk";
 import atlIntakeRoutes from "./src/home/intakeRoutes";
 // EDGE-POOL-20261212: opt-in hardware contribution pool (verified micro-jobs, public ledger).
 import { edgePoolRoutes } from "./src/edge/hardwarePool";
@@ -318,6 +320,14 @@ app.get("/people-map", () => peopleMapPage());app.get("/arctic-economic-atlas", 
 app.get("/funds", (c) => c.html(fundsPage("en", { year: c.req.query("hz_year"), cat: c.req.query("hz_cat"), aud: c.req.query("hz_aud") ?? c.req.query("aud") }, c.req.query("people") !== "0")));app.get("/:lc/funds", (c) => { const lc = String(c.req.param("lc") || "").toLowerCase(); return HOME_LOCALES.includes(lc as never) ? c.html(fundsPage(lc, { year: c.req.query("hz_year"), cat: c.req.query("hz_cat"), aud: c.req.query("hz_aud") ?? c.req.query("aud") }, c.req.query("people") !== "0")) : c.notFound(); });app.get("/api/funds.json", (c) => cachedJson(c, "funds", () => Response.json(fundsJson())));app.get("/api/fund-leaders.json", (c) => cachedJson(c, "fund-leaders", () => Response.json(leadersJson())));app.get("/api/fund-arctic-assets.json", (c) => cachedJson(c, "fund-arctic-assets", () => Response.json({ schema: "atl-fund-arctic-assets/1", entries: fundAssets() })));app.get("/api/arctic-infrastructure.json", (c) => cachedJson(c, "arctic-infrastructure", () => Response.json(arcticInfrastructureJson())));app.get("/funds/:id", (c) => { const html = fundPage(c.req.param("id")); return html ? c.html(html) : c.notFound(); });
 app.get("/api/fund-country-alpha.json", (c) => cachedJson(c, "fund-country-alpha", () => Response.json(countryAlphaJson())));app.get("/api/arctic-horizon.json", (c) => cachedJson(c, "arctic-horizon", () => Response.json(horizonJson())));
 app.get("/sitemap-funds.xml", (c) => c.body(fundsSitemap(), 200, { "content-type": "application/xml; charset=utf-8" }));
+// FX-DESK-20261218: /fx and /<lc>/fx -- the multicurrency desk every other page links to.
+// Its own sitemap carries the full hreflang cluster; the shared FX engine is public/atl-fx.js.
+app.get("/fx", async (c) => c.html(await fxDeskPage("en")));
+app.get("/:lc/fx", async (c) => {
+  const lc = String(c.req.param("lc") || "").toLowerCase();
+  return HOME_LOCALES.includes(lc as never) ? c.html(await fxDeskPage(lc)) : c.notFound();
+});
+app.get("/sitemap-fx.xml", (c) => c.body(fxDeskSitemap(), 200, { "content-type": "application/xml; charset=utf-8" }));
 // DP-WORLD-20261207: DP World global port network layer (public/dpworld/* data).
 app.get("/dp-world", (c) => c.html(dpWorldPage()));
 app.get("/map/people", () => peopleMapPage());
@@ -535,7 +545,7 @@ const SSR_HEADERS: Record<string, string> = {
 };
 
 /** Restored static pages (2026-10-18): /[lc/]funding and /[lc/]advertise. */
-const ATL_PAGE_RE = /^\/(?:(ru|zh|ja|ko|el|de|nl|fr|es|it|pt|tr|ar|hi|vi|id|da|fi|sv|nb|is)\/)?(funding|advertise)\/?$/;
+const ATL_PAGE_RE = /^\/(?:(ru|zh|ja|ko|el|de|nl|fr|es|it|pt|tr|ar|hi|vi|id|da|fi|sv|nb|is)\/)?(funding|advertise|partners(?:\/regolith)?)\/?$/;
 const PAGE_HEADERS: Record<string, string> = { "Cache-Control": "public, max-age=300, s-maxage=3600, stale-while-revalidate=600" };
 
 /** Neutral people pages + homepage extras (2026-10-18). */
@@ -611,7 +621,7 @@ function configureProduction(app: Hono) {  // FEEDS-20261212: /rss.xml /atom.xml
     if (warm) return renderedResponse(warm, c, { ...PAGE_HEADERS, "X-ATL-Page": m[2] });
     const file = `./pages/${rel}.html`;
     if (!existsSync(file)) return next();
-    return renderedResponse(renderCache.cacheHtml(key, v2PageInject(readFileSync(file, "utf8"), m[1] || "en", m[2])), c, { ...PAGE_HEADERS, "X-ATL-Page": m[2] });
+    return renderedResponse(renderCache.cacheHtml(key, fxBoot(v2PageInject(readFileSync(file, "utf8"), m[1] || "en", m[2]))), c, { ...PAGE_HEADERS, "X-ATL-Page": m[2] });
   });
   // ATL V2 (2026-10-18): /[lc/]country/<iso2>, /[lc/]companies, /[lc/]company/<slug>, /sitemaps/atl-v2-<lc>.xml,
   // /sitemap-index.xml, /atl-hero/*. Template-rendered from src/home/v2 + data/arctic-brands; unknown slugs fall through
