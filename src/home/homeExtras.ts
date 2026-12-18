@@ -54,6 +54,59 @@ function fieldNotesBlock(s: Dict): string {
   return `<div style="margin-bottom:18px"><h3 class="x-sub">${esc(s.fn_h)}${notes.length ? ` (${notes.length})` : ""}</h3>${items ? `<div class="x-grid">${items}</div>` : `<p class="x-small">${esc(s.fn_empty)}</p>`}<p class="x-small">${esc(s.fn_mod)} <a href="/api/field-notes.json">field-notes.json</a></p></div>`;
 }
 
+/** INFRA-STRIP-20261218: the atlas infrastructure overlay as icon chips (data/arctic-infrastructure.json). */
+const INFRA_GROUPS: [string, string[], string][] = [
+  ["port", ["port", "shipyard"], "Ports & shipyards"],
+  ["energy", ["energy", "power", "hydro"], "Energy & power"],
+  ["nuclear", ["nuclear"], "Nuclear"],
+  ["mine", ["mine"], "Mines"],
+  ["rail", ["rail", "airport"], "Rail & air"],
+  ["industry", ["industry"], "Industry"],
+  ["rescue", ["rescue"], "Rescue"],
+  ["digital", ["data"], "Digital edge"],
+];
+const INFRA_ICONS: Record<string, string> = {
+  port: '<circle cx="8" cy="2.6" r="1.3"/><path d="M8 3.9V13"/><path d="M3.4 8.6a4.6 4.6 0 0 0 9.2 0"/><path d="M5.6 11.2 8 13l2.4-1.8"/>',
+  energy: '<path d="M9 1.5 4.5 8.5H7.5L7 14.5l4.5-7H8.5z"/>',
+  nuclear: '<circle cx="8" cy="8" r="1.1"/><ellipse cx="8" cy="8" rx="6.2" ry="2.5"/><ellipse cx="8" cy="8" rx="6.2" ry="2.5" transform="rotate(60 8 8)"/><ellipse cx="8" cy="8" rx="6.2" ry="2.5" transform="rotate(120 8 8)"/>',
+  mine: '<path d="M2.5 13.5 10.5 5.5"/><path d="M6.8 2.6a6 6 0 0 1 7 7l-1.9 1.9a4 4 0 0 0-5-5z"/>',
+  rail: '<path d="M5 1.8v12.4M11 1.8v12.4M3 5.5h10M3 11h10"/><path d="M5 14.2 3.6 15.5M11 14.2l1.4 1.3"/>',
+  industry: '<path d="M1.8 14.2V7.4l4 2.8V7.4l4 2.8V4.6h2.6v9.6z"/><path d="M11.6 4.6V2.4h1.4"/>',
+  rescue: '<path d="M8 1.6 13.2 3.2v4.6c0 3.4-2.1 5.4-5.2 6.6-3.1-1.2-5.2-3.2-5.2-6.6V3.2z"/><path d="M8 5.2v5M5.5 7.7h5"/>',
+  digital: '<circle cx="8" cy="11.4" r="1"/><path d="M8 12.4v2.2"/><path d="M5.4 8.9a3.7 3.7 0 0 1 5.2 0"/><path d="M3.4 6.7a6.7 6.7 0 0 1 9.2 0"/>',
+  other: '<circle cx="8" cy="8" r="6.2"/><path d="M6.2 6.2a1.9 1.9 0 1 1 2.6 1.8c-.5.2-.8.6-.8 1.1v.6"/><circle cx="8" cy="11.6" r=".4"/>',
+};
+const infraIcon = (key: string) => `<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${INFRA_ICONS[key] || INFRA_ICONS.other}</svg>`;
+
+/** Counts per display group; a category the register adds later lands in "other", never dropped. */
+export function infraGroupCounts(counts: Record<string, number>): { key: string; count: number }[] {
+  const known = new Set(INFRA_GROUPS.flatMap(([, keys]) => keys));
+  const groups = INFRA_GROUPS.map(([key, keys]) => ({ key, count: keys.reduce((a, k) => a + (Number(counts[k]) || 0), 0) }));
+  const rest = Object.entries(counts).reduce((a, [k, v]) => (known.has(k) ? a : a + (Number(v) || 0)), 0);
+  return rest ? groups.concat({ key: "other", count: rest }) : groups;
+}
+
+let _infraStrip: string | null = null;
+export function infraStripHtml(): string {
+  if (_infraStrip !== null) return _infraStrip;
+  try {
+    const d = JSON.parse(readFileSync(new URL("../../data/arctic-infrastructure.json", import.meta.url), "utf8")) as { as_of?: string; counts?: Record<string, number> };
+    const c = d.counts || {};
+    const total = Object.values(c).reduce((a, v) => a + (Number(v) || 0), 0);
+    const rows = infraGroupCounts(c)
+      .map((g) => {
+        const label = INFRA_GROUPS.find(([k]) => k === g.key)?.[2] || "Other";
+        const shown = g.key === "port" && c.shipyard ? `<b>${c.port || 0}</b><i>+${c.shipyard}</i>` : `<b>${g.count}</b>`;
+        return `<li>${infraIcon(g.key)}<span>${label}</span>${shown}</li>`;
+      })
+      .join("");
+    _infraStrip = `<div class="x-infra"><p class="x-small" style="margin:0 0 6px">${total} infrastructure entries on the atlas${d.as_of ? ` · as of <bdi dir="ltr">${d.as_of}</bdi>` : ""}</p><ul class="x-infra-list">${rows}</ul><p class="x-small" style="margin:6px 0 0"><a href="/funds-3d">3D globe</a> · <a href="/arctic-economic-atlas">Atlas map</a> · <a href="/api/arctic-infrastructure.json">JSON</a></p></div>`;
+  } catch {
+    _infraStrip = "";
+  }
+  return _infraStrip;
+}
+
 /** Live atlas feature counts from atlas.manifest.json (read once, cached at module load). */
 let _atlasCounts: string | null = null;
 function atlasCountsLine(): string {
@@ -174,6 +227,7 @@ const CSS = `#atl-x{--x-bg:#0b1220;--x-card:#111a2b;--x-line:#1f2d44;--x-ink:#e5
 #atl-x h3{font-size:17px;margin:0 0 6px;color:#fff}
 #atl-x .x-lede{color:var(--x-mute);max-width:820px;margin:0 0 20px}
 #atl-x .x-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+#atl-x .x-infra{margin-top:12px}#atl-x .x-infra-list{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0}#atl-x .x-infra-list li{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--x-line);border-radius:999px;padding:4px 10px;font-size:12px;background:var(--x-card)}#atl-x .x-infra-list svg{color:#7dd3fc}#atl-x .x-infra-list b{color:#fde047;font-weight:700;font-variant-numeric:tabular-nums}#atl-x .x-infra-list i{font-style:normal;color:var(--x-mute);font-size:11px;margin-inline-start:2px}
 #atl-x .x-card{background:var(--x-card);border:1px solid var(--x-line);border-radius:14px;padding:16px;min-width:0;overflow-wrap:anywhere}
 #atl-x .x-card p{margin:0;color:var(--x-mute);font-size:14px}
 #atl-x .x-offers .x-offer{background:linear-gradient(180deg,#122039,#111a2b);border-color:#24405f;display:flex;flex-direction:column;gap:4px}#atl-x .x-price{font-size:26px;font-weight:800;color:#fff;margin:0;letter-spacing:-.01em;line-height:1.1}#atl-x .x-price span{font-size:13px;font-weight:600;color:var(--x-mute);letter-spacing:0}#atl-x .x-offer h3{margin:4px 0 0}#atl-x .x-offer .x-small{margin-top:auto;padding-top:6px}#atl-x .x-trust{margin:14px 0 0;letter-spacing:.02em}
@@ -571,12 +625,14 @@ ${rankTable(L)}
 </div></section>`;
 
   const atlasCounts = atlasCountsLine();
+  const infraStrip = infraStripHtml();
   const atlasSec = `<section id="atlx-atlas" aria-labelledby="atlx-atlas-h"><div class="x-wrap">
 <p class="x-kick">${esc(s.nav_atlas)}</p><h2 id="atlx-atlas-h">${esc(s.atl_h)}</h2><p class="x-lede">${esc(s.atl_lede)}</p>
 <div class="x-card"><h3>${esc(s.atl_counts)}</h3><p dir="ltr"><strong>${esc(atlasCounts)}</strong> ${esc(s.atl_total)}</p>
 <p class="x-small">${esc(s.atl_ports)} · ${esc(s.atl_lanes)} · ${esc(s.atl_progs)} · ${esc(s.atl_ships)} · ${esc(s.atl_ind)} · ${esc(s.atl_cities)} · ${esc(s.atl_ice)} · ${esc(s.atl_tank)}</p>
 <div class="x-cta" style="margin-top:10px"><a href="/atlas/atlas.geojson">${esc(s.atl_cta_geo)} →</a><a href="/atlas/atlas.manifest.json">${esc(s.atl_cta_manifest)} →</a><a href="https://github.com/International-Arctic/ArcticTradeLanes-Dataset" rel="noopener" target="_blank">${esc(s.atl_cta_gh)} →</a></div></div>
 <p class="x-small">${esc(s.atl_src)}</p>
+${infraStrip}
 </div></section>`;
 
   const fundingSec = `<section id="atlx-funding" aria-labelledby="atlx-funding-h"><div class="x-wrap">
