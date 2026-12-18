@@ -1,6 +1,6 @@
 {
   "atlas": "ArcticTradeLanes GIS OSINT Atlas",
-  "generated": "2026-12-11T09:13:02.070974+00:00",
+  "generated": "2026-12-16T23:45:51.085872+00:00",
   "crs_primary": 3996,
   "crs_supported": [
     3996,
@@ -12,14 +12,15 @@
     "ports": 155,
     "cities": 103,
     "shipyards": 69,
-    "programs": 714,
+    "programs": 715,
     "airports": 10,
     "industry": 111,
     "rail": 14,
     "lanes": 27,
     "tankers": 51,
     "icebreakers": 55,
-    "rescue": 7
+    "rescue": 7,
+    "funds": 48
   },
   "arctic_reference": {
     "NO": {
@@ -152,19 +153,19 @@
   "unresolved_lane_waypoints": [],
   "lane_water_route": {
     "ARC-LANE-001": {
-      "legs_routed": 6,
-      "land_km_before": 977,
-      "land_km_after": 135
+      "legs_routed": 7,
+      "land_km_before": 979,
+      "land_km_after": 139
     },
     "ARC-LANE-002": {
       "legs_routed": 4,
-      "land_km_before": 303,
+      "land_km_before": 304,
       "land_km_after": 29
     },
     "ARC-LANE-003": {
-      "legs_routed": 5,
-      "land_km_before": 2696,
-      "land_km_after": 88
+      "legs_routed": 6,
+      "land_km_before": 2704,
+      "land_km_after": 95
     },
     "ARC-LANE-004": {
       "legs_routed": 8,
@@ -177,14 +178,14 @@
       "land_km_after": 98
     },
     "ARC-LANE-006": {
-      "legs_routed": 4,
-      "land_km_before": 564,
-      "land_km_after": 145
+      "legs_routed": 7,
+      "land_km_before": 725,
+      "land_km_after": 189
     },
     "ARC-LANE-007": {
       "legs_routed": 4,
       "land_km_before": 1533,
-      "land_km_after": 117
+      "land_km_after": 122
     },
     "ARC-LANE-008": {
       "legs_routed": 4,
@@ -198,8 +199,8 @@
     },
     "ARC-LANE-010": {
       "legs_routed": 4,
-      "land_km_before": 829,
-      "land_km_after": 127
+      "land_km_before": 809,
+      "land_km_after": 154
     },
     "ARC-LANE-011": {
       "legs_routed": 10,
@@ -207,54 +208,54 @@
       "land_km_after": 211
     },
     "ARC-LANE-012": {
-      "legs_routed": 3,
-      "land_km_before": 637,
-      "land_km_after": 91
+      "legs_routed": 5,
+      "land_km_before": 643,
+      "land_km_after": 100
     },
     "ARC-LANE-013": {
-      "legs_routed": 4,
-      "land_km_before": 1489,
-      "land_km_after": 316
+      "legs_routed": 5,
+      "land_km_before": 1490,
+      "land_km_after": 318
     },
     "ARC-LANE-016": {
-      "legs_routed": 5,
-      "land_km_before": 670,
-      "land_km_after": 81
+      "legs_routed": 6,
+      "land_km_before": 774,
+      "land_km_after": 91
     },
     "ARC-LANE-017": {
-      "legs_routed": 4,
-      "land_km_before": 867,
-      "land_km_after": 96
+      "legs_routed": 5,
+      "land_km_before": 1044,
+      "land_km_after": 158
     },
     "ARC-LANE-018": {
-      "legs_routed": 3,
-      "land_km_before": 388,
-      "land_km_after": 77
+      "legs_routed": 4,
+      "land_km_before": 390,
+      "land_km_after": 79
     },
     "ARC-LANE-019": {
-      "legs_routed": 3,
-      "land_km_before": 604,
-      "land_km_after": 47
+      "legs_routed": 4,
+      "land_km_before": 595,
+      "land_km_after": 59
     },
     "ARC-LANE-020": {
-      "legs_routed": 4,
-      "land_km_before": 1600,
-      "land_km_after": 314
+      "legs_routed": 5,
+      "land_km_before": 1583,
+      "land_km_after": 317
     },
     "ARC-LANE-021": {
-      "legs_routed": 6,
-      "land_km_before": 1479,
-      "land_km_after": 218
+      "legs_routed": 8,
+      "land_km_before": 1480,
+      "land_km_after": 234
     },
     "ARC-LANE-022": {
-      "legs_routed": 5,
-      "land_km_before": 1343,
-      "land_km_after": 141
+      "legs_routed": 6,
+      "land_km_before": 1345,
+      "land_km_after": 142
     },
     "ARC-LANE-023": {
-      "legs_routed": 3,
-      "land_km_before": 260,
-      "land_km_after": 35
+      "legs_routed": 4,
+      "land_km_before": 282,
+      "land_km_after": 228
     },
     "ARC-LANE-024": {
       "legs_routed": 5,
@@ -262,19 +263,19 @@
       "land_km_after": 132
     },
     "ARC-LANE-025": {
-      "legs_routed": 2,
-      "land_km_before": 148,
-      "land_km_after": 38
+      "legs_routed": 4,
+      "land_km_before": 780,
+      "land_km_after": 649
     },
     "ARC-LANE-026": {
-      "legs_routed": 4,
-      "land_km_before": 1220,
-      "land_km_after": 178
+      "legs_routed": 5,
+      "land_km_before": 1201,
+      "land_km_after": 159
     },
     "ARC-LANE-027": {
       "legs_routed": 5,
-      "land_km_before": 6505,
-      "land_km_after": 595
+      "land_km_before": 6517,
+      "land_km_after": 591
     }
   },
   "lane_teleport_drops": [],
@@ -282,10 +283,10 @@
   "shipyard_coord_drops": [],
   "port_alias_drops": [
     {
-      "id": "ARC-PORT-164",
-      "name": "Murmansk coal terminal 'Lavna' (anchor project of Murmansk Transport Hub, western Kola Bay shore)",
-      "unlocode": "RULAV",
-      "kept": "ARC-PORT-031",
+      "id": "ARC-PORT-123",
+      "name": "Cape Blossom Deep-Water Port (proposed) \u2014 Kotzebue, North of the Arctic Circle",
+      "unlocode": "USOTZ",
+      "kept": "ARC-PORT-074",
       "reason": "duplicate_unlocode_coord"
     }
   ],
@@ -313,8 +314,8 @@
     "band_area_distortion_max_pct": 1.89
   },
   "files": {
-    "epsg3996": "/tmp/gl1048/out/atlas.3996.geojson",
-    "wgs84": "/tmp/gl1048/out/atlas.wgs84.geojson",
-    "epsg4326": "/tmp/gl1048/out/atlas.4326.geojson"
+    "epsg3996": "atlas-proj/out/atlas.3996.geojson",
+    "wgs84": "atlas-proj/out/atlas.wgs84.geojson",
+    "epsg4326": "atlas-proj/out/atlas.4326.geojson"
   }
 }

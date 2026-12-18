@@ -12,6 +12,7 @@
  */
 
 import { readFileSync } from "node:fs";
+import { countryAlphaCard, countryAlphaCss, countryAlphaFor, gisUsps } from "../funds/countryAlpha";
 
 const ORIGIN = "https://arctictradelanes.com";
 const CSV_URL = new URL("../../dataset/arctic_pension_sovereign_funds.csv", import.meta.url);
@@ -68,6 +69,13 @@ function tone(label: string): string {
   if (label === "LIKELY") return "mid";
   return "low";
 }
+/** One macro-class per fund for map colour and filtering; a display grouping only. */
+export function fundClass(f: Fund): "sovereign" | "pension" | "insurance" {
+  const t = String(f.program_type || "");
+  if (/sovereign|state investment|state-backed|reserve investment/i.test(t)) return "sovereign";
+  if (/insurance|manager/i.test(t)) return "insurance";
+  return "pension";
+}
 
 export function fundsJson() {
   return funds().map((f) => ({
@@ -100,6 +108,12 @@ export function fundsPage(): string {
   const countries = [...new Set(list.map((f) => f.country))].sort();
   const types = [...new Set(list.map((f) => f.program_type))].sort();
   const arcticLinked = list.filter((f) => /rosneft|yamal|arctic lng|polar seafood|alaska|svalbard|equinor|mowi|lerøy|lofotkraft|theil|greenland/i.test(f.arctic_assets || "")).length;
+  const pins = list.map((f) => ({
+    id: f.program_id, name: f.program_name, type: f.program_type, cls: fundClass(f), cc: f.country,
+    la: Number(f.latitude), lo: Number(f.longitude), aumTxt: usd(f.aum_usd_bn),
+    r: Math.round((4 + (Math.sqrt(Number(f.aum_usd_bn) || 0) / Math.sqrt(2270)) * 14) * 10) / 10,
+  }));
+  const pinJson = JSON.stringify(pins).replace(/</g, "\\u003c");
 
   const ld = {
     "@context": "https://schema.org",
@@ -115,7 +129,7 @@ export function fundsPage(): string {
   };
 
   const card = (f: Fund) => `
-<article class="card" id="${esc(f.program_id.toLowerCase())}">
+<article class="card" id="${esc(f.program_id.toLowerCase())}" data-cls="${fundClass(f)}" data-country="${esc(f.country)}">
   <header>
     <div>
       <h3><a href="${esc(f.official_url)}" rel="noopener" target="_blank">${esc(f.program_name)}</a></h3>
@@ -145,7 +159,7 @@ export function fundsPage(): string {
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Arctic pension and sovereign wealth funds · ArcticTradeLanes</title>
 <meta name="description" content="Mapped capital: 48 pension and sovereign wealth funds with assets under management, managers, HQ coordinates and verified Arctic holdings, drawn from public filings.">
-<link rel="canonical" href="${ORIGIN}/funds">
+<link rel="canonical" href="${ORIGIN}/funds"><link rel="stylesheet" href="/vendor/maplibre/maplibre-gl.css">
 <link rel="alternate" type="application/geo+json" href="/atlas/atlas.geojson" title="Atlas GeoJSON">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 <style>
@@ -161,6 +175,14 @@ h1{font-size:clamp(24px,3.6vw,36px);line-height:1.2;margin:22px 0 8px;text-wrap:
 .controls{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
 .controls input,.controls select{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:9px 12px;font:inherit}
 .controls input{flex:1;min-width:220px}
+.map-card{margin:18px 0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+#capital-map{height:min(58vh,470px);width:100%;background:#04101c}
+.map-legend{display:flex;flex-wrap:wrap;gap:8px;padding:10px 12px;border-top:1px solid var(--line);align-items:center}
+.map-legend button{background:transparent;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
+.map-legend button.on{color:var(--fg);border-color:var(--acc);background:#0d2438}
+.map-legend .key{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--mut)}
+.map-legend .key i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.map-legend a{margin-left:auto;font-size:13px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0}
 .card header{display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:space-between;align-items:flex-start}
 .card h3{margin:0;font-size:20px}.card h3 a{color:var(--fg);text-decoration:none}.card h3 a:hover{text-decoration:underline}
@@ -189,12 +211,30 @@ footer.top{border-top:1px solid var(--line);margin-top:30px;font-size:13px;color
     <div class="stat"><b>${countries.length}</b><span>headquarters countries</span></div>
     <div class="stat"><b>${arcticLinked}</b><span>with a verified Arctic asset note</span></div>
   </div>
+  <section class="map-card" aria-label="Map of fund headquarters">
+    <div id="capital-map" role="region" aria-label="Interactive map of 48 fund headquarters; pins link to each fund page"></div>
+    <div class="map-legend" id="map-legend">
+      <button type="button" data-cls="" class="on">All ${list.length}</button>
+      <button type="button" data-cls="sovereign"><span class="key"><i style="background:#fde047"></i>Sovereign &amp; state</span></button>
+      <button type="button" data-cls="pension"><span class="key"><i style="background:#7cc8ff"></i>Pension</span></button>
+      <button type="button" data-cls="insurance"><span class="key"><i style="background:#f472b6"></i>Insurance &amp; managers</span></button>
+      <a href="/api/funds.geojson">GeoJSON</a>
+    </div>
+  </section>
   <div class="controls">
     <input id="q" type="search" placeholder="Filter by fund, country, city, manager…" aria-label="Filter funds">
     <select id="t" aria-label="Filter by type"><option value="">All types</option>${types.map((t) => `<option>${esc(t)}</option>`).join("")}</select>
     <a class="btn" href="/data/arctic_pension_sovereign_funds.csv" download>Download CSV</a>
     <a class="btn" href="/arctic-economic-atlas?layer=funds">Open Capital layer on map →</a>
   </div>
+  <section class="countries" id="countries" aria-label="Country briefings">
+    <h2>Country briefings · languages, currencies, key managers, plans 2026-2036</h2>
+    <p class="lede">Every country that hosts a mapped fund, with its languages in their own names, its currency, the key manager in office and the long-term plans that run into 2026-2036. Every item links its public source. Machine-readable: <a href="/api/fund-country-alpha.json">/api/fund-country-alpha.json</a>.</p>
+    <style>${countryAlphaCss()}</style>
+    ${countries.map((c) => { const a = countryAlphaFor(c); return a ? countryAlphaCard(a, { funds: list.filter((x) => x.country === c).map((x) => ({ id: x.program_id, name: x.program_name })) }) : ""; }).join("")}
+    <h3>GIS OSINT USPs on this register</h3>
+    ${gisUsps()}
+  </section>
   <div id="list">${list.map(card).join("")}</div>
   <p class="lede" style="margin-top:22px">Method: publicly reported AUM only; a fund is never given an invented figure. Confidence follows the ATL scale (90-100 multi-source/official, 70-89 two sources, 40-69 single source, 0-39 speculative). Arctic assets list a holding only where a filing, project shareholder list or fund disclosure names it.</p>
 </main>
@@ -445,6 +485,8 @@ export function fundPage(idRaw: string): string | null {
     <div><dt>Arctic relevance</dt><dd>${esc(f.arctic_relevance)}</dd></div>
     <div><dt>Last verified</dt><dd>${esc(f.last_verified)}</dd></div>
   </dl>
+  <style>${countryAlphaCss()}</style>
+  ${(() => { const a = countryAlphaFor(f.country); return a ? countryAlphaCard(a) : ""; })()}
   <div class="card">
     <h2>Official website and sources</h2>
     <div class="row">

@@ -117,9 +117,9 @@ export function capitalLinkShippingPage(lang: "en" | "el" | "nb" = "en"): Respon
   <h2>${esc(sector)} <span class="when">${date ? esc(date.label) : ""}</span></h2>
   <table><thead><tr><th>Name</th><th>Role</th><th>Company</th><th>Ticker</th><th>City</th></tr></thead><tbody>
   ${people.map((p) => `<tr>
-    <td><a href="https://unicornsmap.com/person/${esc(p.slug)}">${esc(p.name)}</a></td>
+    <td>${p.slug ? `<a href="https://unicornsmap.com/person/${esc(p.slug)}">${esc(p.name)}</a>` : esc(p.name)}</td>
     <td>${esc(p.title)}</td>
-    <td>${p.org ? `<a href="https://unicornsmap.com/company/${esc(p.org_slug)}">${esc(p.org)}</a>` : "—"}</td>
+    <td>${p.org ? (p.org_slug ? `<a href="https://unicornsmap.com/company/${esc(p.org_slug)}">${esc(p.org)}</a>` : esc(p.org)) : "—"}</td>
     <td class="tk">${esc(p.ticker || "\u2014")}</td>
     <td>${esc(p.city)}</td>
   </tr>`).join("")}
@@ -178,7 +178,7 @@ footer{margin-top:34px;color:var(--muted);font-size:13px}nav a{margin-right:14px
 <h2>${esc(t.roster)} <span class="when">${pack.people.length} people · ${pack.orgs.length} organizations</span></h2>
 ${rows}
 ${conflicts.length ? `<div class="warn"><h2>${esc(t.conflicts)}</h2><p>${esc(t.conflictsNote)}</p><ul>${conflicts.map((p) => `<li><strong>${esc(p.name)}</strong> — ${esc(p.source_conflict || "")}</li>`).join("")}</ul></div>` : ""}
-<div class="arctic"><h2>${esc(t.arctic)}</h2><p>${esc(t.arcticNote)}</p></div>
+<div class="arctic"><h2>${esc(t.arctic)}</h2><p>${esc(t.arcticNote)}</p>${lang === "en" ? `<p>ASYAD and Arctic LNG 2 logistics: public reporting links four former ASYAD LNG carriers (Orion, Kosmos, Luch, Merkuriy) to the sanctioned Arctic LNG 2 export chain via the Saam floating storage unit near Murmansk. The UK sanctioned the four vessels on 16 June 2026. The ships were sold in 2026 and reflagged through intermediaries; no Arctic operation is asserted for ASYAD's current fleet.</p><ul><li><a href="https://en.portnews.ru/news/392962">PortNews: UK sanctions 27 ships including LNG carriers Orion, Kosmos, Merkuriy and Luch</a></li><li><a href="https://www.business-standard.com/world-news/russia-expands-lng-dark-fleet-with-four-tankers-to-ramp-up-arctic-exports-126051800198_1.html">Business Standard: Russia expands LNG dark fleet with four tankers</a></li><li><a href="https://www.smmbd.org/russia-linked-lng-carrier-merkuriy-loads-at-arctic-hub-expanding-shadow-fleet-capacity">SMM Bangladesh: Merkuriy loads at Arctic hub</a></li></ul>` : ""}</div>
 <h2>${esc(t.sources)}</h2>
 <ul>${pack.event.sources.map((s) => `<li><a href="${esc(s)}">${esc(s)}</a></li>`).join("")}</ul>
 <footer>Arctic Trade Lanes · ${new Date().getUTCFullYear()} · Data checked 2026-12-11 · City-level pins only · No attendance, AUM or deal asserted.</footer>

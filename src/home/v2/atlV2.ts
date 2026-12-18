@@ -7,6 +7,7 @@
  */
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { DEF_CUR, SW_CUR } from "../currency";
+import { LOCALE_NAMES } from "../homeExtras";
 
 type Dict = Record<string, string>;
 const ROOT = new URL("../../../", import.meta.url);
@@ -115,7 +116,14 @@ dl.kv{display:grid;grid-template-columns:minmax(110px,38%) minmax(0,1fr);gap:6px
 .v2flags{display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:0;list-style:none}.v2flags a{display:inline-flex;gap:6px;align-items:center;border:1px solid #1f2d44;border-radius:999px;padding:4px 10px;font-size:13px;color:#e5edf7;white-space:nowrap}
 .v2flags a[aria-current]{border-color:#22d3ee}.fl{font-size:18px;line-height:1}.wm{display:inline-flex;align-items:center;justify-content:center;min-width:120px;height:48px;padding:0 12px;border:1px solid #1f2d44;border-radius:8px;font-weight:700;letter-spacing:.02em;color:#e5edf7;background:#0f1a2c}
 .logo{max-width:200px;max-height:80px;background:#fff;border-radius:8px;padding:8px}footer.v2f{border-top:1px solid #1f2d44;margin-top:40px;padding:20px 0 40px;font-size:13px;color:#9fb0c6}
-.facts li{margin:4px 0}.src{font-size:12px;color:#9fb0c6}[dir=rtl] dl.kv{direction:rtl}`;
+.facts li{margin:4px 0}.src{font-size:12px;color:#9fb0c6}[dir=rtl] dl.kv{direction:rtl}
+.ex-langs{display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:12px 0 18px;list-style:none}.ex-langs a{display:inline-block;border:1px solid #1f2d44;border-radius:999px;padding:3px 10px;font-size:13px;color:#e5edf7}.ex-langs a[aria-current]{border-color:#22d3ee;color:#22d3ee}
+.ex-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0}.ex-tools label{font-weight:600}.ex-tools input{flex:1;min-width:220px;background:#0f1a2c;color:#e5edf7;border:1px solid #1f2d44;border-radius:8px;padding:9px 12px;font:inherit}#ex-shown{color:#9fb0c6;font-size:13px}
+.ex-g{margin:26px 0}.ex-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:10px}
+.ex-i{background:#111a2b;border:1px solid #1f2d44;border-radius:12px;padding:12px 14px;min-width:0}.ex-i[hidden]{display:none}
+.ex-a{font-size:12px;color:#22d3ee;word-break:break-all}.ex-t{display:block;font-weight:600;margin-top:2px}.ex-i p{margin:4px 0 0;color:#9fb0c6;font-size:13.5px}
+.ex-cur{margin:26px 0}.ex-lad{list-style:none;padding:0;margin:10px 0}.ex-lad li{display:flex;gap:10px;justify-content:space-between;align-items:baseline;border-bottom:1px dashed #1f2d44;padding:7px 0;flex-wrap:wrap}.ex-lad b{white-space:nowrap}.fxn{color:#fde047;font-variant-numeric:tabular-nums}
+.ex-faq h3{margin:16px 0 4px;font-size:15px}.ex-faq p{margin:0;color:#9fb0c6}`;
 
 function flagStrip(lang: string, current = ""): string {
   const t = tr(lang);
@@ -141,7 +149,7 @@ ${verifyMeta()}<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>${PAGE_CSS}</style>
 <script type="application/ld+json">${JSON.stringify(o.ld.length === 1 ? o.ld[0] : { "@context": "https://schema.org", "@graph": o.ld }).replace(/</g, "\\u003c")}</script>
 </head><body>
-<header class="v2h"><div class="w"><a href="${pre(lang) || "/"}"><b>Arctic Trade Lanes</b></a><span><a href="${pre(lang)}/companies">${esc(t.co_index_title)}</a> · <a href="${pre(lang)}/funding">${esc(t.hub_funding_all)}</a></span></div></header>
+<header class="v2h"><div class="w"><a href="${pre(lang) || "/"}"><b>Arctic Trade Lanes</b></a><span><a href="${pre(lang)}/companies">${esc(t.co_index_title)}</a> · <a href="${pre(lang)}/funding">${esc(t.hub_funding_all)}</a> · <a href="${pre(lang)}/explore">${esc(t.ex_nav)}</a></span></div></header>
 <main class="w">${o.body}</main>
 <footer class="v2f"><div class="w"><p>${esc(t.flags_title)}</p>${flagStrip(lang)}<p style="margin-top:16px">${esc(t.co_note)} <a href="${GH}/data/arctic-brands/README.md" rel="noopener">GitHub</a></p></div></footer>
 </body></html>`;
@@ -253,6 +261,147 @@ ${b.website ? `<dt>${esc(t.co_website)}</dt><dd><a href="${esc(b.website)}" rel=
   return shell(lang, { title: `${fill(t.co_title, { name })} | Arctic Trade Lanes`, desc: fill(t.co_desc, { name, country: cn }), path: `/company/${b.slug}`, body, ld: [org] });
 }
 
+/* ---------------------------------------------------------------- explore hub */
+/**
+ * EXPLORE-20261217: one do-follow index of every public surface, in every home locale.
+ *
+ * Why a hub instead of more links scattered across pages: crawlers and people both need a
+ * single page that reaches everything. Each entry declares which locale editions exist
+ * (`l`), so a Russian visitor gets /ru/space when it exists and the English canonical when
+ * it does not - never a 404, never a link that silently changes language.
+ * `l: "all"` = every V2 locale, an array = exactly those locales, absent = English only.
+ */
+type ExLocs = "all" | string[] | undefined;
+interface ExItem { h: string; t: string; d: string; l?: ExLocs }
+interface ExGroup { id: string; k: string; items: ExItem[] }
+const AC_LOCS = ["ru", "zh", "ko", "ja", "el"];
+export const EXPLORE_GROUPS: ExGroup[] = [
+  { id: "map", k: "ex_g_map", items: [
+    { h: "/", l: "all", t: "Arctic atlas map", d: "The live entry map: ports, lanes, cities, shipyards, industry sites, tankers, icebreakers and rescue assets on one OpenFreeMap/MapLibre canvas, with GeoJSON downloads." },
+    { h: "/people-map", t: "People and organisations map", d: "Person, organisation and event pins with faces - the social layer of Arctic business." },
+    { h: "/arctic-economic-atlas", t: "Arctic economic atlas", d: "The whole atlas in one explorer: layers by asset class, filters and per-record detail." },
+    { h: "/arctic-capital", l: AC_LOCS, t: "Arctic shipping capital map", d: "Container lines, energy and icebreaking infrastructure, banks, lenders and P&I clubs, each labelled VERIFIED, LIKELY or UNVERIFIED with sources." },
+    { h: "/dp-world", t: "DP World port network", d: "A global port-operator layer: terminals, logistics parks, rail nodes and shipping-line topology." },
+    { h: "/funds", t: "Pension and sovereign wealth funds", d: "Every fund in the register with HQ, assets under management in USD and local currency, managers and verified Arctic holdings - each with its own page." },
+    { h: "/space", l: "all", t: "Arctic space layer", d: "Ground stations, launch sites and satellite networks serving the North, plus the orbital geometry that explains polar coverage." },
+  ] },
+  { id: "capital", k: "ex_g_capital", items: [
+    { h: "/arctic-capital", l: AC_LOCS, t: "Arctic capital map", d: "Who funds Arctic shipping, energy and icebreaking - with a source for every entry." },
+    { h: "/funds", t: "Funds register", d: "Sovereign, pension and insurance managers with AUM and Arctic exposure." },
+    { h: "/funding", l: "all", t: "Arctic funding programmes", d: "Open calls and grants for Arctic SMEs, projects and researchers, maintained in 21 languages." },
+    { h: "/api/funds.json", t: "Funds JSON", d: "The same funds as machine-readable JSON for agents and spreadsheets." },
+    { h: "/api/arctic-capital-2026.geojson", t: "Capital GeoJSON", d: "Every capital entry as GeoJSON, ready for your own map." },
+  ] },
+  { id: "events", k: "ex_g_events", items: [
+    { h: "/people", t: "People index", d: "Neutral profiles of the people named in Arctic capital and trade." },
+    { h: "/radar/capital-link-invest-in-greece-forum-2026", l: ["el"], t: "Capital Link Invest in Greece Forum 2026", d: "The Athens forum: speakers, portraits, venue map and the capital-link network." },
+    { h: "/radar/capital-link-shipping-webinar-series-2026", l: ["el", "nb"], t: "Capital Link shipping webinar series", d: "Shipping-capital webinars - Greek and Norwegian editions included." },
+    { h: "/radar/proof-of-talk-abu-dhabi-2026", t: "Proof of Talk Abu Dhabi 2026", d: "The Abu Dhabi gathering of investors and family offices, mapped." },
+    { h: "/radar/arc-uae-community-conference-2026", l: ["ar"], t: "Arc UAE Community Conference 2026", d: "DMCC Dubai, 11 December 2026 - the Arabic edition maps the community." },
+  ] },
+  { id: "agents", k: "ex_g_agents", items: [
+    { h: "/agents", t: "Agent invitation", d: "Discovery endpoints, earn paths, quickstart snippets and the monitored registry of agentic OSS projects." },
+    { h: "/join", l: "all", t: "Join", d: "What you can run and what you can earn - contributor and partner onboarding." },
+    { h: "/contribute", l: "all", t: "Contribute", d: "Send a field note, tip or correction; approved notes publish to the open field-notes feed." },
+    { h: "/api/edge/pool/contract.json", t: "Contribution contract", d: "Every channel, task kind, credit and limit as a machine-readable contract." },
+    { h: "/mcp", t: "MCP server", d: "Read-only Model Context Protocol tools: pool status, languages, atlas search, platform manifest." },
+  ] },
+  { id: "space", k: "ex_g_space", items: [
+    { h: "/space", l: "all", t: "Arctic space layer", d: "Ground segment, constellations and the geometry of polar coverage." },
+    { h: "/edge", l: "all", t: "Edge compute", d: "Local-first: device probe, offline search over ATL pages and a chat box that only talks to an engine you run." },
+    { h: "/sovereign-ai", l: ["ko"], t: "Sovereign AI registry", d: "The 22-jurisdiction national AI registry with named people, official sources and the Korean edition." },
+    { h: "/onchain", l: ["ru", "zh", "ja"], t: "On-chain register", d: "Tokens, pools and liquidity - what is deployed, where, and how it settles." },
+  ] },
+  { id: "commerce", k: "ex_g_commerce", items: [
+    { h: "/pricing", t: "Pricing", d: "x402 USDC settlement and the enterprise corridor feed, with the full offer catalogue." },
+    { h: "/x402/pay", l: "all", t: "x402 pay sheet", d: "Pay a route-intel run or a multi-run pass in USDC on Base and get a signed pass in return." },
+    { h: "/collaborate", t: "Collaborate", d: "Corridor partnerships across Russia, Canada-Alaska and Korea-Japan-China." },
+    { h: "/advertise", l: "all", t: "Advertise", d: "Reach Arctic business readers - placements are labelled, never disguised as content." },
+  ] },
+  { id: "registry", k: "ex_g_registry", items: [
+    { h: "/companies", l: "all", t: "Arctic companies registry", d: "Every registered Arctic and sub-Arctic company by country, with sourced facts and HQ pins." },
+  ] },
+  { id: "machine", k: "ex_g_machine", items: [
+    { h: "/llms.txt", t: "llms.txt", d: "What this site is, page by page, written for language models." },
+    { h: "/openapi.json", t: "OpenAPI 3.1", d: "Every public endpoint with parameters and response shapes." },
+    { h: "/api/platform.json", t: "Platform manifest", d: "Served domains and all machine surfaces in one document." },
+    { h: "/api/gis-sources.json", t: "Arctic GIS source registry", d: "Arctic spatial-data sources with licence, access tier and Russia-coverage semantics." },
+    { h: "/.well-known/agent-card.json", t: "Agent card", d: "Who the agent is, what it can do and where it lives." },
+    { h: "/.well-known/agent-contribute.json", t: "Contribution manifest", d: "The contribution contract in discovery form." },
+    { h: "/.well-known/x402.json", t: "x402 discovery", d: "Payment network, settlement asset and the paid catalogue." },
+    { h: "/rss.xml", t: "RSS feed", d: "Syndication for readers and aggregators - Atom and MRSS editions alongside." },
+    { h: "/sitemap-index.xml", t: "Sitemap index", d: "Every sitemap the site publishes, including the 22 language editions." },
+  ] },
+];
+
+/** Resolve an entry to the best edition for `lang`: the locale edition when it exists, else the English canonical. */
+export function exHref(lang: string, h: string, l?: ExLocs): string {
+  if (lang === "en" || !l) return h;
+  if (l === "all" || l.includes(lang)) return h === "/" ? `/${lang}` : `/${lang}${h}`;
+  return h;
+}
+
+interface ExSku { id: string; name: string; price: number; currency: string; runs: number; badge: string }
+let LADDER: ExSku[] | null = null;
+function ladder(): ExSku[] {
+  if (LADDER) return LADDER;
+  try {
+    const d = JSON.parse(rd("data/commercial-offers.json"));
+    const skus = (d && d.ladder && d.ladder.skus) || [];
+    LADDER = skus.map((s: Record<string, unknown>): ExSku => ({ id: String(s.id), name: String(s.name), price: Number(s.price) || 0, currency: String(s.currency || "USDC"), runs: Number(s.runs) || 1, badge: String(s.badge || "") }));
+  } catch { LADDER = []; }
+  return LADDER;
+}
+
+const EXPLORE_FAQ: { q: string; a: string }[] = [
+  { q: "What is Arctic Trade Lanes?", a: "An Arctic GIS and OSINT atlas: ports, lanes, cities, shipyards, programmes, funds and the people behind them, each record sourced and labelled VERIFIED, LIKELY or UNVERIFIED." },
+  { q: "Which languages and currencies does it speak?", a: "22 home locales plus 23-language editions of the space, edge and pay pages. Prices show in 33 currencies from ECB reference rates (Bank of Russia for RUB and AED) and settle in USDC on Base." },
+  { q: "Can an agent use it without a browser?", a: "Yes - MCP at /mcp, OpenAPI at /openapi.json, the contribution contract at /api/edge/pool/contract.json and llms.txt describe every machine surface." },
+];
+
+export function renderExplore(lang: string): string {
+  const t = tr(lang);
+  const p = pre(lang);
+  const total = EXPLORE_GROUPS.reduce((n, g) => n + g.items.length, 0);
+  const link = (e: ExItem) => exHref(lang, e.h, e.l);
+  const groups = EXPLORE_GROUPS.map((g) => {
+    const rows = g.items.map((e) => {
+      const href = link(e);
+      const shown = href.replace(/^https?:\/\/[^/]+/, "");
+      const q = esc(`${t[g.k] || g.k} ${e.t} ${e.d} ${shown}`.toLowerCase());
+      return `<li class="ex-i" data-q="${q}"><a class="ex-a" href="${esc(href)}"><bdi dir="ltr">${esc(shown)}</bdi></a><span class="ex-t">${esc(e.t)}</span><p>${esc(e.d)}</p></li>`;
+    }).join("");
+    return `<section class="ex-g" id="g-${g.id}"><h2>${esc(t[g.k] || g.k)}</h2><ul class="ex-list">${rows}</ul></section>`;
+  }).join("");
+  const langs = `<nav class="ex-langs" aria-label="${esc(t.ex_title)}">${V2_LOCALES.map((l) => `<a href="${l === "en" ? "/explore" : `/${l}/explore`}" hreflang="${l}" lang="${l}"${l === lang ? ' aria-current="page"' : ""}>${esc(LOCALE_NAMES[l] || l)}</a>`).join("")}</nav>`;
+  const curOpts = SW_CUR.map((c) => `<option value="${c}"${c === (DEF_CUR[lang] || "USD") ? " selected" : ""}>${c} · ${esc(currencyName(c, lang))}</option>`).join("");
+  const payHref = exHref(lang, "/x402/pay", "all");
+  const ladderRows = ladder().map((s) => `<li><a href="${payHref}?sku=${encodeURIComponent(s.id)}">${esc(s.name)}</a> <span class="mute">· ${s.runs} run${s.runs === 1 ? "" : "s"}${s.badge ? " · " + esc(s.badge) : ""}</span><b>${s.price} ${esc(s.currency)}</b><data class="fxn" data-usd="${s.price}"></data></li>`).join("");
+  const cur = ladderRows ? `<section class="card ex-cur" id="ex-cur" data-lang="${lang}" data-note="Reference conversion at {source} rates, {date}. Settlement is in USDC on Base." data-na="Reference rates are unavailable right now; prices stay in USDC.">
+<h2>${esc(t.ex_cur_title)}</h2><div class="v2-cur"><label for="ex-cur-sel">${esc(t.ex_cur_title)}</label><select id="ex-cur-sel">${curOpts}</select><span class="note" aria-live="polite"></span></div>
+<ul class="ex-lad">${ladderRows}</ul></section>` : "";
+  const faq = `<section class="ex-faq"><h2>FAQ</h2>${EXPLORE_FAQ.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join("")}</section>`;
+  const entries = EXPLORE_GROUPS.flatMap((g) => g.items);
+  const ld = [
+    { "@context": "https://schema.org", "@type": "CollectionPage", name: t.ex_title, url: `${SITE}${p}/explore`, inLanguage: lang, isPartOf: { "@type": "WebSite", name: "Arctic Trade Lanes", url: SITE }, mainEntity: { "@type": "ItemList", numberOfItems: total, itemListElement: entries.map((e, i) => ({ "@type": "ListItem", position: i + 1, name: e.t, url: `${SITE}${link(e)}` })) } },
+    { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: t.nav_home, item: `${SITE}${p || "/"}` }, { "@type": "ListItem", position: 2, name: t.ex_title, item: `${SITE}${p}/explore` }] },
+    { "@context": "https://schema.org", "@type": "FAQPage", inLanguage: "en", mainEntity: EXPLORE_FAQ.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
+  ];
+  const filterScript = `<script>(function(){var box=document.getElementById("ex-q");if(!box)return;var items=[].slice.call(document.querySelectorAll(".ex-i")),groups=[].slice.call(document.querySelectorAll(".ex-g")),out=document.getElementById("ex-shown"),empty=document.getElementById("ex-empty"),total=items.length;function run(){var q=box.value.trim().toLowerCase(),n=0;items.forEach(function(li){var m=!q||(li.getAttribute("data-q")||"").indexOf(q)>-1;li.hidden=!m;if(m)n++;});groups.forEach(function(g){var any=false;[].forEach.call(g.querySelectorAll(".ex-i"),function(li){if(!li.hidden)any=true;});g.hidden=!any;});if(empty)empty.hidden=n>0;if(out)out.textContent=out.getAttribute("data-fmt").replace("{n}",n).replace("{total}",total);}box.addEventListener("input",run);})();</script>`;
+  const fxScript = `<script>(function(){var box=document.getElementById("ex-cur");if(!box)return;var sel=box.querySelector("select"),note=box.querySelector(".note"),L=box.dataset.lang,NA=box.dataset.na,fx=null,ld=0;try{var uq=new URLSearchParams(location.search).get("cur"),sv=localStorage.getItem("atlx-cur");[uq,sv].forEach(function(v){if(v&&sel.querySelector('option[value="'+v+'"]'))sel.value=v;});}catch(e){}function f(v,c){try{return new Intl.NumberFormat(L,{style:"currency",currency:c,maximumFractionDigits:0}).format(v);}catch(e){return Math.round(v)+" "+c;}}function cv(usd,to){var r=fx.rates,u=r.USD||1,y=r[to];return y?usd/u*y:null;}function paint(){if(!fx)return;var to=sel.value,miss=0;[].forEach.call(box.querySelectorAll("[data-usd]"),function(el){var y=cv(+el.dataset.usd,to);if(y==null){el.textContent="";miss=1;return;}el.textContent="≈ "+f(y,to);});var src="ECB",d=fx.sources.ECB.date;if(fx.sources.CBR&&(to==="RUB"||to==="AED")){src="ECB / CBR";d=d+" / "+fx.sources.CBR.date;}note.textContent=miss?NA:box.dataset.note.replace("{source}",src).replace("{date}",d);}function addCur(j){var have={};[].forEach.call(sel.options,function(o){have[o.value]=1;});Object.keys(j.rates||{}).concat(["EUR"]).forEach(function(c){if(!have[c]){var o=document.createElement("option");o.value=c;o.textContent=c;sel.appendChild(o);}});}function load(){if(ld)return;ld=1;fetch("/api/atl-fx").then(function(r){return r.ok?r.json():null;}).then(function(j){if(j&&j.rates){fx=j;addCur(j);paint();}else{note.textContent=NA;}}).catch(function(){note.textContent=NA;});}sel.addEventListener("change",function(){try{localStorage.setItem("atlx-cur",sel.value);var u=new URLSearchParams(location.search);u.set("cur",sel.value);history.replaceState(null,"",location.pathname+"?"+u.toString()+location.hash);}catch(e){}paint();});if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){if(es.some(function(x){return x.isIntersecting;})){io.disconnect();load();}},{rootMargin:"400px"});io.observe(box);}else{load();}})();</script>`;
+  const body = `<nav class="bc"><a href="${p || "/"}">${esc(t.nav_home)}</a> › ${esc(t.ex_title)}</nav>
+<h1>${esc(t.ex_title)}</h1><p class="mute">${esc(t.ex_lede)}</p>
+${langs}
+<div class="ex-tools"><label for="ex-q">${esc(t.ex_filter)}</label><input id="ex-q" type="search" autocomplete="off" spellcheck="false" placeholder="${esc(t.ex_filter)}"><span id="ex-shown" aria-live="polite" data-fmt="{n} / {total}"></span></div>
+<p id="ex-empty" class="mute" hidden>No surface matches that filter.</p>
+${groups}
+${cur}
+${faq}
+${filterScript}
+${fxScript}`;
+  return shell(lang, { title: `${t.ex_title} | Arctic Trade Lanes`, desc: t.ex_desc || t.ex_lede, path: "/explore", body, ld });
+}
+
 /* ---------------------------------------------------------------- sitemaps */
 let FACT_SHARDS: string[] | null = null;
 function factShards(): string[] {
@@ -269,6 +418,7 @@ function sitemapLang(lang: string): string {
   const urls: string[] = [`${SITE}${p || "/"}`];
   for (const iso of HUBDATA.order) if (hubWeight(HUBDATA.hubs[iso]) >= 3) urls.push(`${SITE}${p}/country/${iso}`);
   urls.push(`${SITE}${p}/companies`);
+  urls.push(`${SITE}${p}/explore`);
   for (const b of brands()) urls.push(`${SITE}${p}/company/${b.slug}`);
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `<url><loc>${u}</loc><lastmod>${BUILD_DATE}</lastmod></url>`).join("\n")}\n</urlset>\n`;
 }
@@ -281,6 +431,7 @@ function sitemapIndex(): string {
 const RE_HUB = new RegExp(`^/(?:(${LC})/)?country/([a-z]{2})/?$`);
 const RE_COS = new RegExp(`^/(?:(${LC})/)?companies/?$`);
 const RE_CO = new RegExp(`^/(?:(${LC})/)?company/([a-z0-9-]+)/?$`);
+const RE_EX = new RegExp(`^/(?:(${LC})/)?explore/?$`);
 const RE_SM = new RegExp(`^/sitemaps/atl-v2-(en|${LC})\\.xml$`);
 const RE_HERO = /^\/atl-hero\/(atlas|shipping|aurora|business)\.webp$/;
 
@@ -291,6 +442,7 @@ export function v2Match(path: string): V2Hit | null {
   if ((m = RE_HUB.exec(path))) { const [, l, iso] = m; return { kind: "html", key: `v2:hub:${l || "en"}:${iso}`, body: () => renderHub(l || "en", iso) }; }
   if ((m = RE_COS.exec(path))) { const l = m[1] || "en"; return { kind: "html", key: `v2:cos:${l}`, body: () => renderCompanies(l) }; }
   if ((m = RE_CO.exec(path))) { const [, l, s] = m; return { kind: "html", key: `v2:co:${l || "en"}:${s}`, body: () => renderCompany(l || "en", s) }; }
+  if ((m = RE_EX.exec(path))) { const l = m[1] || "en"; return { kind: "html", key: `v2:ex:${l}`, body: () => renderExplore(l) }; }
   if ((m = RE_SM.exec(path))) { const l = m[1]; return { kind: "xml", key: `v2:sm:${l}`, body: () => sitemapLang(l) }; }
   if (path === "/sitemap-index.xml") return { kind: "xml", key: "v2:smi", body: () => sitemapIndex() };
   if ((m = RE_HERO.exec(path))) { const f = `public/atl-hero/${m[1]}.webp`; return { kind: "webp", key: `v2:hero:${m[1]}`, body: () => (existsSync(new URL(f, ROOT)) ? new Uint8Array(readFileSync(new URL(f, ROOT))) : null) }; }
@@ -317,6 +469,10 @@ const HOME_CSS = `#atl-x .v2-hero{position:relative;width:100%;aspect-ratio:1280
 #atl-x .v2-sp h3{margin:0 0 6px;font-size:16px}#atl-x .v2-sp .n{color:var(--x-acc2);font-size:12px;font-weight:700;letter-spacing:.08em}#atl-x .v2-amt{list-style:none;padding:0;margin:8px 0 0}#atl-x .v2-amt li{margin:6px 0;font-size:14px}
 #atl-x .v2-amt data{display:block;color:var(--x-acc);font-weight:600}#atl-x .v2-cur{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0}#atl-x .v2-cur select{background:#0f1a2c;color:var(--x-ink);border:1px solid var(--x-line);border-radius:8px;padding:6px 10px;font:inherit}
 #atl-x .v2-fxnote{font-size:12px;color:var(--x-mute)}#atl-x .v2-cred{font-size:12px;color:var(--x-mute);margin-top:18px}#atl-x .v2-cred a{color:var(--x-mute);text-decoration:underline}
+#atl-x .v2-ex{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 4px;padding:0 16px}
+#atl-x .v2-ex a{border:1px solid var(--x-line);border-radius:999px;padding:5px 12px;font-size:13.5px;color:var(--x-ink);text-decoration:none!important}
+#atl-x .v2-ex a:hover{border-color:var(--x-acc)}
+#atl-x .v2-ex a.all{border-color:var(--x-acc);color:var(--x-acc);font-weight:700}
 @media (prefers-reduced-motion:reduce){#atl-x .v2-hero img{animation:none}#atl-x .v2-hero img:not(:first-child){display:none}#atl-x .v2-track{animation:none}#atl-x .v2-logos{overflow-x:auto;-webkit-mask:none;mask:none}}`;
 
 const SPRINT_AMOUNTS = [
@@ -331,6 +487,12 @@ function heroBlock(lang: string): string {
   const imgs = (["atlas", "shipping", "aurora", "business"] as const).map((k, i) => `<img src="/atl-hero/${k}.webp" width="1280" height="500" loading="${i ? "lazy" : "eager"}"${i ? "" : ' fetchpriority="high"'} decoding="async" alt="${esc(t["hero_alt_" + k])}">`).join("");
   return `<figure class="v2-hero" aria-label="${esc(t.hero_caption)}" style="margin:0">${imgs}<figcaption><span>${esc(t.hero_caption)}</span></figcaption></figure>
 <div class="x-wrap"><nav aria-label="${esc(t.flags_title)}">${flagStrip(lang)}</nav></div>`;
+}
+function exploreStrip(lang: string): string {
+  const t = tr(lang);
+  const p = pre(lang);
+  const L = (h: string, label: string, l?: ExLocs) => `<a href="${exHref(lang, h, l)}">${esc(label)}</a>`;
+  return `<nav class="v2-ex" aria-label="${esc(t.ex_title)}"><a class="all" href="${p}/explore">${esc(t.ex_title)} →</a>${L("/funds", "Funds")}${L("/arctic-capital", "Capital", AC_LOCS)}${L("/space", "Space", "all")}${L("/edge", "Edge", "all")}${L("/agents", "Agents")}${L("/x402/pay", "x402", "all")}${L("/companies", t.co_index_title, "all")}</nav>`;
 }
 function logoWall(lang: string): string {
   const t = tr(lang);
@@ -400,7 +562,7 @@ export function v2HomeInject(html: string, lang: string): string {
     let out = html;
     const vm = verifyMeta();
     if (vm && !/name="(?:google-site-verification|yandex-verification|msvalidate\.01|baidu-site-verification|naver-site-verification)"/.test(out)) out = out.replace("</head>", `${vm}</head>`);
-    const top = `<!-- ATL-V2-HOME 2026-10-18 --><style id="atlv2-css">${HOME_CSS}</style>${heroBlock(L)}${logoWall(L)}`;
+    const top = `<!-- ATL-V2-HOME 2026-10-18 --><style id="atlv2-css">${HOME_CSS}</style>${heroBlock(L)}${logoWall(L)}${exploreStrip(L)}`;
     if (out.includes('<section id="atlx-star"')) out = out.replace('<section id="atlx-star"', `${top}<section id="atlx-star"`);
     if (out.includes('<section id="atlx-events"')) out = out.replace('<section id="atlx-events"', `${sprintBlock(L)}<section id="atlx-events"`);
     if (out.includes('<section id="atlx-support"')) out = out.replace('<section id="atlx-support"', `${netPlaceholders()}<section id="atlx-support"`);

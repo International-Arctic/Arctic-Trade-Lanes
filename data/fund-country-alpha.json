@@ -1,0 +1,784 @@
+[
+  {
+    "country": "Canada",
+    "iso2": "CA",
+    "native_name": "Canada",
+    "languages": [
+      {
+        "code": "en-CA",
+        "name": "English",
+        "native": "English"
+      },
+      {
+        "code": "fr-CA",
+        "name": "French",
+        "native": "Français"
+      }
+    ],
+    "currency": {
+      "code": "CAD",
+      "symbol": "$",
+      "name": "Canadian dollar",
+      "native": "dollar canadien"
+    },
+    "leader": {
+      "name": "Mark Carney",
+      "title": "Prime Minister of Canada",
+      "since": "2025-03",
+      "source": "https://en.wikipedia.org/wiki/Premiership_of_Mark_Carney"
+    },
+    "plans": [
+      {
+        "title": "Arctic and Northern Policy Framework (ANPF)",
+        "window": "2019-2030",
+        "summary": "Co-developed with Indigenous and territorial partners, it guides federal Arctic and northern policy to 2030 and beyond through eight goals and 67 objectives covering people, economic development, infrastructure and the environment.",
+        "source": "https://www.rcaanc-cirnac.gc.ca/eng/1560523306861/1560523330587"
+      },
+      {
+        "title": "Canada's Arctic Foreign Policy (AFP)",
+        "window": "from 2024",
+        "summary": "Released on 6 December 2024, Global Affairs Canada's Arctic diplomacy policy rests on four pillars: asserting sovereignty, pragmatic diplomacy, Arctic governance and multilateral leadership, and inclusive Arctic diplomacy. It supplements the ANPF's international chapter and includes a commitment to conserve 30% of Canada's lands and oceans by 2030.",
+        "source": "https://international.canada.ca/en/global-affairs/corporate/reports/environmental-assessments/arctic-foreign-policy/memorandum-cabinet-2024"
+      }
+    ],
+    "flag": "🇨🇦"
+  },
+  {
+    "country": "China",
+    "iso2": "CN",
+    "native_name": "中国",
+    "languages": [
+      {
+        "code": "cmn",
+        "name": "Mandarin Chinese",
+        "native": "普通话"
+      }
+    ],
+    "currency": {
+      "code": "CNY",
+      "symbol": "¥",
+      "name": "Chinese yuan (renminbi)",
+      "native": "人民币"
+    },
+    "leader": {
+      "name": "Xi Jinping",
+      "title": "General Secretary of the Communist Party of China and President of the People's Republic of China",
+      "since": "2012",
+      "source": "https://english.www.gov.cn/news/topnews/202303/10/content_WS640b5070c6d0a757729e7f51.html"
+    },
+    "plans": [
+      {
+        "title": "Outline of the 15th Five-Year Plan (2026-2030) for National Economic and Social Development",
+        "window": "2026-2030",
+        "summary": "Approved by the National People's Congress on 12 March 2026, it sets goals for high-quality development, innovation, public well-being, the green transition and security through 2030.",
+        "source": "https://en.spp.gov.cn/2026-03/12/c_1167953.htm"
+      },
+      {
+        "title": "China's Arctic Policy (Polar Silk Road)",
+        "window": "2018-ongoing",
+        "summary": "White paper issued by the State Council Information Office on 26 January 2018, describing China as a 'near-Arctic state' and setting goals to understand, protect, develop and participate in the governance of the Arctic, including building the Polar Silk Road shipping routes.",
+        "source": "https://english.mee.gov.cn/Resources/publications/Whitep/202101/t20210126_818799.shtml"
+      }
+    ],
+    "flag": "🇨🇳"
+  },
+  {
+    "country": "Denmark",
+    "iso2": "DK",
+    "native_name": "Danmark",
+    "languages": [
+      {
+        "code": "da-DK",
+        "name": "Danish",
+        "native": "Dansk"
+      }
+    ],
+    "currency": {
+      "code": "DKK",
+      "symbol": "kr",
+      "name": "Danish krone",
+      "native": "dansk krone"
+    },
+    "leader": {
+      "name": "Mette Frederiksen",
+      "title": "Prime Minister (statsminister)",
+      "since": "2019-06",
+      "source": "https://www.dw.com/en/denmark-ratifies-security-deal-with-us-and-greenland/a-79988989"
+    },
+    "plans": [
+      {
+        "title": "Danish Defence Agreement 2024–2033",
+        "window": "2024-2033",
+        "summary": "A ten-year cross-party defence agreement with a 10-year planning horizon; its Second Agreement on the Arctic and North Atlantic strengthens surveillance, sovereignty assertion and operational capability in the Arctic and North Atlantic together with Greenland and the Faroe Islands.",
+        "source": "https://www.fmn.dk/en/topics/agreements-and-economi/2024-2033-danish-defence-agreement"
+      }
+    ],
+    "flag": "🇩🇰"
+  },
+  {
+    "country": "Faroe Islands",
+    "iso2": "FO",
+    "native_name": "Føroyar",
+    "languages": [
+      {
+        "code": "fo",
+        "name": "Faroese",
+        "native": "Føroyskt"
+      },
+      {
+        "code": "da",
+        "name": "Danish",
+        "native": "Dansk"
+      }
+    ],
+    "currency": {
+      "code": "DKK",
+      "symbol": "kr",
+      "name": "Faroese króna (Danish krone)",
+      "native": "føroysk króna"
+    },
+    "leader": {
+      "name": "Beinir Johannesen",
+      "title": "Løgmaður (Prime Minister of the Faroe Islands)",
+      "since": "2026-04",
+      "source": "https://www.lms.fo"
+    },
+    "plans": [
+      {
+        "title": "National Security Policy for the Faroe Islands",
+        "window": "from 2024",
+        "summary": "Parliamentary resolution adopted by the Løgting on 16 May 2024. It sets out Faroese democratic control over security and defence matters, an active role in allied activities in the North Atlantic, and alignment of security and defence work with civilian protection, resilience and emergency preparedness.",
+        "source": "https://www.government.fo/en/foreign-relations/national-security-policy"
+      },
+      {
+        "title": "100% green electricity by 2030",
+        "window": "to 2030",
+        "summary": "The Faroe Islands aim for 100% green electricity by 2030; the target is shared and supported by the Faroese Government and is tied to the Paris Agreement.",
+        "source": "https://www.faroeislands.fo/economy-business/energy"
+      }
+    ],
+    "flag": "🇫🇴"
+  },
+  {
+    "country": "Finland",
+    "iso2": "FI",
+    "native_name": "Suomi",
+    "languages": [
+      {
+        "code": "fi-FI",
+        "name": "Finnish",
+        "native": "Suomi"
+      },
+      {
+        "code": "sv-FI",
+        "name": "Swedish",
+        "native": "Svenska"
+      },
+      {
+        "code": "se-FI",
+        "name": "Northern Sami",
+        "native": "Davvisámegiella"
+      }
+    ],
+    "currency": {
+      "code": "EUR",
+      "symbol": "€",
+      "name": "Euro",
+      "native": "euro"
+    },
+    "leader": {
+      "name": "Petteri Orpo",
+      "title": "Prime Minister (pääministeri/statsminister)",
+      "since": "2023-06",
+      "source": "https://www.dw.com/en/ukraine-updates-zelenskyy-finnish-pm-host-civil-defense-summit/live-80164143"
+    },
+    "plans": [
+      {
+        "title": "Finland's Strategy for Arctic Policy",
+        "window": "to-2030",
+        "summary": "The national Arctic strategy approved in June 2021, in force until 2030, with four priorities: climate change mitigation and adaptation; inhabitants' wellbeing and Sámi rights; Arctic expertise, livelihoods and research; and infrastructure and logistics.",
+        "source": "https://um.fi/finland-s-activities-in-antarctica"
+      },
+      {
+        "title": "Finland's Arctic Foreign and Security Policy (policy document)",
+        "summary": "A November 2025 document complementing the 2021 Arctic strategy and the 2024 foreign and security policy report, targeting a stable and secure Arctic under international law and strengthening NATO deterrence and defence in the region with Nordic allies, Canada, the United States and the EU.",
+        "source": "https://julkaisut.valtioneuvosto.fi/server/api/core/bitstreams/ea0b0ac5-2fda-4913-9776-72a1e483e032/content",
+        "window": ""
+      }
+    ],
+    "flag": "🇫🇮"
+  },
+  {
+    "country": "Greenland",
+    "iso2": "GL",
+    "native_name": "Kalaallit Nunaat",
+    "languages": [
+      {
+        "code": "kl",
+        "name": "Greenlandic (Kalaallisut)",
+        "native": "Kalaallisut"
+      },
+      {
+        "code": "da",
+        "name": "Danish",
+        "native": "Dansk"
+      }
+    ],
+    "currency": {
+      "code": "DKK",
+      "symbol": "kr",
+      "name": "Danish krone",
+      "native": "dansk krone"
+    },
+    "leader": {
+      "name": "Jens-Frederik Nielsen",
+      "title": "Premier of Greenland (Chairman of Naalakkersuisut)",
+      "since": "2025-03",
+      "source": "https://worldfactbookarchive.org/archive/2025/GL"
+    },
+    "plans": [
+      {
+        "title": "Nothing about us without us – Greenland's Foreign, Security and Defence Policy 2024-2033",
+        "window": "2024-2033",
+        "summary": "Greenland's first foreign, security and defence strategy, approved by Inatsisartut in February 2024. It stresses keeping the Arctic a low-tension region, seeks trade and investment from like-minded partners, and commits to drafting an investment-screening law.",
+        "source": "https://www.cgai.ca/greenland_gets_its_own_strategy_for_foreign_security_and_defence_policy_nothing_about_us_without_us"
+      },
+      {
+        "title": "Greenland Mineral Resources Strategy 2025-2029",
+        "window": "2025-2029",
+        "summary": "Naalakkersuisut's five-year minerals strategy aims to attract international investment, expand international cooperation, strengthen education and local recruitment in the sector, and grow the small-scale mining sector.",
+        "source": "https://naalakkersuisut.gl/-/media/nyheder/2025/01/3101_ny_raastofstrategi/greenland-mineral-resources-strategy-2025-2029.pdf"
+      }
+    ],
+    "flag": "🇬🇱"
+  },
+  {
+    "country": "Iceland",
+    "iso2": "IS",
+    "native_name": "Ísland",
+    "languages": [
+      {
+        "code": "is-IS",
+        "name": "Icelandic",
+        "native": "Íslenska"
+      }
+    ],
+    "currency": {
+      "code": "ISK",
+      "symbol": "kr",
+      "name": "Icelandic króna",
+      "native": "íslensk króna"
+    },
+    "leader": {
+      "name": "Kristrún Frostadóttir",
+      "title": "Prime Minister (forsætisráðherra)",
+      "since": "2024-12",
+      "source": "https://www.icelandreview.com/news/kristun-china-visit-january-2027"
+    },
+    "plans": [
+      {
+        "title": "Iceland's Policy on Matters Concerning the Arctic Region (Parliamentary Resolution 24/151)",
+        "summary": "A parliamentary resolution adopted in 2021 setting Iceland's Arctic policy emphasising climate change, environmental protection, natural resources, navigation, social development, indigenous peoples' rights and cooperation with other states, while asserting Iceland's position as an Arctic coastal state.",
+        "source": "https://www.government.is/library/01-Ministries/Ministry-for-Foreign-Affairs/PDF-skjol/Arctic%20Policy_WEB.pdf",
+        "window": ""
+      }
+    ],
+    "flag": "🇮🇸"
+  },
+  {
+    "country": "Japan",
+    "iso2": "JP",
+    "native_name": "日本",
+    "languages": [
+      {
+        "code": "ja",
+        "name": "Japanese",
+        "native": "日本語"
+      }
+    ],
+    "currency": {
+      "code": "JPY",
+      "symbol": "¥",
+      "name": "Japanese yen",
+      "native": "日本円"
+    },
+    "leader": {
+      "name": "Sanae Takaichi",
+      "title": "Prime Minister of Japan (Naikaku Sōri Daijin)",
+      "since": "2025-10",
+      "source": "https://japan.kantei.go.jp/105/actions/202612/index.html"
+    },
+    "plans": [
+      {
+        "title": "Japan's Arctic Policy",
+        "window": "2015-ongoing",
+        "summary": "Adopted by the Headquarters for Ocean Policy on 16 October 2015 as Japan's first comprehensive Arctic policy, it promotes research and development, international cooperation and sustainable use of the Arctic, grounded in science and technology.",
+        "source": "https://www8.cao.go.jp/ocean/english/arctic/pdf/japans_ap_e.pdf"
+      },
+      {
+        "title": "Defense Buildup Program (FY2027-2031)",
+        "window": "2027-2031",
+        "summary": "Announced by Prime Minister Takaichi on 11 December 2026, it allocates 66.3 trillion yen (about $413 billion) to defence for FY2027-2031, up from 43 trillion yen for the current FY2023-2027 programme.",
+        "source": "https://asia.nikkei.com/politics/defense/japan-ramps-5-year-defense-budget-to-413bn-under-dual-us-china-pressure"
+      }
+    ],
+    "flag": "🇯🇵"
+  },
+  {
+    "country": "Kuwait",
+    "iso2": "KW",
+    "native_name": "الكويت",
+    "languages": [
+      {
+        "code": "ar",
+        "name": "Arabic",
+        "native": "العربية"
+      }
+    ],
+    "currency": {
+      "code": "KWD",
+      "symbol": "د.ك",
+      "name": "Kuwaiti dinar",
+      "native": "دينار كويتي"
+    },
+    "leader": {
+      "name": "Mishal Al-Ahmad Al-Jaber Al-Sabah",
+      "title": "Emir of Kuwait",
+      "since": "2023-12",
+      "source": "https://www.arabnews.com/saudi-arabia/kuwaits-sheikh-meshal-arrives-in-saudi-arabia-on-first-official-visit-as-emir-2450681"
+    },
+    "plans": [
+      {
+        "title": "Kuwait Vision 2035 (New Kuwait)",
+        "window": "to-2035",
+        "summary": "Kuwait's national development plan, launched in 2017 around seven pillars, aiming to transform the country into a regional financial, commercial and cultural hub by 2035 with a diversified, private-sector-led economy.",
+        "source": "https://www.newkuwait.gov.kw/defaultlang.aspx?lang=2&pagename=L2hvbWUuYXNweA%3D%3D"
+      }
+    ],
+    "flag": "🇰🇼"
+  },
+  {
+    "country": "Netherlands",
+    "iso2": "NL",
+    "native_name": "Nederland",
+    "languages": [
+      {
+        "code": "nl-NL",
+        "name": "Dutch",
+        "native": "Nederlands"
+      },
+      {
+        "code": "fy-NL",
+        "name": "West Frisian",
+        "native": "Frysk"
+      }
+    ],
+    "currency": {
+      "code": "EUR",
+      "symbol": "€",
+      "name": "Euro",
+      "native": "euro"
+    },
+    "leader": {
+      "name": "Rob Jetten",
+      "title": "Prime Minister (Minister-President) of the Netherlands",
+      "since": "2026-02",
+      "source": "https://nltimes.nl/2026/08/13/78-dutch-voters-expect-jetten-cabinet-collapse-61-want-new-elections"
+    },
+    "plans": [
+      {
+        "title": "Polar Strategy 2026-2030",
+        "window": "2026-2030",
+        "summary": "The Dutch government's strategy for the Arctic and Antarctica, succeeding the 2021-2025 strategy. It stresses security and stability in the Arctic (NATO's northern flank, exercises, cooperation with Arctic allies), sustainable economic development including critical raw materials and shipping, climate action and biodiversity.",
+        "source": "https://www.government.nl/documents/2026/09/17/dutch-polar-strategy-2026-2030"
+      },
+      {
+        "title": "Nota Ruimte (National Spatial Policy)",
+        "window": "2026-2050",
+        "summary": "Adopted on 16 November 2026, the Nota Ruimte is the national spatial policy for the Netherlands, replacing the 2020 NOVI. It sets choices for now (2030), 2050 and 2100, covering housing, agriculture, nature, defence, water safety, energy and the circular economy.",
+        "source": "https://www.ruimtelijkeordening.nl/onderwerpen/nota-ruimte/nota-ruimte-in-het-kort"
+      }
+    ],
+    "flag": "🇳🇱"
+  },
+  {
+    "country": "Norway",
+    "iso2": "NO",
+    "native_name": "Norge",
+    "languages": [
+      {
+        "code": "nb-NO",
+        "name": "Norwegian Bokmål",
+        "native": "Norsk bokmål"
+      },
+      {
+        "code": "nn-NO",
+        "name": "Norwegian Nynorsk",
+        "native": "Norsk nynorsk"
+      },
+      {
+        "code": "se-NO",
+        "name": "Northern Sami",
+        "native": "Davvisámegiella"
+      }
+    ],
+    "currency": {
+      "code": "NOK",
+      "symbol": "kr",
+      "name": "Norwegian krone",
+      "native": "norsk krone"
+    },
+    "leader": {
+      "name": "Jonas Gahr Støre",
+      "title": "Prime Minister (statsminister)",
+      "since": "2021-10",
+      "source": "https://www.regjeringen.no/en/whats-new/g20-summit-important-for-promoting-norwegian-interests/id3197471"
+    },
+    "plans": [
+      {
+        "title": "Forsvarsløftet – Langtidsplan for forsvarssektoren 2025–2036",
+        "window": "2025-2036",
+        "summary": "The Storting's 12-year plan for the defence sector, adopted unanimously in June 2024, prioritising renewal of the Navy, stronger air defence, more Army and Home Guard capacity, and better situational awareness in the north.",
+        "source": "https://www.forsvaret.no/aktuelt-og-presse/publikasjoner/forsvarets-langtidsplan"
+      }
+    ],
+    "flag": "🇳🇴"
+  },
+  {
+    "country": "Qatar",
+    "iso2": "QA",
+    "native_name": "قطر",
+    "languages": [
+      {
+        "code": "ar",
+        "name": "Arabic",
+        "native": "العربية"
+      }
+    ],
+    "currency": {
+      "code": "QAR",
+      "symbol": "ر.ق",
+      "name": "Qatari riyal",
+      "native": "ريال قطري"
+    },
+    "leader": {
+      "name": "Tamim bin Hamad Al Thani",
+      "title": "Emir of the State of Qatar",
+      "since": "2013-06",
+      "source": "https://imo.gov.qa/state-of-qatar/his-highness-the-amir"
+    },
+    "plans": [
+      {
+        "title": "Qatar National Vision 2030",
+        "window": "to-2030",
+        "summary": "Qatar's long-term national vision, developed in 2008, built on four pillars - human, social, economic and environmental development - to make Qatar an advanced, sustainable state by 2030.",
+        "source": "https://www.gco.gov.qa/en/state-of-qatar/qatar-national-vision-2030/our-story"
+      },
+      {
+        "title": "Third National Development Strategy 2024-2030",
+        "window": "2024-2030",
+        "summary": "Third and final national development strategy for delivering Qatar National Vision 2030, targeting average annual economic growth of 4% to 2030, 2% annual workforce productivity gains and a shift to a private-sector-led economy.",
+        "source": "https://cm.gov.qa/en/Pages/Third-Qatar-National-Development-Strategy-2024-2030.aspx"
+      }
+    ],
+    "flag": "🇶🇦"
+  },
+  {
+    "country": "Russia",
+    "iso2": "RU",
+    "native_name": "Россия",
+    "languages": [
+      {
+        "code": "ru",
+        "name": "Russian",
+        "native": "русский"
+      }
+    ],
+    "currency": {
+      "code": "RUB",
+      "symbol": "₽",
+      "name": "Russian ruble",
+      "native": "российский рубль"
+    },
+    "leader": {
+      "name": "Vladimir Putin",
+      "title": "President of the Russian Federation",
+      "since": "2012",
+      "source": "https://en.wikipedia.org/wiki/President_Putin"
+    },
+    "plans": [
+      {
+        "title": "Strategy for the Development of the Arctic Zone of the Russian Federation and Provision of National Security for the Period up to 2035",
+        "window": "to-2035",
+        "summary": "Adopted by presidential decree No. 645 on 26 October 2020 (amended 27 February 2023), it sets Arctic development and national-security priorities in three stages (2020-2024, 2025-2030, 2031-2035), centred on the Northern Sea Route, Arctic infrastructure and social development.",
+        "source": "https://library.arcticportal.org/2986/1/Russia_Arctic_Strategy.pdf"
+      },
+      {
+        "title": "National Development Goals of the Russian Federation for the Period up to 2030 and for the Future until 2036",
+        "window": "to-2036",
+        "summary": "Signed by President Putin on 7 May 2024 (Decree No. 309), it sets national goals to 2030 with an outlook to 2036, including stock-market capitalisation of at least 66% of GDP by 2030 and 75% by 2036, and long-term savings rising to 40% and 45% of the total.",
+        "source": "https://tvbrics.com/en/news/vladimir-putin-defines-national-goals-and-development-prospects-until-2036"
+      }
+    ],
+    "flag": "🇷🇺"
+  },
+  {
+    "country": "Saudi Arabia",
+    "iso2": "SA",
+    "native_name": "المملكة العربية السعودية",
+    "languages": [
+      {
+        "code": "ar",
+        "name": "Arabic",
+        "native": "العربية"
+      }
+    ],
+    "currency": {
+      "code": "SAR",
+      "symbol": "ر.س",
+      "name": "Saudi riyal",
+      "native": "ريال سعودي"
+    },
+    "leader": {
+      "name": "Mohammed bin Salman Al Saud",
+      "title": "Crown Prince and Prime Minister",
+      "since": "2022-09",
+      "source": "https://www.uqn.gov.sa/news/crown-prince/4002601"
+    },
+    "plans": [
+      {
+        "title": "Saudi Vision 2030",
+        "window": "2016-2030",
+        "summary": "The Kingdom's long-term development framework, launched in April 2016, to diversify the economy away from oil and modernise society under three pillars (Vibrant Society, Thriving Economy, Ambitious Nation) delivered through Vision Realization Programs.",
+        "source": "https://www.vision2030.gov.sa/en"
+      },
+      {
+        "title": "Saudi Green Initiative",
+        "window": "to-2060",
+        "summary": "National climate and environmental programme targeting net-zero greenhouse gas emissions by 2060, with 2030 goals of cutting 278 MtCO2e a year, planting 10 billion trees and protecting 30% of land and marine areas.",
+        "source": "https://www.sgi.gov.sa/en/knowledge-hub/hrh-the-crown-prince-and-prime-minister-announces-the-kingdom-of-saudi-arabia-s-aims-to-achieve-net-zero-emissions-by-2060"
+      }
+    ],
+    "flag": "🇸🇦"
+  },
+  {
+    "country": "Singapore",
+    "iso2": "SG",
+    "native_name": "Singapore",
+    "languages": [
+      {
+        "code": "en",
+        "name": "English",
+        "native": "English"
+      },
+      {
+        "code": "ms",
+        "name": "Malay",
+        "native": "Bahasa Melayu"
+      },
+      {
+        "code": "zh",
+        "name": "Mandarin Chinese",
+        "native": "华语"
+      },
+      {
+        "code": "ta",
+        "name": "Tamil",
+        "native": "தமிழ்"
+      }
+    ],
+    "currency": {
+      "code": "SGD",
+      "symbol": "S$",
+      "name": "Singapore dollar",
+      "native": "新加坡元"
+    },
+    "leader": {
+      "name": "Lawrence Wong",
+      "title": "Prime Minister of Singapore and Minister for Finance",
+      "since": "2024-05",
+      "source": "https://www.pmo.gov.sg/newsroom/pm-lawrence-wong-to-visit-canada-dec-2026"
+    },
+    "plans": [
+      {
+        "title": "Singapore Green Plan 2030",
+        "window": "to-2030",
+        "summary": "Launched in February 2021 and led by five ministries, it sets 2030 targets under five pillars (city in nature, energy reset, sustainable living, green economy, resilient future), including greening 80% of Singapore's buildings by gross floor area by 2030.",
+        "source": "https://www.greenplan.gov.sg/targets"
+      },
+      {
+        "title": "Long-Term Low-Emissions Development Strategy (net zero 2050)",
+        "window": "to-2050",
+        "summary": "Singapore's LEDS, first submitted to the UNFCCC in 2020 and supplemented by a November 2022 addendum, commits the country to net zero emissions by 2050.",
+        "source": "https://www.nccs.gov.sg/media/singapores-long-term-low-emissions-development-strategy"
+      }
+    ],
+    "flag": "🇸🇬"
+  },
+  {
+    "country": "South Korea",
+    "iso2": "KR",
+    "native_name": "대한민국",
+    "languages": [
+      {
+        "code": "ko",
+        "name": "Korean",
+        "native": "한국어"
+      }
+    ],
+    "currency": {
+      "code": "KRW",
+      "symbol": "₩",
+      "name": "South Korean won",
+      "native": "대한민국 원"
+    },
+    "leader": {
+      "name": "Lee Jae-myung",
+      "title": "President of the Republic of Korea",
+      "since": "2025-06",
+      "source": "https://www.britannica.com/biography/Lee-Jae-Myung"
+    },
+    "plans": [
+      {
+        "title": "1st Master Plan for Polar Activities Promotion (2023-2027)",
+        "window": "2023-2027",
+        "summary": "Statutory five-year basic plan under the Polar Activities Promotion Act (2021), established by the Ministry of Oceans and Fisheries in November 2022, integrating South Korea's Arctic and Antarctic policy after the earlier non-statutory Arctic master plans.",
+        "source": "https://lauda.ulapland.fi/bitstreams/a23c9d71-0861-49c2-b05c-434988c3c306/download"
+      },
+      {
+        "title": "National Framework Plan for Carbon Neutrality and Green Growth",
+        "window": "to-2050",
+        "summary": "First 20-year plan published in April 2023 under the Carbon Neutrality and Green Growth Framework Act, setting South Korea's pathway to the carbon-neutrality goal legislated in 2021 for 2050.",
+        "source": "https://korea.influencemap.org/policy/2050-Carbon-Neutrality-Target-424"
+      }
+    ],
+    "flag": "🇰🇷"
+  },
+  {
+    "country": "Sweden",
+    "iso2": "SE",
+    "native_name": "Sverige",
+    "languages": [
+      {
+        "code": "sv-SE",
+        "name": "Swedish",
+        "native": "Svenska"
+      },
+      {
+        "code": "fi-SE",
+        "name": "Finnish",
+        "native": "Suomi"
+      },
+      {
+        "code": "se-SE",
+        "name": "Northern Sami",
+        "native": "Davvisámegiella"
+      }
+    ],
+    "currency": {
+      "code": "SEK",
+      "symbol": "kr",
+      "name": "Swedish krona",
+      "native": "svensk krona"
+    },
+    "leader": {
+      "name": "Ulf Kristersson",
+      "title": "Prime Minister (statsminister)",
+      "since": "2022-10",
+      "source": "https://apnews.com/article/sweden-government-4f34d81527cdd5419b84eca32bc09f17"
+    },
+    "plans": [
+      {
+        "title": "Defence Resolution 2025–2030 (Totalförsvar)",
+        "window": "2025-2030",
+        "summary": "Sweden's total defence bill adds more than SEK 170 billion for military defence and about SEK 37.5 billion for civil defence by 2030, with military spending reaching 2.6% of GDP by 2028.",
+        "source": "https://www.government.se/government-policy/total-defence/defence-resolution-2025-20302"
+      },
+      {
+        "title": "Sweden's strategy for a peaceful, secure and sustainable Arctic (Comm. 2025/26:268)",
+        "summary": "A 10-point Arctic strategy emphasising peace, security and stability, deeper defence cooperation and military mobility in the High North, and Sweden's role as framework nation for NATO's Forward Land Forces in Finland.",
+        "source": "https://www.government.se/contentassets/c26672ae23294e27b7b1c4e3e0c807da/swedens-strategy-for-a-peaceful-secure-and-sustainable-arctic-govt-comm.-202526268.pdf",
+        "window": ""
+      }
+    ],
+    "flag": "🇸🇪"
+  },
+  {
+    "country": "United Arab Emirates",
+    "iso2": "AE",
+    "native_name": "الإمارات العربية المتحدة",
+    "languages": [
+      {
+        "code": "ar",
+        "name": "Arabic",
+        "native": "العربية"
+      }
+    ],
+    "currency": {
+      "code": "AED",
+      "symbol": "د.إ",
+      "name": "UAE dirham",
+      "native": "درهم إماراتي"
+    },
+    "leader": {
+      "name": "Mohamed bin Zayed Al Nahyan",
+      "title": "President of the United Arab Emirates",
+      "since": "2022-05",
+      "source": "https://www.mohamedbinzayed.ae/en/latest-news-listing/2026/09/UAE-President-receives-oath-of-office-from-newly-appointed-ambassadors"
+    },
+    "plans": [
+      {
+        "title": "We the UAE 2031",
+        "window": "to-2031",
+        "summary": "Ten-year national vision launched in November 2022 around four pillars (Forward Society, Forward Economy, Forward Diplomacy, Forward Ecosystem), aiming to double GDP from AED 1.49 trillion to AED 3 trillion by 2031.",
+        "source": "https://u.ae/en/about-the-uae/strategies-initiatives-and-awards/strategies-plans-and-visions/innovation-and-future-shaping/we-the-uae-2031-vision"
+      },
+      {
+        "title": "UAE Net Zero 2050",
+        "window": "to-2050",
+        "summary": "Strategic initiative announced in October 2021 to reach net-zero emissions by 2050, the first such target in MENA; the Net Zero 2050 Strategy delivers it through more than 25 programmes across power, industry, transport, buildings, waste and agriculture.",
+        "source": "https://u.ae/en/more/uae-net-zero-2050"
+      }
+    ],
+    "flag": "🇦🇪"
+  },
+  {
+    "country": "United States",
+    "iso2": "US",
+    "native_name": "United States of America",
+    "languages": [
+      {
+        "code": "en-US",
+        "name": "English",
+        "native": "English"
+      }
+    ],
+    "currency": {
+      "code": "USD",
+      "symbol": "$",
+      "name": "United States dollar",
+      "native": "US dollar"
+    },
+    "leader": {
+      "name": "Donald Trump",
+      "title": "President of the United States",
+      "since": "2025-01",
+      "source": "https://en.wikipedia.org/wiki/Second_presidency_of_Donald_Trump"
+    },
+    "plans": [
+      {
+        "title": "National Strategy for the Arctic Region (NSAR)",
+        "window": "2022-2032",
+        "summary": "A ten-year strategy organized around four pillars: security; climate change and environmental protection; sustainable economic development; and international cooperation and governance. It commits to consulting and co-managing with Alaska Native tribes and communities.",
+        "source": "https://bidenwhitehouse.archives.gov/wp-content/uploads/2022/10/National-Strategy-for-the-Arctic-Region.pdf"
+      },
+      {
+        "title": "2024 Department of Defense Arctic Strategy",
+        "window": "from 2024",
+        "summary": "The Pentagon's July 2024 strategy implements the 2022 NSAR with a monitor-and-respond approach and three lines of effort: enhancing joint-force Arctic capabilities (domain awareness, communications, intelligence, surveillance and reconnaissance), engaging allies and partners, and exercising tailored presence.",
+        "source": "https://media.defense.gov/2024/Jul/22/2003507411/-1/-1/0/dod-arctic-strategy-2024.pdf"
+      }
+    ],
+    "flag": "🇺🇸"
+  }
+]
