@@ -1,31 +1,33 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  <url>
+    <url>
     <loc>https://arctictradelanes.com/</loc>
     <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://arctictradelanes.com/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://arctictradelanes.com/ru"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://arctictradelanes.com/zh"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://arctictradelanes.com/ja"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://arctictradelanes.com/ko"/>
-    <xhtml:link rel="alternate" hreflang="el" href="https://arctictradelanes.com/el"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://arctictradelanes.com/de"/>
-    <xhtml:link rel="alternate" hreflang="nl" href="https://arctictradelanes.com/nl"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://arctictradelanes.com/fr"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://arctictradelanes.com/es"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://arctictradelanes.com/it"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://arctictradelanes.com/pt"/>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://arctictradelanes.com/tr"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://arctictradelanes.com/ar"/>
-    <xhtml:link rel="alternate" hreflang="hi" href="https://arctictradelanes.com/hi"/>
-    <xhtml:link rel="alternate" hreflang="vi" href="https://arctictradelanes.com/vi"/>
-    <xhtml:link rel="alternate" hreflang="id" href="https://arctictradelanes.com/id"/>
-    <xhtml:link rel="alternate" hreflang="da" href="https://arctictradelanes.com/da"/>
-    <xhtml:link rel="alternate" hreflang="fi" href="https://arctictradelanes.com/fi"/>
-    <xhtml:link rel="alternate" hreflang="sv" href="https://arctictradelanes.com/sv"/>
-    <xhtml:link rel="alternate" hreflang="nb" href="https://arctictradelanes.com/nb"/>
-    <xhtml:link rel="alternate" hreflang="is" href="https://arctictradelanes.com/is"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://arctictradelanes.com/ru/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://arctictradelanes.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://arctictradelanes.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://arctictradelanes.com/ko/"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://arctictradelanes.com/el/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://arctictradelanes.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://arctictradelanes.com/nl/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://arctictradelanes.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://arctictradelanes.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://arctictradelanes.com/it/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://arctictradelanes.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://arctictradelanes.com/tr/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://arctictradelanes.com/ar/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://arctictradelanes.com/hi/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://arctictradelanes.com/vi/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://arctictradelanes.com/id/"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://arctictradelanes.com/da/"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://arctictradelanes.com/fi/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://arctictradelanes.com/sv/"/>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://arctictradelanes.com/nb/"/>
+    <xhtml:link rel="alternate" hreflang="is" href="https://arctictradelanes.com/is/"/>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://arctictradelanes.com/cs/"/>
+    <xhtml:link rel="alternate" hreflang="nn" href="https://arctictradelanes.com/nn/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://arctictradelanes.com/"/>
   </url>
   <url>

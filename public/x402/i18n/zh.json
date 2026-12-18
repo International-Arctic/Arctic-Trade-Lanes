@@ -18,7 +18,7 @@
   "settle_local_format": "≈ {amount} {currency}（参考值）",
   "local_currency": "CNY",
   "local_symbol": "¥",
-  "local_per_usd": 6.6806,
+  "local_per_usd": 6.7051,
   "currency_warn": "仅为参考汇率。向你收取的是 Base 上的 5.00 USDC，绝不是本币金额。",
   "payto_label": "payTo",
   "bankr_label": "Bankr",

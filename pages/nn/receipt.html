@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="nn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!--ATL-SEO-->
+  <style>
+    :root { color-scheme:dark; --ink:#e8eef4; --mut:#90a4ae; --line:rgba(100,181,246,.22); }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Oxygen,Ubuntu,sans-serif;
+           background:linear-gradient(160deg,#071018 0%,#0f2740 45%,#071018 100%);
+           color:var(--ink); min-height:100vh; display:flex; flex-direction:column; line-height:1.55; }
+    a { color:#90caf9; }
+    header { padding:1.1rem 1.5rem; border-bottom:1px solid var(--line); display:flex;
+             align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap; }
+    header .brand { font-size:1.15rem; font-weight:650;
+             background:linear-gradient(90deg,#64b5f6,#81c784); -webkit-background-clip:text;
+             background-clip:text; -webkit-text-fill-color:transparent; text-decoration:none; }
+    nav a { margin-inline-start:1rem; font-size:.92rem; text-decoration:none; }
+    nav a:hover { text-decoration:underline; }
+    main { flex:1; width:100%; max-width:960px; margin:0 auto; padding:2.25rem 1.5rem 3rem; }
+    h1 { font-size:1.9rem; line-height:1.2; margin-bottom:.85rem; }
+    h2 { font-size:1.2rem; margin:2rem 0 .75rem; }
+    p { color:#c3ced8; margin-bottom:1rem; max-width:70ch; }
+    .lede { font-size:1.05rem; }
+    table { width:100%; border-collapse:collapse; margin:.5rem 0 1rem; font-size:.93rem; }
+    th, td { text-align:start; padding:.55rem .6rem; border-bottom:1px solid var(--line); vertical-align:top; }
+    th { color:var(--mut); font-weight:600; }
+    code { background:rgba(0,0,0,.4); padding:.12rem .35rem; border-radius:5px; font-size:.87em;
+           word-break:break-all; }
+    .note { border-inline-start:3px solid #81c784; padding:.5rem 0 .5rem .9rem; color:var(--mut);
+            font-size:.92rem; }
+    .warn { border-inline-start:3px solid #ffb74d; padding:.5rem 0 .5rem .9rem; color:#ffcc80;
+            font-size:.92rem; }
+    .actions { display:flex; flex-wrap:wrap; gap:.7rem; margin:1.25rem 0 .4rem; align-items:center; }
+    .btn { display:inline-block; padding:.62rem 1rem; border-radius:9px; background:#1976d2; color:#fff;
+           text-decoration:none; font-weight:600; font-size:.94rem; border:0; cursor:pointer; }
+    .btn.sec { background:transparent; border:1px solid rgba(144,202,249,.5); color:#90caf9; }
+    .btn[disabled] { opacity:.6; cursor:progress; }
+    input[type=text] { width:100%; max-width:34rem; padding:.55rem .7rem; border-radius:8px;
+           border:1px solid var(--line); background:rgba(0,0,0,.35); color:var(--ink); font-size:.92rem; }
+    label { display:block; font-size:.86rem; color:var(--mut); margin:.6rem 0 .3rem; }
+    #receipt { margin-top:1.25rem; background:rgba(15,39,64,.62); border:1px solid var(--line);
+           border-radius:14px; padding:1.15rem 1.25rem; }
+    #receipt[hidden] { display:none; }
+    #receipt dl { display:grid; grid-template-columns:auto 1fr; gap:.35rem .9rem; font-size:.93rem; }
+    #receipt dt { color:var(--mut); }
+    #receipt dd { word-break:break-all; }
+    footer { padding:1rem 1.5rem; font-size:.8rem; color:#78909c; border-top:1px solid rgba(100,181,246,.15);
+             display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap; }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/nn">Arctic Trade Lanes</a>
+    <nav><a href="/nn/">Tilbake til det levande kartet</a></nav>
+  </header>
+  <main>
+    <h1>Kvittering</h1>
+    <p class="lede">Trykk lås opp. Korridorinformasjonen blir sleppt, og ei kvittering med beløp, nett, payTo-adresse og transaksjonshash kjem fram her.</p>
+
+    <h2>Kva du betaler for</h2>
+    <table><tbody>
+      <tr><td>Beløp</td><td><strong>5.00 USDC</strong></td></tr>
+      <tr><td>Nett</td><td>Base · chainId 8453</td></tr>
+      <tr><td>payTo</td><td><code>0x211D91beD006f7bB3Eaf97496260a8F905298Cea</code></td></tr>
+      <tr><td>Bankr</td><td><a href="https://bankr.bankr.bot" rel="noopener">https://bankr.bankr.bot</a> · Referansekode <code>RN982CZZ-BNKR</code></td></tr>
+    </tbody></table>
+    <p class="note"><span data-local-ref></span></p>
+    <p class="warn">Berre omtrentleg valuta. Du blir belasta 5.00 USDC på Base, aldri eit beløp i lokal valuta.</p>
+
+    <h2>Førespurnadsheader</h2>
+    <p>Formen er x402:&lt;payTo&gt;:&lt;amount&gt;. Denne sida sender han for deg når du trykkjer lås opp. Agentar kan sende han direkte til /api/x402/fulfill.</p>
+    <table><tbody><tr><td><code data-header>Førespurnadsheader: x402:0x211D91beD006f7bB3Eaf97496260a8F905298Cea:5</code></td></tr></tbody></table>
+
+    <h2>4 · Send 5.00 USDC og legg med headeren</h2>
+    <p>Send 5.00 USDC på Base til payTo-adressa, og legg så med førespurnadsheaderen vist nedanfor. Det er han som låser opp nyttelasten for skript og for denne sida.</p>
+    <label for="tx">Transaksjonshash: </label>
+    <input id="tx" type="text" autocomplete="off" placeholder="0x…" />
+    <div class="actions">
+      <button class="btn" id="unlock" type="button">Lås opp nyttelasten</button>
+      <span class="note" data-hint>Slepper korridor-nyttelasten og viser kvitteringa nedanfor.</span>
+    </div>
+
+    <section id="receipt" hidden aria-live="polite">
+      <h2 style="margin-top:0">Kvittering</h2>
+      <dl data-receipt></dl>
+      <div class="actions">
+        <button class="btn sec" id="copy" type="button">Kopier kvitteringa som JSON</button>
+        <span class="note" id="copied" hidden>Kvitteringa er kopiert</span>
+      </div>
+    </section>
+
+    <p class="warn">$ATL-tokenet er ENNÅ ikkje mynta. Det finst inga kontraktadresse å kjøpe og ingen tokensal. Betaling i dag er 5.00 USDC på Base.</p>
+    <h2>Kontakt</h2>
+    <p>collaborate@arctictradelanes.com · partners@arctictradelanes.com</p>
+  </main>
+  <footer>
+    <span>ArcticTradeLanes.com · x402-kasse · 5.00 USDC på Base</span>
+    <span>EPSG:3996 · Base · chainId 8453</span>
+  </footer>
+  <script type="application/json" id="pack">{"locale":"nn","lang_name":"Norsk nynorsk","dir":"ltr","nav_collaborate":"Samarbeid","nav_pricing":"Prising","nav_atlas":"Atlas GeoJSON","nav_github":"GitHub","h1":"Betal 5.00 USDC over x402","lede":"Fem steg, éin oppgjerdsveg. Sjå kva du kjøper, opne Bankr, kontroller beløp og nett, betal på Base, lås så opp korridor-ruteinformasjonen og ta vare på kvitteringa.","settle_heading":"Kva du betaler for","settle_amount_label":"Beløp","settle_amount_value":"5.00 USDC","settle_network_label":"Nett","settle_network_value":"Base · chainId 8453","settle_local_label":"Omtrentleg referanse i lokal valuta","settle_local_note":"Talet i lokal valuta er berre ein omtrentleg valutareferanse. Betalinga er alltid 5.00 USDC på Base. Det finst ingen kortsone, bankoverføring eller betaling i lokal valuta.","settle_local_format":"≈ {amount} {currency} (omtrentleg)","local_currency":"NOK","local_symbol":"kr","local_per_usd":10.0457,"currency_warn":"Berre omtrentleg valuta. Du blir belasta 5.00 USDC på Base, aldri eit beløp i lokal valuta.","payto_label":"payTo","bankr_label":"Bankr","bankr_cta":"Opne Bankr og betal 5.00 USDC","refcode_label":"Referansekode","discovery_label":"Oppdaging","steps_heading":"Steg for steg","steps_intro":"Kvart steg nedanfor gjer opp i 5.00 USDC på Base. Denne sida belastar aldri lokal valuta.","step1_t":"1 · Sjå kva du kjøper","step1_b":"Éi køyring med korridor-ruteinformasjon: NSR-sommervindauget, vegpunkta for Korea Panstar-leia og CNY/KRW/RUB-valutablokka. Atlaset og GeoJSON-laga er framleis gratis.","step2_t":"2 · Opne Bankr","step2_b":"@bankrbot tek seg av betalinga. Opne Bankr med knappen nedanfor, eller send frå ei kvar lommebok med USDC på Base.","step3_t":"3 · Kontroller beløp og nett","step3_b":"Før du stadfestar: beløpet må stå nøyaktig 5.00 USDC og nettet må stå Base (chainId 8453). Stadfest aldri eit beløp som står i lokal valuta.","step4_t":"4 · Send 5.00 USDC og legg med headeren","step4_b":"Send 5.00 USDC på Base til payTo-adressa, og legg så med førespurnadsheaderen vist nedanfor. Det er han som låser opp nyttelasten for skript og for denne sida.","step5_t":"5 · Lås opp nyttelasten og ta vare på kvitteringa","step5_b":"Trykk lås opp. Korridorinformasjonen blir sleppt, og ei kvittering med beløp, nett, payTo-adresse og transaksjonshash kjem fram her.","header_label":"Førespurnadsheader","header_note":"Formen er x402:\u003cpayTo>:\u003camount>. Denne sida sender han for deg når du trykkjer lås opp. Agentar kan sende han direkte til /api/x402/fulfill.","unlock_cta":"Lås opp nyttelasten","unlock_busy":"Låser opp…","unlock_hint":"Slepper korridor-nyttelasten og viser kvitteringa nedanfor.","receipt_heading":"Kvittering","receipt_amount":"Betalt beløp: {amount}","receipt_network":"Nett: {network}","receipt_payto":"Betalt til: {payto}","receipt_txhash":"Transaksjonshash: {tx}","receipt_txhash_none":"Transaksjonshash: ikkje oppgitt","receipt_status":"Status: {status}","receipt_status_alpha":"alpha-kontrakt — bevis for oppgjer på kjeda er ikkje kopla til enno","receipt_time":"Registrert {time}","receipt_copy":"Kopier kvitteringa som JSON","receipt_copied":"Kvitteringa er kopiert","err_need_header":"Betalingsheaderen manglar eller er feilforma. Han må stå nøyaktig x402:\u003cpayTo>:5, som vist i kodeblokka i steg 4.","err_network":"Førespurnaden nådde ikkje oppgjerdsendepunktet. Sjekk sambandet og lås opp på nytt.","token_warn":"$ATL-tokenet er ENNÅ ikkje mynta. Det finst inga kontraktadresse å kjøpe og ingen tokensal. Betaling i dag er 5.00 USDC på Base.","contact_heading":"Kontakt","contact_line":"collaborate@arctictradelanes.com · partners@arctictradelanes.com","back_map":"Tilbake til det levande kartet","footer_tag":"ArcticTradeLanes.com · x402-kasse · 5.00 USDC på Base","ladder_heading":"Vel passet ditt","ladder_note":"Éin prisliste for kvar køyring: eit pass blir betalt éin gong og innløyst køyring for køyring.","ladder_per_run":"{n} USDC per køyring","ladder_badge":"Spar {pct}%","ladder_selected":"Vald","ladder_err":"Prislista er utilgjengeleg no; enkeltkøyringa kan framleis betalast.","ladder_need_tx":"Eit pass blir utskrive etter betaling: betal {amount}, og opne så denne sida med ?tx=\u003ctransaksjonshash>.","ladder_pass_token":"Pass-token (hald han hemmeleg): {token}","ladder_upsell":"Neste trinn: {name} for {price} USDC (spar {pct}%)."}</script>
+  <script>
+  (function () {
+    if (location.hash && location.hash.indexOf("/x402/pay") === -1) {
+      location.replace("/nn/x402/pay");
+      return;
+    }
+    var pack = JSON.parse(document.getElementById("pack").textContent);
+    var PAY_TO = "0x211D91beD006f7bB3Eaf97496260a8F905298Cea";
+    var AMOUNT = 5;
+    var header = "x402:" + PAY_TO + ":" + AMOUNT;
+    document.querySelector("[data-header]").textContent = pack.header_label + ": " + header;
+
+    var local = pack.settle_local_format
+      .replace("{amount}", String(Math.round(AMOUNT * pack.local_per_usd * 100) / 100))
+      .replace("{currency}", pack.local_currency);
+    document.querySelector("[data-local-ref]").textContent =
+      pack.settle_local_label + ": " + local + " — " + pack.settle_local_note;
+
+    var render = function (r) {
+      var rows = [
+        [pack.receipt_amount.replace("{amount}", r.amount), ""],
+        [pack.receipt_network.replace("{network}", r.network), ""],
+        [pack.receipt_payto.replace("{payto}", r.payTo), ""],
+        [r.txHash ? pack.receipt_txhash.replace("{tx}", r.txHash) : pack.receipt_txhash_none, ""],
+        [pack.receipt_status.replace("{status}", pack.receipt_status_alpha), ""],
+        [pack.receipt_time.replace("{time}", r.issuedAt), ""]
+      ];
+      var dl = document.querySelector("[data-receipt]");
+      dl.textContent = "";
+      rows.forEach(function (row) {
+        var dt = document.createElement("dt");
+        var dd = document.createElement("dd");
+        dt.textContent = row[0];
+        dd.textContent = row[1];
+        dl.appendChild(dt);
+        dl.appendChild(dd);
+      });
+      return {
+        ok: true, amount: r.amount, currency: "USDC", network: r.network,
+        chainId: 8453, payTo: r.payTo, txHash: r.txHash || null,
+        status: "alpha", issuedAt: r.issuedAt, locale: pack.locale
+      };
+    };
+
+    var btn = document.getElementById("unlock");
+    var out = document.getElementById("receipt");
+    var hint = document.querySelector("[data-hint]");
+    var last = null;
+
+    btn.addEventListener("click", function () {
+      btn.disabled = true;
+      hint.textContent = pack.unlock_busy;
+      var body = { slug: "receipt", txHash: document.getElementById("tx").value.trim() || null };
+      fetch("/api/x402/fulfill", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json", "x402-payment": header, "Accept-Language": pack.locale },
+        body: JSON.stringify(body)
+      }).then(function (res) {
+        return res.json().then(function (data) { return { ok: res.ok, data: data }; });
+      }).then(function (r) {
+        if (!r.ok) { hint.textContent = pack.err_need_header; return; }
+        var receipt = r.data.receipt || {};
+        last = render({
+          amount: receipt.amountText || "5.00 USDC",
+          network: receipt.network || pack.settle_network_value,
+          payTo: receipt.payTo || PAY_TO,
+          txHash: receipt.txHash || body.txHash,
+          issuedAt: receipt.issuedAt || new Date().toISOString()
+        });
+        out.hidden = false;
+        hint.textContent = r.data.receiptText || pack.unlock_hint;
+      }).catch(function () {
+        hint.textContent = pack.err_network;
+      }).finally(function () {
+        btn.disabled = false;
+      });
+    });
+
+    document.getElementById("copy").addEventListener("click", function () {
+      if (!last) return;
+      navigator.clipboard.writeText(JSON.stringify(last, null, 2)).then(function () {
+        var c = document.getElementById("copied");
+        c.hidden = false;
+        setTimeout(function () { c.hidden = true; }, 1800);
+      });
+    });
+  })();
+  </script>
+</body>
+</html>

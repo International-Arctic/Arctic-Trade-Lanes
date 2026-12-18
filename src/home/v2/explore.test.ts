@@ -61,6 +61,15 @@ describe("exHref locale rules", () => {
   test("no locale list means English only", () => {
     expect(exHref("ja", "/funds", undefined)).toBe("/funds");
   });
+  test("a file-backed surface falls back to English when the locale page does not exist", () => {
+    expect(exHref("nn", "/funding", "all", true)).toBe("/funding");
+    expect(exHref("ru", "/funding", "all", true)).toBe("/ru/funding");
+    expect(exHref("nn", "/space", "all")).toBe("/nn/space");
+  });  test("a file-backed surface falls back to English when the locale page does not exist", () => {
+    expect(exHref("nn", "/funding", "all", true)).toBe("/funding");
+    expect(exHref("ru", "/funding", "all", true)).toBe("/ru/funding");
+    expect(exHref("nn", "/space", "all")).toBe("/nn/space");
+  });
 });
 
 describe("renderExplore", () => {

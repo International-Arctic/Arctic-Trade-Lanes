@@ -18,7 +18,7 @@
   "settle_local_format": "≈ {amount} {currency} (सांकेतिक)",
   "local_currency": "INR",
   "local_symbol": "₹",
-  "local_per_usd": 92.4251,
+  "local_per_usd": 92.3014,
   "currency_warn": "केवल सांकेतिक विनिमय दर। आपसे Base पर 5.00 USDC लिया जाता है, स्थानीय मुद्रा में कभी नहीं।",
   "payto_label": "payTo",
   "bankr_label": "Bankr",

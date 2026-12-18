@@ -18,7 +18,7 @@
   "settle_local_format": "≈ {amount} {currency} (indikativt)",
   "local_currency": "SEK",
   "local_symbol": "kr",
-  "local_per_usd": 10.4238,
+  "local_per_usd": 10.583,
   "currency_warn": "Endast indikativ växelkurs. Du debiteras 5.00 USDC på Base, aldrig ett belopp i din lokala valuta.",
   "payto_label": "payTo",
   "bankr_label": "Bankr",

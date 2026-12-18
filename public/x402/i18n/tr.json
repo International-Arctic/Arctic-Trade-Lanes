@@ -18,7 +18,7 @@
   "settle_local_format": "≈ {amount} {currency} (gösterge niteliğinde)",
   "local_currency": "TRY",
   "local_symbol": "₺",
-  "local_per_usd": 51.2074,
+  "local_per_usd": 51.3073,
   "currency_warn": "Yalnızca gösterge kuru. Sizden Base üzerinde 5.00 USDC tahsil edilir, yerel para biriminizde hiçbir zaman bir tutar tahsil edilmez.",
   "payto_label": "payTo",
   "bankr_label": "Bankr",

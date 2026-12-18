@@ -20,7 +20,19 @@ const locales = [...seo.match(/export const LOCALES = \[([\s\S]*?)\] as const;/)
   (m) => m[1]
 );
 
+/* The home edition has no per-locale file: seoMiddleware.availableLocales("/")
+ * advertises a locale once its home-extras pack is complete. Mirror that exact
+ * rule here so the sitemap alternates and the <head> cluster cannot disagree. */
+let HOME_PACKS = null;
+try {
+  HOME_PACKS = JSON.parse(readFileSync("src/home/home-extras.i18n.json", "utf8"));
+} catch { /* no packs on disk: fall back to page files only */ }
+function homePackComplete(lang) {
+  if (!HOME_PACKS || !HOME_PACKS.en || !HOME_PACKS[lang]) return false;
+  return Object.keys(HOME_PACKS.en).every((k) => k in HOME_PACKS[lang]);
+}
 function ownPage(basePath, lang) {
+  if (basePath === "/" && homePackComplete(lang)) return true;
   const prefix = lang === "en" ? "" : `/${lang}`;
   return PAGE_DIRS.some((d) => existsSync(`${d}${prefix}${basePath}.html`));
 }

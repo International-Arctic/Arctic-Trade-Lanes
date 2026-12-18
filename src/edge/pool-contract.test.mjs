@@ -5,6 +5,7 @@ import { join } from "node:path";
 
 process.env.ATL_EDGE_POOL_DIR = mkdtempSync(join(tmpdir(), "atl-contract-"));
 const { contributeContract, languageCatalog, WANTED_PACKS } = await import("./poolContract");
+const { HOME_LOCALES } = await import("../home/homeExtras");
 const { CREDITS } = await import("./poolCore");
 
 describe("agent contribution contract", () => {
@@ -45,7 +46,7 @@ describe("agent contribution contract", () => {
 
   test("every served locale is listed with its native name and its own pages", () => {
     const langs = languageCatalog();
-    expect(langs.length).toBe(23);
+    expect(langs.length).toBe(HOME_LOCALES.length);
     expect(langs[0]).toMatchObject({ code: "en", native: "English", home: "/", contribute: "/contribute" });
     const ja = langs.find((l) => l.code === "ja");
     expect(ja.native).toBe("日本語");

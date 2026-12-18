@@ -15,7 +15,7 @@ const rd = (rel: string) => readFileSync(new URL(rel, ROOT), "utf8");
 const I18N: Record<string, Dict> = JSON.parse(readFileSync(new URL("./v2.i18n.json", import.meta.url), "utf8"));
 const HUBDATA: { order: string[]; hubs: Record<string, Hub> } = JSON.parse(readFileSync(new URL("./hubs.json", import.meta.url), "utf8"));
 
-export const V2_LOCALES = ["en", "ru", "zh", "ja", "ko", "el", "de", "nl", "fr", "es", "it", "pt", "tr", "ar", "hi", "vi", "id", "da", "fi", "sv", "nb", "is"];
+export const V2_LOCALES = ["en", "ru", "zh", "ja", "ko", "el", "de", "nl", "fr", "es", "it", "pt", "tr", "ar", "hi", "vi", "id", "da", "fi", "sv", "nb", "is", "nn", "se", "kl", "iu", "fo"];
 const LC = V2_LOCALES.filter((l) => l !== "en").join("|");
 const RTL = new Set(["ar"]);
 const SITE = "https://arctictradelanes.com";
@@ -272,7 +272,7 @@ ${b.website ? `<dt>${esc(t.co_website)}</dt><dd><a href="${esc(b.website)}" rel=
  * `l: "all"` = every V2 locale, an array = exactly those locales, absent = English only.
  */
 type ExLocs = "all" | string[] | undefined;
-interface ExItem { h: string; t: string; d: string; l?: ExLocs }
+interface ExItem { h: string; t: string; d: string; l?: ExLocs; f?: boolean }
 interface ExGroup { id: string; k: string; items: ExItem[] }
 const AC_LOCS = ["ru", "zh", "ko", "ja", "el"];
 export const EXPLORE_GROUPS: ExGroup[] = [
@@ -288,7 +288,7 @@ export const EXPLORE_GROUPS: ExGroup[] = [
   { id: "capital", k: "ex_g_capital", items: [
     { h: "/arctic-capital", l: AC_LOCS, t: "Arctic capital map", d: "Who funds Arctic shipping, energy and icebreaking - with a source for every entry." },
     { h: "/funds", t: "Funds register", d: "Sovereign, pension and insurance managers with AUM and Arctic exposure." },
-    { h: "/funding", l: "all", t: "Arctic funding programmes", d: "Open calls and grants for Arctic SMEs, projects and researchers, maintained in 21 languages." },
+    { h: "/funding", l: "all", f: true, t: "Arctic funding programmes", d: "Open calls and grants for Arctic SMEs, projects and researchers, maintained in 21 languages." },
     { h: "/api/funds.json", t: "Funds JSON", d: "The same funds as machine-readable JSON for agents and spreadsheets." },
     { h: "/api/arctic-capital-2026.geojson", t: "Capital GeoJSON", d: "Every capital entry as GeoJSON, ready for your own map." },
   ] },
@@ -316,7 +316,7 @@ export const EXPLORE_GROUPS: ExGroup[] = [
     { h: "/pricing", t: "Pricing", d: "x402 USDC settlement and the enterprise corridor feed, with the full offer catalogue." },
     { h: "/x402/pay", l: "all", t: "x402 pay sheet", d: "Pay a route-intel run or a multi-run pass in USDC on Base and get a signed pass in return." },
     { h: "/collaborate", t: "Collaborate", d: "Corridor partnerships across Russia, Canada-Alaska and Korea-Japan-China." },
-    { h: "/advertise", l: "all", t: "Advertise", d: "Reach Arctic business readers - placements are labelled, never disguised as content." },
+    { h: "/advertise", l: "all", f: true, t: "Advertise", d: "Reach Arctic business readers - placements are labelled, never disguised as content." },
   ] },
   { id: "registry", k: "ex_g_registry", items: [
     { h: "/companies", l: "all", t: "Arctic companies registry", d: "Every registered Arctic and sub-Arctic company by country, with sourced facts and HQ pins." },
@@ -335,9 +335,23 @@ export const EXPLORE_GROUPS: ExGroup[] = [
 ];
 
 /** Resolve an entry to the best edition for `lang`: the locale edition when it exists, else the English canonical. */
-export function exHref(lang: string, h: string, l?: ExLocs): string {
+const PAGE_EXISTS = new Map<string, boolean>();
+/** True when pages/<lc><path>.html (or its index) exists on disk - a file-backed surface. */
+function localePageExists(lang: string, h: string): boolean {
+  const k = `${lang}${h}`;
+  let v = PAGE_EXISTS.get(k);
+  if (v === undefined) {
+    v = existsSync(new URL(`pages/${lang}${h}.html`, ROOT)) || existsSync(new URL(`pages/${lang}${h}/index.html`, ROOT));
+    PAGE_EXISTS.set(k, v);
+  }
+  return v;
+}
+export function exHref(lang: string, h: string, l?: ExLocs, fileBacked = false): string {
   if (lang === "en" || !l) return h;
-  if (l === "all" || l.includes(lang)) return h === "/" ? `/${lang}` : `/${lang}${h}`;
+  if (l === "all" || l.includes(lang)) {
+    if (fileBacked && h !== "/" && !localePageExists(lang, h)) return h;
+    return h === "/" ? `/${lang}` : `/${lang}${h}`;
+  }
   return h;
 }
 
@@ -363,7 +377,7 @@ export function renderExplore(lang: string): string {
   const t = tr(lang);
   const p = pre(lang);
   const total = EXPLORE_GROUPS.reduce((n, g) => n + g.items.length, 0);
-  const link = (e: ExItem) => exHref(lang, e.h, e.l);
+  const link = (e: ExItem) => exHref(lang, e.h, e.l, e.f);
   const groups = EXPLORE_GROUPS.map((g) => {
     const rows = g.items.map((e) => {
       const href = link(e);
@@ -375,7 +389,7 @@ export function renderExplore(lang: string): string {
   }).join("");
   const langs = `<nav class="ex-langs" aria-label="${esc(t.ex_title)}">${V2_LOCALES.map((l) => `<a href="${l === "en" ? "/explore" : `/${l}/explore`}" hreflang="${l}" lang="${l}"${l === lang ? ' aria-current="page"' : ""}>${esc(LOCALE_NAMES[l] || l)}</a>`).join("")}</nav>`;
   const curOpts = SW_CUR.map((c) => `<option value="${c}"${c === (DEF_CUR[lang] || "USD") ? " selected" : ""}>${c} · ${esc(currencyName(c, lang))}</option>`).join("");
-  const payHref = exHref(lang, "/x402/pay", "all");
+  const payHref = exHref(lang, "/x402/pay", "all", true);
   const ladderRows = ladder().map((s) => `<li><a href="${payHref}?sku=${encodeURIComponent(s.id)}">${esc(s.name)}</a> <span class="mute">· ${s.runs} run${s.runs === 1 ? "" : "s"}${s.badge ? " · " + esc(s.badge) : ""}</span><b>${s.price} ${esc(s.currency)}</b><data class="fxn" data-usd="${s.price}"></data></li>`).join("");
   const cur = ladderRows ? `<section class="card ex-cur" id="ex-cur" data-lang="${lang}" data-note="Reference conversion at {source} rates, {date}. Settlement is in USDC on Base." data-na="Reference rates are unavailable right now; prices stay in USDC.">
 <h2>${esc(t.ex_cur_title)}</h2><div class="v2-cur"><label for="ex-cur-sel">${esc(t.ex_cur_title)}</label><select id="ex-cur-sel">${curOpts}</select><span class="note" aria-live="polite"></span></div>

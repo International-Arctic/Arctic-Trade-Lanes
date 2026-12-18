@@ -18,7 +18,7 @@
   "settle_local_format": "≈ {amount} {currency} (ориентировочно)",
   "local_currency": "RUB",
   "local_symbol": "₽",
-  "local_per_usd": 83.0616,
+  "local_per_usd": 83.2308,
   "currency_warn": "Это только ориентировочный курс. С вас списывают 5.00 USDC в сети Base и никогда — сумму в местной валюте.",
   "payto_label": "payTo",
   "bankr_label": "Bankr",

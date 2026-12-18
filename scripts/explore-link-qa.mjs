@@ -10,7 +10,7 @@
  * Usage: node scripts/explore-link-qa.mjs [--base http://localhost:51927]
  * Exit code 1 on any FAIL.
  */
-const LOCALES = ["en", "ru", "zh", "ja", "ko", "el", "de", "nl", "fr", "es", "it", "pt", "tr", "ar", "hi", "vi", "id", "da", "fi", "sv", "nb", "is"];
+const LOCALES = ["en", "ru", "zh", "ja", "ko", "el", "de", "nl", "fr", "es", "it", "pt", "tr", "ar", "hi", "vi", "id", "da", "fi", "sv", "nb", "is", "nn", "se", "kl", "iu", "fo"];
 const argBase = process.argv.indexOf("--base");
 const BASE = (argBase > -1 ? process.argv[argBase + 1] : process.env.ATL_BASE || "http://localhost:51927").replace(/\/$/, "");
 const ORIGIN = "https://arctictradelanes.com";

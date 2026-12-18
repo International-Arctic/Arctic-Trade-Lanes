@@ -26,8 +26,14 @@ const DATA: Data = JSON.parse(readFileSync(new URL("./home-extras.data.json", im
 const POP = JSON.parse(readFileSync(new URL("./population.data.json", import.meta.url), "utf8"));
 const POP_I18N: Record<string, Dict> = JSON.parse(readFileSync(new URL("./population.i18n.json", import.meta.url), "utf8"));
 
-export const HOME_LOCALES = ["en", "ru", "zh", "ja", "ko", "el", "de", "nl", "fr", "es", "it", "pt", "tr", "ar", "hi", "vi", "id", "da", "fi", "sv", "nb", "is", "cs"] as const;
-export const LOCALE_NAMES: Dict = { en: "English", ru: "Русский", zh: "中文", ja: "日本語", ko: "한국어", el: "Ελληνικά", de: "Deutsch", nl: "Nederlands", fr: "Français", es: "Español", it: "Italiano", pt: "Português", tr: "Türkçe", ar: "العربية", hi: "हिन्दी", vi: "Tiếng Việt", id: "Bahasa Indonesia", da: "Dansk", fi: "Suomi", sv: "Svenska", nb: "Norsk bokmål", is: "Íslenska", cs: "Čeština" };
+// ARCTIC-LANGS-20261218: every language of the Arctic states is served. The five appended
+// codes are the Arctic-region languages that were missing: Nynorsk (NO), Northern Sami (NO/SE/FI),
+// Kalaallisut (GL), Inuktitut (CA) and Faroese (FO). Their editions translate the title, lede and
+// navigation; the homepage edition keeps the existing completeness gate (homePack) in
+// seoMiddleware, so a partial pack stays noindex until a native review fills every key.
+export const ARCTIC_LANGS = ["nn", "se", "kl", "iu", "fo"] as const;
+export const HOME_LOCALES = ["en", "ru", "zh", "ja", "ko", "el", "de", "nl", "fr", "es", "it", "pt", "tr", "ar", "hi", "vi", "id", "da", "fi", "sv", "nb", "is", "cs", ...ARCTIC_LANGS] as const;
+export const LOCALE_NAMES: Dict = { en: "English", ru: "Русский", zh: "中文", ja: "日本語", ko: "한국어", el: "Ελληνικά", de: "Deutsch", nl: "Nederlands", fr: "Français", es: "Español", it: "Italiano", pt: "Português", tr: "Türkçe", ar: "العربية", hi: "हिन्दी", vi: "Tiếng Việt", id: "Bahasa Indonesia", da: "Dansk", fi: "Suomi", sv: "Svenska", nb: "Norsk bokmål", is: "Íslenska", cs: "Čeština", nn: "Norsk nynorsk", se: "Davvisámegiella", kl: "Kalaallisut", iu: "ᐃᓄᒃᑎᑐᑦ", fo: "Føroyskt" };
 const ORIGIN = "https://arctictradelanes.com";
 const UM_LANGS = new Set(["ru", "zh"]); // UM radar person pages verified live for these prefixes
 
@@ -471,10 +477,11 @@ export function homeExtrasHtml(lang: string, now = Date.now()): string {
   const L = (HOME_LOCALES as readonly string[]).includes(lang) ? lang : "en";
   const s = t(L);
   const p = pre(L);
+  const O = OFFERS[L] || OFFERS.en;
   const rtl = L === "ar";
   const msgAttrs = `data-ok="${esc(s.msg_ok)}" data-err="${esc(s.msg_err)}" data-rate="${esc(s.msg_rate)}"`;
 
-  const nav = [["atlx-offers", (OFFERS[L] || OFFERS.en).nav], ["atlx-star", s.nav_star], ["atlx-routes", s.nav_routes], ["atlx-corridor", s.nav_corridor], ["atlx-audiences", s.nav_audiences], ["atlx-vessels", s.nav_vessels], ["atlx-atlas", s.nav_atlas], ["atlx-funding", s.nav_funding], ["atlx-token", s.nav_token], ["atlx-events", s.nav_events], ["atlx-people", s.nav_people], ["atlx-contribute", s.nav_contrib], ["atlx-support", s.nav_support], ["atlx-diligence", s.nav_diligence || "Diligence"], ["atlx-population", s.nav_population || "Population"]]
+  const nav = [["atlx-offers", O.nav], ["atlx-star", s.nav_star], ["atlx-routes", s.nav_routes], ["atlx-corridor", s.nav_corridor], ["atlx-audiences", s.nav_audiences], ["atlx-vessels", s.nav_vessels], ["atlx-atlas", s.nav_atlas], ["atlx-funding", s.nav_funding], ["atlx-token", s.nav_token], ["atlx-events", s.nav_events], ["atlx-people", s.nav_people], ["atlx-contribute", s.nav_contrib], ["atlx-support", s.nav_support], ["atlx-diligence", s.nav_diligence || "Diligence"], ["atlx-population", s.nav_population || "Population"]]
     .map(([id, label]) => `<li><a href="#${id}">${esc(label)}</a></li>`).join("");
 
   const facts = DATA.fact_indexes.map((k) => `<a href="${p}/${k}">${esc(s[`fx_${k}`] || k)}</a>`).join("");
@@ -715,7 +722,7 @@ ${past.length ? `<h3 class="x-sub">${esc(s.ev_past)}</h3><ul class="x-ev">${past
     "@context": "https://schema.org",
     "@graph": [
       { "@type": "ItemList", "@id": `${ORIGIN}${p || ""}/#atlx-events`, name: s.ev_h, itemListElement: eventsLd(L, now).map((item, i) => ({ "@type": "ListItem", position: i + 1, item })) },
-      { "@type": "FAQPage", "@id": `${ORIGIN}${p || ""}/#atlx-token`, inLanguage: L, mainEntity: [{ "@type": "Question", name: s.faq_q, acceptedAnswer: { "@type": "Answer", text: s.disc_p } }] },      { "@type": "OfferCatalog", "@id": `${ORIGIN}${p || ""}/#atlx-offers`, name: OFFERS[L].h, itemListElement: [[OFFERS[L].a_h, "5"], [OFFERS[L].b_h, "149"], [OFFERS[L].c_h, "49"]].map(([name, price]) => ({ "@type": "Offer", name, price, priceCurrency: "USD", availability: "https://schema.org/InStock", url: `${ORIGIN}${p || ""}/pricing` })) },
+      { "@type": "FAQPage", "@id": `${ORIGIN}${p || ""}/#atlx-token`, inLanguage: L, mainEntity: [{ "@type": "Question", name: s.faq_q, acceptedAnswer: { "@type": "Answer", text: s.disc_p } }] },      { "@type": "OfferCatalog", "@id": `${ORIGIN}${p || ""}/#atlx-offers`, name: O.h, itemListElement: [[O.a_h, "5"], [O.b_h, "149"], [O.c_h, "49"]].map(([name, price]) => ({ "@type": "Offer", name, price, priceCurrency: "USD", availability: "https://schema.org/InStock", url: `${ORIGIN}${p || ""}/pricing` })) },
     ],
   };
 

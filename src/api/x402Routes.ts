@@ -248,7 +248,7 @@ const receiptPacks = new Map<string, Record<string, string> | null>();
 
 export const RECEIPT_LOCALES = [
   "en", "ru", "zh", "ja", "ko", "el", "de", "nl", "fr", "es", "it",
-  "pt", "tr", "ar", "hi", "vi", "id", "da", "fi", "sv", "nb", "is", "cs",
+  "pt", "tr", "ar", "hi", "vi", "id", "da", "fi", "sv", "nb", "is", "cs", "nn",
 ] as const;
 
 function loadReceiptPack(lang: string): Record<string, string> | null {

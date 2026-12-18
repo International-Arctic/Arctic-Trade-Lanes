@@ -18,7 +18,7 @@
   "settle_local_format": "≈ {amount} {currency} (veiledende)",
   "local_currency": "NOK",
   "local_symbol": "kr",
-  "local_per_usd": 9.9131,
+  "local_per_usd": 10.0457,
   "currency_warn": "Bare veiledende valutakurs. Du belastes 5.00 USDC på Base, aldri et beløp i din lokale valuta.",
   "payto_label": "payTo",
   "bankr_label": "Bankr",

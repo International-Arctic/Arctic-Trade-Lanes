@@ -17,6 +17,7 @@ import { readFileSync } from "node:fs";
 import { EDGE_BOOT, EDGE_HEAD } from "../components/edgeApp";
 import { PAY_WALLET } from "../api/x402Routes";
 import { poolSnapshot } from "../edge/poolCore";
+import { HOME_LOCALES, LOCALE_NAMES as LOCALE_NAMES_ALL } from "../home/homeExtras";
 // @ts-ignore -- plain shared ESM, also loaded by the browser
 import { EDGE_TIERS, edgeTier } from "../../public/edge/edge-core.mjs";
 
@@ -30,18 +31,11 @@ const EDGE_ASSET_V = (() => {
     return { client: "1", core: "1", contrib: "1", queue: "1" };
   }
 })();
-const LOCALES = [
-  "en", "ru", "zh", "ja", "ko", "el", "de", "nl", "fr", "es", "it",
-  "pt", "tr", "ar", "hi", "vi", "id", "da", "fi", "sv", "nb", "is",
-] as const;
+// ARCTIC-LANGS-20261218: the served locale set is HOME_LOCALES, never a second copy of it.
+const LOCALES = HOME_LOCALES;
 type Lc = (typeof LOCALES)[number];
 
-const LOCALE_NAMES: Record<string, string> = {
-  en: "English", ru: "Русский", zh: "中文", ja: "日本語", ko: "한국어", el: "Ελληνικά",
-  de: "Deutsch", nl: "Nederlands", fr: "Français", es: "Español", it: "Italiano",
-  pt: "Português", tr: "Türkçe", ar: "العربية", hi: "हिन्दी", vi: "Tiếng Việt",
-  id: "Bahasa Indonesia", da: "Dansk", fi: "Suomi", sv: "Svenska", nb: "Norsk bokmål", is: "Íslenska",
-};
+const LOCALE_NAMES: Record<string, string> = LOCALE_NAMES_ALL;
 
 type Copy = {
   title: string; lede: string; caps_h: string; devices_h: string; devices_lede: string; search_h: string; search_ph: string;
@@ -72,6 +66,24 @@ const EN: Copy = {
 };
 
 const L10N: Record<string, Partial<Copy>> = {
+  nn: {
+    title: "Kantkomputering - ATL-intelligens på eininga di",
+    lede: "Eit lokalt-fyrst lag: søkjer i nettstaden utan net, køyrer ein liten modell på maskinvara di og deler ledig datakraft frivillig.",
+  },
+  se: {
+    title: "Ravddaortnet - ATL-čeahppivuohta du láhtis",
+    lede: "Lokála vuosttaš geardi: ohca neahttasajis fierpmádaga haga ja bálkká bihtálaš mudeli du láhtis.",
+  },
+  kl: {
+    title: "ATL nammineq qarasaasiani",
+  },
+  iu: {
+    title: "ATL ᖃᕆᑕᐅᔭᒃᑯᑦ",
+  },
+  fo: {
+    title: "Edge-kunning - ATL-grein á tínum tóli",
+    lede: "Eitt lokalt-fyrst lag: leitar á netsíðuni uttan net, koyr ein lítlan modell á tínum hardware og deilir tøka mátt.",
+  },
   ru: { title: "Вычисления на периферии — интеллект ATL на вашем устройстве", lede: "Локальный слой: поиск по сайту офлайн, небольшая модель на вашем железе и добровольное участие в общих вычислениях.", caps_h: "Что умеет это устройство", search_h: "Офлайн-поиск", search_ph: "Поиск по страницам ATL, сохранённым на устройстве", model_h: "Локальная модель", chat_h: "Локальный чат (совместим с OpenAI)", engine_l: "Адрес движка", connect: "Подключить", chat_ph: "Спросите о маршрутах, портах, капитале Арктики…", send: "Отправить", privacy_h: "Приватность", privacy_note: "Локальные сценарии не отправляют ваш текст с устройства. Здесь ничего не запускается без вашего действия.", pay_h: "Машинная оплата доступа", back: "Назад к атласу", devices_h: "Где работает периферийный слой", devices_lede: "Каждый современный класс устройств выполняет часть интеллекта локально. Эта страница проверяет, что реально умеет ваше устройство, и объясняет, что ATL делает на каждом классе, вместо допущения, что всё происходит в облаке." },
   zh: { title: "边缘计算 — 在您自己的设备上运行 ATL 智能", lede: "本地优先层：离线搜索本站、在您的硬件上加载小型模型，并可选择共享闲置算力。", caps_h: "此设备支持的能力", search_h: "离线搜索", search_ph: "搜索已缓存到此设备的 ATL 页面", model_h: "本地模型", chat_h: "本地对话（兼容 OpenAI）", engine_l: "引擎地址", connect: "连接", chat_ph: "询问北极航线、港口、资本…", send: "发送", privacy_h: "隐私", privacy_note: "本地路径不会把您的文本发送到设备之外。没有您的操作，这里不会运行任何东西。", pay_h: "机器可支付访问", back: "返回地图集", devices_h: "边缘层适用之处", devices_lede: "每一类现代设备都会在本地运行一部分智能。本页检测您的设备实际能做什么，并说明 ATL 在各类设备上的运行方式，而不是假设一切都在云端完成。" },
   ja: { title: "エッジコンピューティング — ATL のインテリジェンスを自分の端末で", lede: "ローカルファーストの層です。オフラインでサイト内を検索し、手持ちのハードウェアで小型モデルを動かし、余剰計算資源の共有は任意で参加できます。", caps_h: "この端末でできること", search_h: "オフライン検索", search_ph: "この端末に保存された ATL のページを検索", model_h: "ローカルモデル", chat_h: "ローカルチャット（OpenAI 互換）", engine_l: "エンジン URL", connect: "接続", chat_ph: "北極海航路・港湾・資本について質問…", send: "送信", privacy_h: "プライバシー", privacy_note: "ローカルの経路では入力が端末の外に出ません。ここではあなたの操作なしに何も実行されません。", pay_h: "機械決済アクセス", back: "アトラスに戻る", devices_h: "エッジ層が動く場所", devices_lede: "現代のあらゆるデバイスは、ある程度の知能をローカルで動かします。このページは、お使いの端末が実際に何をできるかを調べ、すべてがクラウドで起きると仮定せず、各クラスで ATL がどこで動くかを示します。" },

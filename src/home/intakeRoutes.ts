@@ -18,7 +18,7 @@ const MAX_BODY = 16 * 1024;
 const MAX_FILE = 25 * 1024 * 1024;
 const WINDOW_MS = 10 * 60 * 1000;
 const PER_IP = 5;
-const LOCALES = new Set(["en", "ru", "zh", "ja", "ko", "el", "de", "nl", "fr", "es", "it", "pt", "tr", "ar", "hi", "vi", "id", "da", "fi", "sv", "nb", "is"]);
+const LOCALES = new Set(["en", "ru", "zh", "ja", "ko", "el", "de", "nl", "fr", "es", "it", "pt", "tr", "ar", "hi", "vi", "id", "da", "fi", "sv", "nb", "is", "cs", "nn", "se", "kl", "iu", "fo"]);
 /** Published field notes (2026-12-08). Moderated by scripts/moderate-intake.mjs into a
  * public JSON file; the homepage and /api/field-notes.json read the same source with a
  * 60 s memo, so an approval shows up without a restart. */

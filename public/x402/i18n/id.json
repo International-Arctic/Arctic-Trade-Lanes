@@ -18,7 +18,7 @@
   "settle_local_format": "≈ {amount} {currency} (indikatif)",
   "local_currency": "IDR",
   "local_symbol": "Rp",
-  "local_per_usd": 18390.8965,
+  "local_per_usd": 18447.5492,
   "currency_warn": "Hanya kurs indikatif. Anda ditagih 5.00 USDC di Base, bukan jumlah dalam mata uang lokal Anda.",
   "payto_label": "payTo",
   "bankr_label": "Bankr",

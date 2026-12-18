@@ -16,6 +16,8 @@ import { EDGE_BOOT, EDGE_HEAD } from "../components/edgeApp";
 export const JOIN_LOCALES = [
   "en", "ru", "zh", "ja", "ko", "el", "de", "nl", "fr", "es", "it",
   "pt", "tr", "ar", "hi", "vi", "id", "da", "fi", "sv", "nb", "is",
+  // ARCTIC-LANGS-20261218
+  "nn", "se", "kl", "iu", "fo",
 ] as const;
 type Lc = (typeof JOIN_LOCALES)[number];
 
@@ -105,7 +107,7 @@ const EN: Copy = {
     "The atlas, this site's code and the dataset are public on GitHub under the International-Arctic organisation. Open an issue with a corridor record and its source, or star the repos to follow the layers.",
 };
 
-const COPY: Record<Exclude<Lc, "en">, Copy> = {
+const COPY: Record<string, Partial<Copy>> = {
   el: {
     ...EN,
     title: "Μπείτε στο δίκτυο αρκτικής εμπορικής πληροφόρησης",
@@ -1348,6 +1350,7 @@ const OG_LOCALE: Record<Lc, string> = {
   de: "de_DE", nl: "nl_NL", fr: "fr_FR", es: "es_ES", it: "it_IT", pt: "pt_PT",
   tr: "tr_TR", ar: "ar", hi: "hi_IN", vi: "vi_VN", id: "id_ID", da: "da_DK",
   fi: "fi_FI", sv: "sv_SE", nb: "nb_NO", is: "is_IS",
+  nn: "nn_NO", se: "se_NO", kl: "kl_GL", iu: "iu_CA", fo: "fo_FO",
 };
 
 function hreflang(lang: Lc): string {
@@ -1395,7 +1398,7 @@ footer{margin-top:2rem;padding:1.2rem 1.5rem;border-top:1px solid var(--line);fo
 `;
 
 export function joinPage(lang: Lc = "en"): Response {
-  const c: Copy = lang === "en" ? EN : COPY[lang as Exclude<Lc, "en">];
+  const c: Copy = lang === "en" ? EN : { ...EN, ...(COPY[lang] || {}) };
   const dir = lang === "ar" ? "rtl" : "ltr";
   const langSwitch = JOIN_LOCALES.map((l) => {
     const href = l === "en" ? "/join" : `/${l}/join`;

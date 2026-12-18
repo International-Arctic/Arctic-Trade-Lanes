@@ -5,6 +5,7 @@ import { join } from "node:path";
 
 process.env.ATL_EDGE_POOL_DIR = mkdtempSync(join(tmpdir(), "atl-mcp-"));
 const { mcpRoutes } = await import("./mcpRoutes");
+const { HOME_LOCALES } = await import("../home/homeExtras");
 
 async function rpc(body) {
   const res = await mcpRoutes.request("/", {
@@ -48,10 +49,10 @@ describe("MCP server at /mcp", () => {
     }
   });
 
-  test("atl_languages answers with the 23 served locales", async () => {
+  test("atl_languages answers with every served locale", async () => {
     const { body } = await rpc({ jsonrpc: "2.0", id: 4, method: "tools/call", params: { name: "atl_languages", arguments: {} } });
     const payload = JSON.parse(body.result.content[0].text);
-    expect(payload.count).toBe(23);
+    expect(payload.count).toBe(HOME_LOCALES.length);
     expect(payload.languages.find((l) => l.code === "ar").native).toBe("العربية");
   });
 

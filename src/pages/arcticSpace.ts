@@ -37,7 +37,25 @@ const EN: Copy = {
   lede: "Every satellite serving the Arctic touches the ground somewhere in it: a polar station on Svalbard, a dish at Inuvik, a launch pad at Andøya. Here are the nodes, the networks and the geometry, with sourced coordinates.",
 };
 
-const L10N: Record<string, Copy> = {
+const L10N: Record<string, Partial<Copy>> = {
+  nn: {
+    title: "Arktisk romlag",
+    lede: "Kvar satellitt som tjenar Arktis møter bakken ein stad i Arktis: ein polarstasjon på Svalbard, ei antenne i Inuvik, ein startrampe på Andøya. Her er nodane, netta og geometrien, med kjeldefeste koordinatar.",
+  },
+  se: {
+    title: "Árktalaš gomuvuođa geardi",
+    lede: "Juohke satellihtta, mii bálvala Árktisa, deaivvada eatnama Árktisis: Svalbard, Inuvik dahje Andøya. Dás leat noddat, fierpmádagat ja geometriija, gáldojuvvon koordináhtaidin.",
+  },
+  kl: {
+    title: "Issittumi qilak",
+  },
+  iu: {
+    title: "ᐅᑭᐅᖅᑕᖅᑐᒥ ᕿᓚᒃ",
+  },
+  fo: {
+    title: "Arktiskur rúmdarlag",
+    lede: "Hvør satelliittur, sum tænir Arktis, hittir jørðina eisini har: ein polarstøð á Svalbard, ein antinna í Inuvik, ein uppskotseind á Andøya. Her eru knútarnir, netini og geometriin, við keldufestaðum koordinatum.",
+  },
   ru: {
     title: "Космический слой Арктики",
     lede: "Каждый спутник, работающий в Арктике, где-то в ней встречается с землёй: полярная станция на Шпицбергене, антенна в Инувике, стартовая площадка на Андёйе. Здесь узлы, сети и геометрия орбит с координатами из источников.",

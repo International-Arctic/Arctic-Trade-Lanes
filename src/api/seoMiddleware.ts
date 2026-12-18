@@ -20,6 +20,8 @@ export const SITE_ORIGIN = "https://arctictradelanes.com";
 export const LOCALES = [
   "en", "ru", "zh", "ja", "ko", "el", "de", "nl", "fr", "es", "it",
   "pt", "tr", "ar", "hi", "vi", "id", "da", "fi", "sv", "nb", "is", "cs",
+  // ARCTIC-LANGS-20261218: Nynorsk, Northern Sami, Kalaallisut, Inuktitut, Faroese.
+  "nn", "se", "kl", "iu", "fo",
 ] as const;
 
 const RTL = new Set(["ar", "he", "fa", "ur"]);
@@ -32,6 +34,7 @@ const OG_LOCALE: Record<string, string> = {
   de: "de_DE", nl: "nl_NL", fr: "fr_FR", es: "es_ES", it: "it_IT", pt: "pt_PT",
   tr: "tr_TR", ar: "ar_AR", hi: "hi_IN", vi: "vi_VN", id: "id_ID", da: "da_DK",
   fi: "fi_FI", sv: "sv_SE", nb: "nb_NO", is: "is_IS", cs: "cs_CZ",
+  nn: "nn_NO", se: "se_NO", kl: "kl_GL", iu: "iu_CA", fo: "fo_FO",
 };
 
 /**

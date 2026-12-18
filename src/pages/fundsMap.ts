@@ -28,7 +28,25 @@ const EN: Copy = {
   lede: "Every pension and sovereign wealth fund we could place from public filings and official reports: Arctic-state funds, the funds that hold Arctic assets, and Arctic Council observer-state funds with global mandates. Each pin carries its HQ coordinates, assets under management, manager and verified Arctic holdings. Figures are as of the date shown on each row; USD is an approximate conversion where the source reports local currency only.",
 };
 
-const L10N: Record<string, Copy> = {
+const L10N: Record<string, Partial<Copy>> = {
+  nn: {
+    title: "Arktisk pensjons- og statsfondskapital",
+    lede: "Kvar pensjons- og statsfond vi kunne plassere ut frå offentlege innmeldingar og offisielle rapportar: fond i arktiske statar, fond som eig arktiske verdiar, og fond i observatørstatane i Arktisk råd med globale mandat. Kvar pin har hovudkontorkoordinatar, forvalta kapital, forvaltar og stadfeste arktiske eigarskap. Tala gjeld per datoen på kvar rad; USD er omrekna omtrentleg der kjelda berre oppgir lokal valuta.",
+  },
+  se: {
+    title: "Árktalaš penšuvdna- ja stáhtafondakapitala",
+    lede: "Penšuvdna- ja stáhtafonddat, maid sáhtit mearkut almmolaš raporttaid vuođul: árktalaš riikkaid fonddat, fonddat, main leat árktalaš opmodagat, ja Arktalaš ráđi geahččojeaddji riikkaid fonddat. Juohke mearkkas leat koordináhtat, kapitala, hálddašeaddji ja duođaštuvvon oamastusat. Láhkat leat beaivvi mielde; USD lea árvvaleamos molsašuddan.",
+  },
+  kl: {
+    title: "Issittumi aningaasat",
+  },
+  iu: {
+    title: "ᐅᑭᐅᖅᑕᖅᑐᒥ ᑮᓇᐅᔭᖅ",
+  },
+  fo: {
+    title: "Arktiskur pensjóns- og ríkisognarkapitalur",
+    lede: "Hvør pensjóns- og ríkisognarfondur, sum vit kundu staðseta út frá almennum frágreiðingum og skjølum: fondir í arktiskum londum, fondir sum eiga arktiskar ognir, og eygleiðaralond Arktiska ráðsins við heimsumfatandi mandati. Hvørt merki hevur hövuðssæti, kapital, stjóra og váttaðar arktiskar ognir. Tøl eru eftir dato á hvørjari rað; USD er umleið umrokning.",
+  },
   ru: {
     title: "Пенсионный и суверенный капитал Арктики",
     lede: "Каждый пенсионный и суверенный фонд, который удалось нанести на карту по публичным отчётностям и официальным документам: фонды арктических государств, держатели арктических активов и фонды-наблюдатели Арктического совета с глобальными мандатами. У каждого пина координаты штаб-квартиры, активы под управлением, управляющий и подтверждённые арктические вложения. Цифры на дату каждой строки; USD — приблизительный пересчёт там, где источник даёт только местную валюту.",
