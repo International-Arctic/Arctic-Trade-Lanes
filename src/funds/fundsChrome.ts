@@ -26,8 +26,10 @@ export function fundsTopBar(o: { current?: "funds" | "fund"; trail?: string[] } 
       <a class="atl-pill" href="/arctic-economic-atlas">Atlas 2026-36</a>
       <a class="atl-pill" href="/people-map">People map</a>
       <a${on("funds")} href="/funds">Funds</a>
+      <a class="atl-pill" href="/funds-3d">3D globe</a>
       <a class="atl-pill" href="/space">Space</a>
       <a class="atl-pill" href="/edge">Edge</a>
+      <a class="atl-pill" href="/fx">FX desk</a>
       ${(o.trail || []).map((t, i) => `<span class="atl-crumb" aria-hidden="${i ? "false" : "true"}">${esc(t)}</span>`).join("")}
     </nav>
     <span class="atl-badge">Static register snapshot</span>
