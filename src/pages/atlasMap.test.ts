@@ -7,6 +7,9 @@ const manifest = JSON.parse(readFileSync(new URL("../../factpages/.routes.json",
   routes?: Record<string, string>;
 };
 const routes = new Set(Object.keys(manifest.routes || {}));
+// Dynamically served app routes (no static file in factpages/, so not in the manifest);
+// each one is a live Hono route -- /funds is fundsPage() in src/pages/fundsMap.ts.
+const dynamicRoutes = new Set(["/funds"]);
 
 describe("atlas asset map", () => {
   test("every asset has a finite in-range coordinate and a loaded icon", () => {
@@ -22,7 +25,7 @@ describe("atlas asset map", () => {
   test("every pin links to a served page (index or fact page)", () => {
     for (const a of d.assets) {
       expect(a.h.startsWith("/")).toBe(true);
-      expect(routes.has(a.h)).toBe(true);
+      expect(routes.has(a.h) || dynamicRoutes.has(a.h)).toBe(true);
     }
   });
 

@@ -315,7 +315,7 @@ app.get("/api/platform.json", (c) => {
  * already advertises. All additive.
  */
 app.get("/people-map", () => peopleMapPage());app.get("/arctic-economic-atlas", () => atlasMapPage());
-app.get("/funds", (c) => c.html(fundsPage()));app.get("/api/funds.json", (c) => cachedJson(c, "funds", () => Response.json(fundsJson())));app.get("/funds/:id", (c) => { const html = fundPage(c.req.param("id")); return html ? c.html(html) : c.notFound(); });
+app.get("/funds", (c) => c.html(fundsPage()));app.get("/:lc/funds", (c) => { const lc = String(c.req.param("lc") || "").toLowerCase(); return HOME_LOCALES.includes(lc as never) ? c.html(fundsPage(lc)) : c.notFound(); });app.get("/api/funds.json", (c) => cachedJson(c, "funds", () => Response.json(fundsJson())));app.get("/funds/:id", (c) => { const html = fundPage(c.req.param("id")); return html ? c.html(html) : c.notFound(); });
 app.get("/api/fund-country-alpha.json", (c) => cachedJson(c, "fund-country-alpha", () => Response.json(countryAlphaJson())));
 app.get("/sitemap-funds.xml", (c) => c.body(fundsSitemap(), 200, { "content-type": "application/xml; charset=utf-8" }));
 // DP-WORLD-20261207: DP World global port network layer (public/dpworld/* data).
