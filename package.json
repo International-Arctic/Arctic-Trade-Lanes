@@ -18,6 +18,8 @@
     "qa:gis-sources": "node scripts/arctic-gis-sources.mjs --check",
     "qa:funds": "bun scripts/qa-funds.mjs",
     "qa:funds:live": "bun scripts/qa-funds.mjs --live",
+    "qa:fx": "node scripts/qa-fx.mjs",
+    "qa:fx:live": "node scripts/qa-fx.mjs --live",
     "build:arctic-land": "node scripts/build-arctic-land.mjs",
     "build:arctic-ice": "python3 scripts/build-arctic-ice.py",
     "build:fund-assets": "node scripts/build-fund-arctic-assets.mjs",

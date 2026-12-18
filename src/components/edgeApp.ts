@@ -1,3 +1,5 @@
+import { FX_BOOT } from "../home/fxModule";
+
 /**
  * Edge-first app shell (2026-12-08).
  *
@@ -23,7 +25,9 @@ export const EDGE_HEAD = [
 
 // ?v=3 busts a long-lived edge copy of the boot script; bump together with the
 // "/sw.js?v=N" registration in public/atl-edge.js when the worker changes.
-export const EDGE_BOOT = '<script src="/atl-edge.js?v=3" defer></script>';
+// ATL-FX-20261218: the multicurrency engine rides the same boot, so every page
+// that is already edge-first also reads its money in the visitor's currency.
+export const EDGE_BOOT = '<script src="/atl-edge.js?v=3" defer></script>\n' + FX_BOOT;
 
 export function edgeHead(html: string): string {
   if (/rel=["']manifest["']/.test(html)) return html;

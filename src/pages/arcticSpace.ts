@@ -10,7 +10,7 @@
  * markup, copy and the map bootstrap. Every claim on the page is sourced in the
  * tables, and the confidence labels are explained, never decorative.
  */
-import { HOME_LOCALES } from "../home/homeExtras";
+import { FX_BOOT } from "../home/fxModule";import { HOME_LOCALES } from "../home/homeExtras";
 import {
   SPACE_ASSETS,
   SPACE_NETWORKS,
@@ -447,6 +447,7 @@ export function arcticSpacePage(lang = "en"): Response {
   });
 })();
 </script>
+${FX_BOOT}
 </body>
 </html>`;
 

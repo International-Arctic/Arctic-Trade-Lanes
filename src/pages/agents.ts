@@ -11,7 +11,7 @@
  * English-first on purpose: it is written for machines and their maintainers.
  * The human surfaces (/edge, /join, /contribute) stay in 22 locales.
  */
-import { readFileSync } from "node:fs";
+import { FX_BOOT } from "../home/fxModule";import { readFileSync } from "node:fs";
 import { PAY_WALLET } from "../api/x402Routes";
 import { countryName } from "../home/v2/atlV2";
 import { HOME_LOCALES, LOCALE_NAMES } from "../home/homeExtras";
@@ -325,6 +325,7 @@ ${models ? `<p>${esc(models.openness)}</p>
   <span><a href="/pricing">Pricing</a> · <a href="/join">Join</a> · <a href="/contribute">Contribute</a> · <a href="/edge">Edge</a></span>
 </footer>
 </div>
+${FX_BOOT}
 </body>
 </html>`, { status: 200, headers: { "content-type": "text/html; charset=utf-8" } });
 }

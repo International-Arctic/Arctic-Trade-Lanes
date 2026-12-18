@@ -13,7 +13,7 @@
  * -- no generated imagery, no third-party icon host, no DOM markers.
  */
 
-import { readFileSync } from "node:fs";
+import { FX_BOOT } from "../home/fxModule";import { readFileSync } from "node:fs";
 
 const ORIGIN = "https://arctictradelanes.com";
 
@@ -432,6 +432,7 @@ window.__CFG__=${js(cfg)};
 <script>
 ${CLIENT}
 </script>
+${FX_BOOT}
 </body>
 </html>`;
 }
