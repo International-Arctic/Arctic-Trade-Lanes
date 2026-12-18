@@ -181,9 +181,14 @@ check(liveOf(fundsPage("en", {}, false)).peopleOn === false && fundsPage("en", {
 const liveFund = liveOf(fundPage("ARC-FUND-001"));
 check(liveFund && liveFund.mode === "fund" && liveFund.focus === "ARC-FUND-001", "a fund page focuses the live map on that fund");
 check(en.includes("/vendor/maplibre/maplibre-gl.js") && (en.match(/id="fm-map"/g) || []).length === 1, "the register loads MapLibre once for one live map");
+check(en.includes("id:'fm-p-bg'"), "leader pins carry a class-coloured bubble under their initials");
 check(en.includes('id="fm-map"') && en.includes('class="pm-svg"') && en.includes('<details class="pm-details">'), "the live map keeps the polar SVG as the no-JS fallback");
 check(en.includes('id="fund-assets"') && en.includes('id="contribute"'), "the register carries the asset ledger and the GitHub block");
-check(en.includes('id="horizon"'), "the register carries the 2026-2036 horizon section");
+check(en.includes('id="horizon"'), "the register carries the 2026-2036 horizon section");check(en.includes("function coFeatures") && en.includes("map.addSource('fm-countries'"), "the live map aggregates headquarters into country bubbles");
+check(en.includes("className:'fm-hover'") && en.includes("map.on('mousemove',id"), "hovering a pin shows a readout without opening the record");
+check(en.includes("syncUrl") && en.includes("history.replaceState"), "map filters stay in the URL so a view is shareable");
+check(en.includes("fm-diamond") && en.includes("dx.rotate"), "mapped assets draw as diamonds like the polar legend");
+check(en.includes("fm-p-bg"), "leader pins carry a class-coloured bubble behind their initials");
 check(horizon.every((e) => en.includes(`id="${e.id}"`)), "every horizon entry is rendered on the register");
 // ---------- Horizon x GIS ----------
 const railOf = (html) => html.match(/<aside class="hz-rail"[\s\S]*?<\/aside>/)?.[0] || "";
