@@ -1,0 +1,514 @@
+{
+  "schema": "atl-arctic-horizon/1",
+  "as_of": "2026-12-18",
+  "window": {
+    "from": 2026,
+    "to": 2036
+  },
+  "method": "Dated Arctic milestones only, each one stated by a public source. A target is labelled target, never presented as achieved. Countries use the same names as the funds CSV; a fund connects to an entry through its headquarters country or an explicit funds[] id, never through inference. Amounts are quoted as the source states them, in the source currency.",
+  "categories": {
+    "icebreaker": {
+      "label": "Icebreakers & polar vessels",
+      "desc": "Deliveries, commissionings and fleet programmes of polar icebreakers and ice-capable coast guard vessels."
+    },
+    "route": {
+      "label": "Working routes & ports",
+      "desc": "Shipping lanes, container services, airports, roads and ports that make Arctic movement possible."
+    },
+    "financial": {
+      "label": "Financial & industrial capital",
+      "desc": "Financing, contract and ownership events that move capital into Arctic projects."
+    },
+    "liquidity": {
+      "label": "Liquidity & market access",
+      "desc": "Listings, licence disputes, import bans and fund distributions that change when Arctic capital can move."
+    }
+  },
+  "statuses": [
+    "done",
+    "in-progress",
+    "scheduled",
+    "contracted",
+    "target",
+    "announced",
+    "proposed",
+    "postponed"
+  ],
+  "entries": [
+    {
+      "id": "HZ-FIN-2026-STEGRA",
+      "cat": "financial",
+      "date": "2026-06-01",
+      "precision": "month",
+      "status": "in-progress",
+      "title": "Stegra closes EUR 1.4bn, still about SEK 30bn short",
+      "summary": "The Boden green-steel plant secured EUR 1.4bn in June 2026 led by Wallenberg Investments. Sweden's government hired Greenhill & Co to assess a larger state role as the company still lacked about SEK 30bn to finish the plant.",
+      "countries": [
+        "Sweden"
+      ],
+      "funds": [],
+      "sources": [
+        "https://en.highnorthnews.com/business/stegra-secures-eur-14-billion-to-complete-green-steel-plant-in-northern-sweden/1114775",
+        "https://en.highnorthnews.com/business/swedens-government-to-consider-bigger-state-role-in-steel-company-stegra/1126868"
+      ]
+    },
+    {
+      "id": "HZ-FIN-2026-ARCTIC-LNG2",
+      "cat": "financial",
+      "date": "2026-09-01",
+      "precision": "month",
+      "status": "in-progress",
+      "title": "Arctic LNG 2 second-train modules delivered",
+      "summary": "Two vessels carrying the last power-generation modules for Train 2 arrived from China in September 2026, and the Longkou terminal was due to be ready to receive Arctic LNG 2 cargoes before October 2026. Train 2 had run at roughly half capacity without the full power equipment.",
+      "countries": [
+        "Russia",
+        "China"
+      ],
+      "funds": [
+        "ARC-FUND-048"
+      ],
+      "sources": [
+        "https://bellona.org/news/arctic/2026-11-arctic-shipping-expands-as-chinese-and-korean-transit-ambitions-collide-with-chilly-realities",
+        "https://inspenet.com/en/news/longkou-completes-construction-to-receive-arctic-lng-2-cargoes",
+        "https://thediplomat.com/2026/12/russia-cant-escape-china-but-in-the-arctic-beijing-may-need-moscow"
+      ]
+    },
+    {
+      "id": "HZ-LIQ-2026-OURA",
+      "cat": "liquidity",
+      "date": "2026-09-29",
+      "precision": "day",
+      "status": "postponed",
+      "title": "Oura IPO postponed",
+      "summary": "Oura published its S-1 on 3 September 2026 for a Nasdaq listing under OURA (range $40-44, 50m shares), then postponed the offering on 29 September citing market uncertainty. No new date was set as of 1 December 2026.",
+      "countries": [
+        "Finland",
+        "United States"
+      ],
+      "funds": [],
+      "sources": [
+        "https://sahha.ai/blog/oura-ipo-health-data-business",
+        "https://accessipos.com/upcoming-ipos"
+      ]
+    },
+    {
+      "id": "HZ-ICE-US-2027-HSCM",
+      "cat": "icebreaker",
+      "date": "2027-01-01",
+      "precision": "year",
+      "status": "announced",
+      "title": "Competition opens for 11 medium icebreakers",
+      "summary": "The Coast Guard plans a 2027 solicitation for 11 Homeland Security Cutter-Medium icebreakers to replace and expand the Bay-class tug fleet; delivery dates depend on the winning yard.",
+      "countries": [
+        "United States"
+      ],
+      "funds": [],
+      "sources": [
+        "https://shipsmonthly.com/uncategorised/us-coast-guard-outlines-competition-for-11-new-medium-icebreakers"
+      ]
+    },
+    {
+      "id": "HZ-LIQ-2027-ALASKA-PFD",
+      "cat": "liquidity",
+      "date": "2027-01-01",
+      "precision": "year",
+      "status": "proposed",
+      "title": "Alaska PFD 2027: $1,301 proposed",
+      "summary": "The 2026 dividend was $1,000 plus $200 energy relief, paid from 1 October 2026. The governor's first budget proposes $1,301 for 2027, the three-year average, subject to the legislature.",
+      "countries": [
+        "United States"
+      ],
+      "funds": [
+        "ARC-FUND-005"
+      ],
+      "sources": [
+        "https://www.alaskasnewssource.com/2026/12/15/proposed-pfd-unveiled-2028-proposed-budget",
+        "https://www.juneauindependent.com/post/kreiss-tomkins-seeks-661-bsa-increase-cancellation-funds-for-cascade-point-terminal-in-first-budge"
+      ]
+    },
+    {
+      "id": "HZ-LIQ-2027-EU-LNG",
+      "cat": "liquidity",
+      "date": "2027-01-01",
+      "precision": "day",
+      "status": "scheduled",
+      "title": "EU import ban on Russian LNG under long-term contracts",
+      "summary": "After the transshipment ban (March 2025) and the short-term purchase ban (April 2026), the EU ban on Russian LNG imports under long-term contracts starts on 1 January 2027; long-term pipeline gas follows on 30 September 2027, or 1 November if storage targets are missed.",
+      "countries": [
+        "Russia"
+      ],
+      "funds": [],
+      "sources": [
+        "https://ieefa.org/european-lng-tracker",
+        "https://expro.com.ua/en/tidings/belgium-expects-final-tankers-carrying-russian-lng"
+      ]
+    },
+    {
+      "id": "HZ-LIQ-2027-KVANEFJELD",
+      "cat": "liquidity",
+      "date": "2027-01-01",
+      "precision": "year",
+      "status": "in-progress",
+      "title": "Kvanefjeld licence dispute continues",
+      "summary": "Greenland filed its defence in the rare-earth licence case. Energy Transition Minerals responds next and the case is expected to stretch into 2027, after the subsidiary's exploration licence expired at the end of 2025.",
+      "countries": [
+        "Greenland",
+        "Denmark"
+      ],
+      "funds": [],
+      "sources": [
+        "https://www.miningsee.eu/greenland-files-defence-in-kvanefjeld-rare-earths-dispute-denying-licence-right",
+        "https://nordicprospector.com/news/energy-transition-minerals-advances-kvanefjeld-court-case-as-greenland-files-defence"
+      ]
+    },
+    {
+      "id": "HZ-ROUTE-2027-IRON-ORE",
+      "cat": "route",
+      "date": "2027-01-01",
+      "precision": "year",
+      "status": "in-progress",
+      "title": "Iron Ore Line upgrades continue",
+      "summary": "The Swedish Transport Administration's works on the Iron Ore Line and the Boden-Lulea section -- passing loops, bridge replacements, overhead lines -- extend into 2027 on the Sweden-Norway ore corridor to Narvik.",
+      "countries": [
+        "Sweden",
+        "Norway"
+      ],
+      "funds": [],
+      "sources": [
+        "https://en.highnorthnews.com/politics/billion-investment-in-upgrading-the-iron-ore-line-in-northern-sweden-this-year/1127883"
+      ]
+    },
+    {
+      "id": "HZ-ICE-RU-2027-CHUKOTKA",
+      "cat": "icebreaker",
+      "date": "2027-02-01",
+      "precision": "month",
+      "status": "scheduled",
+      "title": "Chukotka enters service -- nine nuclear icebreakers",
+      "summary": "Rosatom says the sixth Project 22220 icebreaker is commissioned in February 2027, taking the nuclear fleet to nine ships and letting regular year-round navigation start in the eastern NSR sector as well as the western one.",
+      "countries": [
+        "Russia"
+      ],
+      "funds": [],
+      "sources": [
+        "https://www.neimagazine.com/news/russia-expands-icebreaker-fleet",
+        "https://www.bairdmaritime.com/work-boat-world/icebreaking/leningrad-nuclear-icebreaker-launch"
+      ]
+    },
+    {
+      "id": "HZ-ROUTE-2027-NSR-YEARROUND",
+      "cat": "route",
+      "date": "2027-02-01",
+      "precision": "month",
+      "status": "scheduled",
+      "title": "Year-round navigation across the whole NSR",
+      "summary": "Rosatom says that with Chukotka in service, regular year-round navigation begins in the eastern direction too, not only in the western sector of the Northern Sea Route.",
+      "countries": [
+        "Russia"
+      ],
+      "funds": [],
+      "sources": [
+        "https://www.neimagazine.com/news/russia-expands-icebreaker-fleet"
+      ]
+    },
+    {
+      "id": "HZ-ROUTE-2027-GREENLAND-AIR",
+      "cat": "route",
+      "date": "2027-06-01",
+      "precision": "month",
+      "status": "target",
+      "title": "Greenland's three-airport network fully operational",
+      "summary": "Nuuk (November 2024), Qaqortoq (16 April 2026) and Ilulissat (29 October 2026) are open; the operator targets full operation by the summer 2027 season, with Air Greenland already flying Ilulissat-Copenhagen.",
+      "countries": [
+        "Greenland",
+        "Denmark"
+      ],
+      "funds": [],
+      "sources": [
+        "https://www.euronews.com/2026/10/30/historic-milestone-for-greenland-as-new-international-airport-opens-in-ilulissat",
+        "https://aviationweek.com/air-transport/airports-networks/airport-updates-latest-news-global-market-wc-nov-2-2026"
+      ]
+    },
+    {
+      "id": "HZ-ROUTE-2027-CAX",
+      "cat": "route",
+      "date": "2027-08-01",
+      "precision": "month",
+      "status": "announced",
+      "title": "China-Europe Arctic Express resumes",
+      "summary": "Sea Legend completed all eight 2026 sailings of its China-Europe Arctic Express through the NSR (about 14,000 TEUs) and intends to resume in summer 2027, aiming at a four-month season.",
+      "countries": [
+        "China",
+        "Russia"
+      ],
+      "funds": [],
+      "sources": [
+        "https://www.marineinsight.com/china-completes-8-northern-sea-route-sailings-transporting-14000-teus-before-winter-closure",
+        "https://www.xindemarinenews.com/news/2080682043257425922"
+      ]
+    },
+    {
+      "id": "HZ-ICE-US-2028-ASC",
+      "cat": "icebreaker",
+      "date": "2028-01-01",
+      "precision": "year",
+      "status": "scheduled",
+      "title": "First US Arctic Security Cutter delivered",
+      "summary": "The US Coast Guard expects the first of 11 Arctic Security Cutters in early 2028. Two are built at Helsinki Shipyard in Finland; the homeport contract has slipped to 2031.",
+      "countries": [
+        "United States",
+        "Finland"
+      ],
+      "funds": [],
+      "sources": [
+        "https://www.news.uscg.mil/Press-Releases/Article/4403354/us-coast-guard-completes-the-presidents-contract-awards-for-11-arctic-security",
+        "https://www.marinelink.com/news/update-plans-uss-icebreaking-fleet-543020",
+        "https://en.portnews.ru/news/400996"
+      ]
+    },
+    {
+      "id": "HZ-ROUTE-2028-QIKIQTARJUAQ",
+      "cat": "route",
+      "date": "2028-01-01",
+      "precision": "year",
+      "status": "announced",
+      "title": "Qikiqtarjuaq deep-sea port targeted",
+      "summary": "A C$350m deep-sea port inherited by the Arctic Economic Development Corp and Qikiqtaaluk Corp; C$53.4m is secured so far and the proponent targets completion in 2028.",
+      "countries": [
+        "Canada"
+      ],
+      "funds": [],
+      "sources": [
+        "https://nunatsiaq.com/stories/article/trumps-greenland-threats-show-canadas-need-for-arctic-port-proponent-says"
+      ]
+    },
+    {
+      "id": "HZ-ICE-RU-2028-ROSSIYA",
+      "cat": "icebreaker",
+      "date": "2028-02-01",
+      "precision": "month",
+      "status": "target",
+      "title": "Rossiya (Project 10510) launch",
+      "summary": "Launch of the 120 MW Leader-class icebreaker at Zvezda is scheduled for February 2028; it is expected in service around 2029. Both RITM-400 reactor cores were completed in December 2026.",
+      "countries": [
+        "Russia"
+      ],
+      "funds": [],
+      "sources": [
+        "https://en.portnews.ru/news/385643",
+        "https://www.gisreportsonline.com/r/icebreakers-arctic-power",
+        "https://interestingengineering.com/transportation/icebreaker-russia-completes-fuel-120-mw-ship"
+      ]
+    },
+    {
+      "id": "HZ-ICE-RU-2028-LENINGRAD",
+      "cat": "icebreaker",
+      "date": "2028-12-01",
+      "precision": "month",
+      "status": "contracted",
+      "title": "Leningrad delivery (Project 22220)",
+      "summary": "Launched at the Baltic Shipyard on 5 December 2026; the contract delivery date is December 2028. The class is 60 MW, 173 m long and rated for ice up to three metres.",
+      "countries": [
+        "Russia"
+      ],
+      "funds": [],
+      "sources": [
+        "https://www.bairdmaritime.com/work-boat-world/icebreaking/leningrad-nuclear-icebreaker-launch",
+        "https://www.neimagazine.com/news/russia-expands-icebreaker-fleet"
+      ]
+    },
+    {
+      "id": "HZ-ICE-SE-2029-BREAKER",
+      "cat": "icebreaker",
+      "date": "2029-01-01",
+      "precision": "year",
+      "status": "contracted",
+      "title": "Sweden's new PC4 icebreaker delivered",
+      "summary": "HD Hyundai Heavy Industries won a $348.9m contract with the Swedish Maritime Administration for a 126 m, ~15,000 t Polar Class 4 icebreaker, to be delivered by 2029 for Baltic icebreaking and convoy escort.",
+      "countries": [
+        "Sweden",
+        "South Korea"
+      ],
+      "funds": [],
+      "sources": [
+        "https://gcaptain.com/hd-hyundai-heavy-wins-landmark-swedish-icebreaker-order-marking-strategic-arctic-push",
+        "https://maritime-executive.com/article/hd-hyundai-finalizes-its-first-international-contract-for-an-icebreaker"
+      ]
+    },
+    {
+      "id": "HZ-ICE-FI-2029-BREAKER",
+      "cat": "icebreaker",
+      "date": "2029-09-01",
+      "precision": "month",
+      "status": "contracted",
+      "title": "Finland's new B+ icebreaker delivered",
+      "summary": "The Finnish Transport Infrastructure Agency contracted Helsinki Shipyard and Sata Shipbuilding to build a B+ icebreaker replacing the 70-year-old Voima. Construction starts in 2028 and delivery is planned for autumn 2029, with an option for a second vessel.",
+      "countries": [
+        "Finland"
+      ],
+      "funds": [],
+      "sources": [
+        "https://www.imarinenews.com/41266.html",
+        "https://csbnews.us/news-detail/4720/finland-signs-agreement-build-new-icebreaker"
+      ]
+    },
+    {
+      "id": "HZ-ROUTE-2029-NOME",
+      "cat": "route",
+      "date": "2029-09-01",
+      "precision": "month",
+      "status": "scheduled",
+      "title": "Nome deep-draft Arctic port: Phase 1A complete",
+      "summary": "Kiewit's $399.4m Phase 1A (causeway extension and sheet-pile dock) is due in September 2029. The Phase 2 dredging tender, about 346,000 cubic yards to -28 ft MLLW, closed on 17 December 2026.",
+      "countries": [
+        "United States"
+      ],
+      "funds": [],
+      "sources": [
+        "https://www.enr.com/articles/61213-kiewit-wins-400m-contract-for-alaska-port-upgrade",
+        "https://www.highergov.com/contract-opportunity/port-of-nome-phase-2-dredging-nome-alaska-w911kb27ba004-p-15b4b"
+      ]
+    },
+    {
+      "id": "HZ-ICE-CA-2030-POLAR-MAX",
+      "cat": "icebreaker",
+      "date": "2030-01-01",
+      "precision": "year",
+      "status": "contracted",
+      "title": "Polar Max delivered by Davie",
+      "summary": "Davie delivers the Polar Class 2 polar icebreaker by 2030 under a C$3.25bn contract, built with Helsinki Shipyard expertise. Canada also signed for a second polar icebreaker at Seaspan (C$3.15bn), six icebreakers at Davie (C$11.3bn) and up to 16 multi-purpose icebreakers at Seaspan (C$14.2bn).",
+      "countries": [
+        "Canada",
+        "Finland"
+      ],
+      "funds": [],
+      "sources": [
+        "https://www.ship-technology.com/news/canada-davie-seaspan-polar-icebreakers",
+        "https://www.workboat.com/canada-awards-polar-icebreaker-contracts-to-davie-and-seaspan",
+        "https://splash247.com/canada-doubles-down-on-shipbuilding-with-8-2bn-quebec-icebreaker-order"
+      ]
+    },
+    {
+      "id": "HZ-ICE-RU-2030-STALINGRAD",
+      "cat": "icebreaker",
+      "date": "2030-01-01",
+      "precision": "year",
+      "status": "target",
+      "title": "Stalingrad commissioning",
+      "summary": "The seventh Project 22220 ship, laid down in November 2025 under the same two-ship contract as Leningrad, is planned for commissioning in 2030.",
+      "countries": [
+        "Russia"
+      ],
+      "funds": [],
+      "sources": [
+        "https://www.shipping-now.com/article/227194/russia-launches-10th-nuclear-icebreaker-eyes-yearround-arctic-shipping"
+      ]
+    },
+    {
+      "id": "HZ-ROUTE-2030-NSR-CARGO",
+      "cat": "route",
+      "date": "2030-01-01",
+      "precision": "year",
+      "status": "target",
+      "title": "NSR cargo target: 216 Mt planned, 193 Mt projected",
+      "summary": "The NSR development plan to 2035 projects 216.4 Mt in 2030; Rosatom cites 193 Mt from signed shipper agreements. For scale, traffic passed 40 Mt by 17 November 2026, a record, against 37 Mt in 2025.",
+      "countries": [
+        "Russia"
+      ],
+      "funds": [],
+      "sources": [
+        "https://www.ispionline.it/en/publication/moscows-arctic-projects-amidst-the-war-sanctions-lng-projects-icebreakers-and-the-northern-sea-route-178452",
+        "https://en.highnorthnews.com/business/russia-says-northern-sea-route-to-transport-270m-tons-by-2035/222790",
+        "https://russiaspivottoasia.com/russia-sets-out-its-long-term-eurasian-connectivity-ambitions-with-a-us909-billion-plan"
+      ]
+    },
+    {
+      "id": "HZ-ICE-US-2031-ASC",
+      "cat": "icebreaker",
+      "date": "2031-01-01",
+      "precision": "year",
+      "status": "contracted",
+      "title": "Bollinger / Rauma ASC line complete",
+      "summary": "Six Arctic Security Cutters under the Bollinger and Rauma Marine Constructions agreement: two from Finland in 2028, four from the United States from 2029, final delivery in 2031. The contract was about $3.3bn and was finalised in July 2026.",
+      "countries": [
+        "United States",
+        "Finland"
+      ],
+      "funds": [],
+      "sources": [
+        "https://www.marinelink.com/news/update-plans-uss-icebreaking-fleet-543020",
+        "https://news.usni.org/2026/07/02/bollinger-quietly-cut-steel-for-first-arctic-security-cutter-in-april-ahead-of-2-2b-award"
+      ]
+    },
+    {
+      "id": "HZ-ICE-US-2033-PSC",
+      "cat": "icebreaker",
+      "date": "2033-03-01",
+      "precision": "month",
+      "status": "target",
+      "title": "Polar Sentinel (Polar Security Cutter) delivery",
+      "summary": "The lead heavy polar icebreaker is delayed to March 2033 against a $3.4bn cost target, with full operational capability in March 2039, per GAO and Coast Guard figures.",
+      "countries": [
+        "United States"
+      ],
+      "funds": [],
+      "sources": [
+        "https://gcaptain.com/u-s-polar-security-cutter-delayed-to-2033-as-costs-top-6-billion-gao-warns",
+        "https://www.marinelink.com/news/update-plans-uss-icebreaking-fleet-543020"
+      ]
+    },
+    {
+      "id": "HZ-ROUTE-2035-GRAYS-BAY",
+      "cat": "route",
+      "date": "2035-01-01",
+      "precision": "year",
+      "status": "target",
+      "title": "Grays Bay road and deepwater port in service",
+      "summary": "A 230 km all-season road and deepwater port on Coronation Gulf. The proponent targets an environmental assessment in 2027, construction in 2030 and operations in 2035; ATCO invested C$7m in 2026 and the project is with Canada's Major Projects Office.",
+      "countries": [
+        "Canada"
+      ],
+      "funds": [],
+      "sources": [
+        "https://cabinradio.ca/189976/news/economy/infrastructure/company-restarting-environmental-assessment-of-grays-bay-project",
+        "https://nunatsiaq.com/stories/article/grays-bay-road-and-port-could-be-open-by-2035-proponent",
+        "https://www.newswire.ca/news-releases/atco-invests-in-west-kitikmeot-resources-to-advance-grays-bay-road-and-port-project-and-link-canada-to-new-global-markets-899007839.html"
+      ]
+    },
+    {
+      "id": "HZ-ROUTE-2035-NSR-CARGO",
+      "cat": "route",
+      "date": "2035-01-01",
+      "precision": "year",
+      "status": "target",
+      "title": "NSR cargo target: 238 Mt planned, 270 Mt ambition",
+      "summary": "The plan table projects 238.1 Mt by 2035; Rosatom's public ambition, based on shipper agreements, is 270 Mt. Both are targets, not forecasts of achieved volumes.",
+      "countries": [
+        "Russia"
+      ],
+      "funds": [],
+      "sources": [
+        "https://www.ispionline.it/en/publication/moscows-arctic-projects-amidst-the-war-sanctions-lng-projects-icebreakers-and-the-northern-sea-route-178452",
+        "https://en.highnorthnews.com/business/russia-says-northern-sea-route-to-transport-270m-tons-by-2035/222790"
+      ]
+    },
+    {
+      "id": "HZ-ICE-US-2035-DAVIE",
+      "cat": "icebreaker",
+      "date": "2035-02-01",
+      "precision": "month",
+      "status": "contracted",
+      "title": "Davie Defense's five ASCs complete",
+      "summary": "Davie Defense builds five Arctic Security Cutters -- two at Helsinki Shipyard, three at Galveston -- under a $3.5bn contract finalised in May 2026. The first is due in 2028 and all five by February 2035.",
+      "countries": [
+        "United States",
+        "Finland"
+      ],
+      "funds": [],
+      "sources": [
+        "https://www.marinelink.com/news/update-plans-uss-icebreaking-fleet-543020",
+        "https://www.navalnews.com/naval-news/2026/02/davie-defense-awarded-uscg-contract-to-build-five-arctic-security-cutters"
+      ]
+    }
+  ]
+}

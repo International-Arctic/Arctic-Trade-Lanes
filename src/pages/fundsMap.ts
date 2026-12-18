@@ -14,7 +14,7 @@
 import { readFileSync } from "node:fs";
 import { HOME_LOCALES } from "../home/homeExtras";
 import { countryAlphaCard, countryAlphaCss, countryAlphaFor, gisUsps } from "../funds/countryAlpha";
-import { ARCTIC_CIRCLE_LAT, arcticDistanceKm, polarMapCss, polarMapSvg, type PolarPin } from "../funds/polarMap";
+import { ARCTIC_CIRCLE_LAT, arcticDistanceKm, polarMapCss, polarMapSvg, type PolarPin } from "../funds/polarMap";import { horizonCss, horizonSectionAll, horizonSectionFund } from "../horizon/render";
 
 const ORIGIN = "https://arctictradelanes.com";
 const CSV_URL = new URL("../../dataset/arctic_pension_sovereign_funds.csv", import.meta.url);
@@ -429,7 +429,7 @@ dt{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)
 footer.top{border-top:1px solid var(--line);margin-top:30px;font-size:13px;color:var(--mut)}
 .langs{display:flex;flex-wrap:wrap;gap:6px 10px;margin-top:10px;font-size:12.5px}
 .langs a{color:var(--mut);text-decoration:none}.langs a:hover{color:var(--fg)}.langs a[aria-current]{color:var(--fg);font-weight:700}
-${POLAR_CSS}${polarMapCss()}
+${POLAR_CSS}${polarMapCss()}${horizonCss()}
 </style>
 </head>
 <body>
@@ -475,6 +475,7 @@ ${POLAR_CSS}${polarMapCss()}
     ${gisUsps()}
   </section>
   ${assetTable}
+  ${horizonSectionAll()}
   <div id="list">${list.map(card).join("")}</div>
   ${contributeBlock()}
   <p class="lede" style="margin-top:22px">Method: publicly reported AUM only; a fund is never given an invented figure. Confidence follows the ATL scale (90-100 multi-source/official, 70-89 two sources, 40-69 single source, 0-39 speculative). Arctic assets list a holding only where a filing, project shareholder list or fund disclosure names it.</p>
@@ -611,7 +612,7 @@ export function fundPage(idRaw: string): string | null {
 <meta property="og:description" content="${esc(desc.slice(0, 300))}">
 <meta property="og:url" content="${url}">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
-<style>${FUND_PAGE_CSS}</style>
+<style>${FUND_PAGE_CSS}${horizonCss()}</style>
 </head>
 <body>
 <header class="top">
@@ -647,6 +648,7 @@ export function fundPage(idRaw: string): string | null {
   <style>${countryAlphaCss()}</style>
   ${(() => { const a = countryAlphaFor(f.country); return a ? countryAlphaCard(a) : ""; })()}
   ${assetsSection}
+  ${horizonSectionFund(f)}
   <div class="card">
     <h2>Official website and sources</h2>
     <div class="row">

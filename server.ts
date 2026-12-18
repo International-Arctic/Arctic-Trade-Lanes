@@ -44,7 +44,7 @@ import { MANIFEST_ETAG, MANIFEST_JSON, canonicalOrigin } from "./src/platform/re
 // same-origin proxy to the $UM-Radar people feed and its two paid intents.
 import { peopleMapJson, peopleMapPage } from "./src/pages/peopleMap";// ATLAS-MAP-20261214: the all-asset icon map behind /arctic-economic-atlas (ports, ships, tankers, planes, industry, rail, rescue, lanes).
 import { atlasMapPage } from "./src/pages/atlasMap";
-import { fundAssets, fundPage, fundsJson, fundsPage, fundsSitemap } from "./src/pages/fundsMap";import { countryAlphaJson } from "./src/funds/countryAlpha";
+import { fundAssets, fundPage, fundsJson, fundsPage, fundsSitemap } from "./src/pages/fundsMap";import { countryAlphaJson } from "./src/funds/countryAlpha";import { horizonJson } from "./src/horizon/horizon";
 import { joinPage, joinSitemap, JOIN_LOCALES } from "./src/pages/join";
 import { contributePage, contributeSitemap } from "./src/pages/contribute";
 // EDGE-20261212: local-first intelligence surface (capability probe, offline BM25 search, local OpenAI-compatible chat).
@@ -316,7 +316,7 @@ app.get("/api/platform.json", (c) => {
  */
 app.get("/people-map", () => peopleMapPage());app.get("/arctic-economic-atlas", () => atlasMapPage());
 app.get("/funds", (c) => c.html(fundsPage()));app.get("/:lc/funds", (c) => { const lc = String(c.req.param("lc") || "").toLowerCase(); return HOME_LOCALES.includes(lc as never) ? c.html(fundsPage(lc)) : c.notFound(); });app.get("/api/funds.json", (c) => cachedJson(c, "funds", () => Response.json(fundsJson())));app.get("/api/fund-arctic-assets.json", (c) => cachedJson(c, "fund-arctic-assets", () => Response.json({ schema: "atl-fund-arctic-assets/1", entries: fundAssets() })));app.get("/funds/:id", (c) => { const html = fundPage(c.req.param("id")); return html ? c.html(html) : c.notFound(); });
-app.get("/api/fund-country-alpha.json", (c) => cachedJson(c, "fund-country-alpha", () => Response.json(countryAlphaJson())));
+app.get("/api/fund-country-alpha.json", (c) => cachedJson(c, "fund-country-alpha", () => Response.json(countryAlphaJson())));app.get("/api/arctic-horizon.json", (c) => cachedJson(c, "arctic-horizon", () => Response.json(horizonJson())));
 app.get("/sitemap-funds.xml", (c) => c.body(fundsSitemap(), 200, { "content-type": "application/xml; charset=utf-8" }));
 // DP-WORLD-20261207: DP World global port network layer (public/dpworld/* data).
 app.get("/dp-world", (c) => c.html(dpWorldPage()));

@@ -18,6 +18,7 @@ import { readFileSync } from "node:fs";
 import { fundAssets, fundPage, fundsPage, fundsSitemap } from "../src/pages/fundsMap.ts";
 import { ARCTIC_CIRCLE_LAT, arcticDistanceKm, iceEdgeParts, iceEdgePath, insideLand, landPath, landRings, polarPx, projectPolar } from "../src/funds/polarMap.ts";
 import { HOME_LOCALES } from "../src/home/homeExtras.ts";
+import { CATEGORY_LABEL, horizonEntries } from "../src/horizon/horizon.ts";
 
 const BASE = (process.argv.find((a) => /^https?:\/\//.test(a)) || "https://arctictradelanes.com").replace(/\/$/, "");
 const LIVE = process.argv.includes("--live");
@@ -103,6 +104,27 @@ for (const e of entries) {
 }
 ok(`${assets} named assets, ${pins} polar pins validated against the atlas`);
 
+// ---------- Arctic horizon ----------
+const fundCountries = new Set(rows.map((r) => r.country));
+const fundIds = new Set(rows.map((r) => r.program_id));
+const horizon = horizonEntries();
+check(horizon.length >= 25, `horizon carries ${horizon.length} dated events (>= 25)`);
+check(new Set(horizon.map((e) => e.id)).size === horizon.length, "horizon ids are unique");
+for (const e of horizon) {
+  if (!CATEGORY_LABEL[e.cat]) bad(`${e.id}: unknown category ${e.cat}`);
+  const y = Number(e.date.slice(0, 4));
+  if (!(y >= 2026 && y <= 2036)) bad(`${e.id}: ${e.date} is outside the 2026-2036 window`);
+  if (!e.countries.length) bad(`${e.id}: no countries`);
+  for (const c of e.countries) if (!fundCountries.has(c)) bad(`${e.id}: country ${c} hosts no mapped fund`);
+  for (const f of e.funds) if (!fundIds.has(f)) bad(`${e.id}: fund ${f} is not in the CSV`);
+  if (!e.sources.length) bad(`${e.id}: no sources`);
+  for (const s of e.sources) if (!s.startsWith("https://")) bad(`${e.id}: source ${s} is not https`);
+}
+for (const cat of Object.keys(CATEGORY_LABEL)) check(horizon.some((e) => e.cat === cat), `horizon category ${cat} is populated`);
+check(horizon.every((e, i) => i === 0 || horizon[i - 1].date <= e.date), "horizon is sorted by date");
+const explicit = horizon.filter((e) => e.funds.length);
+check(explicit.some((e) => e.funds.includes("ARC-FUND-005")) && explicit.some((e) => e.funds.includes("ARC-FUND-048")), "explicit fund links cover the Alaska Permanent Fund and Japan Arctic LNG");
+
 // ---------- Projection invariants ----------
 const pole = projectPolar(90, 0);
 const circle = polarPx(ARCTIC_CIRCLE_LAT, 0);
@@ -121,6 +143,8 @@ const en = fundsPage("en");
 check(new Set([...svgOf(en).matchAll(/<a href="\/funds\/(ARC-FUND-\d+)"/g)].map((m) => m[1])).size === 48, "the register map links all 48 funds");
 check((svgOf(en).match(/class="pm-pin pm-asset"/g) || []).length === pins, "the register map draws every registry pin");
 check(en.includes('id="fund-assets"') && en.includes('id="contribute"'), "the register carries the asset ledger and the GitHub block");
+check(en.includes('id="horizon"'), "the register carries the 2026-2036 horizon section");
+check(horizon.every((e) => en.includes(`id="${e.id}"`)), "every horizon entry is rendered on the register");
 for (const l of HOME_LOCALES) {
   const html = fundsPage(l);
   if (!svgOf(html)) bad(`/${l}/funds has no polar map`);
@@ -129,6 +153,8 @@ for (const l of HOME_LOCALES) {
 ok(`polar map present on all ${HOME_LOCALES.length} locale editions`);
 check(en.includes(`href="https://github.com/International-Arctic/Arctic-Trade-Lanes"`), "the GitHub block links the real repository");
 check(readFileSync(new URL("../server.ts", import.meta.url), "utf8").includes('"/api/fund-arctic-assets.json"'), "server.ts exposes /api/fund-arctic-assets.json");
+const serverSrc = readFileSync(new URL("../server.ts", import.meta.url), "utf8");
+check(serverSrc.includes('"/api/arctic-horizon.json"'), "server.ts exposes /api/arctic-horizon.json");
 // ---------- Land silhouette ----------
 const rings = landRings();
 const landPoints = rings.reduce((s, r) => s + r.length, 0);
@@ -160,8 +186,9 @@ for (const r of rows) {
   if (!html.includes('id="contribute"')) bad(`${r.program_id}: no GitHub block`);
   if (!html.includes(`<link rel="canonical" href="https://arctictradelanes.com/funds/${r.program_id}">`)) bad(`${r.program_id}: canonical wrong`);
   if (!html.includes("Polar position")) bad(`${r.program_id}: no polar position`);
+  if (!html.includes('id="horizon"')) bad(`${r.program_id}: no horizon card`);
 }
-ok(`${fundPages} fund pages carry the polar map, the polar position and the GitHub block`);
+ok(`${fundPages} fund pages carry the polar map, the polar position, the 2026-2036 horizon and the GitHub block`);
 const xml = fundsSitemap();
 check((xml.match(/<loc>https:\/\/arctictradelanes\.com\/funds\/ARC-FUND-/g) || []).length === 48, "the sitemap lists all 48 fund pages");
 check((xml.match(/<loc>https:\/\/arctictradelanes\.com\/[a-z]{2}\/funds<\/loc>/g) || []).length === 27, "the sitemap lists the 27 non-English editions");
@@ -188,6 +215,10 @@ if (LIVE) {
   }
   const reg = await get("/api/fund-arctic-assets.json");
   check(reg.status === 200 && JSON.parse(reg.body).entries?.length === 48, "/api/fund-arctic-assets.json serves 48 entries");
+  const hz = await get("/api/arctic-horizon.json");
+  check(hz.status === 200 && JSON.parse(hz.body).count === horizon.length, `/api/arctic-horizon.json serves ${horizon.length} entries`);
+  const hzFunds = await get("/funds");
+  check(hzFunds.status === 200 && hzFunds.body.includes('id="horizon"'), "/funds is live with the horizon section");
   let live = 0;
   for (const r of rows) {
     const p = await get(`/funds/${r.program_id}`);
