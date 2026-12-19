@@ -19,7 +19,7 @@
 import { HOME_LOCALES, LOCALE_NAMES } from "../home/homeExtras";
 import { DEF_CUR, SW_CUR } from "../home/currency";
 import { FX_BOOT } from "../home/fxModule";
-import { fundsTopBar, fundsHero, fundsH2, fundsChromeCss } from "../funds/fundsChrome";
+import { fundsTopBar, fundsHero, fundsH2, fundsChromeCss, fundsFooter } from "../funds/fundsChrome";
 import { commercialOffersJson } from "../api/commercialOffers";
 import { bakedFx, loadFx } from "../home/v2/v2Routes";
 import { fundsJson } from "./fundsMap";
@@ -343,7 +343,10 @@ export function fxCurrencyHTML(lang: string, rawCode: string, fx: FxTable | null
   const rates = fx?.rates || bakedRates();
   const name = currencyName(code, l);
   const canonical = `${ORIGIN}${p}/fx/${code}`;
-  const def = DEF_CUR[l] || "USD";
+  const defRaw = DEF_CUR[l] || "USD";
+  // A page pinned to the visitor's own currency would otherwise convert JPY to JPY:
+  // the secondary readout falls back to USD (EUR on the USD page).
+  const def = defRaw === code ? (code === "USD" ? "EUR" : "USD") : defRaw;
   const date = fx?.sources?.ECB?.date || "reference rates unavailable";
   const usd = conv(rates, 1, code, "USD");
   const codes = rateCodes(fx);
@@ -443,10 +446,7 @@ ${fundsTopBar({})}
 
   <p class="lede" style="margin-top:22px">Method: rates are the European Central Bank daily euro reference rates and, only for RUB and AED, the Bank of Russia daily rates -- each dated by its publisher. Every ${code} figure on this page is an indicative conversion for orientation; it is not a settlement quote and never changes what an x402 payment asks a wallet to sign.</p>
 </main>
-<footer class="top">
-  <span>ArcticTradeLanes.com · FX desk · ${code} · rates <a href="/api/atl-fx">/api/atl-fx</a> · register <a href="/funds">/funds</a></span>
-  <nav class="langs" aria-label="Languages">${FX_CURRENCY_LOCALES.map((x) => `<a href="${pre(x)}/fx/${code}" hreflang="${x}" lang="${x}"${x === l ? ' aria-current="page"' : ""}>${x.toUpperCase()}</a>`).join("")}</nav>
-</footer>
+${fundsFooter({ current: "fx", lang: l, extra: `<nav class="langs" aria-label="Languages">${FX_CURRENCY_LOCALES.map((x) => `<a href="${pre(x)}/fx/${code}" hreflang="${x}" lang="${x}"${x === l ? ' aria-current="page"' : ""}>${x.toUpperCase()}</a>`).join("")}</nav>` })}
 ${currencyScript(l, code, fx)}
 ${FX_BOOT}
 </body>

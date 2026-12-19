@@ -44,6 +44,15 @@ describe("FX currency pages", () => {
     expect(html).toContain("<bdi");
   });
 
+  test("a page pinned to the visitor's currency never converts it to itself", () => {
+    const ja = fxCurrencyHTML("ja", "JPY", RATES)!;
+    expect(ja).not.toContain('<option value="JPY" selected>');
+    expect(ja).toContain('<option value="USD" selected>');
+    const us = fxCurrencyHTML("en", "USD", RATES)!;
+    expect(us).not.toContain('<option value="USD" selected>');
+    expect(us).toContain('<option value="EUR" selected>');
+  });
+
   test("an unknown code is a 404, not a page", () => {
     expect(isFxCurrency("XYZ")).toBe(false);
     expect(fxCurrencyHTML("en", "XYZ", RATES)).toBeNull();

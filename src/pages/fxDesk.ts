@@ -19,7 +19,7 @@
 import { HOME_LOCALES, LOCALE_NAMES } from "../home/homeExtras";
 import { DEF_CUR, SW_CUR } from "../home/currency";
 import { FX_BOOT } from "../home/fxModule";
-import { fundsTopBar, fundsHero, fundsH2, fundsChromeCss } from "../funds/fundsChrome";
+import { fundsTopBar, fundsHero, fundsH2, fundsChromeCss, fundsFooter } from "../funds/fundsChrome";
 import { commercialOffersJson } from "../api/commercialOffers";
 import { loadFx } from "../home/v2/v2Routes";
 import { fundsJson } from "./fundsMap";
@@ -362,10 +362,7 @@ ${fundsTopBar({})}
 
   <p class="lede" style="margin-top:22px">Method: rates are the European Central Bank daily euro reference rates and, only for RUB and AED, the Bank of Russia daily rates -- each dated by its publisher. The converter cross-rates through EUR and never interpolates a missing currency. Local amounts are indicative conversions for orientation; they are not a settlement quote and they never change what an x402 payment asks a wallet to sign.</p>
 </main>
-<footer class="top">
-  <span>ArcticTradeLanes.com · FX desk · rates <a href="/api/atl-fx">/api/atl-fx</a> · register <a href="/funds">/funds</a></span>
-  <nav class="langs" aria-label="Languages">${FX_LOCALES.map((x) => `<a href="${pre(x)}/fx" hreflang="${x}" lang="${x}"${x === l ? ' aria-current="page"' : ""}>${x.toUpperCase()}</a>`).join("")}</nav>
-</footer>
+${fundsFooter({ current: "fx", lang: l, extra: `<nav class="langs" aria-label="Languages">${FX_LOCALES.map((x) => `<a href="${pre(x)}/fx" hreflang="${x}" lang="${x}"${x === l ? ' aria-current="page"' : ""}>${x.toUpperCase()}</a>`).join("")}</nav>` })}
 ${deskScript(l, fx, def)}
 ${FX_BOOT}
 </body>
