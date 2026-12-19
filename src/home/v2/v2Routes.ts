@@ -109,19 +109,29 @@ const FX_FB_FILE = process.env.ATL_FX_FEEDBACK || "/tmp/atl-fx-feedback.json";
 const FX_VARIANTS = ["A", "B", "C"];
 const FX_REASONS = new Set(["rates", "layout", "language", "conversion", "speed", "agent", "other"]);
 type FxVariantCount = { up: number; down: number; exposures: number };
-type FxFeedbackState = { variants: Record<string, FxVariantCount>; reasons: Record<string, number>; updated: string | null; writes: number };
+type FxFeedbackState = { variants: Record<string, FxVariantCount>; reasons: Record<string, number>; surfaces?: Record<string, Record<string, FxVariantCount>>; updated: string | null; writes: number };
 let fxFeedback: FxFeedbackState | null = null;
 function fxFeedbackState(): FxFeedbackState {
   if (fxFeedback) return fxFeedback;
   try {
     const disk = JSON.parse(readFileSync(FX_FB_FILE, "utf8"));
     if (disk && disk.variants) {
-      fxFeedback = { variants: disk.variants, reasons: disk.reasons || {}, updated: disk.updated || null, writes: Number(disk.writes) || 0 };
+      fxFeedback = { variants: disk.variants, reasons: disk.reasons || {}, surfaces: disk.surfaces || {}, updated: disk.updated || null, writes: Number(disk.writes) || 0 };
       return fxFeedback;
     }
   } catch { /* first run: no file yet */ }
-  fxFeedback = { variants: {}, reasons: {}, updated: null, writes: 0 };
+  fxFeedback = { variants: {}, reasons: {}, surfaces: {}, updated: null, writes: 0 };
   return fxFeedback;
+}
+/* FX-CURRENCY-PAGES-20261219: a vote can carry the surface it was cast on
+   (/fx or /fx/<CODE>), so per-currency A/B reads are possible without a
+   second store. The global counters stay exactly as before. */
+function fxSurfaceBump(s: FxFeedbackState, surface: string, variant: string, k: "up" | "down" | "exposures") {
+  if (!surface) return;
+  s.surfaces ??= {};
+  const sf = (s.surfaces[surface] ??= {});
+  if (!sf[variant]) sf[variant] = { up: 0, down: 0, exposures: 0 };
+  sf[variant][k] += 1;
 }
 function fxFeedbackSave(s: FxFeedbackState) {
   try { const tmp = `${FX_FB_FILE}.${process.pid}`; writeFileSync(tmp, JSON.stringify(s)); renameSync(tmp, FX_FB_FILE); } catch { /* counters are best-effort */ }
@@ -141,7 +151,7 @@ v2Routes.options("/api/fx/feedback", (c) => c.body(null, 204, FX_CORS));
 v2Routes.get("/api/fx/feedback", (c) => {
   const s = fxFeedbackState();
   const totalVotes = Object.values(s.variants).reduce((n, v) => n + v.up + v.down, 0);
-  return c.json({ ok: true, service: "ArcticTradeLanes FX desk feedback", store: true, summary: { totalVotes, variants: s.variants, reasons: s.reasons, updated: s.updated } }, 200, { ...FX_CORS, "cache-control": "no-store" });
+  return c.json({ ok: true, service: "ArcticTradeLanes FX desk feedback", store: true, summary: { totalVotes, variants: s.variants, reasons: s.reasons, surfaces: s.surfaces || {}, updated: s.updated } }, 200, { ...FX_CORS, "cache-control": "no-store" });
 });
 v2Routes.post("/api/fx/feedback", async (c) => {
   const ip = c.req.header("cf-connecting-ip") || (c.req.header("x-forwarded-for") || "").split(",")[0].trim() || "local";
@@ -151,13 +161,16 @@ v2Routes.post("/api/fx/feedback", async (c) => {
   if (!body || typeof body !== "object" || Array.isArray(body)) return c.json({ ok: false, error: "invalid_body" }, 400, FX_CORS);
   const variant = String(body.v ?? "").toUpperCase();
   if (!FX_VARIANTS.includes(variant)) return c.json({ ok: false, error: "invalid_variant" }, 400, FX_CORS);
+  const surface = String(body.surface || "").toLowerCase();
+  if (surface && !/^[a-z0-9-]{2,24}$/.test(surface)) return c.json({ ok: false, error: "invalid_surface" }, 400, FX_CORS);
   const s = fxFeedbackState();
   if (!s.variants[variant]) s.variants[variant] = { up: 0, down: 0, exposures: 0 };
-  if (body.e === "exposure") s.variants[variant].exposures += 1;
+  if (body.e === "exposure") { s.variants[variant].exposures += 1; fxSurfaceBump(s, surface, variant, "exposures"); }
   else if (body.e === "vote") {
     const vote = body.vote === "up" ? "up" : body.vote === "down" ? "down" : null;
     if (!vote) return c.json({ ok: false, error: "invalid_vote" }, 400, FX_CORS);
     s.variants[variant][vote] += 1;
+    fxSurfaceBump(s, surface, variant, vote);
     const reason = String(body.reason || "");
     if (FX_REASONS.has(reason)) s.reasons[reason] = (s.reasons[reason] || 0) + 1;
   } else return c.json({ ok: false, error: "invalid_event" }, 400, FX_CORS);

@@ -72,6 +72,31 @@ describe("funds live map", () => {
     expect(fundsLiveMapCss()).toContain("prefers-reduced-motion");
   });
 
+  test("the boot script defines every helper it calls (maxzoom P0 regression, 2026-12-18)", () => {
+    // A missing maxzoom() threw inside build() on the live globe: the fund
+    // circles, 3D towers and leader pins after the people source never drew.
+    const html = fundsPage("en");
+    expect(html).toContain("clusterMaxZoom:maxzoom()");
+    expect(html).toContain("function maxzoom()");
+    expect(html).toContain("function hiddenKinds()");
+  });
+
+  test("mapped assets carry their kind, legend counts and a real brand image where one is licensed", () => {
+    const d = payload(fundsPage("en"));
+    expect(d.assets.every((a: any) => a.k && a.col && a.ik === `fm-i-a:${a.k}`)).toBe(true);
+    expect(d.assetKinds.reduce((n: number, a: any) => n + a.count, 0)).toBe(d.assets.length);
+    for (const a of d.assets) expect(d.assetKinds.some((k: any) => k.k === a.k)).toBe(true);
+    expect(d.assets.some((a: any) => typeof a.b === "string" && a.b.startsWith("/assets/brands/"))).toBe(true);
+  });
+  test("the asset showcase renders one card per asset and flies the 3D map to it", () => {
+    const html = fundsPage("en");
+    const d = payload(html);
+    expect(html).toContain('id="fm-gallery"');
+    expect((html.match(/class="fm-gal"/g) || []).length).toBe(d.assets.length);
+    expect((html.match(/class="fm-gal-go"/g) || []).length).toBe(d.assets.length);
+    expect(html).toContain("map.flyTo");
+    expect(html).toContain("fm-gallery ul{scroll-behavior:auto}");
+  });
   test("every locale edition carries the live map", () => {
     for (const l of ["en", "ru", "ja", "ar", "nn"] as const) {
       const html = fundsPage(l);

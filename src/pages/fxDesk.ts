@@ -119,7 +119,7 @@ function rateTable(fx: FxTable | null, lang: string): string {
     .map((code) => {
       const perEur = fx ? (code === "EUR" ? 1 : Number(fx.rates[code]) || null) : null;
       const perUsd = fx ? crossPerUsd(fx.rates, code) : null;
-      return `<tr><th scope="row">${code}</th><td>${esc(currencyName(code, lang))}</td><td class="n"><bdi dir="ltr">${perEur ? num(perEur, lang) : "·"}</bdi></td><td class="n"><bdi dir="ltr">${perUsd ? num(perUsd, lang) : "·"}</bdi></td><td class="n" data-per-usd="${code}"></td></tr>`;
+      return `<tr><th scope="row"><a href="${pre(lang)}/fx/${code}" hreflang="${lang}">${code}</a></th><td>${esc(currencyName(code, lang))}</td><td class="n"><bdi dir="ltr">${perEur ? num(perEur, lang) : "·"}</bdi></td><td class="n"><bdi dir="ltr">${perUsd ? num(perUsd, lang) : "·"}</bdi></td><td class="n" data-per-usd="${code}"></td></tr>`;
     })
     .join("");
   return `<table class="fx-table">
@@ -354,6 +354,7 @@ ${fundsTopBar({})}
       <div><code>GET /api/commercial-offers.json</code> -- the price list in USDC</div>
       <div><code>GET /api/funds.json</code> -- AUM in USD and the fund's own local text</div>
       <div><code>GET /api/fx/feedback</code> -- aggregate vote summary</div>
+      <div><code>GET /fx/&lt;CODE&gt;</code> -- one FX-only page per published currency, in every edition</div>
       <div><code>GET /mcp</code> · <code>GET /openapi.json</code> -- the agent surface</div>
       <div><code>GET /llms.txt</code> -- what this site is, in plain text</div>
     </div>

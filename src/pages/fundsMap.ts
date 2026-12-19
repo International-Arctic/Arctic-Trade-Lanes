@@ -17,7 +17,8 @@ import { FUNDS_EDGE_HEAD, edgeCss, fundsEdgeBoot } from "../funds/edgeUx";
 import { fundsChromeCss, fundsFooter, fundsH2, fundsHero, fundsMapHead, fundsTopBar } from "../funds/fundsChrome";
 import { countryAlphaCard, countryAlphaCss, countryAlphaFor, gisUsps } from "../funds/countryAlpha";
 import { ARCTIC_CIRCLE_LAT, arcticDistanceKm, polarMapCss, polarMapSvg, type PolarPin } from "../funds/polarMap";
-import { fundsLiveMapAssets, fundsLiveMapCss, fundsLiveMapHtml, shortFundName, type LiveAsset, type LiveData, type LiveFund, type LivePerson } from "../funds/fundsLiveMap";
+import { fundsLiveMapAssets, fundsLiveMapCss, fundsLiveMapHtml, shortFundName, type AssetKind, type LiveAsset, type LiveData, type LiveFund, type LivePerson } from "../funds/fundsLiveMap";
+import { assetLegend, assetLook, assetLookOf } from "../funds/assetVisuals";
 import { leadersAsOf, leadersFor } from "../funds/leaders";
 import { horizonCountries, horizonFilterActive, horizonFiltered, horizonForFund, parseHorizonFilter } from "../horizon/horizon";
 import { horizonCss, horizonRailHTML, horizonSectionAll, horizonSectionFund } from "../horizon/render";
@@ -214,6 +215,42 @@ export function arcticInfrastructureJson(): any {
   return infrastructureMemo;
 }
 
+let infraCatMemo: Map<string, string> | null = null;
+/** atlas id -> infrastructure category, so an asset can borrow its map icon. */
+function infraCategory(id?: string): string | undefined {
+  if (!id) return undefined;
+  if (!infraCatMemo) {
+    infraCatMemo = new Map();
+    for (const e of arcticInfrastructureJson().entries || []) if (e.id && e.cat) infraCatMemo.set(e.id, e.cat);
+  }
+  return infraCatMemo.get(id);
+}
+
+const BRANDS_URL = new URL("../../public/assets/brands/brands.json", import.meta.url);
+type Brand = { brand: string; file: string; license: string; source: string };
+let brandsMemo: Map<string, Brand> | null = null;
+/** Self-hosted brand logo already licensed for an atlas object, keyed by atlas id. */
+export function brandFor(id?: string): Brand | undefined {
+  if (!id) return undefined;
+  if (!brandsMemo) {
+    brandsMemo = new Map();
+    try {
+      for (const b of JSON.parse(readFileSync(BRANDS_URL, "utf8"))) {
+        if (b.atlas_id && b.file) brandsMemo.set(b.atlas_id, { brand: b.brand, file: b.file, license: b.license || "", source: b.source || "" });
+      }
+    } catch { /* the strip is optional: the map still works without a logo */ }
+  }
+  return brandsMemo.get(id);
+}
+
+/** One named asset as a visual chip: kind colour + label, the stake, and the
+ *  fund's brand logo when a licensed one already exists for the atlas object. */
+function assetTag(a: FundAsset): string {
+  const look = assetLook(a.name, a.atlas_id, infraCategory(a.atlas_id));
+  const brand = brandFor(a.atlas_id);
+  return `<span class="asset-tag" style="--ac:${look.color}" title="${esc(look.label)}"><i aria-hidden="true"></i>${esc(a.name)} <em>${esc(look.label)}</em></span>${a.stake ? ` · ${esc(a.stake)}` : ""}${brand ? ` <img class="brand-mini" src="${esc(brand.file)}" alt="${esc(brand.brand)}" title="${esc(brand.brand)} logo" loading="lazy">` : ""}`;
+}
+
 function polarPins(list: Fund[], horizon?: Map<string, number>, people = true): PolarPin[] {
   const funds: PolarPin[] = list.map((f) => {
     const n = horizon?.get(f.country);
@@ -232,7 +269,7 @@ function polarPins(list: Fund[], horizon?: Map<string, number>, people = true): 
   }).filter((p) => Number.isFinite(p.lat) && Number.isFinite(p.lng));
   const assets: PolarPin[] = list.flatMap((f) => assetsFor(f.program_id).flatMap((e) => e.assets
     .filter((a) => a.pin && Number.isFinite(a.lat) && Number.isFinite(a.lng))
-    .map((a) => ({ id: `${f.program_id}:${a.atlas_id}`, name: `${a.name} · ${f.program_name}`, sub: a.atlas_id || "", lat: Number(a.lat), lng: Number(a.lng), kind: "asset" as const, linkedTo: f.program_id, href: `/funds/${f.program_id}#assets`, dimmed: horizon && !horizon.has(f.country) ? true : undefined }))));
+    .map((a) => ({ id: `${f.program_id}:${a.atlas_id}`, name: `${a.name} · ${f.program_name}`, sub: a.atlas_id || "", lat: Number(a.lat), lng: Number(a.lng), kind: "asset" as const, assetKind: assetLook(a.name, a.atlas_id, infraCategory(a.atlas_id)).kind, linkedTo: f.program_id, href: `/funds/${f.program_id}#assets`, dimmed: horizon && !horizon.has(f.country) ? true : undefined }))));
   const peoplePins: PolarPin[] = !people ? [] : list.flatMap((f) => {
     const ls = leadersFor(f.program_id);
     return ls.map((l, i) => ({
@@ -275,8 +312,15 @@ function liveMapData(list: Fund[], opts: { focus?: string; mode?: "register" | "
   }))).filter((p) => Number.isFinite(p.la) && Number.isFinite(p.lo));
   const assets: LiveAsset[] = list.flatMap((f) => assetsFor(f.program_id).flatMap((e) => e.assets
     .filter((a) => a.pin && Number.isFinite(a.lat) && Number.isFinite(a.lng))
-    .map((a) => ({ f: f.program_id, n: a.name, la: Number(a.lat), lo: Number(a.lng), id: a.atlas_id || undefined }))));
-  return { funds, people, assets, focus: opts.focus ?? null, mode: opts.mode || "register", peopleOn: opts.peopleOn };
+    .map((a) => {
+      const look = assetLook(a.name, a.atlas_id, infraCategory(a.atlas_id));
+      return { f: f.program_id, n: a.name, la: Number(a.lat), lo: Number(a.lng), id: a.atlas_id || undefined, k: look.kind, lab: look.label, col: look.color, ik: `fm-i-a:${look.kind}`, b: brandFor(a.atlas_id)?.file };
+    })));
+  const counts = new Map<string, number>();
+  for (const a of assets) counts.set(a.k || "industry", (counts.get(a.k || "industry") || 0) + 1);
+  const assetKinds = [...counts.entries()].map(([k, count]) => { const l = assetLook("", undefined, k); return { k, label: l.label, color: l.color, count }; })
+    .sort((x, y) => y.count - x.count || x.label.localeCompare(y.label));
+  return { funds, people, assets, assetKinds, focus: opts.focus ?? null, mode: opts.mode || "register", peopleOn: opts.peopleOn };
 }
 
 const POLAR_CSS = `
@@ -295,6 +339,15 @@ ul.mini{margin:0;padding-left:16px}
 .contribute h2{margin:0 0 8px;font-size:19px}
 .contribute code{background:#0f2236;border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-size:13px}
 .assets h2{font-size:20px;margin:26px 0 8px}
+.asset-key{display:flex;flex-wrap:wrap;gap:6px 12px;margin:6px 0 12px;font-size:12.5px;color:var(--mut)}
+.asset-key span{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:999px;padding:2px 9px;color:var(--ac,#38bdf8)}
+.asset-key svg{color:var(--ac,#38bdf8)}
+.asset-key b{color:#e6eef7;font-weight:600}
+.asset-tag{display:inline-flex;align-items:center;gap:5px;line-height:1.5}
+.asset-tag i{flex:0 0 auto;width:8px;height:8px;transform:rotate(45deg);background:var(--ac,#38bdf8);border:1px solid #04121c;box-shadow:0 0 6px var(--ac,#38bdf8)}
+.asset-tag em{font-style:normal;font-size:11px;letter-spacing:.03em;text-transform:uppercase;color:var(--ac,#38bdf8);opacity:.9}
+.brand-mini{width:16px;height:16px;object-fit:contain;vertical-align:-3px;background:#0b1a2b;border:1px solid var(--line);border-radius:3px;padding:1px}
+@media (max-width:520px){.asset-tag em{display:none}}
 `;
 
 function contributeBlock(): string {
@@ -408,11 +461,12 @@ export function fundsPage(lang = "en", filterRaw: { year?: string; cat?: string;
     title: "Arctic funds on a polar projection",
   });
   const assetRows = list.filter((f) => assetsFor(f.program_id).some((e) => e.assets.length));
+  const assetLegendChips = assetLegend(mPins.filter((p) => p.kind === "asset").map((p) => p.assetKind || "industry"));
   const assetRow = (f: Fund) => assetsFor(f.program_id).filter((e) => e.assets.length).map((e) => `
     <tr>
       <td><a href="/funds/${esc(f.program_id)}">${esc(f.program_name)}</a><br><span class="sub">${esc(f.city)}, ${esc(f.country)}</span></td>
       <td><span class="chip">${esc(e.kind)}</span></td>
-      <td><ul class="mini">${e.assets.map((a) => `<li>${esc(a.name)}${a.stake ? ` · ${esc(a.stake)}` : ""}</li>`).join("")}</ul></td>
+      <td><ul class="mini">${e.assets.map((a) => `<li>${assetTag(a)}</li>`).join("")}</ul></td>
       <td>${e.assets.filter((a) => a.pin).map((a) => `<a href="/arctic-economic-atlas?layer=funds">${esc(a.atlas_id)}</a>`).join("<br>") || `<span class="sub">no atlas record</span>`}</td>
       <td class="ev">${esc(e.evidence)}</td>
       <td>${e.sources.map((u, i) => `<a href="${esc(u)}" rel="noopener" target="_blank">${i + 1}</a>`).join(" ")}</td>
@@ -420,7 +474,8 @@ export function fundsPage(lang = "en", filterRaw: { year?: string; cat?: string;
   const assetTable = assetRows.length ? `
   <section class="assets" id="fund-assets" aria-label="Arctic assets of mapped funds">
     ${fundsH2("Arctic assets of mapped funds", `${assetRows.length} funds with a named asset`)}
-    <p class="lede">One row per fund disclosure that names an asset, a mandate or a region. A polar pin means the asset or anchor also exists in the Arctic atlas, so it is drawn as a diamond on the map above at the atlas coordinates. Machine-readable registry: <a href="/api/fund-arctic-assets.json">/api/fund-arctic-assets.json</a>.</p>
+    <p class="lede">One row per fund disclosure that names an asset, a mandate or a region. A polar pin means the asset or anchor also exists in the Arctic atlas, so it wears its category badge (port, LNG, oil, city anchor…) on the maps above at the atlas coordinates. Machine-readable registry: <a href="/api/fund-arctic-assets.json">/api/fund-arctic-assets.json</a>.</p>
+    ${assetLegendChips.length ? `<div class="asset-key" aria-label="Asset kinds on the map">${assetLegendChips.map((k) => `<span style="--ac:${k.color}"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${assetLookOf(k.kind).glyph}</svg>${esc(k.label)} <b>${k.count}</b></span>`).join("")}</div>` : ""}
     <div class="tbl-wrap"><table class="asset-tbl">
       <thead><tr><th>Fund</th><th>Kind</th><th>Named assets</th><th>Polar pin</th><th>Evidence</th><th>Sources</th></tr></thead>
       <tbody>${assetRows.map(assetRow).join("")}</tbody>
@@ -568,7 +623,7 @@ ${POLAR_CSS}${polarMapCss()}${fundsLiveMapCss()}${horizonCss()}${edgeCss()}${fun
     <summary>Static polar projection · no-JS · crawler-safe · ${personCount} people pins</summary>
     <figure class="pm-figure">
       ${polar}
-      <figcaption>North-polar stereographic projection, EPSG:3996 parameters (lat_0 90, lat_ts 71, lon_0 0) · Arctic Circle dashed · cyan dotted line is the September median sea-ice edge, 1981-2010 (NSIDC Sea Ice Index v4.0) · circles are fund headquarters, sized by disclosed AUM · diamonds are mapped Arctic assets or regional anchors · <a href="/api/fund-arctic-assets.json">asset registry JSON</a> · drawn as inline SVG with no tile server, so it survives crawlers and offline reads.${hzActive ? " Gold dashed rings mark headquarters countries with a matching 2026-2036 horizon event; they are country-level context, not event locations." : ""}</figcaption>
+      <figcaption>North-polar stereographic projection, EPSG:3996 parameters (lat_0 90, lat_ts 71, lon_0 0) · Arctic Circle dashed · cyan dotted line is the September median sea-ice edge, 1981-2010 (NSIDC Sea Ice Index v4.0) · circles are fund headquarters, sized by disclosed AUM · diamond badges are mapped Arctic assets or regional anchors, each with its category glyph and colour · <a href="/api/fund-arctic-assets.json">asset registry JSON</a> · drawn as inline SVG with no tile server, so it survives crawlers and offline reads.${hzActive ? " Gold dashed rings mark headquarters countries with a matching 2026-2036 horizon event; they are country-level context, not event locations." : ""}</figcaption>
     </figure>
     </details>
     <div class="map-legend" id="map-legend">
@@ -720,9 +775,9 @@ export function fundPage(idRaw: string): string | null {
   const assetsSection = mine.length ? `
   <div class="card" id="assets">
     <h2>Arctic assets and exposures</h2>
-    <p class="sub">Each line is a disclosure in the fund's own row, kept verbatim as evidence. A pin means the asset or anchor also exists in the Arctic atlas; the diamond on the polar map carries the atlas coordinates.</p>
+    <p class="sub">Each line is a disclosure in the fund's own row, kept verbatim as evidence. A pin means the asset or anchor also exists in the Arctic atlas; the category badge on the polar map carries the atlas coordinates.</p>
     <ul class="peers asset-list">
-      ${mine.map((e) => `<li><span class="chip">${esc(e.kind)}</span> ${e.assets.map((a) => `<b>${esc(a.name)}</b>${a.stake ? ` · ${esc(a.stake)}` : ""}${a.pin && a.atlas_id ? ` · <a href="/arctic-economic-atlas?layer=funds">${esc(a.atlas_id)}</a>` : ""}`).join("; ")}<br><span class="sub">${esc(e.evidence)}</span><br>${e.sources.map((u, i) => `<a href="${esc(u)}" rel="noopener" target="_blank">source ${i + 1}</a>`).join(" ")}</li>`).join("")}
+      ${mine.map((e) => `<li><span class="chip">${esc(e.kind)}</span> ${e.assets.map((a) => `${assetTag(a)}${a.pin && a.atlas_id ? ` · <a href="/arctic-economic-atlas?layer=funds">${esc(a.atlas_id)}</a>` : ""}`).join("; ")}<br><span class="sub">${esc(e.evidence)}</span><br>${e.sources.map((u, i) => `<a href="${esc(u)}" rel="noopener" target="_blank">source ${i + 1}</a>`).join(" ")}</li>`).join("")}
     </ul>
   </div>` : "";
 
@@ -783,7 +838,7 @@ ${fundsLiveMapAssets()}
     <summary>Static polar projection · no-JS · crawler-safe</summary>
     <figure class="pm-figure">
       ${polar}
-      <figcaption>North-polar stereographic projection, EPSG:3996 parameters · Arctic Circle dashed · cyan dotted line is the September median sea-ice edge, 1981-2010 (NSIDC) · this fund is ringed and its mapped Arctic assets are diamonds tethered to it · every circle links to its fund page.</figcaption>
+      <figcaption>North-polar stereographic projection, EPSG:3996 parameters · Arctic Circle dashed · cyan dotted line is the September median sea-ice edge, 1981-2010 (NSIDC) · this fund is ringed and its mapped Arctic assets are category badges tethered to it · every circle links to its fund page.</figcaption>
     </figure>
     </details>
   </section>

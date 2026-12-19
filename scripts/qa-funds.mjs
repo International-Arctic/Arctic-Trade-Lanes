@@ -177,8 +177,9 @@ const svgOf = (html) => html.match(/<svg class="pm-svg"[\s\S]*?<\/svg>/)?.[0] ||
 const en = fundsPage("en");
 check(new Set([...svgOf(en).matchAll(/<a href="\/funds\/(ARC-FUND-\d+)"/g)].map((m) => m[1])).size === 48, "the register map links all 48 funds");
 check((svgOf(en).match(/class="pm-pin pm-asset"/g) || []).length === pins, "the register map draws every registry pin");
-const personPins = (svg) => (svg.match(/class="pm-pin pm-person"/g) || []).length;
+const personPins = (svg) => (svg.match(/class="pm-pin[^"]*\bpm-person\b/g) || []).length;
 check(personPins(svgOf(en)) === leaders.length, "the register map draws one pin per named leader");
+check(/pm-pin[^"]*pm-person[^"]*pm-rim[^"]*"[^>]*>/.test(svgOf(en)) && svgOf(en).includes("shown at the rim: outside the 45N map edge"), "leader pins outside the 45N edge sit on the rim and say so in the tooltip");
 check(!svgOf(fundsPage("en", {}, false)).includes("pm-person"), "?people=0 removes the people pins from the map");
 check(fundPage("ARC-FUND-001").includes('id="people"'), "the fund page carries the key-people card");// ---------- Live map (FUNDS-LIVE-MAP-20261218) ----------
 const liveOf = (html) => {
@@ -201,12 +202,18 @@ check(en.includes('id="fund-assets"') && en.includes('id="contribute"'), "the re
 check(en.includes('id="horizon"'), "the register carries the 2026-2036 horizon section");check(en.includes("function coFeatures") && en.includes("map.addSource('fm-countries'"), "the live map aggregates headquarters into country bubbles");
 check(en.includes("className:'fm-hover'") && en.includes("map.on('mousemove',id"), "hovering a pin shows a readout without opening the record");
 check(en.includes("syncUrl") && en.includes("history.replaceState"), "map filters stay in the URL so a view is shareable");
-check(en.includes("fm-diamond") && en.includes("dx.rotate"), "mapped assets draw as diamonds like the polar legend");
+check(en.includes("id:'fm-assets'") && en.includes("'icon-image':['get','ik']"), "mapped assets draw their category badge icons");
+check(en.includes("id:'fm-assets-3d'") && en.includes("fill-extrusion"), "mapped assets rise as 3D columns on the tilted globe");check(en.includes("clusterMaxZoom:maxzoom()") && en.includes("function maxzoom()"), "the boot script defines maxzoom before the clustered people source uses it");
+check(en.includes("data-ak=") && en.includes("S.hide[k]=!S.hide[k]") && en.includes("u.set('hide'"), "asset legend chips filter the map and persist in the URL");
+check(live && live.assets.every((a) => a.k && a.col && a.ik === `fm-i-a:${a.k}`), "every live asset carries its visual kind, colour and icon key");
+check(live && live.assetKinds.length > 0 && live.assetKinds.every((a) => a.count > 0 && a.label && a.color), "the payload carries a legend entry per asset kind");
+check(en.includes("pm-asset-badge"), "the polar map draws the same asset badges without JavaScript");
 check(en.includes("fm-p-bg"), "leader pins carry a class-coloured bubble behind their initials");
 check(en.includes("infraUrl") && en.includes("/api/arctic-infrastructure.json"), "the live map loads the Arctic infrastructure register");
 check(en.includes("id:'fm-p-face'") && en.includes("fm-face-"), "leader pins render a public portrait when one resolved");
 check(live && live.people.some((p) => typeof p.p === "string" && p.p.startsWith("/img/faces/funds/")), "the payload carries at least one local leader portrait");
-check(en.includes("id:'fm-towers'") && en.includes("fill-extrusion"), "fund headquarters draw 3D AUM towers on the globe");
+check(en.includes("id:'fm-towers'") && en.includes("fill-extrusion"), "fund headquarters draw 3D AUM towers on the globe");check(en.includes("function maxzoom") && en.includes("clusterMaxZoom:maxzoom()"), "the cluster max zoom helper is defined (a missing one aborts the map build)");
+check(live && live.assets.some((a) => typeof a.b === "string" && a.b.startsWith("/assets/brands/")), "an asset with a licensed brand logo carries it into the map popup");
 check(en.includes("id:'fm-rings'") && en.includes("function ringData"), "each fund's leader ring is drawn as a connection ring");
 check(en.includes('data-fm="tilt"') && en.includes("data-fm')==='tilt'"), "the map carries a working 3D tilt control");
 check(en.includes("id:'fm-ice'") && en.includes("id:'fm-lanes'"), "sea lanes and the NSIDC ice edge draw under the pins");

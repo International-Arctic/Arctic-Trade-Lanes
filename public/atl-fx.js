@@ -146,6 +146,7 @@
       if (!isFinite(val) || val <= 0) continue;
       if (!frag) frag = D.createDocumentFragment();
       if (m.index > last) frag.appendChild(D.createTextNode(text.slice(last, m.index)));
+      frag.appendChild(D.createTextNode(m[0]));
       var s = D.createElement("span");
       s.className = "atl-fx-alt";
       s.setAttribute("data-fx-compact", "");

@@ -33,7 +33,7 @@ import { isKnownRoutePath, LOCALES, seoHtml } from "./src/api/seoMiddleware";
 // ATL-HOME-EXTRAS-HOOK (2026-10-18): additive homepage sections + private intake queues.
 import { injectHomeExtras, HOME_LOCALES } from "./src/home/homeExtras";
 import { fxBoot } from "./src/home/fxModule";
-import { fxDeskPage, fxDeskSitemap } from "./src/pages/fxDesk";
+import { fxDeskPage, fxDeskSitemap } from "./src/pages/fxDesk";import { fxCurrencyPage, fxCurrencySitemap } from "./src/pages/fxCurrency";
 import atlIntakeRoutes from "./src/home/intakeRoutes";
 // EDGE-POOL-20261212: opt-in hardware contribution pool (verified micro-jobs, public ledger).
 import { edgePoolRoutes } from "./src/edge/hardwarePool";
@@ -327,7 +327,16 @@ app.get("/:lc/fx", async (c) => {
   const lc = String(c.req.param("lc") || "").toLowerCase();
   return HOME_LOCALES.includes(lc as never) ? c.html(await fxDeskPage(lc)) : c.notFound();
 });
-app.get("/sitemap-fx.xml", (c) => c.body(fxDeskSitemap(), 200, { "content-type": "application/xml; charset=utf-8" }));
+app.get("/sitemap-fx.xml", (c) => c.body(fxDeskSitemap(), 200, { "content-type": "application/xml; charset=utf-8" }));// FX-CURRENCY-PAGES-20261219: /fx/<CODE> and /<lc>/fx/<CODE> -- one FX-only page per published currency,
+// A/B ordered with per-currency feedback tagged on the same aggregate store.
+app.get("/fx/:code", async (c) => { const html = await fxCurrencyPage("en", c.req.param("code")); return html ? c.html(html) : c.notFound(); });
+app.get("/:lc/fx/:code", async (c) => {
+  const lc = String(c.req.param("lc") || "").toLowerCase();
+  if (!HOME_LOCALES.includes(lc as never)) return c.notFound();
+  const html = await fxCurrencyPage(lc, c.req.param("code"));
+  return html ? c.html(html) : c.notFound();
+});
+app.get("/sitemap-fx-currencies.xml", (c) => c.body(fxCurrencySitemap(), 200, { "content-type": "application/xml; charset=utf-8" }));
 // DP-WORLD-20261207: DP World global port network layer (public/dpworld/* data).
 app.get("/dp-world", (c) => c.html(dpWorldPage()));
 app.get("/map/people", () => peopleMapPage());

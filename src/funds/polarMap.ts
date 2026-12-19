@@ -14,6 +14,7 @@
  */
 
 import { readFileSync } from "node:fs";
+import { assetGlyphMarkup } from "./assetVisuals";
 
 export const ARCTIC_CIRCLE_LAT = 66.5622;
 const D2R = Math.PI / 180;
@@ -166,6 +167,8 @@ export type PolarPin = {
   kind?: "fund" | "asset" | "person";
   /** asset pins draw a tether to this fund pin; person pins orbit it */
   linkedTo?: string;
+  /** fund-asset visual kind (port, lng, city, mine...): the pin draws that glyph badge */
+  assetKind?: string;
   /** position of a person pin on its fund's ring */
   ringIndex?: number;
   ringCount?: number;
@@ -214,35 +217,51 @@ export function polarMapSvg(o: PolarMapOptions): string {
   const assetPins = o.pins.filter((p) => p.kind === "asset");
   const personPins = o.pins.filter((p) => p.kind === "person");
 
+  // Pins outside the 45N map edge (observer-state funds in Singapore,
+  // Beijing, New York...) are clamped to the rim instead of floating over the
+  // page margin; the tooltip says so, so the record stays honest and clickable.
+  const RIM = R_PX - 4;
+  function clampXy(x: number, y: number): { x: number; y: number; rim: boolean } {
+    const dx = x - CX, dy = y - CY, d = Math.hypot(dx, dy);
+    if (d <= RIM) return { x, y, rim: false };
+    const s = RIM / d;
+    return { x: round(CX + dx * s), y: round(CY + dy * s), rim: true };
+  }
+  function placed(lat: number, lng: number): { x: number; y: number; rim: boolean } {
+    const p = polarPx(lat, lng);
+    return clampXy(p.x, p.y);
+  }
+
   const tethers = assetPins.map((a) => {
     const anchor = a.linkedTo ? byId.get(a.linkedTo) : undefined;
     if (!anchor) return "";
-    const p1 = polarPx(anchor.lat, anchor.lng);
-    const p2 = polarPx(a.lat, a.lng);
+    const p1 = placed(anchor.lat, anchor.lng);
+    const p2 = placed(a.lat, a.lng);
     return `<line class="pm-tether${o.focus && anchor.id !== o.focus ? " pm-dim" : ""}" x1="${p1.x}" y1="${p1.y}" x2="${p2.x}" y2="${p2.y}"/>`;
   }).join("");
 
   const RING_PX = 9.5;
   const anchorIds = new Set(o.pins.filter((p) => p.kind === "person" && p.linkedTo).map((p) => p.linkedTo));
   const pin = (p: PolarPin, isAsset: boolean) => {
-    const base = polarPx(p.lat, p.lng);
+    const base = placed(p.lat, p.lng);
     const isPerson = p.kind === "person";
-    let xy = base;
+    let xy = { x: base.x, y: base.y };
     if (isPerson) {
       const anchor = p.linkedTo ? byId.get(p.linkedTo) : undefined;
-      const a = anchor ? polarPx(anchor.lat, anchor.lng) : base;
+      const a = anchor ? placed(anchor.lat, anchor.lng) : base;
       const n = Math.max(1, p.ringCount ?? 1);
       const rot = (parseInt(hash32(p.linkedTo || p.id), 36) % 360) * D2R;
       const ang = rot - Math.PI / 2 + ((p.ringIndex ?? 0) + 0.5) * ((2 * Math.PI) / n);
-      xy = { x: round(a.x + Math.cos(ang) * RING_PX), y: round(a.y + Math.sin(ang) * RING_PX) };
+      xy = clampXy(round(a.x + Math.cos(ang) * RING_PX), round(a.y + Math.sin(ang) * RING_PX)) as { x: number; y: number };
     }
+    const rim = base.rim;
     const dim = (o.focus && p.id !== o.focus && p.linkedTo !== o.focus) || p.dimmed;
-    const r = isPerson ? 2.3 : isAsset ? 4.2 : Math.max(2.5, Math.min(12, p.radius ?? 4));
+    const r = isPerson ? 2.3 : isAsset ? 6.4 : Math.max(2.5, Math.min(12, p.radius ?? 4));
     const color = p.color || (isPerson ? "#f8fafc" : isAsset ? "#34d399" : "#7cc8ff");
     const shape = isPerson
       ? `<circle cx="${xy.x}" cy="${xy.y}" r="${r}" fill="${esc(color)}" stroke="#03111f" stroke-width=".9"/>`
       : isAsset
-      ? `<rect x="${round(xy.x - r)}" y="${round(xy.y - r)}" width="${round(r * 2)}" height="${round(r * 2)}" transform="rotate(45 ${xy.x} ${xy.y})" fill="${esc(color)}" stroke="#03111f" stroke-width="1"/>`
+      ? assetGlyphMarkup(p.assetKind || "port", xy.x, xy.y, r)
       : `<circle cx="${xy.x}" cy="${xy.y}" r="${r}" fill="${esc(color)}" stroke="#03111f" stroke-width="1.2"/>`;
     const halo = !isAsset && !isPerson && o.focus === p.id
       ? `<circle cx="${xy.x}" cy="${xy.y}" r="${round(r + 5)}" fill="none" stroke="${esc(color)}" stroke-width="1.6" stroke-dasharray="3 3"/>`
@@ -252,7 +271,7 @@ export function polarMapSvg(o: PolarMapOptions): string {
     const orbit = !isAsset && !isPerson && anchorIds.has(p.id)
       ? `<circle class="pm-orbit" cx="${xy.x}" cy="${xy.y}" r="${RING_PX + 2}" fill="none"/>`
       : "";
-    const body = `<g class="pm-pin${dim ? " pm-dim" : ""}${isAsset ? " pm-asset" : ""}${isPerson ? " pm-person" : ""}">${halo}${orbit}${shape}<title>${esc(p.name)}${p.sub ? ` -- ${esc(p.sub)}` : ""}${p.halo ? ` -- ${esc(p.halo)}` : ""}</title></g>`;
+    const body = `<g class="pm-pin${dim ? " pm-dim" : ""}${isAsset ? " pm-asset" : ""}${isPerson ? " pm-person" : ""}${rim ? " pm-rim" : ""}">${halo}${orbit}${shape}<title>${esc(p.name)}${p.sub ? ` -- ${esc(p.sub)}` : ""}${p.halo ? ` -- ${esc(p.halo)}` : ""}${rim ? " -- shown at the rim: outside the 45N map edge" : ""}</title></g>`;
     return p.href ? `<a href="${esc(p.href)}">${body}</a>` : body;
   };
 
@@ -293,6 +312,8 @@ export function polarMapCss(): string {
 .pm-circle{fill:none;stroke:#5eead4;stroke-width:1;stroke-dasharray:5 5;opacity:.75}
 .pm-land{fill:#12314a;stroke:#2a5677;stroke-width:.6;stroke-linejoin:round}
 .pm-ice{fill:none;stroke:#7dd3fc;stroke-width:1;stroke-dasharray:4 3;opacity:.55}
+.pm-asset-badge .pm-ab-bg{fill:#04121c;stroke-width:1.2}
+.pm-asset-badge .pm-ab-glyph{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .pm-tether{stroke:#34d399;stroke-width:.8;stroke-dasharray:2 3;opacity:.55}
 .pm-orbit{stroke:#94a3b8;stroke-width:.7;stroke-dasharray:1 2.5;opacity:.4}
 .pm-person:hover circle{fill:#fde047}

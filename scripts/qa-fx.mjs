@@ -73,6 +73,20 @@ ok("sitemap index advertises the FX sitemap", v2.includes("/sitemap-fx.xml"));
 ok("explore hub links the FX desk", v2.includes('h: "/fx"'));
 ok("server serves /fx, /:lc/fx and the sitemap", server.includes('app.get("/fx"') && server.includes('app.get("/:lc/fx"') && server.includes('"/sitemap-fx.xml"'));
 
+/* --- the per-currency FX pages --------------------------------------------- */
+const cur = rd("src/pages/fxCurrency.ts");
+const titleBlock = cur.slice(cur.indexOf("const T:"), cur.indexOf("const L:"));
+const titleLocales = [...titleBlock.matchAll(/^  ([a-z]{2}):/gm)].map((m) => m[1]);
+ok("currency pages carry localized titles", titleLocales.length >= 24 && new Set(titleLocales).size === titleLocales.length, `${titleLocales.length} locales`);
+ok("currency pages never invent a rate", cur.includes("no rate is interpolated"));
+ok("currency pages tag the feedback surface", cur.includes('SURFACE="fx-"') && cur.includes("surface:SURFACE"));
+ok("currency pages test three section orders", ["A:[", "B:[", "C:["].every((v) => cur.includes(v)));
+ok("currency pages keep USDC settlement explicit", cur.includes("settles in USDC") && cur.includes("never a second price"));
+ok("the desk links each code to its page", desk.includes("/fx/${code}"));
+ok("server serves /fx/<code>, /:lc/fx/<code> and the currency sitemap", server.includes('app.get("/fx/:code"') && server.includes('app.get("/:lc/fx/:code"') && server.includes('"/sitemap-fx-currencies.xml"'));
+ok("sitemap index advertises the currency sitemap", v2.includes("/sitemap-fx-currencies.xml"));ok("currency sitemap is self-describing (codes × editions)", cur.includes("codes=${CODES.length} editions=${FX_CURRENCY_LOCALES.length}"));
+ok("feedback API validates the surface tag", routes.includes("invalid_surface") && routes.includes("fxSurfaceBump"));
+
 /* --- live ----------------------------------------------------------------- */
 if (live) {
   const get = async (path, init) => {
@@ -97,6 +111,32 @@ if (live) {
   const sum = await get("/api/fx/feedback");
   const j = sum && sum.ok ? await sum.json() : {};
   ok("live: summary counts the exposure", ((j?.summary?.variants?.A?.exposures) || 0) >= 1);
+  const curEn = await get("/fx/JPY");
+  const curHtml = curEn && curEn.ok ? await curEn.text() : "";
+  ok("live: /fx/JPY renders with its canonical", !!curEn && curEn.ok && curHtml.includes('rel="canonical" href="https://arctictradelanes.com/fx/JPY"'), curEn ? String(curEn.status) : "n/a");
+  ok("live: /fx/JPY carries the 28-edition hreflang cluster", locales.every((lc) => curHtml.includes(`hreflang="${lc}"`)), `${locales.length} locales`);
+  ok("live: /fx/JPY is pinned to the code", curHtml.includes('data-code="JPY"') && curHtml.includes("id=\"fx-conv\"") && curHtml.includes("USDC"));
+  ok("live: /fx/JPY shows no placeholder junk", !/NaN|undefined/.test(curHtml));
+  const curJa = await get("/ja/fx/JPY");
+  const jaHtml = curJa && curJa.ok ? await curJa.text() : "";
+  ok("live: /ja/fx/JPY keeps its own canonical", !!curJa && curJa.ok && jaHtml.includes('rel="canonical" href="https://arctictradelanes.com/ja/fx/JPY"'), curJa ? String(curJa.status) : "n/a");
+  const curAr = await get("/ar/fx/USD");
+  const arHtml = curAr && curAr.ok ? await curAr.text() : "";
+  ok("live: /ar/fx/USD is RTL with isolated figures", !!curAr && curAr.ok && arHtml.includes('dir="rtl"') && arHtml.includes("<bdi"), curAr ? String(curAr.status) : "n/a");
+  const cur404 = await get("/fx/XYZ");
+  ok("live: an unknown code is 404", !!cur404 && cur404.status === 404, cur404 ? String(cur404.status) : "n/a");
+  const curSm = await get("/sitemap-fx-currencies.xml");
+  const curSmText = curSm && curSm.ok ? await curSm.text() : "";
+  const meta = /codes=(\d+) editions=(\d+)/.exec(curSmText) || [];
+  const locs = (curSmText.match(/<loc>/g) || []).length;
+  ok("live: currency sitemap lists every edition × code", !!meta && locs === Number(meta[1]) * Number(meta[2]) && locs > 800 && curSmText.includes("<loc>https://arctictradelanes.com/fx/JPY</loc>"), `${locs} rows = ${meta[1] || "?"} codes × ${meta[2] || "?"} editions`);
+  const sfPost = await get("/api/fx/feedback", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ e: "exposure", v: "B", lang: "en", surface: "fx-jpy" }) });
+  ok("live: surface-tagged exposure accepted", !!sfPost && sfPost.status === 202, sfPost ? String(sfPost.status) : "n/a");
+  const sfBad = await get("/api/fx/feedback", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ e: "exposure", v: "B", surface: "<script>" }) });
+  ok("live: an invalid surface is rejected", !!sfBad && sfBad.status === 400, sfBad ? String(sfBad.status) : "n/a");
+  const sfSum = await get("/api/fx/feedback");
+  const sfJ = sfSum && sfSum.ok ? await sfSum.json() : {};
+  ok("live: summary reports per-surface counters", ((sfJ?.summary?.surfaces?.["fx-jpy"]?.B?.exposures) || 0) >= 1);
   const cors = sum && sum.headers.get("access-control-allow-origin");
   ok("live: aggregate is agent-readable (CORS)", cors === "*", String(cors));
 }

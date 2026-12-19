@@ -137,3 +137,29 @@ describe("sea-ice reference edge (NSIDC Sea Ice Index v4.0)", () => {
     expect(svg.indexOf('class="pm-ice"')).toBeLessThan(svg.indexOf('class="pm-circle"'));
   });
 });
+
+describe("rim clamping (pins outside the 45N edge)", () => {
+  test("a fund below the map edge is clamped inside the circle and says so", () => {
+    const svg = polarMapSvg({ ariaLabel: "rim", pins: [
+      { id: "f1", name: "Singapore fund", lat: 1.35, lng: 103.8, href: "/funds/f1" },
+      { id: "f2", name: "Oslo fund", lat: 59.9, lng: 10.7, href: "/funds/f2" },
+    ] });
+    expect(svg).toContain("pm-rim");
+    expect(svg).toContain("shown at the rim: outside the 45N map edge");
+    const radii = [...svg.matchAll(/<circle cx="([-\d.]+)" cy="([-\d.]+)" r="[\d.]+" fill="#7cc8ff"/g)]
+      .map((m) => Math.hypot(Number(m[1]) - 320, Number(m[2]) - 320));
+    expect(radii.length).toBe(2);
+    for (const d of radii) expect(d).toBeLessThanOrEqual(300);
+    expect(Math.max(...radii)).toBeGreaterThan(290);
+  });
+
+  test("an asset tether starts and ends at the clamped positions", () => {
+    const svg = polarMapSvg({ ariaLabel: "rim tether", pins: [
+      { id: "f1", name: "Singapore fund", lat: 1.35, lng: 103.8, href: "/funds/f1" },
+      { id: "a1", name: "Asset", lat: 70, lng: 20, kind: "asset", linkedTo: "f1", href: "/funds/f1#assets" },
+    ] });
+    const m = svg.match(/<line class="pm-tether" x1="([-\d.]+)" y1="([-\d.]+)" x2="([-\d.]+)" y2="([-\d.]+)"/);
+    expect(m).not.toBeNull();
+    expect(Math.hypot(Number(m![1]) - 320, Number(m![2]) - 320)).toBeLessThanOrEqual(300);
+  });
+});
