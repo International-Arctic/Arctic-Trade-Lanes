@@ -1,0 +1,2105 @@
+{
+  "schema": "atl-arctic-challenge-solutions/1",
+  "as_of": "2026-12-19",
+  "origin": "https://arctictradelanes.com",
+  "method": "Computed from the registers listed in inputs by scripts/solve-arctic-challenges.mjs; haversine on WGS84 with a 6371.0088 km mean radius. AUM is disclosed fund AUM, never a person's wealth.",
+  "inputs": {
+    "universities": "data/arctic-universities.json",
+    "funds": "dataset/arctic_pension_sovereign_funds.csv",
+    "infrastructure": "data/arctic-infrastructure.json",
+    "horizon": "data/arctic-horizon.json",
+    "locales": "src/home/homeExtras.ts",
+    "currencies": "src/home/currency.ts"
+  },
+  "counts": {
+    "universities": 16,
+    "funds": 48,
+    "infrastructure": 366,
+    "horizon": 41,
+    "locales": 28,
+    "display_currencies": 32
+  },
+  "index": {
+    "name": "Arctic university opportunity index (our model, grade C)",
+    "formula": "0.3*capital + 0.2*access + 0.2*languages + 0.1*currency + 0.2*horizon, each criterion normalised to 0..1",
+    "criteria": {
+      "capital": "log10(1 + AUM within 1,500 km in $bn) / 4, capped at 1",
+      "access": "1 / (1 + km to the nearest mapped port / 500)",
+      "languages": "share of the university country's host languages that have a served edition",
+      "currency": "1 if the local currency is in the published display set, else 0",
+      "horizon": "min(dated Arctic horizon events for the country, 6) / 6"
+    },
+    "weights": {
+      "default": {
+        "capital": 0.3,
+        "access": 0.2,
+        "languages": 0.2,
+        "currency": 0.1,
+        "horizon": 0.2
+      },
+      "equal": {
+        "capital": 0.2,
+        "access": 0.2,
+        "languages": 0.2,
+        "currency": 0.2,
+        "horizon": 0.2
+      },
+      "capital_only": {
+        "capital": 1,
+        "access": 0,
+        "languages": 0,
+        "currency": 0,
+        "horizon": 0
+      }
+    },
+    "rows": [
+      {
+        "rank": 1,
+        "id": "ATL-UNI-OULU",
+        "name": "University of Oulu",
+        "city": "Oulu",
+        "score": 96.6,
+        "criteria": {
+          "capital": 0.892,
+          "access": 0.994,
+          "languages": 1,
+          "currency": 1,
+          "horizon": 1
+        },
+        "rank_equal_weights": 1,
+        "rank_capital_only": 6,
+        "country": "Finland",
+        "lat": 65.0121,
+        "lon": 25.4651,
+        "challenges": 1,
+        "solved": 0,
+        "open": 1
+      },
+      {
+        "rank": 2,
+        "id": "ATL-UNI-HELSINKI",
+        "name": "University of Helsinki",
+        "city": "Helsinki",
+        "score": 93.4,
+        "criteria": {
+          "capital": 0.892,
+          "access": 0.832,
+          "languages": 1,
+          "currency": 1,
+          "horizon": 1
+        },
+        "rank_equal_weights": 2,
+        "rank_capital_only": 4,
+        "country": "Finland",
+        "lat": 60.1699,
+        "lon": 24.9384,
+        "challenges": 1,
+        "solved": 0,
+        "open": 1
+      },
+      {
+        "rank": 3,
+        "id": "ATL-UNI-LAPLAND",
+        "name": "University of Lapland",
+        "city": "Rovaniemi",
+        "score": 93.2,
+        "criteria": {
+          "capital": 0.892,
+          "access": 0.823,
+          "languages": 1,
+          "currency": 1,
+          "horizon": 1
+        },
+        "rank_equal_weights": 4,
+        "rank_capital_only": 5,
+        "country": "Finland",
+        "lat": 66.5039,
+        "lon": 25.7294,
+        "challenges": 1,
+        "solved": 0,
+        "open": 1
+      },
+      {
+        "rank": 4,
+        "id": "ATL-UNI-NARFU",
+        "name": "Northern (Arctic) Federal University",
+        "city": "Arkhangelsk",
+        "score": 91.6,
+        "criteria": {
+          "capital": 0.722,
+          "access": 0.997,
+          "languages": 1,
+          "currency": 1,
+          "horizon": 1
+        },
+        "rank_equal_weights": 3,
+        "rank_capital_only": 10,
+        "country": "Russia",
+        "lat": 64.5401,
+        "lon": 40.5433,
+        "challenges": 1,
+        "solved": 1,
+        "open": 0
+      },
+      {
+        "rank": 5,
+        "id": "ATL-UNI-FAROE",
+        "name": "University of the Faroe Islands",
+        "city": "Tórshavn",
+        "score": 90.5,
+        "criteria": {
+          "capital": 0.907,
+          "access": 0.999,
+          "languages": 1,
+          "currency": 1,
+          "horizon": 0.667
+        },
+        "rank_equal_weights": 5,
+        "rank_capital_only": 1,
+        "country": "Faroe Islands (Denmark)",
+        "lat": 62.0079,
+        "lon": -6.772,
+        "challenges": 1,
+        "solved": 1,
+        "open": 0
+      },
+      {
+        "rank": 6,
+        "id": "ATL-UNI-LTU",
+        "name": "Luleå University of Technology",
+        "city": "Luleå",
+        "score": 86.5,
+        "criteria": {
+          "capital": 0.892,
+          "access": 0.988,
+          "languages": 1,
+          "currency": 1,
+          "horizon": 0.5
+        },
+        "rank_equal_weights": 6,
+        "rank_capital_only": 2,
+        "country": "Sweden",
+        "lat": 65.5848,
+        "lon": 22.1547,
+        "challenges": 2,
+        "solved": 1,
+        "open": 1
+      },
+      {
+        "rank": 7,
+        "id": "ATL-UNI-NORD",
+        "name": "Nord University",
+        "city": "Bodø",
+        "score": 83.2,
+        "criteria": {
+          "capital": 0.887,
+          "access": 0.998,
+          "languages": 1,
+          "currency": 1,
+          "horizon": 0.333
+        },
+        "rank_equal_weights": 7,
+        "rank_capital_only": 7,
+        "country": "Norway",
+        "lat": 67.2804,
+        "lon": 14.4049,
+        "challenges": 1,
+        "solved": 0,
+        "open": 1
+      },
+      {
+        "rank": 8,
+        "id": "ATL-UNI-UMEA",
+        "name": "Umeå University",
+        "city": "Umeå",
+        "score": 83.2,
+        "criteria": {
+          "capital": 0.892,
+          "access": 0.825,
+          "languages": 1,
+          "currency": 1,
+          "horizon": 0.5
+        },
+        "rank_equal_weights": 8,
+        "rank_capital_only": 3,
+        "country": "Sweden",
+        "lat": 63.8258,
+        "lon": 20.263,
+        "challenges": 1,
+        "solved": 0,
+        "open": 1
+      },
+      {
+        "rank": 9,
+        "id": "ATL-UNI-UIT",
+        "name": "UiT The Arctic University of Norway",
+        "city": "Tromsø",
+        "score": 83,
+        "criteria": {
+          "capital": 0.879,
+          "access": 0.999,
+          "languages": 1,
+          "currency": 1,
+          "horizon": 0.333
+        },
+        "rank_equal_weights": 9,
+        "rank_capital_only": 9,
+        "country": "Norway",
+        "lat": 69.6492,
+        "lon": 18.9553,
+        "challenges": 1,
+        "solved": 1,
+        "open": 0
+      },
+      {
+        "rank": 10,
+        "id": "ATL-UNI-SAMI",
+        "name": "Sámi University of Applied Sciences",
+        "city": "Kautokeino",
+        "score": 79.4,
+        "criteria": {
+          "capital": 0.879,
+          "access": 0.821,
+          "languages": 1,
+          "currency": 1,
+          "horizon": 0.333
+        },
+        "rank_equal_weights": 12,
+        "rank_capital_only": 8,
+        "country": "Norway",
+        "lat": 69.0119,
+        "lon": 23.0411,
+        "challenges": 1,
+        "solved": 0,
+        "open": 1
+      },
+      {
+        "rank": 11,
+        "id": "ATL-UNI-UAF",
+        "name": "University of Alaska Fairbanks",
+        "city": "Fairbanks",
+        "score": 77.1,
+        "criteria": {
+          "capital": 0.539,
+          "access": 0.548,
+          "languages": 1,
+          "currency": 1,
+          "horizon": 1
+        },
+        "rank_equal_weights": 10,
+        "rank_capital_only": 12,
+        "country": "United States",
+        "lat": 64.8378,
+        "lon": -147.7164,
+        "challenges": 2,
+        "solved": 1,
+        "open": 1
+      },
+      {
+        "rank": 12,
+        "id": "ATL-UNI-ILISIMATUSARFIK",
+        "name": "Ilisimatusarfik, University of Greenland",
+        "city": "Nuuk",
+        "score": 74.7,
+        "criteria": {
+          "capital": 0.381,
+          "access": 0.998,
+          "languages": 1,
+          "currency": 1,
+          "horizon": 0.667
+        },
+        "rank_equal_weights": 11,
+        "rank_capital_only": 14,
+        "country": "Greenland (Denmark)",
+        "lat": 64.1814,
+        "lon": -51.6941,
+        "challenges": 1,
+        "solved": 0,
+        "open": 1
+      },
+      {
+        "rank": 13,
+        "id": "ATL-UNI-YUKON",
+        "name": "Yukon University",
+        "city": "Whitehorse",
+        "score": 71.8,
+        "criteria": {
+          "capital": 0.539,
+          "access": 0.779,
+          "languages": 1,
+          "currency": 1,
+          "horizon": 0.5
+        },
+        "rank_equal_weights": 13,
+        "rank_capital_only": 13,
+        "country": "Canada",
+        "lat": 60.7212,
+        "lon": -135.0568,
+        "challenges": 1,
+        "solved": 1,
+        "open": 0
+      },
+      {
+        "rank": 14,
+        "id": "ATL-UNI-USASK",
+        "name": "University of Saskatchewan",
+        "city": "Saskatoon",
+        "score": 65.1,
+        "criteria": {
+          "capital": 0.626,
+          "access": 0.317,
+          "languages": 1,
+          "currency": 1,
+          "horizon": 0.5
+        },
+        "rank_equal_weights": 14,
+        "rank_capital_only": 11,
+        "country": "Canada",
+        "lat": 52.1332,
+        "lon": -106.67,
+        "challenges": 1,
+        "solved": 0,
+        "open": 1
+      },
+      {
+        "rank": 15,
+        "id": "ATL-UNI-UNAK",
+        "name": "University of Akureyri",
+        "city": "Akureyri",
+        "score": 61.3,
+        "criteria": {
+          "capital": 0.377,
+          "access": 0.998,
+          "languages": 1,
+          "currency": 1,
+          "horizon": 0
+        },
+        "rank_equal_weights": 15,
+        "rank_capital_only": 16,
+        "country": "Iceland",
+        "lat": 65.6835,
+        "lon": -18.1002,
+        "challenges": 1,
+        "solved": 0,
+        "open": 1
+      },
+      {
+        "rank": 16,
+        "id": "ATL-UNI-ICELAND",
+        "name": "University of Iceland",
+        "city": "Reykjavík",
+        "score": 61.3,
+        "criteria": {
+          "capital": 0.381,
+          "access": 0.992,
+          "languages": 1,
+          "currency": 1,
+          "horizon": 0
+        },
+        "rank_equal_weights": 16,
+        "rank_capital_only": 15,
+        "country": "Iceland",
+        "lat": 64.1466,
+        "lon": -21.9426,
+        "challenges": 1,
+        "solved": 0,
+        "open": 1
+      }
+    ]
+  },
+  "profiles": [
+    {
+      "id": "ATL-UNI-ILISIMATUSARFIK",
+      "name": "Ilisimatusarfik, University of Greenland",
+      "city": "Nuuk",
+      "country": "Greenland (Denmark)",
+      "lat": 64.1814,
+      "lon": -51.6941,
+      "people": 2,
+      "challenges": 5,
+      "nearest_fund": {
+        "id": "ARC-FUND-024",
+        "name": "SISA Pension",
+        "country": "Greenland",
+        "city": "Nuuk",
+        "lat": 64.1814,
+        "lon": -51.6941,
+        "type": "Pension fund",
+        "aum_bn": 1.3,
+        "km": 0
+      },
+      "funds_same_country": [
+        {
+          "id": "ARC-FUND-023",
+          "name": "PFA Pension",
+          "country": "Denmark",
+          "city": "Copenhagen",
+          "lat": 55.6761,
+          "lon": 12.5683,
+          "type": "Pension fund",
+          "aum_bn": 139,
+          "km": 3533.9
+        },
+        {
+          "id": "ARC-FUND-022",
+          "name": "ATP (Arbejdsmarkedets Tillaegspension)",
+          "country": "Denmark",
+          "city": "Hillerod",
+          "lat": 55.9279,
+          "lon": 12.3008,
+          "type": "Statutory pension",
+          "aum_bn": 113,
+          "km": 3502.8
+        },
+        {
+          "id": "ARC-FUND-024",
+          "name": "SISA Pension",
+          "country": "Greenland",
+          "city": "Nuuk",
+          "lat": 64.1814,
+          "lon": -51.6941,
+          "type": "Pension fund",
+          "aum_bn": 1.3,
+          "km": 0
+        }
+      ],
+      "funds_within_1500km": {
+        "count": 4,
+        "aum_bn": 32.5
+      },
+      "nearest_port": {
+        "id": "ARC-PORT-119",
+        "n": "Blue Water Blue Imeq — Greenland logistics hub (Nuuk)",
+        "co": "GL",
+        "lat": 64.1766,
+        "lon": -51.706,
+        "km": 0.8
+      },
+      "nearest_shipyard": {
+        "id": "ARC-SHIP-027",
+        "n": "Nuuk Værft",
+        "co": "GL",
+        "lat": 64.1774,
+        "lon": -51.7191,
+        "km": 1.3
+      },
+      "horizon_events": 4,
+      "next_horizon": {
+        "id": "HZ-LIQ-2027-KVANEFJELD",
+        "cat": "liquidity",
+        "date": "2027-01-01",
+        "status": "in-progress",
+        "title": "Kvanefjeld licence dispute continues"
+      },
+      "languages": [
+        {
+          "code": "kl",
+          "served": true
+        },
+        {
+          "code": "da",
+          "served": true
+        }
+      ],
+      "currency": "DKK",
+      "currency_served": true
+    },
+    {
+      "id": "ATL-UNI-LTU",
+      "name": "Luleå University of Technology",
+      "city": "Luleå",
+      "country": "Sweden",
+      "lat": 65.5848,
+      "lon": 22.1547,
+      "people": 6,
+      "challenges": 5,
+      "nearest_fund": {
+        "id": "ARC-FUND-018",
+        "name": "Keva",
+        "country": "Finland",
+        "city": "Helsinki",
+        "lat": 60.1699,
+        "lon": 24.9384,
+        "type": "Public pension",
+        "aum_bn": 93,
+        "km": 618.3
+      },
+      "funds_same_country": [
+        {
+          "id": "ARC-FUND-017",
+          "name": "AP7 (Sjalte AP-fonden)",
+          "country": "Sweden",
+          "city": "Stockholm",
+          "lat": 59.3293,
+          "lon": 18.0686,
+          "type": "Pension default fund",
+          "aum_bn": 143,
+          "km": 726.2
+        },
+        {
+          "id": "ARC-FUND-015",
+          "name": "AP3 (Tredje AP-fonden)",
+          "country": "Sweden",
+          "city": "Stockholm",
+          "lat": 59.3293,
+          "lon": 18.0686,
+          "type": "Pension buffer fund",
+          "aum_bn": 85,
+          "km": 726.2
+        },
+        {
+          "id": "ARC-FUND-016",
+          "name": "AP4 (Fjarde AP-fonden)",
+          "country": "Sweden",
+          "city": "Stockholm",
+          "lat": 59.3293,
+          "lon": 18.0686,
+          "type": "Pension buffer fund",
+          "aum_bn": 84,
+          "km": 726.2
+        },
+        {
+          "id": "ARC-FUND-014",
+          "name": "AP2 (Andra AP-fonden)",
+          "country": "Sweden",
+          "city": "Gothenburg",
+          "lat": 57.7089,
+          "lon": 11.9746,
+          "type": "Pension buffer fund",
+          "aum_bn": 53,
+          "km": 1024.8
+        }
+      ],
+      "funds_within_1500km": {
+        "count": 17,
+        "aum_bn": 3686.3
+      },
+      "nearest_port": {
+        "id": "ARC-PORT-029",
+        "n": "Lulea Port",
+        "co": "SE",
+        "lat": 65.5473,
+        "lon": 22.2528,
+        "km": 6.1
+      },
+      "nearest_shipyard": {
+        "id": "ARC-SHIP-071",
+        "n": "Grovfjord Mek. Verksted AS (GMV) — Arctic-Capable Custom Shipyard",
+        "co": "NO",
+        "lat": 68.6807,
+        "lon": 17.1189,
+        "km": 407
+      },
+      "horizon_events": 3,
+      "next_horizon": {
+        "id": "HZ-ROUTE-2027-IRON-ORE",
+        "cat": "route",
+        "date": "2027-01-01",
+        "status": "in-progress",
+        "title": "Iron Ore Line upgrades continue"
+      },
+      "languages": [
+        {
+          "code": "sv",
+          "served": true
+        },
+        {
+          "code": "se",
+          "served": true
+        }
+      ],
+      "currency": "SEK",
+      "currency_served": true
+    },
+    {
+      "id": "ATL-UNI-NORD",
+      "name": "Nord University",
+      "city": "Bodø",
+      "country": "Norway",
+      "lat": 67.2804,
+      "lon": 14.4049,
+      "people": 5,
+      "challenges": 5,
+      "nearest_fund": {
+        "id": "ARC-FUND-001",
+        "name": "Government Pension Fund Global (GPFG)",
+        "country": "Norway",
+        "city": "Oslo",
+        "lat": 59.9139,
+        "lon": 10.7522,
+        "type": "Sovereign wealth fund",
+        "aum_bn": 2270,
+        "km": 838.4
+      },
+      "funds_same_country": [
+        {
+          "id": "ARC-FUND-001",
+          "name": "Government Pension Fund Global (GPFG)",
+          "country": "Norway",
+          "city": "Oslo",
+          "lat": 59.9139,
+          "lon": 10.7522,
+          "type": "Sovereign wealth fund",
+          "aum_bn": 2270,
+          "km": 838.4
+        },
+        {
+          "id": "ARC-FUND-004",
+          "name": "Storebrand",
+          "country": "Norway",
+          "city": "Lysaker (Oslo)",
+          "lat": 59.9135,
+          "lon": 10.635,
+          "type": "Pension and asset manager",
+          "aum_bn": 166,
+          "km": 839.7
+        },
+        {
+          "id": "ARC-FUND-003",
+          "name": "KLP (Kommunal Landspensjonskasse)",
+          "country": "Norway",
+          "city": "Oslo",
+          "lat": 59.9139,
+          "lon": 10.7522,
+          "type": "Pension fund",
+          "aum_bn": 130,
+          "km": 838.4
+        },
+        {
+          "id": "ARC-FUND-002",
+          "name": "Government Pension Fund Norway (Folketrygdfondet)",
+          "country": "Norway",
+          "city": "Oslo",
+          "lat": 59.9139,
+          "lon": 10.7522,
+          "type": "Pension fund",
+          "aum_bn": 43,
+          "km": 838.4
+        }
+      ],
+      "funds_within_1500km": {
+        "count": 15,
+        "aum_bn": 3517
+      },
+      "nearest_port": {
+        "id": "ARC-PORT-018",
+        "n": "Bodo Port",
+        "co": "NO",
+        "lat": 67.289,
+        "lon": 14.398,
+        "km": 1
+      },
+      "nearest_shipyard": {
+        "id": "ARC-SHIP-060",
+        "n": "Skarvik AS — Lofoten Ship Repair & Conversion Yard (Svolvær)",
+        "co": "NO",
+        "lat": 68.2331,
+        "lon": 14.5363,
+        "km": 106.1
+      },
+      "horizon_events": 2,
+      "next_horizon": {
+        "id": "HZ-ROUTE-2027-IRON-ORE",
+        "cat": "route",
+        "date": "2027-01-01",
+        "status": "in-progress",
+        "title": "Iron Ore Line upgrades continue"
+      },
+      "languages": [
+        {
+          "code": "nb",
+          "served": true
+        },
+        {
+          "code": "nn",
+          "served": true
+        },
+        {
+          "code": "se",
+          "served": true
+        }
+      ],
+      "currency": "NOK",
+      "currency_served": true
+    },
+    {
+      "id": "ATL-UNI-NARFU",
+      "name": "Northern (Arctic) Federal University",
+      "city": "Arkhangelsk",
+      "country": "Russia",
+      "lat": 64.5401,
+      "lon": 40.5433,
+      "people": 1,
+      "challenges": 5,
+      "nearest_fund": {
+        "id": "ARC-FUND-018",
+        "name": "Keva",
+        "country": "Finland",
+        "city": "Helsinki",
+        "lat": 60.1699,
+        "lon": 24.9384,
+        "type": "Public pension",
+        "aum_bn": 93,
+        "km": 936.7
+      },
+      "funds_same_country": [
+        {
+          "id": "ARC-FUND-029",
+          "name": "National Wealth Fund (Russia)",
+          "country": "Russia",
+          "city": "Moscow",
+          "lat": 55.7558,
+          "lon": 37.6173,
+          "type": "Sovereign wealth fund",
+          "aum_bn": 159.3,
+          "km": 989.8
+        },
+        {
+          "id": "ARC-FUND-030",
+          "name": "RDIF (Russian Direct Investment Fund)",
+          "country": "Russia",
+          "city": "Moscow",
+          "lat": 55.7558,
+          "lon": 37.6173,
+          "type": "Sovereign-backed investment fund",
+          "aum_bn": 10,
+          "km": 989.8
+        }
+      ],
+      "funds_within_1500km": {
+        "count": 9,
+        "aum_bn": 772.3
+      },
+      "nearest_port": {
+        "id": "ARC-PORT-002",
+        "n": "Arkhangelsk Sea Port",
+        "co": "RU",
+        "lat": 64.5326,
+        "lon": 40.5172,
+        "km": 1.5
+      },
+      "nearest_shipyard": {
+        "id": "ARC-SHIP-005",
+        "n": "Onega Shipyard",
+        "co": "RU",
+        "lat": 61.7829,
+        "lon": 34.4023,
+        "km": 434.4
+      },
+      "horizon_events": 12,
+      "next_horizon": {
+        "id": "HZ-LIQ-2027-EU-LNG",
+        "cat": "liquidity",
+        "date": "2027-01-01",
+        "status": "scheduled",
+        "title": "EU import ban on Russian LNG under long-term contracts"
+      },
+      "languages": [
+        {
+          "code": "ru",
+          "served": true
+        }
+      ],
+      "currency": "RUB",
+      "currency_served": true
+    },
+    {
+      "id": "ATL-UNI-SAMI",
+      "name": "Sámi University of Applied Sciences",
+      "city": "Kautokeino",
+      "country": "Norway",
+      "lat": 69.0119,
+      "lon": 23.0411,
+      "people": 2,
+      "challenges": 5,
+      "nearest_fund": {
+        "id": "ARC-FUND-018",
+        "name": "Keva",
+        "country": "Finland",
+        "city": "Helsinki",
+        "lat": 60.1699,
+        "lon": 24.9384,
+        "type": "Public pension",
+        "aum_bn": 93,
+        "km": 987.2
+      },
+      "funds_same_country": [
+        {
+          "id": "ARC-FUND-001",
+          "name": "Government Pension Fund Global (GPFG)",
+          "country": "Norway",
+          "city": "Oslo",
+          "lat": 59.9139,
+          "lon": 10.7522,
+          "type": "Sovereign wealth fund",
+          "aum_bn": 2270,
+          "km": 1165.8
+        },
+        {
+          "id": "ARC-FUND-004",
+          "name": "Storebrand",
+          "country": "Norway",
+          "city": "Lysaker (Oslo)",
+          "lat": 59.9135,
+          "lon": 10.635,
+          "type": "Pension and asset manager",
+          "aum_bn": 166,
+          "km": 1168.6
+        },
+        {
+          "id": "ARC-FUND-003",
+          "name": "KLP (Kommunal Landspensjonskasse)",
+          "country": "Norway",
+          "city": "Oslo",
+          "lat": 59.9139,
+          "lon": 10.7522,
+          "type": "Pension fund",
+          "aum_bn": 130,
+          "km": 1165.8
+        },
+        {
+          "id": "ARC-FUND-002",
+          "name": "Government Pension Fund Norway (Folketrygdfondet)",
+          "country": "Norway",
+          "city": "Oslo",
+          "lat": 59.9139,
+          "lon": 10.7522,
+          "type": "Pension fund",
+          "aum_bn": 43,
+          "km": 1165.8
+        }
+      ],
+      "funds_within_1500km": {
+        "count": 12,
+        "aum_bn": 3265
+      },
+      "nearest_port": {
+        "id": "ARC-PORT-093",
+        "n": "Alta Urnesbukta Floating Quay (Alta Havn KF)",
+        "co": "NO",
+        "lat": 69.986,
+        "lon": 23.3062,
+        "km": 108.8
+      },
+      "nearest_shipyard": {
+        "id": "ARC-SHIP-071",
+        "n": "Grovfjord Mek. Verksted AS (GMV) — Arctic-Capable Custom Shipyard",
+        "co": "NO",
+        "lat": 68.6807,
+        "lon": 17.1189,
+        "km": 240.4
+      },
+      "horizon_events": 2,
+      "next_horizon": {
+        "id": "HZ-ROUTE-2027-IRON-ORE",
+        "cat": "route",
+        "date": "2027-01-01",
+        "status": "in-progress",
+        "title": "Iron Ore Line upgrades continue"
+      },
+      "languages": [
+        {
+          "code": "nb",
+          "served": true
+        },
+        {
+          "code": "nn",
+          "served": true
+        },
+        {
+          "code": "se",
+          "served": true
+        }
+      ],
+      "currency": "NOK",
+      "currency_served": true
+    },
+    {
+      "id": "ATL-UNI-UIT",
+      "name": "UiT The Arctic University of Norway",
+      "city": "Tromsø",
+      "country": "Norway",
+      "lat": 69.6492,
+      "lon": 18.9553,
+      "people": 4,
+      "challenges": 5,
+      "nearest_fund": {
+        "id": "ARC-FUND-018",
+        "name": "Keva",
+        "country": "Finland",
+        "city": "Helsinki",
+        "lat": 60.1699,
+        "lon": 24.9384,
+        "type": "Public pension",
+        "aum_bn": 93,
+        "km": 1089.9
+      },
+      "funds_same_country": [
+        {
+          "id": "ARC-FUND-001",
+          "name": "Government Pension Fund Global (GPFG)",
+          "country": "Norway",
+          "city": "Oslo",
+          "lat": 59.9139,
+          "lon": 10.7522,
+          "type": "Sovereign wealth fund",
+          "aum_bn": 2270,
+          "km": 1147.8
+        },
+        {
+          "id": "ARC-FUND-004",
+          "name": "Storebrand",
+          "country": "Norway",
+          "city": "Lysaker (Oslo)",
+          "lat": 59.9135,
+          "lon": 10.635,
+          "type": "Pension and asset manager",
+          "aum_bn": 166,
+          "km": 1149.6
+        },
+        {
+          "id": "ARC-FUND-003",
+          "name": "KLP (Kommunal Landspensjonskasse)",
+          "country": "Norway",
+          "city": "Oslo",
+          "lat": 59.9139,
+          "lon": 10.7522,
+          "type": "Pension fund",
+          "aum_bn": 130,
+          "km": 1147.8
+        },
+        {
+          "id": "ARC-FUND-002",
+          "name": "Government Pension Fund Norway (Folketrygdfondet)",
+          "country": "Norway",
+          "city": "Oslo",
+          "lat": 59.9139,
+          "lon": 10.7522,
+          "type": "Pension fund",
+          "aum_bn": 43,
+          "km": 1147.8
+        }
+      ],
+      "funds_within_1500km": {
+        "count": 13,
+        "aum_bn": 3265
+      },
+      "nearest_port": {
+        "id": "ARC-PORT-014",
+        "n": "Tromso Port",
+        "co": "NO",
+        "lat": 69.6507,
+        "lon": 18.965,
+        "km": 0.4
+      },
+      "nearest_shipyard": {
+        "id": "ARC-SHIP-071",
+        "n": "Grovfjord Mek. Verksted AS (GMV) — Arctic-Capable Custom Shipyard",
+        "co": "NO",
+        "lat": 68.6807,
+        "lon": 17.1189,
+        "km": 129.9
+      },
+      "horizon_events": 2,
+      "next_horizon": {
+        "id": "HZ-ROUTE-2027-IRON-ORE",
+        "cat": "route",
+        "date": "2027-01-01",
+        "status": "in-progress",
+        "title": "Iron Ore Line upgrades continue"
+      },
+      "languages": [
+        {
+          "code": "nb",
+          "served": true
+        },
+        {
+          "code": "nn",
+          "served": true
+        },
+        {
+          "code": "se",
+          "served": true
+        }
+      ],
+      "currency": "NOK",
+      "currency_served": true
+    },
+    {
+      "id": "ATL-UNI-UMEA",
+      "name": "Umeå University",
+      "city": "Umeå",
+      "country": "Sweden",
+      "lat": 63.8258,
+      "lon": 20.263,
+      "people": 8,
+      "challenges": 5,
+      "nearest_fund": {
+        "id": "ARC-FUND-018",
+        "name": "Keva",
+        "country": "Finland",
+        "city": "Helsinki",
+        "lat": 60.1699,
+        "lon": 24.9384,
+        "type": "Public pension",
+        "aum_bn": 93,
+        "km": 473.9
+      },
+      "funds_same_country": [
+        {
+          "id": "ARC-FUND-017",
+          "name": "AP7 (Sjalte AP-fonden)",
+          "country": "Sweden",
+          "city": "Stockholm",
+          "lat": 59.3293,
+          "lon": 18.0686,
+          "type": "Pension default fund",
+          "aum_bn": 143,
+          "km": 513.2
+        },
+        {
+          "id": "ARC-FUND-015",
+          "name": "AP3 (Tredje AP-fonden)",
+          "country": "Sweden",
+          "city": "Stockholm",
+          "lat": 59.3293,
+          "lon": 18.0686,
+          "type": "Pension buffer fund",
+          "aum_bn": 85,
+          "km": 513.2
+        },
+        {
+          "id": "ARC-FUND-016",
+          "name": "AP4 (Fjarde AP-fonden)",
+          "country": "Sweden",
+          "city": "Stockholm",
+          "lat": 59.3293,
+          "lon": 18.0686,
+          "type": "Pension buffer fund",
+          "aum_bn": 84,
+          "km": 513.2
+        },
+        {
+          "id": "ARC-FUND-014",
+          "name": "AP2 (Andra AP-fonden)",
+          "country": "Sweden",
+          "city": "Gothenburg",
+          "lat": 57.7089,
+          "lon": 11.9746,
+          "type": "Pension buffer fund",
+          "aum_bn": 53,
+          "km": 814.2
+        }
+      ],
+      "funds_within_1500km": {
+        "count": 17,
+        "aum_bn": 3686.3
+      },
+      "nearest_port": {
+        "id": "ARC-PORT-088",
+        "n": "Port of Skellefteå (Skelleftehamn)",
+        "co": "SE",
+        "lat": 64.6784,
+        "lon": 21.2485,
+        "km": 106.1
+      },
+      "nearest_shipyard": {
+        "id": "ARC-SHIP-055",
+        "n": "Sata Shipbuilding (Mantyluoto)",
+        "co": "FI",
+        "lat": 61.5967,
+        "lon": 21.5098,
+        "km": 255.9
+      },
+      "horizon_events": 3,
+      "next_horizon": {
+        "id": "HZ-ROUTE-2027-IRON-ORE",
+        "cat": "route",
+        "date": "2027-01-01",
+        "status": "in-progress",
+        "title": "Iron Ore Line upgrades continue"
+      },
+      "languages": [
+        {
+          "code": "sv",
+          "served": true
+        },
+        {
+          "code": "se",
+          "served": true
+        }
+      ],
+      "currency": "SEK",
+      "currency_served": true
+    },
+    {
+      "id": "ATL-UNI-UNAK",
+      "name": "University of Akureyri",
+      "city": "Akureyri",
+      "country": "Iceland",
+      "lat": 65.6835,
+      "lon": -18.1002,
+      "people": 3,
+      "challenges": 5,
+      "nearest_fund": {
+        "id": "ARC-FUND-026",
+        "name": "LSR (Pension Fund for State Employees, Iceland)",
+        "country": "Iceland",
+        "city": "Reykjavik",
+        "lat": 64.1466,
+        "lon": -21.9426,
+        "type": "Pension fund",
+        "aum_bn": 13.2,
+        "km": 249
+      },
+      "funds_same_country": [
+        {
+          "id": "ARC-FUND-026",
+          "name": "LSR (Pension Fund for State Employees, Iceland)",
+          "country": "Iceland",
+          "city": "Reykjavik",
+          "lat": 64.1466,
+          "lon": -21.9426,
+          "type": "Pension fund",
+          "aum_bn": 13.2,
+          "km": 249
+        },
+        {
+          "id": "ARC-FUND-027",
+          "name": "LV (Lifeyrissjodur verzlunarmanna)",
+          "country": "Iceland",
+          "city": "Reykjavik",
+          "lat": 64.1466,
+          "lon": -21.9426,
+          "type": "Pension fund",
+          "aum_bn": 12.4,
+          "km": 249
+        },
+        {
+          "id": "ARC-FUND-028",
+          "name": "Birta Pension Fund",
+          "country": "Iceland",
+          "city": "Reykjavik",
+          "lat": 64.1466,
+          "lon": -21.9426,
+          "type": "Pension fund",
+          "aum_bn": 5.6,
+          "km": 249
+        }
+      ],
+      "funds_within_1500km": {
+        "count": 4,
+        "aum_bn": 31.2
+      },
+      "nearest_port": {
+        "id": "ARC-PORT-013",
+        "n": "Akureyri Port",
+        "co": "IS",
+        "lat": 65.6852,
+        "lon": -18.0791,
+        "km": 1
+      },
+      "nearest_shipyard": {
+        "id": "ARC-SHIP-047",
+        "n": "Slippurinn DNG",
+        "co": "IS",
+        "lat": 65.6929,
+        "lon": -18.0944,
+        "km": 1.1
+      },
+      "horizon_events": 0,
+      "next_horizon": null,
+      "languages": [
+        {
+          "code": "is",
+          "served": true
+        }
+      ],
+      "currency": "ISK",
+      "currency_served": true
+    },
+    {
+      "id": "ATL-UNI-UAF",
+      "name": "University of Alaska Fairbanks",
+      "city": "Fairbanks",
+      "country": "United States",
+      "lat": 64.8378,
+      "lon": -147.7164,
+      "people": 2,
+      "challenges": 5,
+      "nearest_fund": {
+        "id": "ARC-FUND-005",
+        "name": "Alaska Permanent Fund",
+        "country": "United States",
+        "city": "Juneau",
+        "lat": 58.3019,
+        "lon": -134.4197,
+        "type": "Sovereign wealth fund",
+        "aum_bn": 91.9,
+        "km": 1007.9
+      },
+      "funds_same_country": [
+        {
+          "id": "ARC-FUND-046",
+          "name": "Thrift Savings Plan (TSP)",
+          "country": "United States",
+          "city": "Washington, DC",
+          "lat": 38.9072,
+          "lon": -77.0369,
+          "type": "Public pension",
+          "aum_bn": 900,
+          "km": 5261.5
+        },
+        {
+          "id": "ARC-FUND-005",
+          "name": "Alaska Permanent Fund",
+          "country": "United States",
+          "city": "Juneau",
+          "lat": 58.3019,
+          "lon": -134.4197,
+          "type": "Sovereign wealth fund",
+          "aum_bn": 91.9,
+          "km": 1007.9
+        },
+        {
+          "id": "ARC-FUND-006",
+          "name": "Alaska Retirement Management Board",
+          "country": "United States",
+          "city": "Juneau",
+          "lat": 58.3019,
+          "lon": -134.4197,
+          "type": "Public pension",
+          "aum_bn": 50.8,
+          "km": 1007.9
+        }
+      ],
+      "funds_within_1500km": {
+        "count": 2,
+        "aum_bn": 142.7
+      },
+      "nearest_port": {
+        "id": "ARC-PORT-058",
+        "n": "Port MacKenzie Multimodal Port Expansion",
+        "co": "US",
+        "lat": 61.269,
+        "lon": -149.9203,
+        "km": 412
+      },
+      "nearest_shipyard": {
+        "id": "ARC-SHIP-029",
+        "n": "Northern Marine Repair",
+        "co": "US",
+        "lat": 61.22,
+        "lon": -149.9,
+        "km": 417
+      },
+      "horizon_events": 9,
+      "next_horizon": {
+        "id": "HZ-ICE-US-2027-HSCM",
+        "cat": "icebreaker",
+        "date": "2027-01-01",
+        "status": "announced",
+        "title": "Competition opens for 11 medium icebreakers"
+      },
+      "languages": [
+        {
+          "code": "en",
+          "served": true
+        }
+      ],
+      "currency": "USD",
+      "currency_served": true
+    },
+    {
+      "id": "ATL-UNI-HELSINKI",
+      "name": "University of Helsinki",
+      "city": "Helsinki",
+      "country": "Finland",
+      "lat": 60.1699,
+      "lon": 24.9384,
+      "people": 1,
+      "challenges": 5,
+      "nearest_fund": {
+        "id": "ARC-FUND-018",
+        "name": "Keva",
+        "country": "Finland",
+        "city": "Helsinki",
+        "lat": 60.1699,
+        "lon": 24.9384,
+        "type": "Public pension",
+        "aum_bn": 93,
+        "km": 0
+      },
+      "funds_same_country": [
+        {
+          "id": "ARC-FUND-018",
+          "name": "Keva",
+          "country": "Finland",
+          "city": "Helsinki",
+          "lat": 60.1699,
+          "lon": 24.9384,
+          "type": "Public pension",
+          "aum_bn": 93,
+          "km": 0
+        },
+        {
+          "id": "ARC-FUND-019",
+          "name": "Varma",
+          "country": "Finland",
+          "city": "Helsinki",
+          "lat": 60.1699,
+          "lon": 24.9384,
+          "type": "Pension insurance",
+          "aum_bn": 84,
+          "km": 0
+        },
+        {
+          "id": "ARC-FUND-020",
+          "name": "Ilmarinen",
+          "country": "Finland",
+          "city": "Helsinki",
+          "lat": 60.1699,
+          "lon": 24.9384,
+          "type": "Pension insurance",
+          "aum_bn": 82,
+          "km": 0
+        },
+        {
+          "id": "ARC-FUND-021",
+          "name": "VER (State Pension Fund of Finland)",
+          "country": "Finland",
+          "city": "Helsinki",
+          "lat": 60.1699,
+          "lon": 24.9384,
+          "type": "State pension fund",
+          "aum_bn": 32,
+          "km": 0
+        }
+      ],
+      "funds_within_1500km": {
+        "count": 16,
+        "aum_bn": 3686.3
+      },
+      "nearest_port": {
+        "id": "ARC-PORT-161",
+        "n": "Koverhar Harbour (Hanko) — strategic offshore-wind logistics & O&M hub for Noatun North (…",
+        "co": "FI",
+        "lat": 59.8784,
+        "lon": 23.2158,
+        "km": 101
+      },
+      "nearest_shipyard": {
+        "id": "ARC-SHIP-009",
+        "n": "Arctech Helsinki Shipyard",
+        "co": "FI",
+        "lat": 60.158,
+        "lon": 24.929,
+        "km": 1.4
+      },
+      "horizon_events": 6,
+      "next_horizon": {
+        "id": "HZ-ICE-US-2028-ASC",
+        "cat": "icebreaker",
+        "date": "2028-01-01",
+        "status": "scheduled",
+        "title": "First US Arctic Security Cutter delivered"
+      },
+      "languages": [
+        {
+          "code": "fi",
+          "served": true
+        },
+        {
+          "code": "se",
+          "served": true
+        }
+      ],
+      "currency": "EUR",
+      "currency_served": true
+    },
+    {
+      "id": "ATL-UNI-ICELAND",
+      "name": "University of Iceland",
+      "city": "Reykjavík",
+      "country": "Iceland",
+      "lat": 64.1466,
+      "lon": -21.9426,
+      "people": 5,
+      "challenges": 5,
+      "nearest_fund": {
+        "id": "ARC-FUND-026",
+        "name": "LSR (Pension Fund for State Employees, Iceland)",
+        "country": "Iceland",
+        "city": "Reykjavik",
+        "lat": 64.1466,
+        "lon": -21.9426,
+        "type": "Pension fund",
+        "aum_bn": 13.2,
+        "km": 0
+      },
+      "funds_same_country": [
+        {
+          "id": "ARC-FUND-026",
+          "name": "LSR (Pension Fund for State Employees, Iceland)",
+          "country": "Iceland",
+          "city": "Reykjavik",
+          "lat": 64.1466,
+          "lon": -21.9426,
+          "type": "Pension fund",
+          "aum_bn": 13.2,
+          "km": 0
+        },
+        {
+          "id": "ARC-FUND-027",
+          "name": "LV (Lifeyrissjodur verzlunarmanna)",
+          "country": "Iceland",
+          "city": "Reykjavik",
+          "lat": 64.1466,
+          "lon": -21.9426,
+          "type": "Pension fund",
+          "aum_bn": 12.4,
+          "km": 0
+        },
+        {
+          "id": "ARC-FUND-028",
+          "name": "Birta Pension Fund",
+          "country": "Iceland",
+          "city": "Reykjavik",
+          "lat": 64.1466,
+          "lon": -21.9426,
+          "type": "Pension fund",
+          "aum_bn": 5.6,
+          "km": 0
+        }
+      ],
+      "funds_within_1500km": {
+        "count": 5,
+        "aum_bn": 32.5
+      },
+      "nearest_port": {
+        "id": "ARC-PORT-066",
+        "n": "Vör — Reykjavík Cruise Terminal (Viðeyarsund)",
+        "co": "IS",
+        "lat": 64.1558,
+        "lon": -21.8647,
+        "km": 3.9
+      },
+      "nearest_shipyard": {
+        "id": "ARC-SHIP-047",
+        "n": "Slippurinn DNG",
+        "co": "IS",
+        "lat": 65.6929,
+        "lon": -18.0944,
+        "km": 249.8
+      },
+      "horizon_events": 0,
+      "next_horizon": null,
+      "languages": [
+        {
+          "code": "is",
+          "served": true
+        }
+      ],
+      "currency": "ISK",
+      "currency_served": true
+    },
+    {
+      "id": "ATL-UNI-LAPLAND",
+      "name": "University of Lapland",
+      "city": "Rovaniemi",
+      "country": "Finland",
+      "lat": 66.5039,
+      "lon": 25.7294,
+      "people": 7,
+      "challenges": 5,
+      "nearest_fund": {
+        "id": "ARC-FUND-018",
+        "name": "Keva",
+        "country": "Finland",
+        "city": "Helsinki",
+        "lat": 60.1699,
+        "lon": 24.9384,
+        "type": "Public pension",
+        "aum_bn": 93,
+        "km": 705.4
+      },
+      "funds_same_country": [
+        {
+          "id": "ARC-FUND-018",
+          "name": "Keva",
+          "country": "Finland",
+          "city": "Helsinki",
+          "lat": 60.1699,
+          "lon": 24.9384,
+          "type": "Public pension",
+          "aum_bn": 93,
+          "km": 705.4
+        },
+        {
+          "id": "ARC-FUND-019",
+          "name": "Varma",
+          "country": "Finland",
+          "city": "Helsinki",
+          "lat": 60.1699,
+          "lon": 24.9384,
+          "type": "Pension insurance",
+          "aum_bn": 84,
+          "km": 705.4
+        },
+        {
+          "id": "ARC-FUND-020",
+          "name": "Ilmarinen",
+          "country": "Finland",
+          "city": "Helsinki",
+          "lat": 60.1699,
+          "lon": 24.9384,
+          "type": "Pension insurance",
+          "aum_bn": 82,
+          "km": 705.4
+        },
+        {
+          "id": "ARC-FUND-021",
+          "name": "VER (State Pension Fund of Finland)",
+          "country": "Finland",
+          "city": "Helsinki",
+          "lat": 60.1699,
+          "lon": 24.9384,
+          "type": "State pension fund",
+          "aum_bn": 32,
+          "km": 705.4
+        }
+      ],
+      "funds_within_1500km": {
+        "count": 16,
+        "aum_bn": 3686.3
+      },
+      "nearest_port": {
+        "id": "ARC-PORT-027",
+        "n": "Kemi Port",
+        "co": "FI",
+        "lat": 65.665,
+        "lon": 24.5246,
+        "km": 107.9
+      },
+      "nearest_shipyard": {
+        "id": "ARC-SHIP-050",
+        "n": "Kimek AS",
+        "co": "NO",
+        "lat": 69.7277,
+        "lon": 30.0334,
+        "km": 400.2
+      },
+      "horizon_events": 6,
+      "next_horizon": {
+        "id": "HZ-ICE-US-2028-ASC",
+        "cat": "icebreaker",
+        "date": "2028-01-01",
+        "status": "scheduled",
+        "title": "First US Arctic Security Cutter delivered"
+      },
+      "languages": [
+        {
+          "code": "fi",
+          "served": true
+        },
+        {
+          "code": "se",
+          "served": true
+        }
+      ],
+      "currency": "EUR",
+      "currency_served": true
+    },
+    {
+      "id": "ATL-UNI-OULU",
+      "name": "University of Oulu",
+      "city": "Oulu",
+      "country": "Finland",
+      "lat": 65.0121,
+      "lon": 25.4651,
+      "people": 3,
+      "challenges": 5,
+      "nearest_fund": {
+        "id": "ARC-FUND-018",
+        "name": "Keva",
+        "country": "Finland",
+        "city": "Helsinki",
+        "lat": 60.1699,
+        "lon": 24.9384,
+        "type": "Public pension",
+        "aum_bn": 93,
+        "km": 539.1
+      },
+      "funds_same_country": [
+        {
+          "id": "ARC-FUND-018",
+          "name": "Keva",
+          "country": "Finland",
+          "city": "Helsinki",
+          "lat": 60.1699,
+          "lon": 24.9384,
+          "type": "Public pension",
+          "aum_bn": 93,
+          "km": 539.1
+        },
+        {
+          "id": "ARC-FUND-019",
+          "name": "Varma",
+          "country": "Finland",
+          "city": "Helsinki",
+          "lat": 60.1699,
+          "lon": 24.9384,
+          "type": "Pension insurance",
+          "aum_bn": 84,
+          "km": 539.1
+        },
+        {
+          "id": "ARC-FUND-020",
+          "name": "Ilmarinen",
+          "country": "Finland",
+          "city": "Helsinki",
+          "lat": 60.1699,
+          "lon": 24.9384,
+          "type": "Pension insurance",
+          "aum_bn": 82,
+          "km": 539.1
+        },
+        {
+          "id": "ARC-FUND-021",
+          "name": "VER (State Pension Fund of Finland)",
+          "country": "Finland",
+          "city": "Helsinki",
+          "lat": 60.1699,
+          "lon": 24.9384,
+          "type": "State pension fund",
+          "aum_bn": 32,
+          "km": 539.1
+        }
+      ],
+      "funds_within_1500km": {
+        "count": 16,
+        "aum_bn": 3686.3
+      },
+      "nearest_port": {
+        "id": "ARC-PORT-028",
+        "n": "Oulu Port",
+        "co": "FI",
+        "lat": 64.9981,
+        "lon": 25.4139,
+        "km": 2.9
+      },
+      "nearest_shipyard": {
+        "id": "ARC-SHIP-055",
+        "n": "Sata Shipbuilding (Mantyluoto)",
+        "co": "FI",
+        "lat": 61.5967,
+        "lon": 21.5098,
+        "km": 427.9
+      },
+      "horizon_events": 6,
+      "next_horizon": {
+        "id": "HZ-ICE-US-2028-ASC",
+        "cat": "icebreaker",
+        "date": "2028-01-01",
+        "status": "scheduled",
+        "title": "First US Arctic Security Cutter delivered"
+      },
+      "languages": [
+        {
+          "code": "fi",
+          "served": true
+        },
+        {
+          "code": "se",
+          "served": true
+        }
+      ],
+      "currency": "EUR",
+      "currency_served": true
+    },
+    {
+      "id": "ATL-UNI-USASK",
+      "name": "University of Saskatchewan",
+      "city": "Saskatoon",
+      "country": "Canada",
+      "lat": 52.1332,
+      "lon": -106.67,
+      "people": 4,
+      "challenges": 5,
+      "nearest_fund": {
+        "id": "ARC-FUND-010",
+        "name": "AIMCo",
+        "country": "Canada",
+        "city": "Edmonton",
+        "lat": 53.5461,
+        "lon": -113.4938,
+        "type": "Public pension",
+        "aum_bn": 153,
+        "km": 484.3
+      },
+      "funds_same_country": [
+        {
+          "id": "ARC-FUND-007",
+          "name": "CPP Investments (CPPIB)",
+          "country": "Canada",
+          "city": "Toronto",
+          "lat": 43.6532,
+          "lon": -79.3832,
+          "type": "Public pension",
+          "aum_bn": 580,
+          "km": 2224.8
+        },
+        {
+          "id": "ARC-FUND-008",
+          "name": "CDPQ (La Caisse)",
+          "country": "Canada",
+          "city": "Montreal",
+          "lat": 45.5019,
+          "lon": -73.5674,
+          "type": "Public pension",
+          "aum_bn": 378,
+          "km": 2508.5
+        },
+        {
+          "id": "ARC-FUND-012",
+          "name": "PSP Investments",
+          "country": "Canada",
+          "city": "Montreal",
+          "lat": 45.5019,
+          "lon": -73.5674,
+          "type": "Public pension",
+          "aum_bn": 234,
+          "km": 2508.5
+        },
+        {
+          "id": "ARC-FUND-009",
+          "name": "Ontario Teachers' Pension Plan (OTPP)",
+          "country": "Canada",
+          "city": "Toronto",
+          "lat": 43.6532,
+          "lon": -79.3832,
+          "type": "Public pension",
+          "aum_bn": 221,
+          "km": 2224.8
+        },
+        {
+          "id": "ARC-FUND-011",
+          "name": "BCI (British Columbia Investment Management)",
+          "country": "Canada",
+          "city": "Victoria",
+          "lat": 48.4284,
+          "lon": -123.3656,
+          "type": "Public pension",
+          "aum_bn": 164,
+          "km": 1252.4
+        },
+        {
+          "id": "ARC-FUND-010",
+          "name": "AIMCo",
+          "country": "Canada",
+          "city": "Edmonton",
+          "lat": 53.5461,
+          "lon": -113.4938,
+          "type": "Public pension",
+          "aum_bn": 153,
+          "km": 484.3
+        },
+        {
+          "id": "ARC-FUND-013",
+          "name": "OMERS",
+          "country": "Canada",
+          "city": "Toronto",
+          "lat": 43.6532,
+          "lon": -79.3832,
+          "type": "Public pension",
+          "aum_bn": 106,
+          "km": 2224.8
+        }
+      ],
+      "funds_within_1500km": {
+        "count": 2,
+        "aum_bn": 317
+      },
+      "nearest_port": {
+        "id": "ARC-PORT-020",
+        "n": "Churchill Port",
+        "co": "CA",
+        "lat": 58.7759,
+        "lon": -94.1945,
+        "km": 1075.9
+      },
+      "nearest_shipyard": {
+        "id": "ARC-SHIP-067",
+        "n": "Seaspan MPI (Multi-Purpose Icebreaker) Polar Class 4 Design Program x Aker Arctic - trila…",
+        "co": "CA",
+        "lat": 49.3145,
+        "lon": -123.1055,
+        "km": 1195.7
+      },
+      "horizon_events": 3,
+      "next_horizon": {
+        "id": "HZ-ROUTE-2028-QIKIQTARJUAQ",
+        "cat": "route",
+        "date": "2028-01-01",
+        "status": "announced",
+        "title": "Qikiqtarjuaq deep-sea port targeted"
+      },
+      "languages": [
+        {
+          "code": "en",
+          "served": true
+        },
+        {
+          "code": "fr",
+          "served": true
+        },
+        {
+          "code": "iu",
+          "served": true
+        }
+      ],
+      "currency": "CAD",
+      "currency_served": true
+    },
+    {
+      "id": "ATL-UNI-FAROE",
+      "name": "University of the Faroe Islands",
+      "city": "Tórshavn",
+      "country": "Faroe Islands (Denmark)",
+      "lat": 62.0079,
+      "lon": -6.772,
+      "people": 4,
+      "challenges": 5,
+      "nearest_fund": {
+        "id": "ARC-FUND-025",
+        "name": "LIV (Tryggingarfelagid LIV)",
+        "country": "Faroe Islands",
+        "city": "Torshavn",
+        "lat": 62.0079,
+        "lon": -6.7909,
+        "type": "Pension and insurance",
+        "aum_bn": 0,
+        "km": 1
+      },
+      "funds_same_country": [
+        {
+          "id": "ARC-FUND-023",
+          "name": "PFA Pension",
+          "country": "Denmark",
+          "city": "Copenhagen",
+          "lat": 55.6761,
+          "lon": 12.5683,
+          "type": "Pension fund",
+          "aum_bn": 139,
+          "km": 1309.1
+        },
+        {
+          "id": "ARC-FUND-022",
+          "name": "ATP (Arbejdsmarkedets Tillaegspension)",
+          "country": "Denmark",
+          "city": "Hillerod",
+          "lat": 55.9279,
+          "lon": 12.3008,
+          "type": "Statutory pension",
+          "aum_bn": 113,
+          "km": 1278.2
+        },
+        {
+          "id": "ARC-FUND-025",
+          "name": "LIV (Tryggingarfelagid LIV)",
+          "country": "Faroe Islands",
+          "city": "Torshavn",
+          "lat": 62.0079,
+          "lon": -6.7909,
+          "type": "Pension and insurance",
+          "aum_bn": 0,
+          "km": 1
+        }
+      ],
+      "funds_within_1500km": {
+        "count": 16,
+        "aum_bn": 4227.2
+      },
+      "nearest_port": {
+        "id": "ARC-PORT-057",
+        "n": "Torshavn Port",
+        "co": "FO",
+        "lat": 62.0038,
+        "lon": -6.7642,
+        "km": 0.6
+      },
+      "nearest_shipyard": {
+        "id": "ARC-SHIP-064",
+        "n": "Skála Shipyard Dry Dock (Articon) — new 150m graving dry dock",
+        "co": "FO",
+        "lat": 62.1617,
+        "lon": -6.7847,
+        "km": 17.1
+      },
+      "horizon_events": 4,
+      "next_horizon": {
+        "id": "HZ-LIQ-2027-KVANEFJELD",
+        "cat": "liquidity",
+        "date": "2027-01-01",
+        "status": "in-progress",
+        "title": "Kvanefjeld licence dispute continues"
+      },
+      "languages": [
+        {
+          "code": "fo",
+          "served": true
+        },
+        {
+          "code": "da",
+          "served": true
+        }
+      ],
+      "currency": "DKK",
+      "currency_served": true
+    },
+    {
+      "id": "ATL-UNI-YUKON",
+      "name": "Yukon University",
+      "city": "Whitehorse",
+      "country": "Canada",
+      "lat": 60.7212,
+      "lon": -135.0568,
+      "people": 3,
+      "challenges": 5,
+      "nearest_fund": {
+        "id": "ARC-FUND-005",
+        "name": "Alaska Permanent Fund",
+        "country": "United States",
+        "city": "Juneau",
+        "lat": 58.3019,
+        "lon": -134.4197,
+        "type": "Sovereign wealth fund",
+        "aum_bn": 91.9,
+        "km": 271.4
+      },
+      "funds_same_country": [
+        {
+          "id": "ARC-FUND-007",
+          "name": "CPP Investments (CPPIB)",
+          "country": "Canada",
+          "city": "Toronto",
+          "lat": 43.6532,
+          "lon": -79.3832,
+          "type": "Public pension",
+          "aum_bn": 580,
+          "km": 4082.2
+        },
+        {
+          "id": "ARC-FUND-008",
+          "name": "CDPQ (La Caisse)",
+          "country": "Canada",
+          "city": "Montreal",
+          "lat": 45.5019,
+          "lon": -73.5674,
+          "type": "Public pension",
+          "aum_bn": 378,
+          "km": 4248.6
+        },
+        {
+          "id": "ARC-FUND-012",
+          "name": "PSP Investments",
+          "country": "Canada",
+          "city": "Montreal",
+          "lat": 45.5019,
+          "lon": -73.5674,
+          "type": "Public pension",
+          "aum_bn": 234,
+          "km": 4248.6
+        },
+        {
+          "id": "ARC-FUND-009",
+          "name": "Ontario Teachers' Pension Plan (OTPP)",
+          "country": "Canada",
+          "city": "Toronto",
+          "lat": 43.6532,
+          "lon": -79.3832,
+          "type": "Public pension",
+          "aum_bn": 221,
+          "km": 4082.2
+        },
+        {
+          "id": "ARC-FUND-011",
+          "name": "BCI (British Columbia Investment Management)",
+          "country": "Canada",
+          "city": "Victoria",
+          "lat": 48.4284,
+          "lon": -123.3656,
+          "type": "Public pension",
+          "aum_bn": 164,
+          "km": 1555.6
+        },
+        {
+          "id": "ARC-FUND-010",
+          "name": "AIMCo",
+          "country": "Canada",
+          "city": "Edmonton",
+          "lat": 53.5461,
+          "lon": -113.4938,
+          "type": "Public pension",
+          "aum_bn": 153,
+          "km": 1515.7
+        },
+        {
+          "id": "ARC-FUND-013",
+          "name": "OMERS",
+          "country": "Canada",
+          "city": "Toronto",
+          "lat": 43.6532,
+          "lon": -79.3832,
+          "type": "Public pension",
+          "aum_bn": 106,
+          "km": 4082.2
+        }
+      ],
+      "funds_within_1500km": {
+        "count": 2,
+        "aum_bn": 142.7
+      },
+      "nearest_port": {
+        "id": "ARC-PORT-059",
+        "n": "Skagway Industrial Dock Redevelopment",
+        "co": "US",
+        "lat": 59.4517,
+        "lon": -135.3248,
+        "km": 141.9
+      },
+      "nearest_shipyard": {
+        "id": "ARC-SHIP-051",
+        "n": "Wrangell 6-Mile Shipyard (JAG Marine Group, proposed)",
+        "co": "US",
+        "lat": 56.3962,
+        "lon": -132.3405,
+        "km": 506
+      },
+      "horizon_events": 3,
+      "next_horizon": {
+        "id": "HZ-ROUTE-2028-QIKIQTARJUAQ",
+        "cat": "route",
+        "date": "2028-01-01",
+        "status": "announced",
+        "title": "Qikiqtarjuaq deep-sea port targeted"
+      },
+      "languages": [
+        {
+          "code": "en",
+          "served": true
+        },
+        {
+          "code": "fr",
+          "served": true
+        },
+        {
+          "code": "iu",
+          "served": true
+        }
+      ],
+      "currency": "CAD",
+      "currency_served": true
+    }
+  ]
+}

@@ -528,6 +528,144 @@ UNIS: list[dict] = [
 ]
 
 
+# HARDER-20261219: a second pass of harder problems per university, added after the
+# first register shipped. Same rule: ours (grade C), never a university statement.
+HARDER: dict[str, list[tuple[str, str, str, str]]] = {
+    "ATL-UNI-ILISIMATUSARFIK": [
+        ("language-reach", "Kalaallisut needs a machine-readable corpus it owns",
+         "Around 56,000 speakers and very little openly licensed text or speech data means research and public services are built in Danish or English and translated back by hand.",
+         "ATL already serves a Kalaallisut edition; the register names the institution that holds the language mandate, so a corpus effort can be found and joined instead of restarted."),
+        ("talent", "A national university must keep its graduates on the island",
+         "Students leave for Denmark for specialised degrees and many do not return, so the institutions that need Arctic-trained staff compete with Copenhagen for the same people.",
+         "ATL's funds and programs register shows which Arctic-facing funders are near a graduate's field, giving a return path a checkable map."),
+    ],
+    "ATL-UNI-LTU": [
+        ("energy-transition", "Hydrogen and electrification need material data proven at -30 C",
+         "Cold-climate hydrogen storage, seals and battery behaviour are tested in labs far from operating conditions, so a bankable northern project struggles to cite field evidence.",
+         "ATL's infrastructure register locates the Arctic energy sites and the funds behind them, so field-test partners can be matched to a site instead of a brochure."),
+        ("shipping-safety", "Ice-class hull fatigue is not priced per voyage",
+         "Variable ice loading damages hulls in ways insurers and charterers cannot see per voyage; owners pay a flat premium regardless of route.",
+         "ATL publishes the sea-ice edge, lanes and ports with dates, so a voyage can be described by the ice it actually met and a premium can be argued from a shared record."),
+    ],
+    "ATL-UNI-NORD": [
+        ("shipping-safety", "Emergency response on a 1,000 km coast needs live vessel data",
+         "Rescue services along northern Norway answer over a very long coastline with sparse traffic data, and small vessels are often invisible.",
+         "ATL maps Arctic ports and lanes as open layers, the shared picture a responder can start from before asking any one operator for data."),
+        ("talent", "Northern graduates need a career surface that stays in the North",
+         "Students build networks in the south and rarely see the northern employers, funds and programs that match their field.",
+         "ATL's registers of funds, programs and universities can be read together, so a graduate sees who is in the region before deciding to leave."),
+    ],
+    "ATL-UNI-NARFU": [
+        ("cold-infrastructure", "Permafrost-safe construction rules for Arkhangelsk industry",
+         "Thawing ground under industrial buildings is a known risk, but each project re-derives its own monitoring instead of sharing a common baseline.",
+         "ATL's atlas carries the Arctic industrial facilities with coordinates, giving a shared baseline a survey can be compared against."),
+        ("shipping-safety", "Northern Sea Route traffic data is politically gated",
+         "Official NSR statistics are published on one side's terms, and outside researchers cannot check a voyage claim against an independent record.",
+         "ATL keeps lanes, ports and sea-ice as dated open layers and cites each source, so a claim is read next to the record instead of the press release."),
+    ],
+    "ATL-UNI-SAMI": [
+        ("indigenous-knowledge", "Sámi language models must be governed by Sámi institutions",
+         "A language model built from Sámi text without Sámi control can extract value while leaving the community owning nothing.",
+         "ATL's method names the institution and the source behind every person, so a model's provenance can be checked against who governs the language."),
+        ("capital-access", "An Indigenous institution carries a mandate bigger than its budget",
+         "Language, craft and education duties are funded project by project, which leaves little core money for digital infrastructure.",
+         "The funds register shows which funds claim Arctic or Indigenous mandates, so a claim can be compared with what they have actually funded."),
+    ],
+    "ATL-UNI-UIT": [
+        ("observing", "Sea-ice observations and forecasts disagree where ships decide",
+         "Models and observations diverge most at the ice edge, which is exactly where a master must choose a route, and the disagreement is not visible to them.",
+         "ATL publishes the ice edge with its date and source, so a forecast can be read against what was observed instead of trusted blindly."),
+        ("arctic-health", "Arctic health evidence is scattered and not comparable across countries",
+         "Cohorts are small, registries differ by country, and a finding from Tromsø cannot be checked against Nuuk or Yakutsk.",
+         "ATL's registers give one place per country with the responsible people named, the first step before any cross-country comparison."),
+    ],
+    "ATL-UNI-UMEA": [
+        ("arctic-health", "Northern health registers cannot be linked across borders",
+         "Consent, law and identifiers differ per country, so a cross-border Arctic study spends years on paperwork before one record is linked.",
+         "ATL names the responsible unit and the public source for each institution, which shortens the search for the legal contact a data request needs."),
+        ("cold-infrastructure", "Changing snow loads stress roofs and infrastructure designed to old norms",
+         "Snow and icing design values come from long records that are shifting, and a single winter can exceed what a structure was built for.",
+         "ATL's as-of-dated layers and the horizon register make the year of a figure explicit, so a design value can be read with its date."),
+    ],
+    "ATL-UNI-UNAK": [
+        ("data-fragmentation", "The Stefansson Arctic Institute merger left Arctic data in two places",
+         "Research output and library holdings sit under different units after a merger, and a search finds one but not the other.",
+         "ATL's data-fragmentation method is to publish one register with one canonical URL per record, and the same pattern fits a merged institute."),
+        ("shipping-safety", "Small northern harbours operate without an ice service",
+         "A fishing harbour does not get the ice forecast a big port gets, though a small vessel is far more exposed.",
+         "ATL's ice edge, lanes and ports are open layers that any harbour can read without a subscription."),
+    ],
+    "ATL-UNI-UAF": [
+        ("permafrost", "Thaw subsidence under roads, runways and pipelines is not insurable",
+         "Damage is slow, attributed across many owners and hard to price, so insurance retreats and the public carries the loss.",
+         "ATL's atlas pins the Arctic infrastructure and the funds near it, so the asset, the owner and the capital are on one map."),
+        ("talent", "Alaska research loses people to the Lower 48",
+         "Housing, schools and salaries compete badly with southern institutions, and a lab loses a whole line when one person leaves.",
+         "ATL's university register names the unit and the responsible person, so a collaborator can find the right desk before moving."),
+    ],
+    "ATL-UNI-HELSINKI": [
+        ("language-reach", "Indigenous-rights research is published in the coloniser's languages",
+         "Legal findings about Sámi rights appear in Finnish and English, rarely in Sámi, so the people the research concerns cannot read it.",
+         "ATL serves 28 locales including Northern Sámi and keeps the source for every claim, so a finding can be rendered where it belongs."),
+        ("commercialisation", "Legal research has no spin-out surface",
+         "A rights-based tool has no product path comparable to a hardware patent, so it stays a paper.",
+         "ATL's agent surfaces (x402, JSON views) show a legal dataset can be a paid API, one route from paper to product."),
+    ],
+    "ATL-UNI-ICELAND": [
+        ("observing", "Cryosphere measurements are collected faster than they are reused",
+         "Glacier and sea-ice data are gathered on expeditions and then sit in project folders with inconsistent formats.",
+         "ATL's register pattern (one schema, one canonical URL, dated as-of) is what turns a folder into a reusable series."),
+        ("defense-security", "Small states need one digital surface for Arctic diplomacy",
+         "Iceland's Arctic positions are spread across ministries, institutes and events, and a foreign counterpart cannot find them in one place.",
+         "ATL's country pages and event nodes give a small state a single checkable surface without building its own portal."),
+    ],
+    "ATL-UNI-LAPLAND": [
+        ("defense-security", "Security research must be shareable without being reckless",
+         "Arctic security findings mix public sources with details that should not be published, and the line is drawn per paper.",
+         "ATL's grades (A/B/C) and source-per-claim method separate what is published from what is inferred, so a claim can be shared with its confidence attached."),
+        ("indigenous-knowledge", "Free, prior and informed consent needs a data trail, not a checkbox",
+         "A consent form rarely records what was agreed for which use, and later reuse cannot be checked against it.",
+         "ATL's provenance method attaches the source and the date to each record, the same discipline a consent trail needs."),
+    ],
+    "ATL-UNI-OULU": [
+        ("talent", "Northern tech companies cannot see the Arctic graduate pool",
+         "A company in Oulu hires through local networks while graduates in Rovaniemi, Luleå or Tromsø are invisible.",
+         "ATL's university register is one searchable list of Arctic institutions with the people responsible, so a recruiter starts from the whole pool."),
+        ("energy-transition", "Hydrogen projects need a bankable Arctic site register",
+         "A project developer re-collects ports, power and permits for each candidate site because no shared register exists.",
+         "ATL's atlas already holds ports, power and industrial sites with coordinates; the next step is the permit status beside each."),
+    ],
+    "ATL-UNI-USASK": [
+        ("permafrost", "Northern remediation sites lack long-term monitoring data",
+         "Contaminated sites in the north are cleaned and then forgotten, and no open series shows whether the fix held.",
+         "ATL's horizon register shows how a dated commitment is tracked publicly, a pattern that fits a monitoring obligation."),
+        ("language-reach", "Community knowledge is not returned in the community's language",
+         "Research reports go back to northern communities in English, so the people who contributed cannot use them.",
+         "ATL serves Inuktitut and 27 other locales and keeps the source visible, so a report can be returned in the language it was given in."),
+    ],
+    "ATL-UNI-FAROE": [
+        ("language-reach", "Faroese speech technology lags its written tools",
+         "Spelling and fonts are solved while speech recognition and synthesis for 50,000 speakers are not.",
+         "ATL's faroese edition shows a small language can hold a place in a multilingual surface; the register names the institution responsible."),
+        ("observing", "Marine research depends on one industry",
+            "The fisheries economy funds most marine observation, so a bad season cuts the data.",
+            "ATL publishes the sea-ice and port layers as public goods, so one industry is not the only holder of the picture."),
+    ],
+    "ATL-UNI-YUKON": [
+        ("permafrost", "Thaw data does not reach the engineers who design the roads",
+         "Researchers publish in journals while a highway engineer works from a design manual updated every decade.",
+         "ATL's one-schema register is a bridge between the two: the data and the responsible person in the same row."),
+        ("capital-access", "Northern mining innovation needs capital that understands winter",
+         "A southern investor discounts a northern project for risks a northern operator knows are routine.",
+         "ATL's funds register shows which funds hold Arctic assets already, so a project can start with the ones who know the conditions."),
+    ],
+}
+
+for u in UNIS:
+    for theme, title, statement, response in HARDER[u["id"]]:
+        u["challenges"].append(challenge(theme, title, statement, response))
+
+
 def validate(unis: list[dict]) -> None:
     ids: set[str] = set()
     persons: set[str] = set()

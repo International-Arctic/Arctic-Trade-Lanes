@@ -26,7 +26,11 @@
     "gis-sources:docs": "node scripts/arctic-gis-sources.mjs --docs",
     "build:og-funds": "node scripts/build-og-funds.mjs",
     "qa:ogp": "node scripts/qa-ogp.mjs",
-    "qa:ogp:live": "node scripts/qa-ogp.mjs --live"
+    "qa:ogp:live": "node scripts/qa-ogp.mjs --live",
+    "build:universities": "python3 scripts/build-arctic-universities.py",
+    "build:challenges": "node scripts/solve-arctic-challenges.mjs",
+    "qa:challenges": "node scripts/qa-community-challenges.mjs",
+    "qa:challenges:live": "node scripts/qa-community-challenges.mjs --live"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",

@@ -19,7 +19,7 @@
         "iso2": "GL",
         "city": "Nuuk",
         "people": 2,
-        "challenges": 3
+        "challenges": 5
       }
     },
     {
@@ -39,7 +39,7 @@
         "iso2": "SE",
         "city": "Luleå",
         "people": 6,
-        "challenges": 3
+        "challenges": 5
       }
     },
     {
@@ -59,7 +59,7 @@
         "iso2": "NO",
         "city": "Bodø",
         "people": 5,
-        "challenges": 3
+        "challenges": 5
       }
     },
     {
@@ -79,7 +79,7 @@
         "iso2": "RU",
         "city": "Arkhangelsk",
         "people": 1,
-        "challenges": 3
+        "challenges": 5
       }
     },
     {
@@ -99,7 +99,7 @@
         "iso2": "NO",
         "city": "Kautokeino",
         "people": 2,
-        "challenges": 3
+        "challenges": 5
       }
     },
     {
@@ -119,7 +119,7 @@
         "iso2": "NO",
         "city": "Tromsø",
         "people": 4,
-        "challenges": 3
+        "challenges": 5
       }
     },
     {
@@ -139,7 +139,7 @@
         "iso2": "SE",
         "city": "Umeå",
         "people": 8,
-        "challenges": 3
+        "challenges": 5
       }
     },
     {
@@ -159,7 +159,7 @@
         "iso2": "IS",
         "city": "Akureyri",
         "people": 3,
-        "challenges": 3
+        "challenges": 5
       }
     },
     {
@@ -179,7 +179,7 @@
         "iso2": "US",
         "city": "Fairbanks",
         "people": 2,
-        "challenges": 3
+        "challenges": 5
       }
     },
     {
@@ -199,7 +199,7 @@
         "iso2": "FI",
         "city": "Helsinki",
         "people": 1,
-        "challenges": 3
+        "challenges": 5
       }
     },
     {
@@ -219,7 +219,7 @@
         "iso2": "IS",
         "city": "Reykjavík",
         "people": 5,
-        "challenges": 3
+        "challenges": 5
       }
     },
     {
@@ -239,7 +239,7 @@
         "iso2": "FI",
         "city": "Rovaniemi",
         "people": 7,
-        "challenges": 3
+        "challenges": 5
       }
     },
     {
@@ -259,7 +259,7 @@
         "iso2": "FI",
         "city": "Oulu",
         "people": 3,
-        "challenges": 3
+        "challenges": 5
       }
     },
     {
@@ -279,7 +279,7 @@
         "iso2": "CA",
         "city": "Saskatoon",
         "people": 4,
-        "challenges": 3
+        "challenges": 5
       }
     },
     {
@@ -299,7 +299,7 @@
         "iso2": "FO",
         "city": "Tórshavn",
         "people": 4,
-        "challenges": 3
+        "challenges": 5
       }
     },
     {
@@ -319,7 +319,7 @@
         "iso2": "CA",
         "city": "Whitehorse",
         "people": 3,
-        "challenges": 3
+        "challenges": 5
       }
     }
   ]

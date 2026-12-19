@@ -44,7 +44,7 @@
     "universities": 16,
     "countries": 9,
     "named_people": 60,
-    "challenges": 48,
+    "challenges": 80,
     "sources": 48,
     "by_country": {
       "Finland": 3,
@@ -58,21 +58,21 @@
       "United States": 1
     },
     "by_theme": {
-      "capital-access": 8,
-      "language-reach": 7,
-      "indigenous-knowledge": 6,
+      "language-reach": 11,
+      "capital-access": 10,
+      "indigenous-knowledge": 8,
+      "observing": 7,
+      "shipping-safety": 6,
+      "talent": 6,
+      "permafrost": 5,
+      "cold-infrastructure": 4,
+      "commercialisation": 4,
       "industry-reach": 4,
-      "observing": 4,
-      "commercialisation": 3,
-      "geopolitical-access": 3,
-      "cold-infrastructure": 2,
-      "data-fragmentation": 2,
-      "permafrost": 2,
-      "shipping-safety": 2,
-      "talent": 2,
-      "arctic-health": 1,
-      "defense-security": 1,
-      "energy-transition": 1
+      "arctic-health": 3,
+      "data-fragmentation": 3,
+      "defense-security": 3,
+      "energy-transition": 3,
+      "geopolitical-access": 3
     }
   },
   "universities": [
@@ -129,6 +129,20 @@
           "title": "Greenlandic research is published in Danish, English and Kalaallisut",
           "statement": "Arctic audiences read more languages, and readers in Japan or the Gulf are excluded.",
           "atl_response": "ATL serves 28 locale editions, including RTL Arabic.",
+          "grade": "C"
+        },
+        {
+          "theme": "language-reach",
+          "title": "Kalaallisut needs a machine-readable corpus it owns",
+          "statement": "Around 56,000 speakers and very little openly licensed text or speech data means research and public services are built in Danish or English and translated back by hand.",
+          "atl_response": "ATL already serves a Kalaallisut edition; the register names the institution that holds the language mandate, so a corpus effort can be found and joined instead of restarted.",
+          "grade": "C"
+        },
+        {
+          "theme": "talent",
+          "title": "A national university must keep its graduates on the island",
+          "statement": "Students leave for Denmark for specialised degrees and many do not return, so the institutions that need Arctic-trained staff compete with Copenhagen for the same people.",
+          "atl_response": "ATL's funds and programs register shows which Arctic-facing funders are near a graduate's field, giving a return path a checkable map.",
           "grade": "C"
         }
       ],
@@ -233,6 +247,20 @@
           "title": "Security research has to be shareable without being reckless",
           "statement": "Threat analysis in the Arctic touches dual-use topics, which limits what can be published openly.",
           "atl_response": "ATL publishes only public assets and public figures, with a source for each, and no private or operational data.",
+          "grade": "C"
+        },
+        {
+          "theme": "energy-transition",
+          "title": "Hydrogen and electrification need material data proven at -30 C",
+          "statement": "Cold-climate hydrogen storage, seals and battery behaviour are tested in labs far from operating conditions, so a bankable northern project struggles to cite field evidence.",
+          "atl_response": "ATL's infrastructure register locates the Arctic energy sites and the funds behind them, so field-test partners can be matched to a site instead of a brochure.",
+          "grade": "C"
+        },
+        {
+          "theme": "shipping-safety",
+          "title": "Ice-class hull fatigue is not priced per voyage",
+          "statement": "Variable ice loading damages hulls in ways insurers and charterers cannot see per voyage; owners pay a flat premium regardless of route.",
+          "atl_response": "ATL publishes the sea-ice edge, lanes and ports with dates, so a voyage can be described by the ice it actually met and a premium can be argued from a shared record.",
           "grade": "C"
         }
       ],
@@ -341,6 +369,20 @@
           "statement": "Arctic audiences read more languages than that.",
           "atl_response": "ATL renders in 28 locale editions with RTL support.",
           "grade": "C"
+        },
+        {
+          "theme": "shipping-safety",
+          "title": "Emergency response on a 1,000 km coast needs live vessel data",
+          "statement": "Rescue services along northern Norway answer over a very long coastline with sparse traffic data, and small vessels are often invisible.",
+          "atl_response": "ATL maps Arctic ports and lanes as open layers, the shared picture a responder can start from before asking any one operator for data.",
+          "grade": "C"
+        },
+        {
+          "theme": "talent",
+          "title": "Northern graduates need a career surface that stays in the North",
+          "statement": "Students build networks in the south and rarely see the northern employers, funds and programs that match their field.",
+          "atl_response": "ATL's registers of funds, programs and universities can be read together, so a graduate sees who is in the region before deciding to leave.",
+          "grade": "C"
         }
       ],
       "location": {
@@ -425,6 +467,20 @@
           "statement": "Arctic universities compete for a small pool of students.",
           "atl_response": "ATL gives every university a public, indexed profile that its partners and funders can find.",
           "grade": "C"
+        },
+        {
+          "theme": "cold-infrastructure",
+          "title": "Permafrost-safe construction rules for Arkhangelsk industry",
+          "statement": "Thawing ground under industrial buildings is a known risk, but each project re-derives its own monitoring instead of sharing a common baseline.",
+          "atl_response": "ATL's atlas carries the Arctic industrial facilities with coordinates, giving a shared baseline a survey can be compared against.",
+          "grade": "C"
+        },
+        {
+          "theme": "shipping-safety",
+          "title": "Northern Sea Route traffic data is politically gated",
+          "statement": "Official NSR statistics are published on one side's terms, and outside researchers cannot check a voyage claim against an independent record.",
+          "atl_response": "ATL keeps lanes, ports and sea-ice as dated open layers and cites each source, so a claim is read next to the record instead of the press release.",
+          "grade": "C"
         }
       ],
       "location": {
@@ -495,6 +551,20 @@
           "title": "Indigenous institutions are underfunded relative to their mandate",
           "statement": "Small institutions carry a large language and cultural mandate.",
           "atl_response": "ATL's funds register exposes which funds claim Arctic or Indigenous mandates, so claims can be checked.",
+          "grade": "C"
+        },
+        {
+          "theme": "indigenous-knowledge",
+          "title": "Sámi language models must be governed by Sámi institutions",
+          "statement": "A language model built from Sámi text without Sámi control can extract value while leaving the community owning nothing.",
+          "atl_response": "ATL's method names the institution and the source behind every person, so a model's provenance can be checked against who governs the language.",
+          "grade": "C"
+        },
+        {
+          "theme": "capital-access",
+          "title": "An Indigenous institution carries a mandate bigger than its budget",
+          "statement": "Language, craft and education duties are funded project by project, which leaves little core money for digital infrastructure.",
+          "atl_response": "The funds register shows which funds claim Arctic or Indigenous mandates, so a claim can be compared with what they have actually funded.",
           "grade": "C"
         }
       ],
@@ -585,6 +655,20 @@
           "title": "Findings reach far fewer languages than the Arctic has",
           "statement": "Most Arctic research output is English-only, while the people affected by it read Norwegian, Sámi, Russian, Japanese or Arabic first.",
           "atl_response": "ATL serves its registers in 28 locale editions with hreflang clusters and native-script titles.",
+          "grade": "C"
+        },
+        {
+          "theme": "observing",
+          "title": "Sea-ice observations and forecasts disagree where ships decide",
+          "statement": "Models and observations diverge most at the ice edge, which is exactly where a master must choose a route, and the disagreement is not visible to them.",
+          "atl_response": "ATL publishes the ice edge with its date and source, so a forecast can be read against what was observed instead of trusted blindly.",
+          "grade": "C"
+        },
+        {
+          "theme": "arctic-health",
+          "title": "Arctic health evidence is scattered and not comparable across countries",
+          "statement": "Cohorts are small, registries differ by country, and a finding from Tromsø cannot be checked against Nuuk or Yakutsk.",
+          "atl_response": "ATL's registers give one place per country with the responsible people named, the first step before any cross-country comparison.",
           "grade": "C"
         }
       ],
@@ -709,6 +793,20 @@
           "statement": "Research on Sámi topics is often communicated without the Sámi institutions in the lead.",
           "atl_response": "ATL maps public assets and people only from public sources, with the institution named and no private data.",
           "grade": "C"
+        },
+        {
+          "theme": "arctic-health",
+          "title": "Northern health registers cannot be linked across borders",
+          "statement": "Consent, law and identifiers differ per country, so a cross-border Arctic study spends years on paperwork before one record is linked.",
+          "atl_response": "ATL names the responsible unit and the public source for each institution, which shortens the search for the legal contact a data request needs.",
+          "grade": "C"
+        },
+        {
+          "theme": "cold-infrastructure",
+          "title": "Changing snow loads stress roofs and infrastructure designed to old norms",
+          "statement": "Snow and icing design values come from long records that are shifting, and a single winter can exceed what a structure was built for.",
+          "atl_response": "ATL's as-of-dated layers and the horizon register make the year of a figure explicit, so a design value can be read with its date.",
+          "grade": "C"
         }
       ],
       "location": {
@@ -802,6 +900,20 @@
           "statement": "Social science receives a fraction of what natural science receives.",
           "atl_response": "ATL's funds register exposes the foundations and funds with Arctic mandates.",
           "grade": "C"
+        },
+        {
+          "theme": "data-fragmentation",
+          "title": "The Stefansson Arctic Institute merger left Arctic data in two places",
+          "statement": "Research output and library holdings sit under different units after a merger, and a search finds one but not the other.",
+          "atl_response": "ATL's data-fragmentation method is to publish one register with one canonical URL per record, and the same pattern fits a merged institute.",
+          "grade": "C"
+        },
+        {
+          "theme": "shipping-safety",
+          "title": "Small northern harbours operate without an ice service",
+          "statement": "A fishing harbour does not get the ice forecast a big port gets, though a small vessel is far more exposed.",
+          "atl_response": "ATL's ice edge, lanes and ports are open layers that any harbour can read without a subscription.",
+          "grade": "C"
         }
       ],
       "location": {
@@ -883,6 +995,20 @@
           "statement": "The university's research parks and facilities need partners; Arctic capital is held by pension and sovereign funds spread over 19 headquarters countries.",
           "atl_response": "ATL's funds GIS shows fund HQ, AUM, leaders and mapped Arctic assets on one shareable map.",
           "grade": "C"
+        },
+        {
+          "theme": "permafrost",
+          "title": "Thaw subsidence under roads, runways and pipelines is not insurable",
+          "statement": "Damage is slow, attributed across many owners and hard to price, so insurance retreats and the public carries the loss.",
+          "atl_response": "ATL's atlas pins the Arctic infrastructure and the funds near it, so the asset, the owner and the capital are on one map.",
+          "grade": "C"
+        },
+        {
+          "theme": "talent",
+          "title": "Alaska research loses people to the Lower 48",
+          "statement": "Housing, schools and salaries compete badly with southern institutions, and a lab loses a whole line when one person leaves.",
+          "atl_response": "ATL's university register names the unit and the responsible person, so a collaborator can find the right desk before moving.",
+          "grade": "C"
         }
       ],
       "location": {
@@ -951,6 +1077,20 @@
           "title": "Finnish research reaches few Arctic languages",
           "statement": "Most Arctic research output is Finnish or English, while the people affected by it read Russian, Sámi, Japanese, Arabic or Hindi first.",
           "atl_response": "ATL publishes its registers in 28 locale editions with native-script titles and RTL support.",
+          "grade": "C"
+        },
+        {
+          "theme": "language-reach",
+          "title": "Indigenous-rights research is published in the coloniser's languages",
+          "statement": "Legal findings about Sámi rights appear in Finnish and English, rarely in Sámi, so the people the research concerns cannot read it.",
+          "atl_response": "ATL serves 28 locales including Northern Sámi and keeps the source for every claim, so a finding can be rendered where it belongs.",
+          "grade": "C"
+        },
+        {
+          "theme": "commercialisation",
+          "title": "Legal research has no spin-out surface",
+          "statement": "A rights-based tool has no product path comparable to a hardware patent, so it stays a paper.",
+          "atl_response": "ATL's agent surfaces (x402, JSON views) show a legal dataset can be a paid API, one route from paper to product.",
           "grade": "C"
         }
       ],
@@ -1043,6 +1183,20 @@
           "title": "Small states need one digital surface for Arctic diplomacy",
           "statement": "Iceland's Arctic message is spread across events, papers and ministries.",
           "atl_response": "ATL pages are shareable, hreflang-clustered and machine-readable, so a statement travels with its map.",
+          "grade": "C"
+        },
+        {
+          "theme": "observing",
+          "title": "Cryosphere measurements are collected faster than they are reused",
+          "statement": "Glacier and sea-ice data are gathered on expeditions and then sit in project folders with inconsistent formats.",
+          "atl_response": "ATL's register pattern (one schema, one canonical URL, dated as-of) is what turns a folder into a reusable series.",
+          "grade": "C"
+        },
+        {
+          "theme": "defense-security",
+          "title": "Small states need one digital surface for Arctic diplomacy",
+          "statement": "Iceland's Arctic positions are spread across ministries, institutes and events, and a foreign counterpart cannot find them in one place.",
+          "atl_response": "ATL's country pages and event nodes give a small state a single checkable surface without building its own portal.",
           "grade": "C"
         }
       ],
@@ -1160,6 +1314,20 @@
           "statement": "Finnish, English and Swedish dominate; the rights-holders speak Sámi, Russian, Japanese, Arabic and more.",
           "atl_response": "ATL's locale editions carry Arctic content in 28 languages with native-script titles and RTL support.",
           "grade": "C"
+        },
+        {
+          "theme": "defense-security",
+          "title": "Security research must be shareable without being reckless",
+          "statement": "Arctic security findings mix public sources with details that should not be published, and the line is drawn per paper.",
+          "atl_response": "ATL's grades (A/B/C) and source-per-claim method separate what is published from what is inferred, so a claim can be shared with its confidence attached.",
+          "grade": "C"
+        },
+        {
+          "theme": "indigenous-knowledge",
+          "title": "Free, prior and informed consent needs a data trail, not a checkbox",
+          "statement": "A consent form rarely records what was agreed for which use, and later reuse cannot be checked against it.",
+          "atl_response": "ATL's provenance method attaches the source and the date to each record, the same discipline a consent trail needs.",
+          "grade": "C"
         }
       ],
       "location": {
@@ -1268,6 +1436,20 @@
           "statement": "Six universities collaborate on research, but a company looking for Arctic expertise still has no single directory of who is responsible for what.",
           "atl_response": "This register itself is the directory: university, theme, and the full name and role of the responsible person, published on GitHub.",
           "grade": "C"
+        },
+        {
+          "theme": "talent",
+          "title": "Northern tech companies cannot see the Arctic graduate pool",
+          "statement": "A company in Oulu hires through local networks while graduates in Rovaniemi, Luleå or Tromsø are invisible.",
+          "atl_response": "ATL's university register is one searchable list of Arctic institutions with the people responsible, so a recruiter starts from the whole pool.",
+          "grade": "C"
+        },
+        {
+          "theme": "energy-transition",
+          "title": "Hydrogen projects need a bankable Arctic site register",
+          "statement": "A project developer re-collects ports, power and permits for each candidate site because no shared register exists.",
+          "atl_response": "ATL's atlas already holds ports, power and industrial sites with coordinates; the next step is the permit status beside each.",
+          "grade": "C"
         }
       ],
       "location": {
@@ -1362,6 +1544,20 @@
           "title": "Research facilities need partners",
           "statement": "New facilities are funded through a mix of government and industry; matching them to Arctic capital is manual.",
           "atl_response": "ATL's funds GIS shows Arctic-state and observer-state funds in one map.",
+          "grade": "C"
+        },
+        {
+          "theme": "permafrost",
+          "title": "Northern remediation sites lack long-term monitoring data",
+          "statement": "Contaminated sites in the north are cleaned and then forgotten, and no open series shows whether the fix held.",
+          "atl_response": "ATL's horizon register shows how a dated commitment is tracked publicly, a pattern that fits a monitoring obligation.",
+          "grade": "C"
+        },
+        {
+          "theme": "language-reach",
+          "title": "Community knowledge is not returned in the community's language",
+          "statement": "Research reports go back to northern communities in English, so the people who contributed cannot use them.",
+          "atl_response": "ATL serves Inuktitut and 27 other locales and keeps the source visible, so a report can be returned in the language it was given in.",
           "grade": "C"
         }
       ],
@@ -1463,6 +1659,20 @@
           "statement": "The university secured a record amount of research funding; keeping that trajectory needs international partners.",
           "atl_response": "ATL's funds and horizon registers put Arctic capital and dated calls in one place.",
           "grade": "C"
+        },
+        {
+          "theme": "language-reach",
+          "title": "Faroese speech technology lags its written tools",
+          "statement": "Spelling and fonts are solved while speech recognition and synthesis for 50,000 speakers are not.",
+          "atl_response": "ATL's faroese edition shows a small language can hold a place in a multilingual surface; the register names the institution responsible.",
+          "grade": "C"
+        },
+        {
+          "theme": "observing",
+          "title": "Marine research depends on one industry",
+          "statement": "The fisheries economy funds most marine observation, so a bad season cuts the data.",
+          "atl_response": "ATL publishes the sea-ice and port layers as public goods, so one industry is not the only holder of the picture.",
+          "grade": "C"
         }
       ],
       "location": {
@@ -1545,6 +1755,20 @@
           "title": "A small northern university competes for researchers",
           "statement": "Research chairs are funded by partners such as Northern Vision Development.",
           "atl_response": "ATL's partner hub and university register make the chairs discoverable to funders worldwide.",
+          "grade": "C"
+        },
+        {
+          "theme": "permafrost",
+          "title": "Thaw data does not reach the engineers who design the roads",
+          "statement": "Researchers publish in journals while a highway engineer works from a design manual updated every decade.",
+          "atl_response": "ATL's one-schema register is a bridge between the two: the data and the responsible person in the same row.",
+          "grade": "C"
+        },
+        {
+          "theme": "capital-access",
+          "title": "Northern mining innovation needs capital that understands winter",
+          "statement": "A southern investor discounts a northern project for risks a northern operator knows are routine.",
+          "atl_response": "ATL's funds register shows which funds hold Arctic assets already, so a project can start with the ones who know the conditions.",
           "grade": "C"
         }
       ],
