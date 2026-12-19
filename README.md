@@ -16,6 +16,9 @@ Owner: [Aleksei Dolgikh](https://x.com/alexdolbun) (`@alexdolbun`) · Org: [Inte
 
 **Projection:** EPSG:3996 (IBCAO Polar Stereographic) primary.
 
+## AI stack
+
+Engineering, data QA and multilingual page copy run with **SubQ.ai Savant 1.4** (`subq-savant-1.4`) inside Zo Computer. Every published figure is still reproduced from a cited public source; the model drafts, the sources decide.
 ## Commercial rails (cashflow first)
 
 - **Free** — atlas + map; 10 route runs/day/IP

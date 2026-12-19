@@ -83,6 +83,7 @@ export function fundsFooter(o: { current?: string; lang?: string; extra?: string
   </nav>
   ${o.extra || ""}
   <p class="atl-foot-line">ArcticTradeLanes.com \u00b7 Arctic GIS OSINT atlas \u00b7 figures reproduced as published, never estimated \u00b7 <a href="/api/funds.json">/api/funds.json</a> \u00b7 <a href="/data/arctic_pension_sovereign_funds.csv">CSV</a></p>
+  <p class="atl-foot-line">AI stack: SubQ.ai Savant 1.4 · Zo Computer</p>
 </footer>`;
 }
 

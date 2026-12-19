@@ -190,7 +190,7 @@ ${verifyMeta()}<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <a class="v2skip" href="#main">${esc(SKIP_LBL[lang] || SKIP_LBL.en)}</a>
 <header class="v2h"><div class="w"><a class="v2brand" href="${pre(lang) || "/"}"><b>Arctic Trade Lanes</b></a><nav class="v2nav" aria-label="Sections"><a href="${pre(lang)}/companies"${curNav(o.path, "/companies")}>${esc(t.co_index_title)}</a><a href="${pre(lang)}/funds"${curNav(o.path, "/funds")}>Funds</a><a href="${pre(lang)}/fx"${curNav(o.path, "/fx")}>FX</a><a href="${pre(lang)}/explore"${curNav(o.path, "/explore")}>${esc(t.ex_nav)}</a></nav>${regolithPartnerHeader(lang)}</div></header>
 <main class="w" id="main">${o.body}</main>
-<footer class="v2f"><div class="w">${footerMenu(lang)}<div class="v2fl"><p class="v2flt">${esc(t.flags_title)}</p>${flagStrip(lang)}</div><p class="v2f-note">${esc(t.co_note)} <a href="${GH}/data/arctic-brands/README.md" rel="noopener">GitHub</a> · <a href="#main">Top</a></p></div></footer>
+<footer class="v2f"><div class="w">${footerMenu(lang)}<div class="v2fl"><p class="v2flt">${esc(t.flags_title)}</p>${flagStrip(lang)}</div><p class="v2f-note">${esc(t.co_note)} <a href="${GH}/data/arctic-brands/README.md" rel="noopener">GitHub</a> · <a href="#main">Top</a></p><p class="v2f-note">AI stack: SubQ.ai Savant 1.4 · Zo Computer</p></div></footer>
 </body></html>`;
 }
 
