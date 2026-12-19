@@ -607,8 +607,9 @@ function netPlaceholders(): string {
 function creditLine(lang: string): string {
   const t = tr(lang);
   const c = credits();
-  if (!c.length) return "";
-  return `<div class="x-wrap"><p class="v2-cred">${esc(t.credits)}: ${c.map((x) => `<a href="${esc(x.source)}" rel="noopener">${esc(x.author || x.title)}</a> (${x.license_url ? `<a href="${esc(x.license_url)}" rel="noopener license">${esc(x.license)}</a>` : esc(x.license)})`).join(" · ")} · <a href="/atl-hero/credits.json">credits.json</a></p></div>`;
+  const ai = `<p class="v2-cred">AI stack: SubQ.ai Savant 1.4 · Zo Computer</p>`;
+  if (!c.length) return `<div class="x-wrap">${ai}</div>`;
+  return `<div class="x-wrap"><p class="v2-cred">${esc(t.credits)}: ${c.map((x) => `<a href="${esc(x.source)}" rel="noopener">${esc(x.author || x.title)}</a> (${x.license_url ? `<a href="${esc(x.license_url)}" rel="noopener license">${esc(x.license)}</a>` : esc(x.license)})`).join(" · ")} · <a href="/atl-hero/credits.json">credits.json</a></p>${ai}</div>`;
 }
 
 /** Adds v2 blocks to the home-extras HTML. Returns the input unchanged on any problem. */
