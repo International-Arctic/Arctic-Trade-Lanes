@@ -194,7 +194,7 @@ export function arcticUniversitiesPage(): Response {
 <link rel="stylesheet" href="/vendor/maplibre/maplibre-gl.css"><style>${CSS}</style></head>
 <body><div class="wrap">
 <header class="bar"><b>ArcticTrade<span>Lanes</span></b><nav aria-label="Primary">
-<a href="/">Home</a><a href="/funds">Funds</a><a href="/arctic-economic-atlas">Atlas</a><a href="/fx">FX desk</a><a href="/public-assets">Public assets</a><a href="/arctic-universities" aria-current="page">Universities</a>
+<a href="/">Home</a><a href="/funds">Funds</a><a href="/arctic-economic-atlas">Atlas</a><a href="/fx">FX desk</a><a href="/public-assets">Public assets</a><a href="/arctic-universities" aria-current="page">Universities</a><a href="/arctic-challenges">Challenges</a>
 </nav></header>
 <section class="hero">
 <p class="eyebrow">Arctic OSINT register · knowledge layer</p>
