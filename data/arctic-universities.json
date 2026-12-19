@@ -1,0 +1,1577 @@
+{
+  "schema": "atl-arctic-universities/1",
+  "title": "Arctic universities: R&D and business challenges, with the responsible people",
+  "as_of": "2026-12-19",
+  "generated": "2026-12-19",
+  "origin": "https://arctictradelanes.com",
+  "canonical": "https://arctictradelanes.com/arctic-universities",
+  "license": {
+    "data": "CC BY 4.0",
+    "attribution": "ArcticTradeLanes.com",
+    "url": "https://arctictradelanes.com/terms"
+  },
+  "crs": {
+    "display": "WGS84 (EPSG:4326)",
+    "polar": "EPSG:3996"
+  },
+  "method": {
+    "people": "Only people named in a public source, with their full name, role, unit and the source URL. No person is inferred.",
+    "challenges": "ArcticTradeLanes analysis (grade C), not a statement by the university. Each row names the theme, the business problem and the ATL product answer.",
+    "grades": {
+      "A": "primary record",
+      "B": "reliable secondary record",
+      "C": "our analysis"
+    },
+    "themes": {
+      "capital-access": "Capital access",
+      "commercialisation": "Commercialisation",
+      "data-fragmentation": "Fragmented Arctic data",
+      "talent": "Talent and retention",
+      "cold-infrastructure": "Cold-climate infrastructure",
+      "indigenous-knowledge": "Indigenous knowledge and research ethics",
+      "industry-reach": "Industry reach for northern SMEs",
+      "geopolitical-access": "Geopolitical access",
+      "shipping-safety": "Sea-ice and shipping safety",
+      "energy-transition": "Energy transition",
+      "arctic-health": "Arctic health",
+      "language-reach": "Language reach",
+      "defense-security": "Defence and security",
+      "permafrost": "Permafrost and thaw risk",
+      "observing": "Arctic observing systems"
+    }
+  },
+  "counts": {
+    "universities": 16,
+    "countries": 9,
+    "named_people": 60,
+    "challenges": 48,
+    "sources": 48,
+    "by_country": {
+      "Finland": 3,
+      "Norway": 3,
+      "Canada": 2,
+      "Iceland": 2,
+      "Sweden": 2,
+      "Faroe Islands (Denmark)": 1,
+      "Greenland (Denmark)": 1,
+      "Russia": 1,
+      "United States": 1
+    },
+    "by_theme": {
+      "capital-access": 8,
+      "language-reach": 7,
+      "indigenous-knowledge": 6,
+      "industry-reach": 4,
+      "observing": 4,
+      "commercialisation": 3,
+      "geopolitical-access": 3,
+      "cold-infrastructure": 2,
+      "data-fragmentation": 2,
+      "permafrost": 2,
+      "shipping-safety": 2,
+      "talent": 2,
+      "arctic-health": 1,
+      "defense-security": 1,
+      "energy-transition": 1
+    }
+  },
+  "universities": [
+    {
+      "id": "ATL-UNI-ILISIMATUSARFIK",
+      "name": "Ilisimatusarfik, University of Greenland",
+      "local_name": "Ilisimatusarfik",
+      "country": "Greenland (Denmark)",
+      "iso2": "GL",
+      "city": "Nuuk",
+      "site": "https://uk.uni.gl",
+      "founded": 1987,
+      "arctic_role": "Greenland's national university, with a 2026-2029 strategy and research across language, culture, society, health and law.",
+      "people": [
+        {
+          "name": "Mari Kleist",
+          "role": "Rector",
+          "unit": "Ilisimatusarfik",
+          "source": "https://uk.uni.gl/news/2025/november/mari-kleist-appointed-as-new-rector-of-ilisimatusarfik",
+          "source_publisher": "Ilisimatusarfik, University of Greenland"
+        },
+        {
+          "name": "Pauline Knudsen",
+          "role": "Head of Department of Cultural and Social History",
+          "unit": "Department of Cultural and Social History",
+          "source": "https://uk.uni.gl/news/2024/february/research-leadership-appointed-for-the-historical-study-of-the-relationship-between-greenland-and-denmark",
+          "source_publisher": "Ilisimatusarfik, University of Greenland"
+        }
+      ],
+      "rnd_focus": [
+        "Greenlandic language",
+        "cultural and social history",
+        "Arctic health",
+        "law and society",
+        "education"
+      ],
+      "challenges": [
+        {
+          "theme": "indigenous-knowledge",
+          "title": "Research must be owned in Greenland",
+          "statement": "Greenlandic institutions are building ethics guidelines so research serves the society rather than passing through.",
+          "atl_response": "ATL names institutions, never individuals' private data, and links every fact to a public source.",
+          "grade": "C"
+        },
+        {
+          "theme": "capital-access",
+          "title": "A small university needs international research partners",
+          "statement": "Ilisimatusarfik administers UArctic grants for the Kingdom of Denmark and depends on partnerships.",
+          "atl_response": "ATL maps the Arctic fund landscape so partnerships can be matched to capital.",
+          "grade": "C"
+        },
+        {
+          "theme": "language-reach",
+          "title": "Greenlandic research is published in Danish, English and Kalaallisut",
+          "statement": "Arctic audiences read more languages, and readers in Japan or the Gulf are excluded.",
+          "atl_response": "ATL serves 28 locale editions, including RTL Arabic.",
+          "grade": "C"
+        }
+      ],
+      "location": {
+        "lat": 64.1814,
+        "lon": -51.6941,
+        "role": "city",
+        "precision": "city",
+        "note": "Pinned at the university's home city, not a campus building address."
+      },
+      "sources": [
+        {
+          "publisher": "Ilisimatusarfik, University of Greenland",
+          "url": "https://uk.uni.gl/news/2025/november/mari-kleist-appointed-as-new-rector-of-ilisimatusarfik",
+          "retrieved": "2026-12-19"
+        },
+        {
+          "publisher": "Ilisimatusarfik, University of Greenland",
+          "url": "https://uk.uni.gl/news/2024/february/research-leadership-appointed-for-the-historical-study-of-the-relationship-between-greenland-and-denmark",
+          "retrieved": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "ATL-UNI-LTU",
+      "name": "Luleå University of Technology",
+      "local_name": "Luleå tekniska universitet",
+      "country": "Sweden",
+      "iso2": "SE",
+      "city": "Luleå",
+      "site": "https://www.ltu.se",
+      "founded": 1971,
+      "arctic_role": "Sweden's northern technical university; hosts the Centre for the Arctic and Antarctic and Arctic Six chairs in preparedness, care and infrastructure.",
+      "people": [
+        {
+          "name": "Birgitta Bergvall-Kåreborn",
+          "role": "Vice-Chancellor",
+          "unit": "University management",
+          "source": "https://www.ltu.se/en/latest-news/news/news/2026-06-01-minister-for-foreign-affairs-visits-with-a-focus-on-the-arctic",
+          "source_publisher": "Luleå University of Technology"
+        },
+        {
+          "name": "Pär Weihed",
+          "role": "Pro Vice-Chancellor",
+          "unit": "University management",
+          "source": "https://www.ltu.se/en/about-the-university/organisation/vice-chancellor/the-vice-chancellors-research-council",
+          "source_publisher": "Luleå University of Technology"
+        },
+        {
+          "name": "Dag Avango",
+          "role": "Professor of History; Director of the Centre for the Arctic and Antarctic",
+          "unit": "Centre for the Arctic and Antarctic",
+          "source": "https://iasc.info/news/arctic-community-news/1340-sweden-becomes-the-new-hub-for-european-polar-research",
+          "source_publisher": "International Arctic Science Committee"
+        },
+        {
+          "name": "Christine Große",
+          "role": "Arctic Six Chair 2026-2028 (threats in a changing security environment)",
+          "unit": "Arctic Six",
+          "source": "https://www.ltu.se/en/latest-news/news/news/2026-06-12-three-new-arctic-six-chairs-at-lulea-university-of-technology",
+          "source_publisher": "Luleå University of Technology"
+        },
+        {
+          "name": "Malin Eneslätt",
+          "role": "Arctic Six Chair 2026-2028 (end-of-life care)",
+          "unit": "Arctic Six",
+          "source": "https://www.ltu.se/en/latest-news/news/news/2026-06-12-three-new-arctic-six-chairs-at-lulea-university-of-technology",
+          "source_publisher": "Luleå University of Technology"
+        },
+        {
+          "name": "Nina Lintzén",
+          "role": "Senior Lecturer in Experimental Mechanics; Arctic Six Chair 2026-2028 (Arctic infrastructure)",
+          "unit": "Arctic Six",
+          "source": "https://www.ltu.se/en/latest-news/news/news/2026-06-12-three-new-arctic-six-chairs-at-lulea-university-of-technology",
+          "source_publisher": "Luleå University of Technology"
+        }
+      ],
+      "rnd_focus": [
+        "mining and metallurgy",
+        "space systems and atmospheric science",
+        "Arctic infrastructure",
+        "emergency preparedness",
+        "cold-climate construction"
+      ],
+      "challenges": [
+        {
+          "theme": "cold-infrastructure",
+          "title": "Thawing ground makes northern logistics unpredictable",
+          "statement": "Forest roads, rail and mining links are designed on old frost assumptions; the Arctic Six chair on infrastructure addresses exactly this gap.",
+          "atl_response": "ATL maps infrastructure, ports, rail and sea lanes together, so a logistics risk can be read across modes.",
+          "grade": "C"
+        },
+        {
+          "theme": "industry-reach",
+          "title": "Mining and space research need regional SMEs",
+          "statement": "Norrbotten's industrial projects depend on a supply chain that struggles to find the right academic group.",
+          "atl_response": "ATL's partner hub and public-assets register give small firms a visible, citable entry point.",
+          "grade": "C"
+        },
+        {
+          "theme": "defense-security",
+          "title": "Security research has to be shareable without being reckless",
+          "statement": "Threat analysis in the Arctic touches dual-use topics, which limits what can be published openly.",
+          "atl_response": "ATL publishes only public assets and public figures, with a source for each, and no private or operational data.",
+          "grade": "C"
+        }
+      ],
+      "location": {
+        "lat": 65.5848,
+        "lon": 22.1547,
+        "role": "city",
+        "precision": "city",
+        "note": "Pinned at the university's home city, not a campus building address."
+      },
+      "sources": [
+        {
+          "publisher": "Luleå University of Technology",
+          "url": "https://www.ltu.se/en/latest-news/news/news/2026-06-01-minister-for-foreign-affairs-visits-with-a-focus-on-the-arctic",
+          "retrieved": "2026-12-19"
+        },
+        {
+          "publisher": "Luleå University of Technology",
+          "url": "https://www.ltu.se/en/about-the-university/organisation/vice-chancellor/the-vice-chancellors-research-council",
+          "retrieved": "2026-12-19"
+        },
+        {
+          "publisher": "International Arctic Science Committee",
+          "url": "https://iasc.info/news/arctic-community-news/1340-sweden-becomes-the-new-hub-for-european-polar-research",
+          "retrieved": "2026-12-19"
+        },
+        {
+          "publisher": "Luleå University of Technology",
+          "url": "https://www.ltu.se/en/latest-news/news/news/2026-06-12-three-new-arctic-six-chairs-at-lulea-university-of-technology",
+          "retrieved": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "ATL-UNI-NORD",
+      "name": "Nord University",
+      "local_name": "Nord universitet",
+      "country": "Norway",
+      "iso2": "NO",
+      "city": "Bodø",
+      "site": "https://www.nord.no",
+      "founded": 2016,
+      "arctic_role": "Arctic Six member and host of the Canada-Arctic Six Northern Innovation Initiative; leads the High North Center for Business and Governance.",
+      "people": [
+        {
+          "name": "Hanne Solheim Hansen",
+          "role": "Rector",
+          "unit": "University management",
+          "source": "https://en.wikipedia.org/wiki/Nord_University",
+          "source_publisher": "Wikipedia"
+        },
+        {
+          "name": "Grete K. Hovelsrud",
+          "role": "Professor",
+          "unit": "Faculty of Social Sciences",
+          "source": "https://www.nord.no/en/news/the-arctic-research-elite-gathers-for-a-historic-summit-in-bodo-see-the-full-program",
+          "source_publisher": "Nord University"
+        },
+        {
+          "name": "Andreas Raspotnik",
+          "role": "Director of the High North Center for Business and Governance",
+          "unit": "High North Center",
+          "source": "https://english.hi.is/events/arctic-challenges-navigating-changing-arctic",
+          "source_publisher": "University of Iceland"
+        },
+        {
+          "name": "Corine Wood-Donnelly",
+          "role": "Professor of International Relations and the High North",
+          "unit": "Faculty of Social Sciences",
+          "source": "https://www.oulu.fi/en/events/arctic-security-forum",
+          "source_publisher": "University of Oulu"
+        },
+        {
+          "name": "Tina Bringslimark",
+          "role": "Head of Section, Research and Development Division",
+          "unit": "Research and Development Division",
+          "source": "https://www.nord.no/en/about/international-collaboration/arctic-six",
+          "source_publisher": "Nord University"
+        }
+      ],
+      "rnd_focus": [
+        "blue economy",
+        "Arctic governance",
+        "Sámi and Indigenous research",
+        "business development in the North",
+        "emergency preparedness"
+      ],
+      "challenges": [
+        {
+          "theme": "industry-reach",
+          "title": "Northern SMEs cannot find the university group that fits",
+          "statement": "The Canada-Arctic Six initiative is building innovation ties, but a small firm still needs a named contact per topic.",
+          "atl_response": "This register publishes full names, roles and units as machine-readable data.",
+          "grade": "C"
+        },
+        {
+          "theme": "capital-access",
+          "title": "Arctic innovation has no shared investor surface",
+          "statement": "Arctic business research produces companies, and those companies need Arctic-native capital.",
+          "atl_response": "ATL's partner hub and funds GIS connect the two audiences.",
+          "grade": "C"
+        },
+        {
+          "theme": "language-reach",
+          "title": "Bodø research is published mostly in Norwegian and English",
+          "statement": "Arctic audiences read more languages than that.",
+          "atl_response": "ATL renders in 28 locale editions with RTL support.",
+          "grade": "C"
+        }
+      ],
+      "location": {
+        "lat": 67.2804,
+        "lon": 14.4049,
+        "role": "city",
+        "precision": "city",
+        "note": "Pinned at the university's home city, not a campus building address."
+      },
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Nord_University",
+          "retrieved": "2026-12-19"
+        },
+        {
+          "publisher": "Nord University",
+          "url": "https://www.nord.no/en/news/the-arctic-research-elite-gathers-for-a-historic-summit-in-bodo-see-the-full-program",
+          "retrieved": "2026-12-19"
+        },
+        {
+          "publisher": "University of Iceland",
+          "url": "https://english.hi.is/events/arctic-challenges-navigating-changing-arctic",
+          "retrieved": "2026-12-19"
+        },
+        {
+          "publisher": "University of Oulu",
+          "url": "https://www.oulu.fi/en/events/arctic-security-forum",
+          "retrieved": "2026-12-19"
+        },
+        {
+          "publisher": "Nord University",
+          "url": "https://www.nord.no/en/about/international-collaboration/arctic-six",
+          "retrieved": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "ATL-UNI-NARFU",
+      "name": "Northern (Arctic) Federal University",
+      "local_name": "Северный (Арктический) федеральный университет имени М. В. Ломоносова",
+      "country": "Russia",
+      "iso2": "RU",
+      "city": "Arkhangelsk",
+      "site": "https://narfu.ru",
+      "founded": 2010,
+      "arctic_role": "Russia's federal Arctic university, running the Arctic Floating University expeditions and Northern Sea Route digital work.",
+      "people": [
+        {
+          "name": "Mikhail Viktorovich Danilov",
+          "role": "Rector (since July 2026)",
+          "unit": "University management",
+          "source": "https://en.wikipedia.org/wiki/Northern_(Arctic)_Federal_University",
+          "source_publisher": "Wikipedia"
+        }
+      ],
+      "rnd_focus": [
+        "Arctic ecology",
+        "Northern Sea Route logistics",
+        "forestry",
+        "Arctic engineering",
+        "marine research"
+      ],
+      "challenges": [
+        {
+          "theme": "shipping-safety",
+          "title": "NSR operations need open, checkable data",
+          "statement": "Arctic shipping decisions rest on ice, port and rescue data that is only partly public.",
+          "atl_response": "ATL maps ports, lanes, ice edge and public assets together, all from public sources.",
+          "grade": "C"
+        },
+        {
+          "theme": "geopolitical-access",
+          "title": "Scientific cooperation is constrained",
+          "statement": "Institutions in different Arctic states cannot freely collaborate, which fragments data and talent.",
+          "atl_response": "ATL keeps a neutral, sourced register that cites Russian public records as it cites others.",
+          "grade": "C"
+        },
+        {
+          "theme": "talent",
+          "title": "The North loses graduates to Moscow and St Petersburg",
+          "statement": "Arctic universities compete for a small pool of students.",
+          "atl_response": "ATL gives every university a public, indexed profile that its partners and funders can find.",
+          "grade": "C"
+        }
+      ],
+      "location": {
+        "lat": 64.5401,
+        "lon": 40.5433,
+        "role": "city",
+        "precision": "city",
+        "note": "Pinned at the university's home city, not a campus building address."
+      },
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Northern_(Arctic)_Federal_University",
+          "retrieved": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "ATL-UNI-SAMI",
+      "name": "Sámi University of Applied Sciences",
+      "local_name": "Sámi allaskuvla",
+      "country": "Norway",
+      "iso2": "NO",
+      "city": "Kautokeino",
+      "site": "https://samas.no",
+      "founded": 1989,
+      "arctic_role": "The Sámi higher-education institution in Guovdageaidnu/Kautokeino, teaching and researching in Sámi language, duodji, education and Indigenous studies.",
+      "people": [
+        {
+          "name": "Liv Inger Somby",
+          "role": "Rector",
+          "unit": "Sámi allaskuvla",
+          "source": "https://en.wikipedia.org/wiki/S%C3%A1mi_University_of_Applied_Sciences",
+          "source_publisher": "Wikipedia"
+        },
+        {
+          "name": "Samuel Valkeapää",
+          "role": "Deputy Rector",
+          "unit": "Sámi allaskuvla",
+          "source": "https://samas-old.prod20.ovh.ramsalt.com/en/node/331",
+          "source_publisher": "Sámi University of Applied Sciences"
+        }
+      ],
+      "rnd_focus": [
+        "Sámi language",
+        "Indigenous education",
+        "duodji (traditional craft)",
+        "Sámi history and society",
+        "AI for Indigenous languages"
+      ],
+      "challenges": [
+        {
+          "theme": "indigenous-knowledge",
+          "title": "Indigenous data must stay under Indigenous control",
+          "statement": "Sámi research has a history of extraction; institutions now require ownership and return of data.",
+          "atl_response": "ATL publishes only public institutional records, never private community data, and cites each source.",
+          "grade": "C"
+        },
+        {
+          "theme": "language-reach",
+          "title": "Sámi languages need digital tools and content",
+          "statement": "Fewer speakers in digital spaces weakens language vitality.",
+          "atl_response": "ATL supports RTL and native-script titles and can carry Sámi editions when translations exist.",
+          "grade": "C"
+        },
+        {
+          "theme": "capital-access",
+          "title": "Indigenous institutions are underfunded relative to their mandate",
+          "statement": "Small institutions carry a large language and cultural mandate.",
+          "atl_response": "ATL's funds register exposes which funds claim Arctic or Indigenous mandates, so claims can be checked.",
+          "grade": "C"
+        }
+      ],
+      "location": {
+        "lat": 69.0119,
+        "lon": 23.0411,
+        "role": "city",
+        "precision": "city",
+        "note": "Pinned at the university's home city, not a campus building address."
+      },
+      "sources": [
+        {
+          "publisher": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/S%C3%A1mi_University_of_Applied_Sciences",
+          "retrieved": "2026-12-19"
+        },
+        {
+          "publisher": "Sámi University of Applied Sciences",
+          "url": "https://samas-old.prod20.ovh.ramsalt.com/en/node/331",
+          "retrieved": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "ATL-UNI-UIT",
+      "name": "UiT The Arctic University of Norway",
+      "local_name": "UiT Norges arktiske universitet",
+      "country": "Norway",
+      "iso2": "NO",
+      "city": "Tromsø",
+      "site": "https://en.uit.no",
+      "founded": 1968,
+      "arctic_role": "The world's northernmost university; lead of the Arctic Six alliance secretariat and a UArctic core member.",
+      "people": [
+        {
+          "name": "Dag Rune Olsen",
+          "role": "Rector",
+          "unit": "University management",
+          "source": "https://en.uit.no/enhet/universitetsledelsen",
+          "source_publisher": "UiT The Arctic University of Norway"
+        },
+        {
+          "name": "Jørgen Berge",
+          "role": "Pro-Rector for Research and Development; Professor of Arctic Marine Biology; Director of the Arctic Six",
+          "unit": "University management / Arctic Six",
+          "source": "https://www.arcticsix.org/arctic-six/news/news-archive/2025-04-23-new-forum-for-nordic-university-collaboration-in-the-arctic",
+          "source_publisher": "The Arctic Six"
+        },
+        {
+          "name": "Rikke Gürgens Gjærum",
+          "role": "Pro-Rector for Education",
+          "unit": "University management",
+          "source": "https://en.uit.no/enhet/universitetsledelsen",
+          "source_publisher": "UiT The Arctic University of Norway"
+        },
+        {
+          "name": "Jonas Stein",
+          "role": "Vice-Rector for Outreach and International Relations",
+          "unit": "University management",
+          "source": "https://www.nrk.no/tromsogfinnmark/ni-nye-ledere-pa-uit-1.17613389",
+          "source_publisher": "NRK Troms og Finnmark"
+        }
+      ],
+      "rnd_focus": [
+        "Arctic marine biology",
+        "sea-ice and polar ecology",
+        "Sámi and Indigenous studies",
+        "Arctic health",
+        "cold-climate technology"
+      ],
+      "challenges": [
+        {
+          "theme": "observing",
+          "title": "Observing data is rich, but decision-grade products are thin",
+          "statement": "Marine and sea-ice observations are gathered across many groups and vessels; turning them into a priced, locatable risk product for shipping and insurance is still manual.",
+          "atl_response": "ArcticTradeLanes publishes the sea-ice edge, lanes and ports as open map layers with a dated register, so a voyage risk read starts from data a counterpart can check.",
+          "grade": "C"
+        },
+        {
+          "theme": "commercialisation",
+          "title": "Research spin-outs lack a capital map",
+          "statement": "A research group with an Arctic technology has no single place that shows which pension and sovereign funds, family offices or program funders already hold adjacent Arctic assets.",
+          "atl_response": "The funds register maps 48 pension and sovereign funds with disclosed AUM, named leaders and Arctic holdings, and each fund page links assets to the atlas.",
+          "grade": "C"
+        },
+        {
+          "theme": "language-reach",
+          "title": "Findings reach far fewer languages than the Arctic has",
+          "statement": "Most Arctic research output is English-only, while the people affected by it read Norwegian, Sámi, Russian, Japanese or Arabic first.",
+          "atl_response": "ATL serves its registers in 28 locale editions with hreflang clusters and native-script titles.",
+          "grade": "C"
+        }
+      ],
+      "location": {
+        "lat": 69.6492,
+        "lon": 18.9553,
+        "role": "city",
+        "precision": "city",
+        "note": "Pinned at the university's home city, not a campus building address."
+      },
+      "sources": [
+        {
+          "publisher": "UiT The Arctic University of Norway",
+          "url": "https://en.uit.no/enhet/universitetsledelsen",
+          "retrieved": "2026-12-19"
+        },
+        {
+          "publisher": "The Arctic Six",
+          "url": "https://www.arcticsix.org/arctic-six/news/news-archive/2025-04-23-new-forum-for-nordic-university-collaboration-in-the-arctic",
+          "retrieved": "2026-12-19"
+        },
+        {
+          "publisher": "NRK Troms og Finnmark",
+          "url": "https://www.nrk.no/tromsogfinnmark/ni-nye-ledere-pa-uit-1.17613389",
+          "retrieved": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "ATL-UNI-UMEA",
+      "name": "Umeå University",
+      "local_name": "Umeå universitet",
+      "country": "Sweden",
+      "iso2": "SE",
+      "city": "Umeå",
+      "site": "https://www.umu.se",
+      "founded": 1965,
+      "arctic_role": "Arctic Centre host and Arctic Six member; SEK ~120 million of Arctic-relevant external funding awarded in 2026.",
+      "people": [
+        {
+          "name": "Tora Holmberg",
+          "role": "Vice-Chancellor",
+          "unit": "University management",
+          "source": "https://www.umu.se/en/news/tora-holmberg-has-been-appointed-vice-chancellor-of-umea-university_12066752",
+          "source_publisher": "Umeå University"
+        },
+        {
+          "name": "Cathrine Norberg",
+          "role": "Deputy Vice-Chancellor",
+          "unit": "University management",
+          "source": "https://www.umu.se/en/news/the-arctic-six-strengthens-research-at-umea-university_12152698",
+          "source_publisher": "Umeå University"
+        },
+        {
+          "name": "Keith Larson",
+          "role": "Director of the Arctic Centre",
+          "unit": "Arctic Centre",
+          "source": "https://www.umu.se/en/news/the-arctic-six-strengthens-research-at-umea-university_12152698",
+          "source_publisher": "Umeå University"
+        },
+        {
+          "name": "Niklas Eklund",
+          "role": "Professor of Political Science; Arctic Six Chair 2024-2026",
+          "unit": "Department of Political Science",
+          "source": "https://www.ltu.se/en/latest-news/news/news/2026-06-12-three-new-arctic-six-chairs-at-lulea-university-of-technology",
+          "source_publisher": "Luleå University of Technology"
+        },
+        {
+          "name": "Anna Baranowska-Rataj",
+          "role": "Arctic Six Chair 2026-2028",
+          "unit": "Arctic Six",
+          "source": "https://www.umu.se/en/news/four-umea-researchers-appointed-arctic-six-chairs_12175411",
+          "source_publisher": "Umeå University"
+        },
+        {
+          "name": "Pedro Sanches",
+          "role": "Arctic Six Chair 2026-2028",
+          "unit": "Arctic Six",
+          "source": "https://www.umu.se/en/news/four-umea-researchers-appointed-arctic-six-chairs_12175411",
+          "source_publisher": "Umeå University"
+        },
+        {
+          "name": "Marcus Schmitt-Egenolf",
+          "role": "Arctic Six Chair 2026-2028",
+          "unit": "Arctic Six",
+          "source": "https://www.umu.se/en/news/four-umea-researchers-appointed-arctic-six-chairs_12175411",
+          "source_publisher": "Umeå University"
+        },
+        {
+          "name": "Linda Lundmark",
+          "role": "Arctic Six Chair 2026-2028",
+          "unit": "Arctic Six",
+          "source": "https://www.umu.se/en/news/four-umea-researchers-appointed-arctic-six-chairs_12175411",
+          "source_publisher": "Umeå University"
+        }
+      ],
+      "rnd_focus": [
+        "Arctic health",
+        "Sámi research",
+        "forest and lake ecology",
+        "northern food systems",
+        "regional development"
+      ],
+      "challenges": [
+        {
+          "theme": "capital-access",
+          "title": "Externally funded research lacks a matching capital map",
+          "statement": "About SEK 120 million of external Arctic funding arrived in 2026 with multi-year budgets near SEK 200 million; matching those projects to investors and industry partners is still relationship work.",
+          "atl_response": "ATL's funds register and horizon register put the capital and the dated events in one place.",
+          "grade": "C"
+        },
+        {
+          "theme": "arctic-health",
+          "title": "Health findings are hard to turn into services",
+          "statement": "Arctic health research spans universities and health systems, but a service company cannot see which group owns which question.",
+          "atl_response": "This register names the responsible person per theme, and ATL's person pages make the link citable.",
+          "grade": "C"
+        },
+        {
+          "theme": "indigenous-knowledge",
+          "title": "Sámi research needs visible ownership",
+          "statement": "Research on Sámi topics is often communicated without the Sámi institutions in the lead.",
+          "atl_response": "ATL maps public assets and people only from public sources, with the institution named and no private data.",
+          "grade": "C"
+        }
+      ],
+      "location": {
+        "lat": 63.8258,
+        "lon": 20.263,
+        "role": "city",
+        "precision": "city",
+        "note": "Pinned at the university's home city, not a campus building address."
+      },
+      "sources": [
+        {
+          "publisher": "Umeå University",
+          "url": "https://www.umu.se/en/news/tora-holmberg-has-been-appointed-vice-chancellor-of-umea-university_12066752",
+          "retrieved": "2026-12-19"
+        },
+        {
+          "publisher": "Umeå University",
+          "url": "https://www.umu.se/en/news/the-arctic-six-strengthens-research-at-umea-university_12152698",
+          "retrieved": "2026-12-19"
+        },
+        {
+          "publisher": "Luleå University of Technology",
+          "url": "https://www.ltu.se/en/latest-news/news/news/2026-06-12-three-new-arctic-six-chairs-at-lulea-university-of-technology",
+          "retrieved": "2026-12-19"
+        },
+        {
+          "publisher": "Umeå University",
+          "url": "https://www.umu.se/en/news/four-umea-researchers-appointed-arctic-six-chairs_12175411",
+          "retrieved": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "ATL-UNI-UNAK",
+      "name": "University of Akureyri",
+      "local_name": "Háskólinn á Akureyri",
+      "country": "Iceland",
+      "iso2": "IS",
+      "city": "Akureyri",
+      "site": "https://www.unak.is",
+      "founded": 1987,
+      "arctic_role": "North Iceland's university; since 2025 hosts the Stefansson Arctic Institute, Iceland's centre for Arctic social science.",
+      "people": [
+        {
+          "name": "Áslaug Ásgeirsdóttir",
+          "role": "Rector (from 1 July 2026)",
+          "unit": "University of Akureyri",
+          "source": "https://arcticportal.org/ap-library/news/3558-aslaug-asgeirsdottir-appointed-rector-of-the-university-of-akureyri",
+          "source_publisher": "Arctic Portal"
+        },
+        {
+          "name": "Maria Ackrén",
+          "role": "Director of the Stefansson Arctic Institute (from 1 May 2026)",
+          "unit": "Stefansson Arctic Institute",
+          "source": "https://www.svs.is/en/feed",
+          "source_publisher": "Stefansson Arctic Institute"
+        },
+        {
+          "name": "Kjartan Sigurðsson",
+          "role": "Assistant Professor and researcher",
+          "unit": "University of Akureyri",
+          "source": "https://www.unak.is/english/moya/news/assistant-professor-at-the-university-of-akureyri-to-lead-a-session-at-the-uarctic-conference-2026",
+          "source_publisher": "University of Akureyri"
+        }
+      ],
+      "rnd_focus": [
+        "Arctic social science",
+        "fisheries",
+        "polar law",
+        "health",
+        "creative industries and entrepreneurship"
+      ],
+      "challenges": [
+        {
+          "theme": "industry-reach",
+          "title": "Small-town research needs an international audience",
+          "statement": "Akureyri's Arctic expertise is strong but competes with Reykjavík and Tromsø for visibility.",
+          "atl_response": "ATL gives each university a mapped, shareable profile with named people.",
+          "grade": "C"
+        },
+        {
+          "theme": "data-fragmentation",
+          "title": "The Stefansson Arctic Institute merger needs one data surface",
+          "statement": "Merging institutions produces two sets of projects and records.",
+          "atl_response": "ATL's register model (one record, one source, one coordinate) is reusable as the merged surface.",
+          "grade": "C"
+        },
+        {
+          "theme": "capital-access",
+          "title": "Arctic social research is chronically underfunded",
+          "statement": "Social science receives a fraction of what natural science receives.",
+          "atl_response": "ATL's funds register exposes the foundations and funds with Arctic mandates.",
+          "grade": "C"
+        }
+      ],
+      "location": {
+        "lat": 65.6835,
+        "lon": -18.1002,
+        "role": "city",
+        "precision": "city",
+        "note": "Pinned at the university's home city, not a campus building address."
+      },
+      "sources": [
+        {
+          "publisher": "Arctic Portal",
+          "url": "https://arcticportal.org/ap-library/news/3558-aslaug-asgeirsdottir-appointed-rector-of-the-university-of-akureyri",
+          "retrieved": "2026-12-19"
+        },
+        {
+          "publisher": "Stefansson Arctic Institute",
+          "url": "https://www.svs.is/en/feed",
+          "retrieved": "2026-12-19"
+        },
+        {
+          "publisher": "University of Akureyri",
+          "url": "https://www.unak.is/english/moya/news/assistant-professor-at-the-university-of-akureyri-to-lead-a-session-at-the-uarctic-conference-2026",
+          "retrieved": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "ATL-UNI-UAF",
+      "name": "University of Alaska Fairbanks",
+      "local_name": "University of Alaska Fairbanks",
+      "country": "United States",
+      "iso2": "US",
+      "city": "Fairbanks",
+      "site": "https://uaf.edu",
+      "founded": 1917,
+      "arctic_role": "America's Arctic university; home of the International Arctic Research Center and the Geophysical Institute.",
+      "people": [
+        {
+          "name": "Larry Hinzman",
+          "role": "Interim Chancellor; UA President's Arctic Professor",
+          "unit": "Office of the Chancellor",
+          "source": "https://uaf.edu/chancellor",
+          "source_publisher": "University of Alaska Fairbanks"
+        },
+        {
+          "name": "Russell Vander Lugt",
+          "role": "Chancellor-Designee",
+          "unit": "Office of the Chancellor",
+          "source": "https://alaska.edu/opa/enews/2026/0527",
+          "source_publisher": "University of Alaska"
+        }
+      ],
+      "rnd_focus": [
+        "permafrost hydrology",
+        "Arctic policy and security",
+        "geoscience",
+        "Indigenous knowledge systems",
+        "Arctic engineering"
+      ],
+      "challenges": [
+        {
+          "theme": "permafrost",
+          "title": "Thaw risk is known scientifically but not priced commercially",
+          "statement": "Permafrost thaw threatens roads, rail, buildings and pipelines; the owners of that infrastructure rarely have a parcel-level read they can take to a lender or insurer.",
+          "atl_response": "ATL's atlas joins infrastructure and public assets at coordinates with stated precision, and the Arctic horizon register dates the icebreaker, route and financial events that reshape the risk.",
+          "grade": "C"
+        },
+        {
+          "theme": "geopolitical-access",
+          "title": "Arctic policy and security research is concentrated in English",
+          "statement": "Security and policy work from Fairbanks needs to reach allied readers, funders and partners in many languages and capitals.",
+          "atl_response": "ATL's 28 locale editions and Japan/JPY-first commercial ladder put Arctic policy and capital content in front of non-English audiences.",
+          "grade": "C"
+        },
+        {
+          "theme": "capital-access",
+          "title": "Research infrastructure has no investor map",
+          "statement": "The university's research parks and facilities need partners; Arctic capital is held by pension and sovereign funds spread over 19 headquarters countries.",
+          "atl_response": "ATL's funds GIS shows fund HQ, AUM, leaders and mapped Arctic assets on one shareable map.",
+          "grade": "C"
+        }
+      ],
+      "location": {
+        "lat": 64.8378,
+        "lon": -147.7164,
+        "role": "city",
+        "precision": "city",
+        "note": "Pinned at the university's home city, not a campus building address."
+      },
+      "sources": [
+        {
+          "publisher": "University of Alaska Fairbanks",
+          "url": "https://uaf.edu/chancellor",
+          "retrieved": "2026-12-19"
+        },
+        {
+          "publisher": "University of Alaska",
+          "url": "https://alaska.edu/opa/enews/2026/0527",
+          "retrieved": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "ATL-UNI-HELSINKI",
+      "name": "University of Helsinki",
+      "local_name": "Helsingin yliopisto",
+      "country": "Finland",
+      "iso2": "FI",
+      "city": "Helsinki",
+      "site": "https://www.helsinki.fi",
+      "founded": 1640,
+      "arctic_role": "Finland's largest university and a UArctic member; its researchers sit on Arctic Centre advisory boards.",
+      "people": [
+        {
+          "name": "Reetta Toivanen",
+          "role": "Professor; Chair of the Arctic Centre's Scientific Advisory Board 2024-2026",
+          "unit": "EuroStorie Centre of Excellence",
+          "source": "https://www.helsinki.fi/en/researchgroups/law-identity-and-the-european-narratives/news-and-events/reetta-toivanen-has-been-appointed-as-the-chair-of-the-artic-centres-new-scientific-advisory-board",
+          "source_publisher": "University of Helsinki"
+        }
+      ],
+      "rnd_focus": [
+        "Indigenous rights",
+        "Arctic law",
+        "ecosystem research",
+        "atmospheric science",
+        "social sustainability"
+      ],
+      "challenges": [
+        {
+          "theme": "indigenous-knowledge",
+          "title": "Human-rights research needs a civic interface",
+          "statement": "Legal and social findings about Indigenous rights are dense and rarely readable by the people concerned.",
+          "atl_response": "ATL's registers are plain-text pages backed by machine JSON, with sources a reader can open.",
+          "grade": "C"
+        },
+        {
+          "theme": "data-fragmentation",
+          "title": "The university's Arctic data is spread across faculties",
+          "statement": "There is no single surface that shows who works on which Arctic question.",
+          "atl_response": "This register gives a cross-university directory with named owners per theme.",
+          "grade": "C"
+        },
+        {
+          "theme": "language-reach",
+          "title": "Finnish research reaches few Arctic languages",
+          "statement": "Most Arctic research output is Finnish or English, while the people affected by it read Russian, Sámi, Japanese, Arabic or Hindi first.",
+          "atl_response": "ATL publishes its registers in 28 locale editions with native-script titles and RTL support.",
+          "grade": "C"
+        }
+      ],
+      "location": {
+        "lat": 60.1699,
+        "lon": 24.9384,
+        "role": "city",
+        "precision": "city",
+        "note": "Pinned at the university's home city, not a campus building address."
+      },
+      "sources": [
+        {
+          "publisher": "University of Helsinki",
+          "url": "https://www.helsinki.fi/en/researchgroups/law-identity-and-the-european-narratives/news-and-events/reetta-toivanen-has-been-appointed-as-the-chair-of-the-artic-centres-new-scientific-advisory-board",
+          "retrieved": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "ATL-UNI-ICELAND",
+      "name": "University of Iceland",
+      "local_name": "Háskóli Íslands",
+      "country": "Iceland",
+      "iso2": "IS",
+      "city": "Reykjavík",
+      "site": "https://english.hi.is",
+      "founded": 1911,
+      "arctic_role": "Iceland's national university; a UArctic member with glacier, marine and international-affairs research, led by a rector who specializes in Arctic politics.",
+      "people": [
+        {
+          "name": "Silja Bára R. Ómarsdóttir",
+          "role": "Rector",
+          "unit": "University of Iceland",
+          "source": "http://english.hi.is/about-ui/governance/rector",
+          "source_publisher": "University of Iceland"
+        },
+        {
+          "name": "Gunnar Stefánsson",
+          "role": "Vice-President for Research of UArctic; Director of the Engineering Research Institute",
+          "unit": "Engineering Research Institute",
+          "source": "https://english.hi.is/events/arctic-challenges-navigating-shared-futures",
+          "source_publisher": "University of Iceland"
+        },
+        {
+          "name": "Guðfinna Th. Aðalgeirsdóttir",
+          "role": "Professor of Glaciology",
+          "unit": "Institute of Earth Sciences",
+          "source": "https://english.hi.is/events/arctic-challenges-navigating-shared-futures",
+          "source_publisher": "University of Iceland"
+        },
+        {
+          "name": "Ingibjörg Svala Jónsdóttir",
+          "role": "Professor of Life and Environmental Sciences",
+          "unit": "Faculty of Life and Environmental Sciences",
+          "source": "https://english.hi.is/events/arctic-challenges-navigating-shared-futures",
+          "source_publisher": "University of Iceland"
+        },
+        {
+          "name": "Pia Hansson",
+          "role": "Director of the Institute of International Affairs",
+          "unit": "Institute of International Affairs",
+          "source": "https://english.hi.is/events/arctic-challenges-navigating-changing-arctic",
+          "source_publisher": "University of Iceland"
+        }
+      ],
+      "rnd_focus": [
+        "glaciology and cryosphere",
+        "Arctic politics and security",
+        "marine and terrestrial ecology",
+        "geothermal energy",
+        "Arctic humanities"
+      ],
+      "challenges": [
+        {
+          "theme": "observing",
+          "title": "Cryosphere measurements need faster reuse",
+          "statement": "Glacier mass balance and sea-ice data are collected continuously but published in scientific formats that commercial readers cannot use.",
+          "atl_response": "ATL publishes open machine views (GeoJSON, CSV, JSON) with a schema and stable URLs.",
+          "grade": "C"
+        },
+        {
+          "theme": "shipping-safety",
+          "title": "Ice-edge risk is not visible to shippers",
+          "statement": "The September median ice edge and today's polar-night line matter to voyages but are absent from most commercial route tools.",
+          "atl_response": "ATL's funds map draws the NSIDC September ice edge and the polar-night line beside lanes and ports.",
+          "grade": "C"
+        },
+        {
+          "theme": "geopolitical-access",
+          "title": "Small states need one digital surface for Arctic diplomacy",
+          "statement": "Iceland's Arctic message is spread across events, papers and ministries.",
+          "atl_response": "ATL pages are shareable, hreflang-clustered and machine-readable, so a statement travels with its map.",
+          "grade": "C"
+        }
+      ],
+      "location": {
+        "lat": 64.1466,
+        "lon": -21.9426,
+        "role": "city",
+        "precision": "city",
+        "note": "Pinned at the university's home city, not a campus building address."
+      },
+      "sources": [
+        {
+          "publisher": "University of Iceland",
+          "url": "http://english.hi.is/about-ui/governance/rector",
+          "retrieved": "2026-12-19"
+        },
+        {
+          "publisher": "University of Iceland",
+          "url": "https://english.hi.is/events/arctic-challenges-navigating-shared-futures",
+          "retrieved": "2026-12-19"
+        },
+        {
+          "publisher": "University of Iceland",
+          "url": "https://english.hi.is/events/arctic-challenges-navigating-changing-arctic",
+          "retrieved": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "ATL-UNI-LAPLAND",
+      "name": "University of Lapland",
+      "local_name": "Lapin yliopisto",
+      "country": "Finland",
+      "iso2": "FI",
+      "city": "Rovaniemi",
+      "site": "https://www.ulapland.fi",
+      "founded": 1979,
+      "arctic_role": "Hosts the Arctic Centre, Finland's national Arctic research and science-communication institute, and the Northern Institute for Environmental and Minority Law.",
+      "people": [
+        {
+          "name": "Antti Syväjärvi",
+          "role": "Rector",
+          "unit": "University of Lapland",
+          "source": "https://arcticcentre.org/en/arctic-centre-has-a-new-director-johanna-ikavalko",
+          "source_publisher": "Arctic Centre, University of Lapland"
+        },
+        {
+          "name": "Osmo Rätti",
+          "role": "Interim Director of the Arctic Centre; University Researcher",
+          "unit": "Arctic Centre",
+          "source": "https://arcticcentre.org/en/osmo-ratti-acts-as-the-interim-director-of-the-arctic-centre",
+          "source_publisher": "Arctic Centre, University of Lapland"
+        },
+        {
+          "name": "Pasi Rautio",
+          "role": "Professor in Arctic Resilience and Adaptation; Director of the Arctic Centre from 11 January 2027",
+          "unit": "Arctic Centre",
+          "source": "https://arcticcentre.org/en/pasi-rautio-appointed-as-a-new-professor-and-the-director-of-the-arctic-centre",
+          "source_publisher": "Arctic Centre, University of Lapland"
+        },
+        {
+          "name": "Timo Koivurova",
+          "role": "Research Professor",
+          "unit": "Arctic Centre",
+          "source": "https://arcticcentre.org/en/report-discusses-finlands-new-role-in-the-arctic",
+          "source_publisher": "Arctic Centre, University of Lapland"
+        },
+        {
+          "name": "Kamrul Hossain",
+          "role": "Research Professor; Director of the Northern Institute for Environmental and Minority Law",
+          "unit": "Arctic Centre",
+          "source": "https://arcticcentre.org/en/the-arctic-and-the-third-pole-joined-forces-in-kathmandu",
+          "source_publisher": "Arctic Centre, University of Lapland"
+        },
+        {
+          "name": "Tanja Joona",
+          "role": "Professor; Programme Director of the ARCTIC programme (Strategic Research Council)",
+          "unit": "Arctic Centre",
+          "source": "https://arcticcentre.org/en/tanja-joona-appointed-programme-director-of-the-arctic-programme",
+          "source_publisher": "Arctic Centre, University of Lapland"
+        },
+        {
+          "name": "Sanna Kopra",
+          "role": "Research Professor in Arctic Geopolitics and Security",
+          "unit": "Arctic Centre",
+          "source": "https://www.oulu.fi/en/events/arctic-security-forum",
+          "source_publisher": "University of Oulu"
+        }
+      ],
+      "rnd_focus": [
+        "Arctic law and minority rights",
+        "Arctic geopolitics and security",
+        "sustainability transition",
+        "environmental impacts",
+        "science communication"
+      ],
+      "challenges": [
+        {
+          "theme": "indigenous-knowledge",
+          "title": "Legal research and community data are not connected",
+          "statement": "Minority-law findings live in papers; communities and project owners cannot see which projects, places and people a finding touches.",
+          "atl_response": "ATL pins public assets and funds at coordinates and links each record to its sources, so a legal finding can be read against the map.",
+          "grade": "C"
+        },
+        {
+          "theme": "industry-reach",
+          "title": "Rovaniemi research needs a commercial front door",
+          "statement": "The Arctic Centre's expertise is deep but its commercial surfaces (paid briefings, data products) are not packaged for buyers outside Finland.",
+          "atl_response": "The ATL partner hub and x402 data ladder give research a priced, machine-readable channel (agent packs, alpha feed).",
+          "grade": "C"
+        },
+        {
+          "theme": "language-reach",
+          "title": "Arctic law is published in a handful of languages",
+          "statement": "Finnish, English and Swedish dominate; the rights-holders speak Sámi, Russian, Japanese, Arabic and more.",
+          "atl_response": "ATL's locale editions carry Arctic content in 28 languages with native-script titles and RTL support.",
+          "grade": "C"
+        }
+      ],
+      "location": {
+        "lat": 66.5039,
+        "lon": 25.7294,
+        "role": "city",
+        "precision": "city",
+        "note": "Pinned at the university's home city, not a campus building address."
+      },
+      "sources": [
+        {
+          "publisher": "Arctic Centre, University of Lapland",
+          "url": "https://arcticcentre.org/en/arctic-centre-has-a-new-director-johanna-ikavalko",
+          "retrieved": "2026-12-19"
+        },
+        {
+          "publisher": "Arctic Centre, University of Lapland",
+          "url": "https://arcticcentre.org/en/osmo-ratti-acts-as-the-interim-director-of-the-arctic-centre",
+          "retrieved": "2026-12-19"
+        },
+        {
+          "publisher": "Arctic Centre, University of Lapland",
+          "url": "https://arcticcentre.org/en/pasi-rautio-appointed-as-a-new-professor-and-the-director-of-the-arctic-centre",
+          "retrieved": "2026-12-19"
+        },
+        {
+          "publisher": "Arctic Centre, University of Lapland",
+          "url": "https://arcticcentre.org/en/report-discusses-finlands-new-role-in-the-arctic",
+          "retrieved": "2026-12-19"
+        },
+        {
+          "publisher": "Arctic Centre, University of Lapland",
+          "url": "https://arcticcentre.org/en/the-arctic-and-the-third-pole-joined-forces-in-kathmandu",
+          "retrieved": "2026-12-19"
+        },
+        {
+          "publisher": "Arctic Centre, University of Lapland",
+          "url": "https://arcticcentre.org/en/tanja-joona-appointed-programme-director-of-the-arctic-programme",
+          "retrieved": "2026-12-19"
+        },
+        {
+          "publisher": "University of Oulu",
+          "url": "https://www.oulu.fi/en/events/arctic-security-forum",
+          "retrieved": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "ATL-UNI-OULU",
+      "name": "University of Oulu",
+      "local_name": "Oulun yliopisto",
+      "country": "Finland",
+      "iso2": "FI",
+      "city": "Oulu",
+      "site": "https://www.oulu.fi",
+      "founded": 1958,
+      "arctic_role": "Arctic Six member and host of the Arctic Six Executive Secretariat; 150 researchers work on Arctic topics.",
+      "people": [
+        {
+          "name": "Arto Maaninen",
+          "role": "Rector",
+          "unit": "University of Oulu",
+          "source": "https://www.oulu.fi/en/news/arctic-six-university-alliance-boosting-arctic-cooperation-between-finland-sweden-and-norway",
+          "source_publisher": "University of Oulu"
+        },
+        {
+          "name": "Matti Latva-aho",
+          "role": "Vice-Rector for Research",
+          "unit": "University of Oulu",
+          "source": "https://www.oulu.fi/en/events/arctic-security-forum",
+          "source_publisher": "University of Oulu"
+        },
+        {
+          "name": "Marko Huttula",
+          "role": "Professor; hydrogen research lead",
+          "unit": "University of Oulu",
+          "source": "http://www.oulu.fi/en/news/hydrogen-research-day-2026-university-oulu-concentrated-arctic-resilience",
+          "source_publisher": "University of Oulu"
+        }
+      ],
+      "rnd_focus": [
+        "hydrogen and green transition",
+        "cold-climate hydrology",
+        "Sámi culture and resilience",
+        "Arctic health",
+        "sustainable natural-resource use"
+      ],
+      "challenges": [
+        {
+          "theme": "energy-transition",
+          "title": "Hydrogen research needs bankable Arctic projects",
+          "statement": "A hydrogen economy in the North depends on ports, grids and offtakers that are mapped poorly and funded across many programs.",
+          "atl_response": "ATL's horizon register dates the Arctic icebreaker, route and financial events, and the funds map shows which capital sits in each country.",
+          "grade": "C"
+        },
+        {
+          "theme": "cold-infrastructure",
+          "title": "Cold-climate engineering data is scattered",
+          "statement": "Snow, ice and permafrost measurements come from many projects and formats, which slows engineering reuse.",
+          "atl_response": "ATL publishes open GIS registers with a documented schema and GeoJSON/CSV views.",
+          "grade": "C"
+        },
+        {
+          "theme": "commercialisation",
+          "title": "The Arctic Six alliance has no shared deal flow",
+          "statement": "Six universities collaborate on research, but a company looking for Arctic expertise still has no single directory of who is responsible for what.",
+          "atl_response": "This register itself is the directory: university, theme, and the full name and role of the responsible person, published on GitHub.",
+          "grade": "C"
+        }
+      ],
+      "location": {
+        "lat": 65.0121,
+        "lon": 25.4651,
+        "role": "city",
+        "precision": "city",
+        "note": "Pinned at the university's home city, not a campus building address."
+      },
+      "sources": [
+        {
+          "publisher": "University of Oulu",
+          "url": "https://www.oulu.fi/en/news/arctic-six-university-alliance-boosting-arctic-cooperation-between-finland-sweden-and-norway",
+          "retrieved": "2026-12-19"
+        },
+        {
+          "publisher": "University of Oulu",
+          "url": "https://www.oulu.fi/en/events/arctic-security-forum",
+          "retrieved": "2026-12-19"
+        },
+        {
+          "publisher": "University of Oulu",
+          "url": "http://www.oulu.fi/en/news/hydrogen-research-day-2026-university-oulu-concentrated-arctic-resilience",
+          "retrieved": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "ATL-UNI-USASK",
+      "name": "University of Saskatchewan",
+      "local_name": "University of Saskatchewan",
+      "country": "Canada",
+      "iso2": "CA",
+      "city": "Saskatoon",
+      "site": "https://www.usask.ca",
+      "founded": 1907,
+      "arctic_role": "Canada's Arctic research university of the plains; runs Arctic field schools and soil, water and toxicology research in Nunavut and the circumpolar North.",
+      "people": [
+        {
+          "name": "Vince Bruni-Bossio",
+          "role": "President and Vice-Chancellor (from 1 January 2026)",
+          "unit": "University management",
+          "source": "https://www.youtube.com/watch?v=SfN6e0Agrx4",
+          "source_publisher": "University of Saskatchewan"
+        },
+        {
+          "name": "Baljit Singh",
+          "role": "Vice-President Research",
+          "unit": "Office of the Vice-President Research",
+          "source": "https://news.usask.ca/articles/research/2026/new-usask-facilities-support-plant-breeding-and-agricultural-research.php",
+          "source_publisher": "University of Saskatchewan"
+        },
+        {
+          "name": "Steven Siciliano",
+          "role": "Professor of Soil Science",
+          "unit": "Department of Soil Science",
+          "source": "https://vpresearch.usask.ca/students/undergraduate/student-stories/an-undergraduate-experience-in-arctic-research.php",
+          "source_publisher": "University of Saskatchewan"
+        },
+        {
+          "name": "Katherine Stewart",
+          "role": "Associate Professor of Soil Science (Arctic and boreal remediation)",
+          "unit": "Department of Soil Science",
+          "source": "https://chapter.ser.org/westerncanada/about-us/board-of-directors",
+          "source_publisher": "SER Western Canada"
+        }
+      ],
+      "rnd_focus": [
+        "Arctic soil science and remediation",
+        "water quality",
+        "agriculture in northern conditions",
+        "Indigenous engagement",
+        "toxicology"
+      ],
+      "challenges": [
+        {
+          "theme": "observing",
+          "title": "Arctic field data is expensive to collect and hard to reuse",
+          "statement": "Campaigns in Nunavut produce soil and water measurements that stay in academic formats.",
+          "atl_response": "ATL publishes open data views with documented schemas and stable APIs.",
+          "grade": "C"
+        },
+        {
+          "theme": "commercialisation",
+          "title": "Rehabilitation science needs industrial buyers",
+          "statement": "Mining and energy operators in the North need remediation expertise but do not see which chair owns which question.",
+          "atl_response": "This register names the chair and department per theme.",
+          "grade": "C"
+        },
+        {
+          "theme": "capital-access",
+          "title": "Research facilities need partners",
+          "statement": "New facilities are funded through a mix of government and industry; matching them to Arctic capital is manual.",
+          "atl_response": "ATL's funds GIS shows Arctic-state and observer-state funds in one map.",
+          "grade": "C"
+        }
+      ],
+      "location": {
+        "lat": 52.1332,
+        "lon": -106.67,
+        "role": "city",
+        "precision": "city",
+        "note": "Pinned at the university's home city, not a campus building address."
+      },
+      "sources": [
+        {
+          "publisher": "University of Saskatchewan",
+          "url": "https://www.youtube.com/watch?v=SfN6e0Agrx4",
+          "retrieved": "2026-12-19"
+        },
+        {
+          "publisher": "University of Saskatchewan",
+          "url": "https://news.usask.ca/articles/research/2026/new-usask-facilities-support-plant-breeding-and-agricultural-research.php",
+          "retrieved": "2026-12-19"
+        },
+        {
+          "publisher": "University of Saskatchewan",
+          "url": "https://vpresearch.usask.ca/students/undergraduate/student-stories/an-undergraduate-experience-in-arctic-research.php",
+          "retrieved": "2026-12-19"
+        },
+        {
+          "publisher": "SER Western Canada",
+          "url": "https://chapter.ser.org/westerncanada/about-us/board-of-directors",
+          "retrieved": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "ATL-UNI-FAROE",
+      "name": "University of the Faroe Islands",
+      "local_name": "Fróðskaparsetur Føroya",
+      "country": "Faroe Islands (Denmark)",
+      "iso2": "FO",
+      "city": "Tórshavn",
+      "site": "https://www.setur.fo",
+      "founded": 1965,
+      "arctic_role": "Host of the UArctic Congress 2026; research across language, science, health, history and education.",
+      "people": [
+        {
+          "name": "Martin Tvede Zachariasen",
+          "role": "Rector",
+          "unit": "University management",
+          "source": "https://www.setur.fo/en/the-university/news/university-of-the-faroe-islands-to-host-uarctic-congress-2026",
+          "source_publisher": "University of the Faroe Islands"
+        },
+        {
+          "name": "Magni Mohr",
+          "role": "Professor; Pro-Rector for Research and Enterprise",
+          "unit": "University management",
+          "source": "https://www.uarctic.org/about-us/shared-voices-magazine/shared-voices-2025/faroe-islands-host-of-uarctic-congress-2026",
+          "source_publisher": "UArctic"
+        },
+        {
+          "name": "Bergur Djurhuus Hansen",
+          "role": "Dean of the Faculty of Faroese Language and Literature",
+          "unit": "Faculty of Faroese Language and Literature",
+          "source": "https://www.uarctic.org/about-us/shared-voices-magazine/shared-voices-2025/faroe-islands-host-of-uarctic-congress-2026",
+          "source_publisher": "UArctic"
+        },
+        {
+          "name": "Anna Sofía Lava",
+          "role": "Head of the local organizing committee, UArctic Congress 2026",
+          "unit": "UArctic Congress 2026",
+          "source": "https://www.uarctic.org/about-us/shared-voices-magazine/shared-voices-2025/faroe-islands-host-of-uarctic-congress-2026",
+          "source_publisher": "UArctic"
+        }
+      ],
+      "rnd_focus": [
+        "Faroese language technology",
+        "marine research",
+        "health and football medicine",
+        "history and social science",
+        "AI at the university"
+      ],
+      "challenges": [
+        {
+          "theme": "language-reach",
+          "title": "Small languages need technology of their own",
+          "statement": "The Centre for Language Technology works on Faroese; without it, the language loses ground in digital tools.",
+          "atl_response": "ATL serves 28 locales including small-language editions, with native titles where a translation exists.",
+          "grade": "C"
+        },
+        {
+          "theme": "observing",
+          "title": "Marine research depends on the fisheries economy",
+          "statement": "The university and the Faroe Marine Research Institute share a small society with powerful industry partners.",
+          "atl_response": "ATL maps funds and assets so research-industry matching is visible.",
+          "grade": "C"
+        },
+        {
+          "theme": "capital-access",
+          "title": "A small university must win foreign grants",
+          "statement": "The university secured a record amount of research funding; keeping that trajectory needs international partners.",
+          "atl_response": "ATL's funds and horizon registers put Arctic capital and dated calls in one place.",
+          "grade": "C"
+        }
+      ],
+      "location": {
+        "lat": 62.0079,
+        "lon": -6.772,
+        "role": "city",
+        "precision": "city",
+        "note": "Pinned at the university's home city, not a campus building address."
+      },
+      "sources": [
+        {
+          "publisher": "University of the Faroe Islands",
+          "url": "https://www.setur.fo/en/the-university/news/university-of-the-faroe-islands-to-host-uarctic-congress-2026",
+          "retrieved": "2026-12-19"
+        },
+        {
+          "publisher": "UArctic",
+          "url": "https://www.uarctic.org/about-us/shared-voices-magazine/shared-voices-2025/faroe-islands-host-of-uarctic-congress-2026",
+          "retrieved": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "ATL-UNI-YUKON",
+      "name": "Yukon University",
+      "local_name": "Yukon University",
+      "country": "Canada",
+      "iso2": "CA",
+      "city": "Whitehorse",
+      "site": "https://www.yukonu.ca",
+      "founded": 1988,
+      "arctic_role": "Canada's first university north of 60° (2020); research chairs in permafrost and northern governance.",
+      "people": [
+        {
+          "name": "Shelagh Rowles",
+          "role": "President and Vice-Chancellor",
+          "unit": "University management",
+          "source": "https://www.yukonu.ca/about-us/governance/president/presidential-search",
+          "source_publisher": "Yukon University"
+        },
+        {
+          "name": "Fabrice Calmels",
+          "role": "Research Chair in Permafrost and Geoscience",
+          "unit": "YukonU Research Centre",
+          "source": "https://www.yukonu.ca/research/research-centre/permafrost-geoscience",
+          "source_publisher": "Yukon University"
+        },
+        {
+          "name": "Rebecca Major",
+          "role": "Research Chair on Northern Governance",
+          "unit": "YukonU Research Centre",
+          "source": "https://www.cbc.ca/news/canada/north/yukon-university-northern-governance-chair-1.6999596",
+          "source_publisher": "CBC News"
+        }
+      ],
+      "rnd_focus": [
+        "permafrost and geoscience",
+        "northern governance",
+        "Indigenous governance",
+        "climate adaptation",
+        "mining innovation"
+      ],
+      "challenges": [
+        {
+          "theme": "permafrost",
+          "title": "Thaw monitoring needs to reach engineers",
+          "statement": "The permafrost team monitors thaw across northern Canada; the results must reach the people who build roads and buildings.",
+          "atl_response": "ATL maps infrastructure and public assets at coordinates so a thaw finding has a place to attach to.",
+          "grade": "C"
+        },
+        {
+          "theme": "indigenous-knowledge",
+          "title": "Northern governance research must serve Yukon First Nations",
+          "statement": "The governance chair focuses on impacts of Indigenous and non-Indigenous governments.",
+          "atl_response": "ATL maps public institutions, never private individuals, and names the source of each record.",
+          "grade": "C"
+        },
+        {
+          "theme": "talent",
+          "title": "A small northern university competes for researchers",
+          "statement": "Research chairs are funded by partners such as Northern Vision Development.",
+          "atl_response": "ATL's partner hub and university register make the chairs discoverable to funders worldwide.",
+          "grade": "C"
+        }
+      ],
+      "location": {
+        "lat": 60.7212,
+        "lon": -135.0568,
+        "role": "city",
+        "precision": "city",
+        "note": "Pinned at the university's home city, not a campus building address."
+      },
+      "sources": [
+        {
+          "publisher": "Yukon University",
+          "url": "https://www.yukonu.ca/about-us/governance/president/presidential-search",
+          "retrieved": "2026-12-19"
+        },
+        {
+          "publisher": "Yukon University",
+          "url": "https://www.yukonu.ca/research/research-centre/permafrost-geoscience",
+          "retrieved": "2026-12-19"
+        },
+        {
+          "publisher": "CBC News",
+          "url": "https://www.cbc.ca/news/canada/north/yukon-university-northern-governance-chair-1.6999596",
+          "retrieved": "2026-12-19"
+        }
+      ]
+    }
+  ]
+}

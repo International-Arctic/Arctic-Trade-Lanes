@@ -30,6 +30,8 @@ export function fundsTopBar(o: { current?: "funds" | "fund"; trail?: string[] } 
       <a class="atl-pill" href="/space">Space</a>
       <a class="atl-pill" href="/edge">Edge</a>
       <a class="atl-pill" href="/fx">FX desk</a>
+      <a class="atl-pill" href="/public-assets">Public assets</a>
+      <a class="atl-pill" href="/arctic-universities">Universities</a>
       <a class="atl-pill" href="/partners">Partners</a>
       ${(o.trail || []).map((t, i) => `<span class="atl-crumb" aria-hidden="${i ? "false" : "true"}">${esc(t)}</span>`).join("")}
     </nav>
@@ -79,6 +81,8 @@ export function fundsFooter(o: { current?: string; lang?: string; extra?: string
     ${link("/arctic-capital", "Capital")}
     ${link(`${pre}/space`, "Space")}
     ${link(`${pre}/edge`, "Edge")}
+    ${link("/public-assets", "Public assets")}
+    ${link("/arctic-universities", "Universities")}
     ${link("/agents", "Agents")}
     ${link("/x402/pay", "x402")}
   </nav>

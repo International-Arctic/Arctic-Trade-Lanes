@@ -1,0 +1,2753 @@
+{
+ "type": "FeatureCollection",
+ "name": "arctic-public-assets",
+ "crs": {
+  "type": "name",
+  "properties": {
+   "name": "urn:ogc:def:crs:OGC:1.3:CRS84"
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": "ARC-PA-KNUD-RASMUSSEN",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -51.736144,
+     64.176705
+    ]
+   },
+   "properties": {
+    "id": "ARC-PA-KNUD-RASMUSSEN",
+    "name": "HDMS Knud Rasmussen",
+    "name_local": "Knud Rasmussen",
+    "kind": "coast_guard_vessel",
+    "country": "Denmark",
+    "iso2": "DK",
+    "operator": "Royal Danish Navy",
+    "ownership": "military",
+    "status": "in_service",
+    "class": "Knud Rasmussen class (P570)",
+    "commissioned": 2008,
+    "place": "Nuuk, Greenland",
+    "role": "homeport",
+    "precision": "port",
+    "precision_m": 4000,
+    "arctic_band": "subarctic",
+    "fact_count": 2,
+    "source_count": 1,
+    "sources": [
+     "https://en.wikipedia.org/wiki/HDMS_Knud_Rasmussen"
+    ],
+    "tags": [
+     "navy",
+     "denmark",
+     "greenland",
+     "patrol"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ARC-PA-THOR",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -21.932607,
+     64.123675
+    ]
+   },
+   "properties": {
+    "id": "ARC-PA-THOR",
+    "name": "ICGV Þór",
+    "name_local": "Þór",
+    "kind": "coast_guard_vessel",
+    "country": "Iceland",
+    "iso2": "IS",
+    "operator": "Icelandic Coast Guard",
+    "ownership": "state",
+    "status": "in_service",
+    "class": "Offshore patrol vessel",
+    "commissioned": 2009,
+    "place": "Landhelgisgæslan headquarters, Reykjavík, Iceland",
+    "role": "homeport",
+    "precision": "port",
+    "precision_m": 800,
+    "arctic_band": "subarctic",
+    "fact_count": 3,
+    "source_count": 2,
+    "sources": [
+     "https://en.wikipedia.org/wiki/ICGV_Þór",
+     "https://www.openstreetmap.org/way/1563633900"
+    ],
+    "tags": [
+     "coast-guard",
+     "iceland",
+     "patrol"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ARC-PA-KV-JAN-MAYEN",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     15.367918,
+     68.767296
+    ]
+   },
+   "properties": {
+    "id": "ARC-PA-KV-JAN-MAYEN",
+    "name": "NoCGV Jan Mayen",
+    "name_local": "KV Jan Mayen",
+    "kind": "coast_guard_vessel",
+    "country": "Norway",
+    "iso2": "NO",
+    "operator": "Norwegian Coast Guard (Royal Norwegian Navy)",
+    "ownership": "military",
+    "status": "in_service",
+    "class": "Jan Mayen class",
+    "commissioned": 2023,
+    "place": "Sortland, Vesterålen, Norway",
+    "role": "homeport",
+    "precision": "port",
+    "precision_m": 3000,
+    "arctic_band": "arctic",
+    "fact_count": 4,
+    "source_count": 3,
+    "sources": [
+     "https://www.vard.com/shipbuilding/references/kv-jan-mayen",
+     "https://www.highnorthnews.com/en/norways-newest-coast-guard-vessel-ready-operations-high-north",
+     "https://en.wikipedia.org/wiki/Jan_Mayen-class_patrol_vessel"
+    ],
+    "tags": [
+     "coast-guard",
+     "norway",
+     "arctic"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ARC-PA-KV-SVALBARD",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     15.367918,
+     68.767296
+    ]
+   },
+   "properties": {
+    "id": "ARC-PA-KV-SVALBARD",
+    "name": "NoCGV Svalbard",
+    "name_local": "KV Svalbard",
+    "kind": "coast_guard_vessel",
+    "country": "Norway",
+    "iso2": "NO",
+    "operator": "Norwegian Coast Guard (Royal Norwegian Navy)",
+    "ownership": "military",
+    "status": "in_service",
+    "class": "Svalbard-class offshore patrol vessel",
+    "commissioned": 2002,
+    "place": "Sortland, Vesterålen, Norway",
+    "role": "homeport",
+    "precision": "port",
+    "precision_m": 3000,
+    "arctic_band": "arctic",
+    "fact_count": 5,
+    "source_count": 2,
+    "sources": [
+     "https://en.wikipedia.org/wiki/NoCGV_Svalbard",
+     "https://www.openstreetmap.org/relation/408484"
+    ],
+    "tags": [
+     "coast-guard",
+     "norway",
+     "svalbard",
+     "icebreaker"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ARC-PA-ARPATUUQ",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.943541,
+     60.16662
+    ]
+   },
+   "properties": {
+    "id": "ARC-PA-ARPATUUQ",
+    "name": "CCGS Arpatuuq",
+    "name_local": "Polar Icebreaker",
+    "kind": "icebreaker",
+    "country": "Canada",
+    "iso2": "CA",
+    "operator": "Canadian Coast Guard",
+    "ownership": "state",
+    "status": "under_construction",
+    "class": "Polar Class 2",
+    "commissioned": null,
+    "place": "Helsinki, Finland",
+    "role": "homeport",
+    "precision": "port",
+    "precision_m": 5000,
+    "arctic_band": "subarctic",
+    "fact_count": 3,
+    "source_count": 1,
+    "sources": [
+     "https://en.wikipedia.org/wiki/CCGS_Arpatuuq"
+    ],
+    "tags": [
+     "icebreaker",
+     "canada",
+     "coast-guard",
+     "under-construction"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ARC-PA-LOUIS",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -52.706488,
+     47.557253
+    ]
+   },
+   "properties": {
+    "id": "ARC-PA-LOUIS",
+    "name": "CCGS Louis S. St-Laurent",
+    "name_local": null,
+    "kind": "icebreaker",
+    "country": "Canada",
+    "iso2": "CA",
+    "operator": "Canadian Coast Guard",
+    "ownership": "state",
+    "status": "in_service",
+    "class": "Heavy polar icebreaker",
+    "commissioned": 1969,
+    "place": "Canadian Coast Guard Southside Base, St. John's, Newfoundland, Canada",
+    "role": "homeport",
+    "precision": "port",
+    "precision_m": 500,
+    "arctic_band": "gateway",
+    "fact_count": 2,
+    "source_count": 2,
+    "sources": [
+     "https://en.wikipedia.org/wiki/CCGS_Louis_S._St-Laurent",
+     "https://www.openstreetmap.org/way/352992443"
+    ],
+    "tags": [
+     "icebreaker",
+     "canada",
+     "coast-guard"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ARC-PA-TERRY-FOX",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -52.706488,
+     47.557253
+    ]
+   },
+   "properties": {
+    "id": "ARC-PA-TERRY-FOX",
+    "name": "CCGS Terry Fox",
+    "name_local": null,
+    "kind": "icebreaker",
+    "country": "Canada",
+    "iso2": "CA",
+    "operator": "Canadian Coast Guard",
+    "ownership": "state",
+    "status": "in_service",
+    "class": "Arctic Class 4 icebreaker",
+    "commissioned": null,
+    "place": "Canadian Coast Guard Southside Base, St. John's, Newfoundland, Canada",
+    "role": "homeport",
+    "precision": "port",
+    "precision_m": 500,
+    "arctic_band": "gateway",
+    "fact_count": 2,
+    "source_count": 2,
+    "sources": [
+     "https://en.wikipedia.org/wiki/CCGS_Terry_Fox",
+     "https://www.openstreetmap.org/way/352992443"
+    ],
+    "tags": [
+     "icebreaker",
+     "canada",
+     "coast-guard"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ARC-PA-POLARIS",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.943541,
+     60.16662
+    ]
+   },
+   "properties": {
+    "id": "ARC-PA-POLARIS",
+    "name": "IB Polaris",
+    "name_local": null,
+    "kind": "icebreaker",
+    "country": "Finland",
+    "iso2": "FI",
+    "operator": "Arctia Ltd. for the Finnish Transport Infrastructure Agency",
+    "ownership": "state_enterprise",
+    "status": "in_service",
+    "class": "Icebreaker",
+    "commissioned": 2016,
+    "place": "Helsinki, Finland",
+    "role": "homeport",
+    "precision": "port",
+    "precision_m": 5000,
+    "arctic_band": "subarctic",
+    "fact_count": 4,
+    "source_count": 2,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Polaris_(icebreaker)",
+     "https://www.openstreetmap.org/relation/34914"
+    ],
+    "tags": [
+     "icebreaker",
+     "finland",
+     "lng"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ARC-PA-URHO",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.943541,
+     60.16662
+    ]
+   },
+   "properties": {
+    "id": "ARC-PA-URHO",
+    "name": "IB Urho",
+    "name_local": null,
+    "kind": "icebreaker",
+    "country": "Finland",
+    "iso2": "FI",
+    "operator": "Arctia Ltd.",
+    "ownership": "state_enterprise",
+    "status": "in_service",
+    "class": "Urho class",
+    "commissioned": 1975,
+    "place": "Helsinki, Finland",
+    "role": "homeport",
+    "precision": "port",
+    "precision_m": 5000,
+    "arctic_band": "subarctic",
+    "fact_count": 3,
+    "source_count": 2,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Urho_(icebreaker)",
+     "https://www.openstreetmap.org/relation/34914"
+    ],
+    "tags": [
+     "icebreaker",
+     "finland"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ARC-PA-ODEN",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     22.14595,
+     65.58312
+    ]
+   },
+   "properties": {
+    "id": "ARC-PA-ODEN",
+    "name": "IB Oden",
+    "name_local": null,
+    "kind": "icebreaker",
+    "country": "Sweden",
+    "iso2": "SE",
+    "operator": "Swedish Maritime Administration",
+    "ownership": "state",
+    "status": "in_service",
+    "class": "Icebreaker",
+    "commissioned": 1988,
+    "place": "Luleå, Sweden",
+    "role": "homeport",
+    "precision": "port",
+    "precision_m": 4000,
+    "arctic_band": "subarctic",
+    "fact_count": 3,
+    "source_count": 2,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Oden_(icebreaker)",
+     "https://www.openstreetmap.org/relation/175915"
+    ],
+    "tags": [
+     "icebreaker",
+     "sweden",
+     "research"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ARC-PA-YMER",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     22.14595,
+     65.58312
+    ]
+   },
+   "properties": {
+    "id": "ARC-PA-YMER",
+    "name": "IB Ymer",
+    "name_local": null,
+    "kind": "icebreaker",
+    "country": "Sweden",
+    "iso2": "SE",
+    "operator": "Swedish Maritime Administration",
+    "ownership": "state",
+    "status": "in_service",
+    "class": "Atle class",
+    "commissioned": 1977,
+    "place": "Luleå, Sweden",
+    "role": "homeport",
+    "precision": "port",
+    "precision_m": 4000,
+    "arctic_band": "subarctic",
+    "fact_count": 3,
+    "source_count": 2,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Ymer_(1976_icebreaker)",
+     "https://www.openstreetmap.org/relation/175915"
+    ],
+    "tags": [
+     "icebreaker",
+     "sweden"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ARC-PA-HEALY",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -122.342815,
+     47.589859
+    ]
+   },
+   "properties": {
+    "id": "ARC-PA-HEALY",
+    "name": "USCGC Healy",
+    "name_local": null,
+    "kind": "icebreaker",
+    "country": "United States",
+    "iso2": "US",
+    "operator": "United States Coast Guard",
+    "ownership": "military",
+    "status": "in_service",
+    "class": "WAGB-20",
+    "commissioned": 1999,
+    "place": "USCG Base Seattle, Pier 36, Seattle, Washington, USA",
+    "role": "homeport",
+    "precision": "port",
+    "precision_m": 500,
+    "arctic_band": "gateway",
+    "fact_count": 3,
+    "source_count": 2,
+    "sources": [
+     "https://en.wikipedia.org/wiki/USCGC_Healy",
+     "https://www.openstreetmap.org/way/173365517"
+    ],
+    "tags": [
+     "icebreaker",
+     "usa",
+     "coast-guard",
+     "research"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ARC-PA-POLAR-SEA",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -122.097906,
+     38.071655
+    ]
+   },
+   "properties": {
+    "id": "ARC-PA-POLAR-SEA",
+    "name": "USCGC Polar Sea",
+    "name_local": null,
+    "kind": "icebreaker",
+    "country": "United States",
+    "iso2": "US",
+    "operator": "United States Coast Guard",
+    "ownership": "military",
+    "status": "laid_up",
+    "class": "Polar class (WAGB-11)",
+    "commissioned": 1978,
+    "place": "Suisun Bay Reserve Fleet, California, USA",
+    "role": "mothball",
+    "precision": "facility",
+    "precision_m": 2000,
+    "arctic_band": "gateway",
+    "fact_count": 3,
+    "source_count": 2,
+    "sources": [
+     "https://en.wikipedia.org/wiki/USCGC_Polar_Sea",
+     "https://www.openstreetmap.org/way/860512098"
+    ],
+    "tags": [
+     "icebreaker",
+     "usa",
+     "coast-guard",
+     "laid-up"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ARC-PA-POLAR-STAR",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -122.342815,
+     47.589859
+    ]
+   },
+   "properties": {
+    "id": "ARC-PA-POLAR-STAR",
+    "name": "USCGC Polar Star",
+    "name_local": null,
+    "kind": "icebreaker",
+    "country": "United States",
+    "iso2": "US",
+    "operator": "United States Coast Guard",
+    "ownership": "military",
+    "status": "in_service",
+    "class": "Polar class (WAGB-10)",
+    "commissioned": 1976,
+    "place": "USCG Base Seattle, Pier 36, Seattle, Washington, USA",
+    "role": "homeport",
+    "precision": "port",
+    "precision_m": 500,
+    "arctic_band": "gateway",
+    "fact_count": 3,
+    "source_count": 2,
+    "sources": [
+     "https://en.wikipedia.org/wiki/USCGC_Polar_Star",
+     "https://www.openstreetmap.org/way/173365517"
+    ],
+    "tags": [
+     "icebreaker",
+     "usa",
+     "coast-guard"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ARC-PA-SEVMORPUT",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     33.073306,
+     69.043463
+    ]
+   },
+   "properties": {
+    "id": "ARC-PA-SEVMORPUT",
+    "name": "NS Sevmorput",
+    "name_local": "Севморпуть",
+    "kind": "nuclear_cargo_ship",
+    "country": "Russia",
+    "iso2": "RU",
+    "operator": "FSUE Atomflot (Rosatom)",
+    "ownership": "state_enterprise",
+    "status": "laid_up",
+    "class": "LASH nuclear cargo ship",
+    "commissioned": 1988,
+    "place": "Atomflot base, Murmansk, Murmansk Oblast, Russia",
+    "role": "homeport",
+    "precision": "port",
+    "precision_m": 5000,
+    "arctic_band": "arctic",
+    "fact_count": 2,
+    "source_count": 1,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Sevmorput"
+    ],
+    "tags": [
+     "nuclear",
+     "cargo",
+     "lighter-aboard-ship"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ARC-PA-50LET",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     33.073306,
+     69.043463
+    ]
+   },
+   "properties": {
+    "id": "ARC-PA-50LET",
+    "name": "NS 50 Let Pobedy",
+    "name_local": "50 лет Победы",
+    "kind": "nuclear_icebreaker",
+    "country": "Russia",
+    "iso2": "RU",
+    "operator": "FSUE Atomflot (Rosatom)",
+    "ownership": "state_enterprise",
+    "status": "in_service",
+    "class": "Project 10521 (Arktika class)",
+    "commissioned": 2007,
+    "place": "Atomflot base, Murmansk, Murmansk Oblast, Russia",
+    "role": "homeport",
+    "precision": "port",
+    "precision_m": 5000,
+    "arctic_band": "arctic",
+    "fact_count": 2,
+    "source_count": 1,
+    "sources": [
+     "https://en.wikipedia.org/wiki/50_Let_Pobedy"
+    ],
+    "tags": [
+     "nuclear",
+     "icebreaker",
+     "arctic-class"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ARC-PA-ARKTIKA",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     33.073306,
+     69.043463
+    ]
+   },
+   "properties": {
+    "id": "ARC-PA-ARKTIKA",
+    "name": "NS Arktika",
+    "name_local": "Арктика",
+    "kind": "nuclear_icebreaker",
+    "country": "Russia",
+    "iso2": "RU",
+    "operator": "FSUE Atomflot (Rosatom)",
+    "ownership": "state_enterprise",
+    "status": "in_service",
+    "class": "Project 22220 (LK-60Ya)",
+    "commissioned": 2020,
+    "place": "Atomflot base, Murmansk, Murmansk Oblast, Russia",
+    "role": "homeport",
+    "precision": "port",
+    "precision_m": 5000,
+    "arctic_band": "arctic",
+    "fact_count": 9,
+    "source_count": 3,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Arktika_(2016_icebreaker)",
+     "https://www.openstreetmap.org/relation/8702900",
+     "https://world-nuclear.org/information-library/country-profiles/countries-o-s/russia-nuclear-power"
+    ],
+    "tags": [
+     "nuclear",
+     "icebreaker",
+     "northern-sea-route",
+     "22220"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ARC-PA-CHUKOTKA",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     30.260156,
+     59.923534
+    ]
+   },
+   "properties": {
+    "id": "ARC-PA-CHUKOTKA",
+    "name": "NS Chukotka",
+    "name_local": "Чукотка",
+    "kind": "nuclear_icebreaker",
+    "country": "Russia",
+    "iso2": "RU",
+    "operator": "FSUE Atomflot (Rosatom)",
+    "ownership": "state_enterprise",
+    "status": "under_construction",
+    "class": "Project 22220 (LK-60Ya)",
+    "commissioned": null,
+    "place": "Baltic Shipyard, Saint Petersburg, Russia",
+    "role": "builder",
+    "precision": "facility",
+    "precision_m": 800,
+    "arctic_band": "gateway",
+    "fact_count": 2,
+    "source_count": 2,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Chukotka_(icebreaker)",
+     "https://world-nuclear.org/information-library/country-profiles/countries-o-s/russia-nuclear-power"
+    ],
+    "tags": [
+     "nuclear",
+     "icebreaker",
+     "22220"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ARC-PA-LENIN",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     33.059435,
+     68.974695
+    ]
+   },
+   "properties": {
+    "id": "ARC-PA-LENIN",
+    "name": "NS Lenin",
+    "name_local": "Ленин",
+    "kind": "nuclear_icebreaker",
+    "country": "Russia",
+    "iso2": "RU",
+    "operator": "Murmansk Shipping Company (historic); museum",
+    "ownership": "state",
+    "status": "museum",
+    "class": "Project 1493",
+    "commissioned": 1959,
+    "place": "Icebreaker Lenin museum berth, Murmansk, Russia",
+    "role": "museum_berth",
+    "precision": "site",
+    "precision_m": 120,
+    "arctic_band": "arctic",
+    "fact_count": 3,
+    "source_count": 2,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Lenin_(1957_icebreaker)",
+     "https://www.openstreetmap.org/way/544468106"
+    ],
+    "tags": [
+     "nuclear",
+     "icebreaker",
+     "museum",
+     "historic"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ARC-PA-LENINGRAD",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     30.260156,
+     59.923534
+    ]
+   },
+   "properties": {
+    "id": "ARC-PA-LENINGRAD",
+    "name": "NS Leningrad",
+    "name_local": "Ленинград",
+    "kind": "nuclear_icebreaker",
+    "country": "Russia",
+    "iso2": "RU",
+    "operator": "FSUE Atomflot (Rosatom)",
+    "ownership": "state_enterprise",
+    "status": "under_construction",
+    "class": "Project 22220 (LK-60Ya)",
+    "commissioned": null,
+    "place": "Baltic Shipyard, Saint Petersburg, Russia",
+    "role": "builder",
+    "precision": "facility",
+    "precision_m": 800,
+    "arctic_band": "gateway",
+    "fact_count": 2,
+    "source_count": 2,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Leningrad_(2028_icebreaker)",
+     "https://world-nuclear.org/information-library/country-profiles/countries-o-s/russia-nuclear-power"
+    ],
+    "tags": [
+     "nuclear",
+     "icebreaker",
+     "22220"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ARC-PA-ROSSIYA",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     132.35091,
+     43.112119
+    ]
+   },
+   "properties": {
+    "id": "ARC-PA-ROSSIYA",
+    "name": "NS Rossiya",
+    "name_local": "Россия",
+    "kind": "nuclear_icebreaker",
+    "country": "Russia",
+    "iso2": "RU",
+    "operator": "FSUE Atomflot (Rosatom)",
+    "ownership": "state_enterprise",
+    "status": "under_construction",
+    "class": "Project 10510 (Leader)",
+    "commissioned": null,
+    "place": "Bolshoy Kamen, Primorsky Krai, Russia",
+    "role": "builder",
+    "precision": "locality",
+    "precision_m": 8000,
+    "arctic_band": "gateway",
+    "fact_count": 3,
+    "source_count": 2,
+    "sources": [
+     "https://www.marinelink.com/news/commissioning-russias-mw-nuclear-513869",
+     "https://www.openstreetmap.org/relation/6039852"
+    ],
+    "tags": [
+     "nuclear",
+     "icebreaker",
+     "leader",
+     "10510"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ARC-PA-SIBIR",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     33.073306,
+     69.043463
+    ]
+   },
+   "properties": {
+    "id": "ARC-PA-SIBIR",
+    "name": "NS Sibir",
+    "name_local": "Сибирь",
+    "kind": "nuclear_icebreaker",
+    "country": "Russia",
+    "iso2": "RU",
+    "operator": "FSUE Atomflot (Rosatom)",
+    "ownership": "state_enterprise",
+    "status": "in_service",
+    "class": "Project 22220 (LK-60Ya)",
+    "commissioned": 2021,
+    "place": "Atomflot base, Murmansk, Murmansk Oblast, Russia",
+    "role": "homeport",
+    "precision": "port",
+    "precision_m": 5000,
+    "arctic_band": "arctic",
+    "fact_count": 2,
+    "source_count": 3,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Sibir_(2017_icebreaker)",
+     "https://www.openstreetmap.org/relation/8702900",
+     "https://world-nuclear.org/information-library/country-profiles/countries-o-s/russia-nuclear-power"
+    ],
+    "tags": [
+     "nuclear",
+     "icebreaker",
+     "22220"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ARC-PA-STALINGRAD",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     30.260156,
+     59.923534
+    ]
+   },
+   "properties": {
+    "id": "ARC-PA-STALINGRAD",
+    "name": "NS Stalingrad",
+    "name_local": "Сталинград",
+    "kind": "nuclear_icebreaker",
+    "country": "Russia",
+    "iso2": "RU",
+    "operator": "FSUE Atomflot (Rosatom)",
+    "ownership": "state_enterprise",
+    "status": "under_construction",
+    "class": "Project 22220 (LK-60Ya)",
+    "commissioned": null,
+    "place": "Baltic Shipyard, Saint Petersburg, Russia",
+    "role": "builder",
+    "precision": "facility",
+    "precision_m": 800,
+    "arctic_band": "gateway",
+    "fact_count": 2,
+    "source_count": 2,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Stalingrad_(icebreaker)",
+     "https://world-nuclear.org/information-library/country-profiles/countries-o-s/russia-nuclear-power"
+    ],
+    "tags": [
+     "nuclear",
+     "icebreaker",
+     "22220"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ARC-PA-TAYMYR",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     33.073306,
+     69.043463
+    ]
+   },
+   "properties": {
+    "id": "ARC-PA-TAYMYR",
+    "name": "NS Taymyr",
+    "name_local": "Таймыр",
+    "kind": "nuclear_icebreaker",
+    "country": "Russia",
+    "iso2": "RU",
+    "operator": "FSUE Atomflot (Rosatom)",
+    "ownership": "state_enterprise",
+    "status": "in_service",
+    "class": "Project 10521 (Taymyr class)",
+    "commissioned": 1989,
+    "place": "Atomflot base, Murmansk, Murmansk Oblast, Russia",
+    "role": "homeport",
+    "precision": "port",
+    "precision_m": 5000,
+    "arctic_band": "arctic",
+    "fact_count": 2,
+    "source_count": 1,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Taymyr_(1987_icebreaker)"
+    ],
+    "tags": [
+     "nuclear",
+     "icebreaker",
+     "shallow-draft"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ARC-PA-URAL",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     33.073306,
+     69.043463
+    ]
+   },
+   "properties": {
+    "id": "ARC-PA-URAL",
+    "name": "NS Ural",
+    "name_local": "Урал",
+    "kind": "nuclear_icebreaker",
+    "country": "Russia",
+    "iso2": "RU",
+    "operator": "FSUE Atomflot (Rosatom)",
+    "ownership": "state_enterprise",
+    "status": "in_service",
+    "class": "Project 22220 (LK-60Ya)",
+    "commissioned": 2022,
+    "place": "Atomflot base, Murmansk, Murmansk Oblast, Russia",
+    "role": "homeport",
+    "precision": "port",
+    "precision_m": 5000,
+    "arctic_band": "arctic",
+    "fact_count": 2,
+    "source_count": 3,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Ural_(icebreaker)",
+     "https://www.openstreetmap.org/relation/8702900",
+     "https://world-nuclear.org/information-library/country-profiles/countries-o-s/russia-nuclear-power"
+    ],
+    "tags": [
+     "nuclear",
+     "icebreaker",
+     "22220"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ARC-PA-VAYGACH",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     33.073306,
+     69.043463
+    ]
+   },
+   "properties": {
+    "id": "ARC-PA-VAYGACH",
+    "name": "NS Vaygach",
+    "name_local": "Вайгач",
+    "kind": "nuclear_icebreaker",
+    "country": "Russia",
+    "iso2": "RU",
+    "operator": "FSUE Atomflot (Rosatom)",
+    "ownership": "state_enterprise",
+    "status": "in_service",
+    "class": "Project 10521 (Taymyr class)",
+    "commissioned": 1990,
+    "place": "Atomflot base, Murmansk, Murmansk Oblast, Russia",
+    "role": "homeport",
+    "precision": "port",
+    "precision_m": 5000,
+    "arctic_band": "arctic",
+    "fact_count": 2,
+    "source_count": 2,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Vaygach_(1989_icebreaker)",
+     "https://www.openstreetmap.org/relation/8702900"
+    ],
+    "tags": [
+     "nuclear",
+     "icebreaker",
+     "shallow-draft"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ARC-PA-YAKUTIA",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     33.073306,
+     69.043463
+    ]
+   },
+   "properties": {
+    "id": "ARC-PA-YAKUTIA",
+    "name": "NS Yakutia",
+    "name_local": "Якутия",
+    "kind": "nuclear_icebreaker",
+    "country": "Russia",
+    "iso2": "RU",
+    "operator": "FSUE Atomflot (Rosatom)",
+    "ownership": "state_enterprise",
+    "status": "in_service",
+    "class": "Project 22220 (LK-60Ya)",
+    "commissioned": 2025,
+    "place": "Atomflot base, Murmansk, Murmansk Oblast, Russia",
+    "role": "homeport",
+    "precision": "port",
+    "precision_m": 5000,
+    "arctic_band": "arctic",
+    "fact_count": 2,
+    "source_count": 3,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Yakutiya_(icebreaker)",
+     "https://world-nuclear.org/information-library/country-profiles/countries-o-s/russia-nuclear-power",
+     "https://www.openstreetmap.org/relation/8702900"
+    ],
+    "tags": [
+     "nuclear",
+     "icebreaker",
+     "22220"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ARC-PA-YAMAL",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     33.073306,
+     69.043463
+    ]
+   },
+   "properties": {
+    "id": "ARC-PA-YAMAL",
+    "name": "NS Yamal",
+    "name_local": "Ямал",
+    "kind": "nuclear_icebreaker",
+    "country": "Russia",
+    "iso2": "RU",
+    "operator": "FSUE Atomflot (Rosatom)",
+    "ownership": "state_enterprise",
+    "status": "in_service",
+    "class": "Project 10521 (Arktika class)",
+    "commissioned": 1992,
+    "place": "Atomflot base, Murmansk, Murmansk Oblast, Russia",
+    "role": "homeport",
+    "precision": "port",
+    "precision_m": 5000,
+    "arctic_band": "arctic",
+    "fact_count": 2,
+    "source_count": 1,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Yamal_(icebreaker)"
+    ],
+    "tags": [
+     "nuclear",
+     "icebreaker",
+     "arctic-class"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ARC-PA-ARCTIC-CATHEDRAL",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     18.987421,
+     69.648032
+    ]
+   },
+   "properties": {
+    "id": "ARC-PA-ARCTIC-CATHEDRAL",
+    "name": "Arctic Cathedral",
+    "name_local": "Tromsdalen kirke / Ishavskatedralen",
+    "kind": "public_structure",
+    "country": "Norway",
+    "iso2": "NO",
+    "operator": "Tromsdalen Church (Church of Norway)",
+    "ownership": "state",
+    "status": "in_service",
+    "class": null,
+    "commissioned": null,
+    "place": "Tromsdalen, Tromsø, Norway",
+    "role": "site",
+    "precision": "site",
+    "precision_m": 30,
+    "arctic_band": "arctic",
+    "fact_count": 6,
+    "source_count": 2,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Arctic_Cathedral",
+     "https://www.openstreetmap.org/node/1274836794"
+    ],
+    "tags": [
+     "norway",
+     "structure",
+     "architecture",
+     "tromso"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ARC-PA-HAMSUN",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     15.6456,
+     68.0847
+    ]
+   },
+   "properties": {
+    "id": "ARC-PA-HAMSUN",
+    "name": "Knut Hamsun Centre",
+    "name_local": "Hamsunsenteret",
+    "kind": "public_structure",
+    "country": "Norway",
+    "iso2": "NO",
+    "operator": "Hamsun Centre Foundation",
+    "ownership": "state",
+    "status": "in_service",
+    "class": null,
+    "commissioned": null,
+    "place": "Presteid, Hamarøy, Nordland, Norway",
+    "role": "site",
+    "precision": "site",
+    "precision_m": 50,
+    "arctic_band": "arctic",
+    "fact_count": 4,
+    "source_count": 1,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Knut_Hamsun_Centre"
+    ],
+    "tags": [
+     "norway",
+     "structure",
+     "museum",
+     "architecture"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ARC-PA-NORTH-CAPE",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.783443,
+     71.169818
+    ]
+   },
+   "properties": {
+    "id": "ARC-PA-NORTH-CAPE",
+    "name": "North Cape Hall",
+    "name_local": "Nordkapp",
+    "kind": "public_structure",
+    "country": "Norway",
+    "iso2": "NO",
+    "operator": "North Cape visitor centre",
+    "ownership": "state",
+    "status": "in_service",
+    "class": null,
+    "commissioned": null,
+    "place": "North Cape, Nordkapp, Finnmark, Norway",
+    "role": "site",
+    "precision": "site",
+    "precision_m": 50,
+    "arctic_band": "arctic",
+    "fact_count": 4,
+    "source_count": 2,
+    "sources": [
+     "https://www.openstreetmap.org/node/2374221447",
+     "https://en.wikipedia.org/wiki/North_Cape_(Norway)"
+    ],
+    "tags": [
+     "norway",
+     "structure",
+     "landmark",
+     "tourism"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ARC-PA-ALTA-CATHEDRAL",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.266816,
+     69.965107
+    ]
+   },
+   "properties": {
+    "id": "ARC-PA-ALTA-CATHEDRAL",
+    "name": "Northern Lights Cathedral",
+    "name_local": "Nordlyskatedralen",
+    "kind": "public_structure",
+    "country": "Norway",
+    "iso2": "NO",
+    "operator": "Church of Norway, Alta",
+    "ownership": "state",
+    "status": "in_service",
+    "class": null,
+    "commissioned": null,
+    "place": "Alta, Finnmark, Norway",
+    "role": "site",
+    "precision": "site",
+    "precision_m": 30,
+    "arctic_band": "arctic",
+    "fact_count": 5,
+    "source_count": 2,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Northern_Lights_Cathedral",
+     "https://www.openstreetmap.org/way/144511619"
+    ],
+    "tags": [
+     "norway",
+     "structure",
+     "architecture",
+     "alta"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ARC-PA-STEILNESET",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     31.093308,
+     70.368806
+    ]
+   },
+   "properties": {
+    "id": "ARC-PA-STEILNESET",
+    "name": "Steilneset Memorial",
+    "name_local": "Steilneset minnested",
+    "kind": "public_structure",
+    "country": "Norway",
+    "iso2": "NO",
+    "operator": "Vardø municipality / national heritage",
+    "ownership": "state",
+    "status": "in_service",
+    "class": null,
+    "commissioned": null,
+    "place": "Vardø, Finnmark, Norway",
+    "role": "site",
+    "precision": "site",
+    "precision_m": 30,
+    "arctic_band": "arctic",
+    "fact_count": 6,
+    "source_count": 2,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Steilneset_Memorial",
+     "https://www.openstreetmap.org/way/437984183"
+    ],
+    "tags": [
+     "norway",
+     "structure",
+     "memorial",
+     "architecture"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ARC-PA-SEED-VAULT",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     15.491111,
+     78.23499
+    ]
+   },
+   "properties": {
+    "id": "ARC-PA-SEED-VAULT",
+    "name": "Svalbard Global Seed Vault",
+    "name_local": "Svalbard globale frøhvelv",
+    "kind": "public_structure",
+    "country": "Norway",
+    "iso2": "NO",
+    "operator": "Government of Norway with the Crop Trust and NordGen",
+    "ownership": "state",
+    "status": "in_service",
+    "class": null,
+    "commissioned": null,
+    "place": "Adventdalen, Svalbard, Norway",
+    "role": "site",
+    "precision": "site",
+    "precision_m": 30,
+    "arctic_band": "arctic",
+    "fact_count": 5,
+    "source_count": 2,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Svalbard_Global_Seed_Vault",
+     "https://www.openstreetmap.org/way/438236362"
+    ],
+    "tags": [
+     "norway",
+     "structure",
+     "food-security",
+     "svalbard"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ARC-PA-VARDOHUS",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     31.095311,
+     70.372115
+    ]
+   },
+   "properties": {
+    "id": "ARC-PA-VARDOHUS",
+    "name": "Vardøhus Fortress",
+    "name_local": "Vardøhus festning",
+    "kind": "public_structure",
+    "country": "Norway",
+    "iso2": "NO",
+    "operator": "Norwegian Armed Forces / museum",
+    "ownership": "state",
+    "status": "in_service",
+    "class": null,
+    "commissioned": null,
+    "place": "Vardø, Finnmark, Norway",
+    "role": "site",
+    "precision": "site",
+    "precision_m": 50,
+    "arctic_band": "arctic",
+    "fact_count": 3,
+    "source_count": 2,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Vardøhus_Fortress",
+     "https://www.openstreetmap.org/way/438020014"
+    ],
+    "tags": [
+     "norway",
+     "structure",
+     "fortress",
+     "vardø"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ARC-PA-ALERT",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -62.345833,
+     82.499167
+    ]
+   },
+   "properties": {
+    "id": "ARC-PA-ALERT",
+    "name": "Alert Atmospheric Observatory",
+    "name_local": "Dr. Neil Trivett Global Atmosphere Watch Observatory",
+    "kind": "research_station",
+    "country": "Canada",
+    "iso2": "CA",
+    "operator": "Environment and Climate Change Canada at CFS Alert",
+    "ownership": "military",
+    "status": "in_service",
+    "class": null,
+    "commissioned": null,
+    "place": "Alert, Ellesmere Island, Nunavut, Canada",
+    "role": "site",
+    "precision": "site",
+    "precision_m": 500,
+    "arctic_band": "arctic",
+    "fact_count": 2,
+    "source_count": 2,
+    "sources": [
+     "https://www.astronomynorth.com/",
+     "https://en.wikipedia.org/wiki/List_of_research_stations_in_the_Arctic"
+    ],
+    "tags": [
+     "research",
+     "atmosphere",
+     "observatory",
+     "canada",
+     "ca"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ARC-PA-CHARS",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -105.041691,
+     69.120581
+    ]
+   },
+   "properties": {
+    "id": "ARC-PA-CHARS",
+    "name": "Canadian High Arctic Research Station",
+    "name_local": null,
+    "kind": "research_station",
+    "country": "Canada",
+    "iso2": "CA",
+    "operator": "Polar Knowledge Canada",
+    "ownership": "state",
+    "status": "in_service",
+    "class": null,
+    "commissioned": null,
+    "place": "Cambridge Bay, Nunavut, Canada",
+    "role": "site",
+    "precision": "site",
+    "precision_m": 100,
+    "arctic_band": "arctic",
+    "fact_count": 2,
+    "source_count": 2,
+    "sources": [
+     "https://www.polarknowledge.ca/chars",
+     "https://en.wikipedia.org/wiki/List_of_research_stations_in_the_Arctic"
+    ],
+    "tags": [
+     "research",
+     "canada",
+     "high-arctic",
+     "ca"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ARC-PA-PEARL",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -86.417247,
+     80.053265
+    ]
+   },
+   "properties": {
+    "id": "ARC-PA-PEARL",
+    "name": "Polar Environment Atmospheric Research Laboratory",
+    "name_local": "PEARL",
+    "kind": "research_station",
+    "country": "Canada",
+    "iso2": "CA",
+    "operator": "Environment and Climate Change Canada (site) with university researchers",
+    "ownership": "mixed",
+    "status": "in_service",
+    "class": null,
+    "commissioned": null,
+    "place": "Eureka, Ellesmere Island, Nunavut, Canada",
+    "role": "site",
+    "precision": "site",
+    "precision_m": 100,
+    "arctic_band": "arctic",
+    "fact_count": 2,
+    "source_count": 1,
+    "sources": [
+     "https://www.candac.ca/pearl/"
+    ],
+    "tags": [
+     "research",
+     "atmosphere",
+     "observatory",
+     "canada",
+     "ca"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ARC-PA-YELLOW-RIVER",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.9347,
+     78.9232
+    ]
+   },
+   "properties": {
+    "id": "ARC-PA-YELLOW-RIVER",
+    "name": "Yellow River Station",
+    "name_local": "黄河站",
+    "kind": "research_station",
+    "country": "China",
+    "iso2": "CN",
+    "operator": "Polar Research Institute of China (PRIC)",
+    "ownership": "state",
+    "status": "in_service",
+    "class": null,
+    "commissioned": null,
+    "place": "Ny-Ålesund, Svalbard, Norway",
+    "role": "site",
+    "precision": "site",
+    "precision_m": 100,
+    "arctic_band": "arctic",
+    "fact_count": 2,
+    "source_count": 1,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Yellow_River_Station"
+    ],
+    "tags": [
+     "svalbard",
+     "research",
+     "ny-alesund",
+     "cn"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ARC-PA-KILPISJARVI",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     20.8333,
+     69.05
+    ]
+   },
+   "properties": {
+    "id": "ARC-PA-KILPISJARVI",
+    "name": "Kilpisjärvi Biological Station",
+    "name_local": "Kilpisjärven biologinen asema",
+    "kind": "research_station",
+    "country": "Finland",
+    "iso2": "FI",
+    "operator": "University of Helsinki",
+    "ownership": "university",
+    "status": "in_service",
+    "class": null,
+    "commissioned": null,
+    "place": "Kilpisjärvi, Enontekiö, Lapland, Finland",
+    "role": "site",
+    "precision": "site",
+    "precision_m": 1000,
+    "arctic_band": "arctic",
+    "fact_count": 2,
+    "source_count": 1,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Kilpisjärvi_Biological_Station"
+    ],
+    "tags": [
+     "research",
+     "biology",
+     "fi"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ARC-PA-SODANKYLA-SPACE",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     26.633,
+     67.368
+    ]
+   },
+   "properties": {
+    "id": "ARC-PA-SODANKYLA-SPACE",
+    "name": "Sodankylä Arctic Space Centre",
+    "name_local": "Sodankylän arktinen avaruuskeskus",
+    "kind": "research_station",
+    "country": "Finland",
+    "iso2": "FI",
+    "operator": "Finnish Meteorological Institute (FMI)",
+    "ownership": "state",
+    "status": "in_service",
+    "class": null,
+    "commissioned": null,
+    "place": "Sodankylä, Lapland, Finland",
+    "role": "site",
+    "precision": "locality",
+    "precision_m": 2000,
+    "arctic_band": "arctic",
+    "fact_count": 3,
+    "source_count": 2,
+    "sources": [
+     "https://space.fmi.fi/en/",
+     "https://www.sgo.fi/"
+    ],
+    "tags": [
+     "research",
+     "space",
+     "atmosphere",
+     "fi"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ARC-PA-SGO",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     26.6333,
+     67.3667
+    ]
+   },
+   "properties": {
+    "id": "ARC-PA-SGO",
+    "name": "Sodankylä Geophysical Observatory",
+    "name_local": "Sodankylän geofysiikan observatorio",
+    "kind": "research_station",
+    "country": "Finland",
+    "iso2": "FI",
+    "operator": "University of Oulu",
+    "ownership": "university",
+    "status": "in_service",
+    "class": null,
+    "commissioned": null,
+    "place": "Sodankylä, Lapland, Finland",
+    "role": "site",
+    "precision": "site",
+    "precision_m": 500,
+    "arctic_band": "arctic",
+    "fact_count": 2,
+    "source_count": 1,
+    "sources": [
+     "https://www.sgo.fi/"
+    ],
+    "tags": [
+     "research",
+     "geophysics",
+     "aurora",
+     "fi"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ARC-PA-UK-ARCTIC",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.933333,
+     78.916667
+    ]
+   },
+   "properties": {
+    "id": "ARC-PA-UK-ARCTIC",
+    "name": "UK Arctic Research Station",
+    "name_local": "Harland-Cox Huset",
+    "kind": "research_station",
+    "country": "United Kingdom",
+    "iso2": "GB",
+    "operator": "Natural Environment Research Council (NERC), managed by the British Antarctic Survey",
+    "ownership": "research_institute",
+    "status": "seasonal",
+    "class": null,
+    "commissioned": null,
+    "place": "Ny-Ålesund, Svalbard, Norway",
+    "role": "site",
+    "precision": "site",
+    "precision_m": 100,
+    "arctic_band": "arctic",
+    "fact_count": 3,
+    "source_count": 1,
+    "sources": [
+     "https://www.bas.ac.uk/polar-capabilities/supporting-scientific-discovery/uk-arctic-research-station"
+    ],
+    "tags": [
+     "svalbard",
+     "research",
+     "ny-alesund",
+     "gb"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ARC-PA-STATION-NORD",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -16.636667,
+     81.599167
+    ]
+   },
+   "properties": {
+    "id": "ARC-PA-STATION-NORD",
+    "name": "Station Nord",
+    "name_local": "Station Nord",
+    "kind": "research_station",
+    "country": "Greenland (Denmark)",
+    "iso2": "GL",
+    "operator": "Danish Defence Command",
+    "ownership": "military",
+    "status": "in_service",
+    "class": null,
+    "commissioned": null,
+    "place": "Kronprins Christian Land, Northeast Greenland",
+    "role": "site",
+    "precision": "site",
+    "precision_m": 1000,
+    "arctic_band": "arctic",
+    "fact_count": 3,
+    "source_count": 1,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Station_Nord,_Greenland"
+    ],
+    "tags": [
+     "military",
+     "research-support",
+     "greenland",
+     "dk"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ARC-PA-SUMMIT",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -38.460405,
+     72.579689
+    ]
+   },
+   "properties": {
+    "id": "ARC-PA-SUMMIT",
+    "name": "Summit Station",
+    "name_local": "Summit Station",
+    "kind": "research_station",
+    "country": "Greenland (Denmark)",
+    "iso2": "GL",
+    "operator": "U.S. National Science Foundation via Battelle ARO",
+    "ownership": "state",
+    "status": "in_service",
+    "class": null,
+    "commissioned": null,
+    "place": "Summit Station, Greenland ice sheet",
+    "role": "site",
+    "precision": "site",
+    "precision_m": 100,
+    "arctic_band": "arctic",
+    "fact_count": 3,
+    "source_count": 1,
+    "sources": [
+     "https://geosummit.org/"
+    ],
+    "tags": [
+     "research",
+     "ice-sheet",
+     "greenland",
+     "us"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ARC-PA-ZACKENBERG",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -20.573509,
+     74.469743
+    ]
+   },
+   "properties": {
+    "id": "ARC-PA-ZACKENBERG",
+    "name": "Zackenberg Research Station",
+    "name_local": "Zackenberg Forskningsstation",
+    "kind": "research_station",
+    "country": "Greenland (Denmark)",
+    "iso2": "GL",
+    "operator": "Government of Greenland; Aarhus University",
+    "ownership": "state",
+    "status": "in_service",
+    "class": null,
+    "commissioned": null,
+    "place": "Zackenberg, Northeast Greenland",
+    "role": "site",
+    "precision": "site",
+    "precision_m": 500,
+    "arctic_band": "arctic",
+    "fact_count": 3,
+    "source_count": 1,
+    "sources": [
+     "https://zackenberg.dk/"
+    ],
+    "tags": [
+     "research",
+     "ecosystem",
+     "greenland",
+     "dk"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ARC-PA-HIMADRI",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.9333,
+     78.9167
+    ]
+   },
+   "properties": {
+    "id": "ARC-PA-HIMADRI",
+    "name": "Himadri Station",
+    "name_local": "हिमाद्रि",
+    "kind": "research_station",
+    "country": "India",
+    "iso2": "IN",
+    "operator": "National Centre for Polar and Ocean Research (NCPOR)",
+    "ownership": "state",
+    "status": "in_service",
+    "class": null,
+    "commissioned": null,
+    "place": "Ny-Ålesund, Svalbard, Norway",
+    "role": "site",
+    "precision": "site",
+    "precision_m": 500,
+    "arctic_band": "arctic",
+    "fact_count": 3,
+    "source_count": 1,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Himadri_(research_station)"
+    ],
+    "tags": [
+     "svalbard",
+     "research",
+     "ny-alesund",
+     "in"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ARC-PA-DIRIGIBILE",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.925347,
+     78.923513
+    ]
+   },
+   "properties": {
+    "id": "ARC-PA-DIRIGIBILE",
+    "name": "Dirigibile Italia Arctic Station",
+    "name_local": "Base artica Dirigibile Italia",
+    "kind": "research_station",
+    "country": "Italy",
+    "iso2": "IT",
+    "operator": "National Research Council of Italy (CNR)",
+    "ownership": "research_institute",
+    "status": "in_service",
+    "class": null,
+    "commissioned": null,
+    "place": "Ny-Ålesund, Svalbard, Norway",
+    "role": "site",
+    "precision": "site",
+    "precision_m": 100,
+    "arctic_band": "arctic",
+    "fact_count": 3,
+    "source_count": 1,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Dirigibile_Italia_Arctic_Station"
+    ],
+    "tags": [
+     "svalbard",
+     "research",
+     "ny-alesund",
+     "it"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ARC-PA-AWIPEV",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.92917,
+     78.92553
+    ]
+   },
+   "properties": {
+    "id": "ARC-PA-AWIPEV",
+    "name": "AWIPEV Arctic Research Station",
+    "name_local": "Station AWIPEV",
+    "kind": "research_station",
+    "country": "Norway",
+    "iso2": "NO",
+    "operator": "Alfred Wegener Institute (AWI) and French Polar Institute (IPEV)",
+    "ownership": "research_institute",
+    "status": "in_service",
+    "class": null,
+    "commissioned": null,
+    "place": "Ny-Ålesund, Svalbard, Norway",
+    "role": "site",
+    "precision": "locality",
+    "precision_m": 1500,
+    "arctic_band": "arctic",
+    "fact_count": 3,
+    "source_count": 2,
+    "sources": [
+     "https://www.awipev.eu/about",
+     "https://en.wikipedia.org/wiki/Ny-Ålesund"
+    ],
+    "tags": [
+     "svalbard",
+     "research",
+     "ny-alesund",
+     "fr",
+     "de"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ARC-PA-SVERDRUP",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.92917,
+     78.92553
+    ]
+   },
+   "properties": {
+    "id": "ARC-PA-SVERDRUP",
+    "name": "Sverdrup Station",
+    "name_local": "Sverdrupstasjonen",
+    "kind": "research_station",
+    "country": "Norway",
+    "iso2": "NO",
+    "operator": "Norwegian Polar Institute",
+    "ownership": "research_institute",
+    "status": "in_service",
+    "class": null,
+    "commissioned": null,
+    "place": "Ny-Ålesund, Svalbard, Norway",
+    "role": "site",
+    "precision": "locality",
+    "precision_m": 1500,
+    "arctic_band": "arctic",
+    "fact_count": 3,
+    "source_count": 2,
+    "sources": [
+     "https://npolar.no/en/sverdrup",
+     "https://en.wikipedia.org/wiki/Ny-Ålesund"
+    ],
+    "tags": [
+     "svalbard",
+     "research",
+     "ny-alesund"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ARC-PA-UNIS",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     15.657308,
+     78.222259
+    ]
+   },
+   "properties": {
+    "id": "ARC-PA-UNIS",
+    "name": "University Centre in Svalbard",
+    "name_local": "Universitetssenteret på Svalbard",
+    "kind": "research_station",
+    "country": "Norway",
+    "iso2": "NO",
+    "operator": "University Centre in Svalbard AS (state-owned)",
+    "ownership": "university",
+    "status": "in_service",
+    "class": null,
+    "commissioned": null,
+    "place": "Longyearbyen, Svalbard, Norway",
+    "role": "site",
+    "precision": "site",
+    "precision_m": 100,
+    "arctic_band": "arctic",
+    "fact_count": 3,
+    "source_count": 1,
+    "sources": [
+     "https://en.wikipedia.org/wiki/University_Centre_in_Svalbard"
+    ],
+    "tags": [
+     "svalbard",
+     "education",
+     "research",
+     "longyearbyen"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ARC-PA-ZEPPELIN",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.88881,
+     78.906721
+    ]
+   },
+   "properties": {
+    "id": "ARC-PA-ZEPPELIN",
+    "name": "Zeppelin Observatory",
+    "name_local": "Zeppelinobservatoriet",
+    "kind": "research_station",
+    "country": "Norway",
+    "iso2": "NO",
+    "operator": "NILU (Norwegian Institute for Air Research) with the Norwegian Meteorological Institute and Stockholm University",
+    "ownership": "research_institute",
+    "status": "in_service",
+    "class": null,
+    "commissioned": null,
+    "place": "Zeppelin Mountain, Ny-Ålesund, Svalbard, Norway",
+    "role": "site",
+    "precision": "site",
+    "precision_m": 100,
+    "arctic_band": "arctic",
+    "fact_count": 2,
+    "source_count": 2,
+    "sources": [
+     "https://www.openstreetmap.org/node/14188805468",
+     "https://nyalesundresearch.no"
+    ],
+    "tags": [
+     "svalbard",
+     "atmosphere",
+     "observatory",
+     "ny-alesund"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ARC-PA-HORNSUND",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     15.55,
+     77.0
+    ]
+   },
+   "properties": {
+    "id": "ARC-PA-HORNSUND",
+    "name": "Polish Polar Station, Hornsund",
+    "name_local": "Polska Stacja Polarna Hornsund",
+    "kind": "research_station",
+    "country": "Poland",
+    "iso2": "PL",
+    "operator": "Polish Academy of Sciences",
+    "ownership": "research_institute",
+    "status": "in_service",
+    "class": null,
+    "commissioned": null,
+    "place": "Isbjørnhamna, Hornsund, Svalbard, Norway",
+    "role": "site",
+    "precision": "site",
+    "precision_m": 2000,
+    "arctic_band": "arctic",
+    "fact_count": 1,
+    "source_count": 1,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Polish_Polar_Station,_Hornsund"
+    ],
+    "tags": [
+     "svalbard",
+     "research",
+     "hornsund",
+     "pl"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ARC-PA-AARI",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     30.233333,
+     59.946528
+    ]
+   },
+   "properties": {
+    "id": "ARC-PA-AARI",
+    "name": "Arctic and Antarctic Research Institute",
+    "name_local": "Арктический и антарктический научно-исследовательский институт",
+    "kind": "research_station",
+    "country": "Russia",
+    "iso2": "RU",
+    "operator": "Federal Service for Hydrometeorology and Environmental Monitoring (Roshydromet)",
+    "ownership": "state",
+    "status": "in_service",
+    "class": null,
+    "commissioned": null,
+    "place": "Saint Petersburg, Russia",
+    "role": "operator_hq",
+    "precision": "site",
+    "precision_m": 200,
+    "arctic_band": "gateway",
+    "fact_count": 2,
+    "source_count": 1,
+    "sources": [
+     "https://www.aari.ru/en/"
+    ],
+    "tags": [
+     "research",
+     "institute",
+     "ice",
+     "ru"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ARC-PA-CAPE-BARANOV",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.62,
+     79.28
+    ]
+   },
+   "properties": {
+    "id": "ARC-PA-CAPE-BARANOV",
+    "name": "Cape Baranov Ice Base",
+    "name_local": "Ледовая база мыса Баранова",
+    "kind": "research_station",
+    "country": "Russia",
+    "iso2": "RU",
+    "operator": "Arctic and Antarctic Research Institute (AARI)",
+    "ownership": "state",
+    "status": "in_service",
+    "class": null,
+    "commissioned": null,
+    "place": "Bolshevik Island, Severnaya Zemlya, Russia",
+    "role": "site",
+    "precision": "site",
+    "precision_m": 1000,
+    "arctic_band": "arctic",
+    "fact_count": 3,
+    "source_count": 1,
+    "sources": [
+     "https://www.mdpi.com/2073-445X/12/3/530"
+    ],
+    "tags": [
+     "research",
+     "ice-base",
+     "severnaya-zemlya",
+     "ru"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ARC-PA-CHOKURDAKH",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     147.90095,
+     70.618864
+    ]
+   },
+   "properties": {
+    "id": "ARC-PA-CHOKURDAKH",
+    "name": "Chokurdakh Tundra Station",
+    "name_local": "Чокурдах",
+    "kind": "research_station",
+    "country": "Russia",
+    "iso2": "RU",
+    "operator": "INTERACT network member",
+    "ownership": "research_institute",
+    "status": "in_service",
+    "class": null,
+    "commissioned": null,
+    "place": "Chokurdakh, Indigirka River, Sakha Republic, Russia",
+    "role": "site",
+    "precision": "locality",
+    "precision_m": 1500,
+    "arctic_band": "arctic",
+    "fact_count": 2,
+    "source_count": 1,
+    "sources": [
+     "https://epic.awi.de/32087/1/INTERACT_Station_Catalogue.pdf"
+    ],
+    "tags": [
+     "research",
+     "tundra",
+     "interact",
+     "ru"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ARC-PA-SAMOYLOV",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     126.4833,
+     72.3667
+    ]
+   },
+   "properties": {
+    "id": "ARC-PA-SAMOYLOV",
+    "name": "Samoylov Research Station",
+    "name_local": "Исследовательская станция остров Самойлов",
+    "kind": "research_station",
+    "country": "Russia",
+    "iso2": "RU",
+    "operator": "Trofimuk Institute of Petroleum Geology and Geophysics (SB RAS) with AWI coordination",
+    "ownership": "research_institute",
+    "status": "in_service",
+    "class": null,
+    "commissioned": null,
+    "place": "Samoylov Island, Lena River Delta, Sakha Republic, Russia",
+    "role": "site",
+    "precision": "site",
+    "precision_m": 200,
+    "arctic_band": "arctic",
+    "fact_count": 3,
+    "source_count": 1,
+    "sources": [
+     "https://www.awi.de/"
+    ],
+    "tags": [
+     "research",
+     "permafrost",
+     "lena-delta",
+     "ru",
+     "de"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ARC-PA-SEVERNY-POLYUS",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     33.073306,
+     69.043463
+    ]
+   },
+   "properties": {
+    "id": "ARC-PA-SEVERNY-POLYUS",
+    "name": "Severny Polyus drifting platform",
+    "name_local": "Северный полюс",
+    "kind": "research_station",
+    "country": "Russia",
+    "iso2": "RU",
+    "operator": "Arctic and Antarctic Research Institute (AARI)",
+    "ownership": "state",
+    "status": "seasonal",
+    "class": null,
+    "commissioned": null,
+    "place": "Homeport: Murmansk; drift position varies",
+    "role": "homeport",
+    "precision": "port",
+    "precision_m": 5000,
+    "arctic_band": "arctic",
+    "fact_count": 3,
+    "source_count": 1,
+    "sources": [
+     "https://polarjournal.net/research-platform-severny-polyus-on-test-run"
+    ],
+    "tags": [
+     "research",
+     "drift",
+     "ice",
+     "ru"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ARC-PA-ABISKO",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     18.815692,
+     68.354565
+    ]
+   },
+   "properties": {
+    "id": "ARC-PA-ABISKO",
+    "name": "Abisko Scientific Research Station",
+    "name_local": "Abisko vetenskapliga forskningsstation",
+    "kind": "research_station",
+    "country": "Sweden",
+    "iso2": "SE",
+    "operator": "Swedish Polar Research Secretariat",
+    "ownership": "state",
+    "status": "in_service",
+    "class": null,
+    "commissioned": null,
+    "place": "Abisko, Kiruna Municipality, Norrbotten, Sweden",
+    "role": "site",
+    "precision": "site",
+    "precision_m": 150,
+    "arctic_band": "arctic",
+    "fact_count": 2,
+    "source_count": 1,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Abisko_Scientific_Research_Station"
+    ],
+    "tags": [
+     "research",
+     "subarctic",
+     "se"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ARC-PA-TARFALA",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     18.611111,
+     67.911111
+    ]
+   },
+   "properties": {
+    "id": "ARC-PA-TARFALA",
+    "name": "Tarfala Research Station",
+    "name_local": "Tarfala forskningsstation",
+    "kind": "research_station",
+    "country": "Sweden",
+    "iso2": "SE",
+    "operator": "Stockholm University",
+    "ownership": "university",
+    "status": "in_service",
+    "class": null,
+    "commissioned": null,
+    "place": "Tarfala Valley, Kebnekaise, Sweden",
+    "role": "site",
+    "precision": "site",
+    "precision_m": 500,
+    "arctic_band": "arctic",
+    "fact_count": 3,
+    "source_count": 1,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Tarfala_research_station"
+    ],
+    "tags": [
+     "research",
+     "glaciology",
+     "se"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ARC-PA-BASC",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -156.7887,
+     71.2906
+    ]
+   },
+   "properties": {
+    "id": "ARC-PA-BASC",
+    "name": "Barrow Arctic Research Center",
+    "name_local": "Barrow Arctic Science Center",
+    "kind": "research_station",
+    "country": "United States",
+    "iso2": "US",
+    "operator": "UIC Science (Ukpeaġvik Iñupiat Corporation)",
+    "ownership": "community_corporation",
+    "status": "in_service",
+    "class": null,
+    "commissioned": null,
+    "place": "Utqiaġvik, Alaska, USA",
+    "role": "site",
+    "precision": "locality",
+    "precision_m": 1500,
+    "arctic_band": "arctic",
+    "fact_count": 3,
+    "source_count": 1,
+    "sources": [
+     "https://www.uicscience.com/"
+    ],
+    "tags": [
+     "research",
+     "alaska",
+     "iñupiat",
+     "us"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ARC-PA-NOAA-BARROW",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -156.6114,
+     71.323
+    ]
+   },
+   "properties": {
+    "id": "ARC-PA-NOAA-BARROW",
+    "name": "NOAA Barrow Observatory",
+    "name_local": null,
+    "kind": "research_station",
+    "country": "United States",
+    "iso2": "US",
+    "operator": "NOAA Global Monitoring Laboratory",
+    "ownership": "state",
+    "status": "in_service",
+    "class": null,
+    "commissioned": null,
+    "place": "Point Barrow, Alaska, USA",
+    "role": "site",
+    "precision": "site",
+    "precision_m": 50,
+    "arctic_band": "arctic",
+    "fact_count": 3,
+    "source_count": 1,
+    "sources": [
+     "https://gml.noaa.gov/obop/brw/"
+    ],
+    "tags": [
+     "research",
+     "atmosphere",
+     "observatory",
+     "alaska",
+     "us"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ARC-PA-TOOLIK",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -149.594271,
+     68.62765
+    ]
+   },
+   "properties": {
+    "id": "ARC-PA-TOOLIK",
+    "name": "Toolik Field Station",
+    "name_local": null,
+    "kind": "research_station",
+    "country": "United States",
+    "iso2": "US",
+    "operator": "University of Alaska Fairbanks, Institute of Arctic Biology",
+    "ownership": "university",
+    "status": "in_service",
+    "class": null,
+    "commissioned": null,
+    "place": "Toolik Lake, North Slope Borough, Alaska, USA",
+    "role": "site",
+    "precision": "site",
+    "precision_m": 100,
+    "arctic_band": "arctic",
+    "fact_count": 3,
+    "source_count": 2,
+    "sources": [
+     "https://toolik.uaf.edu/",
+     "https://en.wikipedia.org/wiki/Toolik_Lake"
+    ],
+    "tags": [
+     "research",
+     "tundra",
+     "long-term",
+     "us"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ARC-PA-POLARSTERN",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.585195,
+     53.550539
+    ]
+   },
+   "properties": {
+    "id": "ARC-PA-POLARSTERN",
+    "name": "R/V Polarstern",
+    "name_local": null,
+    "kind": "research_vessel",
+    "country": "Germany",
+    "iso2": "DE",
+    "operator": "Alfred Wegener Institute (AWI)",
+    "ownership": "research_institute",
+    "status": "in_service",
+    "class": "Research icebreaker",
+    "commissioned": 1982,
+    "place": "Bremerhaven, Germany",
+    "role": "homeport",
+    "precision": "port",
+    "precision_m": 5000,
+    "arctic_band": "gateway",
+    "fact_count": 3,
+    "source_count": 2,
+    "sources": [
+     "https://en.wikipedia.org/wiki/RV_Polarstern",
+     "https://www.openstreetmap.org/relation/62658"
+    ],
+    "tags": [
+     "research",
+     "germany",
+     "icebreaker",
+     "vessel"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ARC-PA-SIKULIAQ",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -149.440428,
+     60.101395
+    ]
+   },
+   "properties": {
+    "id": "ARC-PA-SIKULIAQ",
+    "name": "R/V Sikuliaq",
+    "name_local": null,
+    "kind": "research_vessel",
+    "country": "United States",
+    "iso2": "US",
+    "operator": "University of Alaska Fairbanks for the US National Science Foundation",
+    "ownership": "university",
+    "status": "in_service",
+    "class": "Global-class research vessel",
+    "commissioned": 2014,
+    "place": "Seward, Alaska, USA",
+    "role": "homeport",
+    "precision": "port",
+    "precision_m": 4000,
+    "arctic_band": "subarctic",
+    "fact_count": 3,
+    "source_count": 2,
+    "sources": [
+     "https://en.wikipedia.org/wiki/RV_Sikuliaq",
+     "https://www.openstreetmap.org/relation/16770731"
+    ],
+    "tags": [
+     "research",
+     "usa",
+     "ice-capable",
+     "vessel"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ARC-PA-SVALSAT",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     15.399642,
+     78.22821
+    ]
+   },
+   "properties": {
+    "id": "ARC-PA-SVALSAT",
+    "name": "Svalbard Satellite Station",
+    "name_local": "Svalbard satelittstasjon (SvalSat)",
+    "kind": "satellite_ground_station",
+    "country": "Norway",
+    "iso2": "NO",
+    "operator": "Space Norway / KSAT",
+    "ownership": "state_enterprise",
+    "status": "in_service",
+    "class": null,
+    "commissioned": null,
+    "place": "Platåberget, Longyearbyen, Svalbard, Norway",
+    "role": "site",
+    "precision": "site",
+    "precision_m": 100,
+    "arctic_band": "arctic",
+    "fact_count": 4,
+    "source_count": 1,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Svalbard_Satellite_Station"
+    ],
+    "tags": [
+     "space",
+     "ground-station",
+     "svalbard",
+     "norway"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ARC-PA-TSS",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     18.941428,
+     69.662238
+    ]
+   },
+   "properties": {
+    "id": "ARC-PA-TSS",
+    "name": "Tromsø Satellite Station",
+    "name_local": "Tromsø satellittstasjon",
+    "kind": "satellite_ground_station",
+    "country": "Norway",
+    "iso2": "NO",
+    "operator": "Space Norway / KSAT",
+    "ownership": "state_enterprise",
+    "status": "in_service",
+    "class": null,
+    "commissioned": null,
+    "place": "Tromsø, Norway",
+    "role": "site",
+    "precision": "site",
+    "precision_m": 100,
+    "arctic_band": "arctic",
+    "fact_count": 3,
+    "source_count": 1,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Tromsø_Satellite_Station"
+    ],
+    "tags": [
+     "space",
+     "ground-station",
+     "tromso",
+     "norway"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ARC-PA-ANDOYA-SPACEPORT",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     15.58937,
+     69.108391
+    ]
+   },
+   "properties": {
+    "id": "ARC-PA-ANDOYA-SPACEPORT",
+    "name": "Andøya Spaceport",
+    "name_local": "Andøya Spaceport",
+    "kind": "spaceport",
+    "country": "Norway",
+    "iso2": "NO",
+    "operator": "Andøya Space",
+    "ownership": "state_enterprise",
+    "status": "in_service",
+    "class": null,
+    "commissioned": null,
+    "place": "Andøya, Nordland, Norway",
+    "role": "site",
+    "precision": "site",
+    "precision_m": 200,
+    "arctic_band": "arctic",
+    "fact_count": 3,
+    "source_count": 2,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Andøya_Spaceport",
+     "https://www.openstreetmap.org/way/1372369263"
+    ],
+    "tags": [
+     "space",
+     "launch-site",
+     "norway"
+    ]
+   }
+  }
+ ]
+}

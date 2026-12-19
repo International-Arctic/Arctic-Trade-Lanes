@@ -46,6 +46,10 @@ import { MANIFEST_ETAG, MANIFEST_JSON, canonicalOrigin } from "./src/platform/re
 // same-origin proxy to the $UM-Radar people feed and its two paid intents.
 import { peopleMapJson, peopleMapPage } from "./src/pages/peopleMap";// ATLAS-MAP-20261214: the all-asset icon map behind /arctic-economic-atlas (ports, ships, tankers, planes, industry, rail, rescue, lanes).
 import { atlasMapPage } from "./src/pages/atlasMap";
+// REGISTERS-20261219: Arctic public assets + Arctic universities (sourced OSINT registers with machine views).
+import { publicAssetsPage } from "./src/public-assets/publicAssetsPage";
+import { arcticPublicAssetsCsv, arcticPublicAssetsGeoJSON, arcticPublicAssetsSchema, publicAssetsJson } from "./src/public-assets/register";
+import { arcticUniversitiesCsv, arcticUniversitiesGeoJSON, arcticUniversitiesJson, arcticUniversitiesPage, arcticUniversitiesSchema } from "./src/pages/arcticUniversities";
 import { DEVICE_GROUPS, FUNDS, GROUPS, INFRA, page3d } from "./src/pages/infrastructure3d";import { arcticInfrastructureJson, fundAssets, fundPage, fundsJson, fundsPage, fundsSitemap } from "./src/pages/fundsMap";import { leadersJson } from "./src/funds/leaders";import { countryAlphaJson } from "./src/funds/countryAlpha";import { horizonJson } from "./src/horizon/horizon";
 import { joinPage, joinSitemap, JOIN_LOCALES } from "./src/pages/join";
 import { contributePage, contributeSitemap } from "./src/pages/contribute";
@@ -316,7 +320,19 @@ app.get("/api/platform.json", (c) => {
  * proxies so intel requests and offer listings settle on the x402 rail the ATL
  * already advertises. All additive.
  */
-app.get("/people-map", () => peopleMapPage());app.get("/arctic-economic-atlas", () => atlasMapPage());app.get("/funds-3d", (c) => c.html(page3d("en")));app.get("/api/arctic-infrastructure-3d.json", (c) => cachedJson(c, "arctic-infrastructure-3d", () => Response.json({ schema: "atl-arctic-infrastructure-3d/1", groups: GROUPS, assets: INFRA, funds: FUNDS, devices: DEVICE_GROUPS })));
+app.get("/people-map", () => peopleMapPage());app.get("/arctic-economic-atlas", () => atlasMapPage());
+// REGISTERS-20261219: /public-assets and /arctic-universities, their machine views and one sitemap.
+app.get("/public-assets", () => publicAssetsPage());
+app.get("/arctic-universities", () => arcticUniversitiesPage());
+app.get("/api/arctic-public-assets.json", (c) => cachedJson(c, "arctic-public-assets", () => Response.json(publicAssetsJson())));
+app.get("/api/arctic-public-assets.geojson", (c) => cachedJson(c, "arctic-public-assets-geojson", () => Response.json(arcticPublicAssetsGeoJSON())));
+app.get("/api/arctic-public-assets.csv", (c) => c.body(arcticPublicAssetsCsv(), 200, { "content-type": "text/csv; charset=utf-8", "cache-control": "public, max-age=3600", "access-control-allow-origin": "*" }));
+app.get("/api/schemas/arctic-public-assets.schema.json", (c) => cachedJson(c, "arctic-public-assets-schema", () => Response.json(arcticPublicAssetsSchema())));
+app.get("/api/arctic-universities.json", (c) => cachedJson(c, "arctic-universities", () => Response.json(arcticUniversitiesJson())));
+app.get("/api/arctic-universities.geojson", (c) => cachedJson(c, "arctic-universities-geojson", () => Response.json(arcticUniversitiesGeoJSON())));
+app.get("/api/arctic-universities.csv", (c) => c.body(arcticUniversitiesCsv(), 200, { "content-type": "text/csv; charset=utf-8", "cache-control": "public, max-age=3600", "access-control-allow-origin": "*" }));
+app.get("/api/schemas/arctic-universities.schema.json", (c) => cachedJson(c, "arctic-universities-schema", () => Response.json(arcticUniversitiesSchema())));
+app.get("/sitemap-registers.xml", (c) => c.body(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n<url><loc>https://arctictradelanes.com/public-assets</loc></url>\n<url><loc>https://arctictradelanes.com/arctic-universities</loc></url>\n</urlset>\n`, 200, { "content-type": "application/xml; charset=utf-8" }));app.get("/funds-3d", (c) => c.html(page3d("en")));app.get("/api/arctic-infrastructure-3d.json", (c) => cachedJson(c, "arctic-infrastructure-3d", () => Response.json({ schema: "atl-arctic-infrastructure-3d/1", groups: GROUPS, assets: INFRA, funds: FUNDS, devices: DEVICE_GROUPS })));
 app.get("/funds", (c) => c.html(fundsPage("en", { year: c.req.query("hz_year"), cat: c.req.query("hz_cat"), aud: c.req.query("hz_aud") ?? c.req.query("aud") }, c.req.query("people") !== "0")));app.get("/:lc/funds", (c) => { const lc = String(c.req.param("lc") || "").toLowerCase(); return HOME_LOCALES.includes(lc as never) ? c.html(fundsPage(lc, { year: c.req.query("hz_year"), cat: c.req.query("hz_cat"), aud: c.req.query("hz_aud") ?? c.req.query("aud") }, c.req.query("people") !== "0")) : c.notFound(); });app.get("/api/funds.json", (c) => cachedJson(c, "funds", () => Response.json(fundsJson())));app.get("/api/fund-leaders.json", (c) => cachedJson(c, "fund-leaders", () => Response.json(leadersJson())));app.get("/api/fund-arctic-assets.json", (c) => cachedJson(c, "fund-arctic-assets", () => Response.json({ schema: "atl-fund-arctic-assets/1", entries: fundAssets() })));app.get("/api/arctic-infrastructure.json", (c) => cachedJson(c, "arctic-infrastructure", () => Response.json(arcticInfrastructureJson())));app.get("/funds/:id", (c) => { const html = fundPage(c.req.param("id")); return html ? c.html(html) : c.notFound(); });
 app.get("/api/fund-country-alpha.json", (c) => cachedJson(c, "fund-country-alpha", () => Response.json(countryAlphaJson())));app.get("/api/arctic-horizon.json", (c) => cachedJson(c, "arctic-horizon", () => Response.json(horizonJson())));
 app.get("/sitemap-funds.xml", (c) => c.body(fundsSitemap(), 200, { "content-type": "application/xml; charset=utf-8" }));
