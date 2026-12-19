@@ -200,7 +200,21 @@ export function fundsLiveMapCss(): string {
 .fm-gal-go:hover{border-color:#fde047;color:#fde047}
 .fm-gal-go:focus-visible{outline:2px solid #fde047;outline-offset:2px}
 @media (pointer:coarse){.fm-gal-go{min-height:44px}}
-@media (prefers-reduced-motion: reduce){.fm-gallery ul{scroll-behavior:auto}}`;
+@media (prefers-reduced-motion: reduce){.fm-gallery ul{scroll-behavior:auto}}
+.fm-gallery .fm-spot-status{margin:0 0 8px;font-size:11.5px;color:var(--mut)}
+.fm-gal{position:relative}
+.fm-gal-i{position:absolute;top:7px;left:9px;font:600 9px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.1em;color:#6f8aa3}
+.fm-gal.is-on{border-color:#fde047;box-shadow:0 0 0 1px #fde047 inset,0 0 20px rgba(253,224,71,.16)}
+.fm-gal.is-on .fm-gal-go{border-color:#fde047;color:#fde047}
+.fm-pop img.fm-akind{width:42px;height:42px;float:left;margin:0 9px 4px 0;border-radius:10px;background:#04121c;border:1px solid #18324d}
+.fm-pop .fm-coord{font:11px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:#8fa6bb}
+.fm-spot{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px;padding-top:8px;border-top:1px solid #18324d}
+.fm-spot button{font:inherit;font-size:11.5px;min-height:32px;padding:4px 10px;border-radius:999px;border:1px solid #18324d;background:#0d2438;color:#e6eef7;cursor:pointer}
+.fm-spot button:hover{border-color:#fde047;color:#fde047}
+.fm-spot button:focus-visible{outline:2px solid #fde047;outline-offset:2px}
+.fm-spot .fm-spot-n{margin-left:auto;font-size:11px;color:#8fa6bb}
+@media (pointer:coarse){.fm-spot button{min-height:44px}}
+@media (prefers-reduced-motion: reduce){.fm-gal.is-on{box-shadow:0 0 0 1px #fde047 inset}}`;
 }
 
 export function fundsLiveMapHtml(d: LiveData): string {
@@ -214,13 +228,15 @@ export function fundsLiveMapHtml(d: LiveData): string {
   const gallery = d.assets.length
     ? `<section class="fm-gallery" id="fm-gallery" aria-label="Mapped Arctic asset showcase">
 <h2>Asset showcase <span>${assets} mapped assets · a card flies the 3D map to its pin</span></h2>
+<p class="fm-spot-status" id="fm-spot-status" role="status">Open a card, then step with ← →</p>
 <ul>${d.assets
-        .map((a) => {
+        .map((a, i) => {
           const f = a.f ? fundById.get(a.f) : undefined;
-          return `<li class="fm-gal">
+          return `<li class="fm-gal" id="fm-gal-${i}" data-i="${i}">
+<span class="fm-gal-i" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span>
 <img src="${assetIcon(a.k || "industry", 56)}" alt="" width="56" height="56" loading="lazy">
 <div class="fm-gal-t"><b>${escH(a.n)}</b><span>${escH(a.lab || "mapped Arctic asset")}${f ? ` · <a href="${escH(f.h)}">${escH(f.n)}</a> · ${aumBn(Number(f.a) || 0)}` : ""}</span></div>
-<button type="button" class="fm-gal-go" data-la="${Number(a.la)}" data-lo="${Number(a.lo)}" data-f="${escH(a.f || "")}" data-n="${escH(a.n)}" aria-label="Fly to ${escH(a.n)} on the 3D map">3D view →</button>
+<button type="button" class="fm-gal-go" data-i="${i}" data-la="${Number(a.la)}" data-lo="${Number(a.lo)}" data-f="${escH(a.f || "")}" data-n="${escH(a.n)}" aria-label="Open asset ${i + 1} of ${assets}: ${escH(a.n)} on the 3D map">3D view →</button>
 </li>`;
         })
         .join("")}</ul>
@@ -251,7 +267,7 @@ export function fundsLiveMapHtml(d: LiveData): string {
 </div>
 <div id="fm-map" class="fm-map${mode === "fund" ? " is-fund" : ""}" role="region" tabindex="0" aria-label="Interactive Arctic map: ${d.funds.length} fund headquarters, ${people} named leaders, ${assets} mapped Arctic assets. Every pin has a popup; the static polar projection below carries the same records as text links."></div>
 
-${gallery}<p class="fm-cap">OpenFreeMap vector basemap (OpenStreetMap data) · fund circles sized by disclosed AUM, coloured by class · country bubbles aggregate headquarters until you zoom in, click one to dive · leader pins carry a public portrait where one resolved (Wikipedia/Wikimedia), a monogram badge otherwise, on a ring at their fund's published headquarters · mapped Arctic assets wear their own category badge (port, LNG, oil, city anchor...) inside a diamond, are joined to their fund by curved arcs and rise as 3D columns when the map is tilted · icon badges and 3D extrusions mark Arctic infrastructure (ports, mines, nuclear, hydro, power, industry, shipyards, rail, airports) from the atlas register, with sea lanes, the NSIDC September ice edge, sea names and today's polar-night line · hover for a readout, click for the full record · <span id="fm-count-cap">filters stay in the URL, so a view is shareable</span><span id="fm-infra-cap"></span></p>
+${gallery}<p class="fm-cap">OpenFreeMap vector basemap (OpenStreetMap data) · fund circles sized by disclosed AUM, coloured by class · country bubbles aggregate headquarters until you zoom in, click one to dive · leader pins carry a public portrait where one resolved (Wikipedia/Wikimedia), a monogram badge otherwise, on a ring at their fund's published headquarters · mapped Arctic assets wear their own category badge (port, LNG, oil, city anchor...) inside a diamond, are joined to their fund by curved arcs and rise as 3D columns when the map is tilted · icon badges and 3D extrusions mark Arctic infrastructure (ports, mines, nuclear, hydro, power, industry, shipyards, rail, airports) from the atlas register, with sea lanes, the NSIDC September ice edge, sea names and today's polar-night line · hover for a readout, click for the full record · a showcase card opens the 3D asset spotlight (← → steps, Esc closes, <code>?asset=</code> reopens) · <span id="fm-count-cap">filters stay in the URL, so a view is shareable</span><span id="fm-infra-cap"></span></p>
 </div>
 <script type="application/json" id="fm-data">${payload}</script>
 <script src="/vendor/maplibre/maplibre-gl.js"></script>
@@ -386,9 +402,75 @@ ${gallery}<p class="fm-cap">OpenFreeMap vector basemap (OpenStreetMap data) · f
   var MZ=0;
   var S={cls:'',q:'',hide:{},people:D.peopleOn!==false,assets:true,infra:true,lanes:true};
   function fundMatches(f){var peerOk=MODE!=='fund'||!focusFund||f.id===FOCUS||f.co===focusFund.co;return peerOk&&(!S.cls||f.c===S.cls)&&(!S.q||((f.n+' '+f.ci+' '+f.co).toLowerCase().indexOf(S.q)>-1));}
-  try{var US=new URLSearchParams(location.search);if(US.get('cls'))S.cls=US.get('cls');if(US.get('q'))S.q=US.get('q');if(US.get('hide'))US.get('hide').split(',').forEach(function(k){if(k)S.hide[k]=1;});}catch(e){}
-  function hiddenKinds(){return Object.keys(S.hide).filter(function(k){return S.hide[k];});}
-  function syncUrl(){try{var u=new URLSearchParams(location.search);if(S.cls)u.set('cls',S.cls);else u.delete('cls');if(S.q)u.set('q',S.q);else u.delete('q');var hk=hiddenKinds();if(hk.length)u.set('hide',hk.join(','));else u.delete('hide');history.replaceState(null,'',location.pathname+(u.toString()?'?'+u.toString():'')+location.hash);}catch(e){}}
+  var SPOT0=null;
+  try{var US=new URLSearchParams(location.search);if(US.get('cls'))S.cls=US.get('cls');if(US.get('q'))S.q=US.get('q');if(US.get('hide'))US.get('hide').split(',').forEach(function(k){if(k)S.hide[k]=1;});if(US.get('asset'))SPOT0=US.get('asset');}catch(e){}
+  function hiddenKinds(){return Object.keys(S.hide).filter(function(k){return S.hide[k];});}  /* Asset spotlight: one card, one popup, keyboard-steppable and deep-linkable
+     (?asset=<atlas id>). The map flies to the pin in 3D and the popup carries
+     prev/next, the fund's AUM and the coordinates. */
+  var GAL_I=-1;
+  function keyOf(x,i){return String((x&&x.f?x.f+':':'')+((x&&x.id)||('n'+i)));}
+  function fmtCoord(la,lo){return Math.abs(la).toFixed(2)+'\u00b0'+(la>=0?'N':'S')+' '+Math.abs(lo).toFixed(2)+'\u00b0'+(lo>=0?'E':'W');}
+  function spotIndex(pr){
+    for(var i=0;i<X.length;i++){var x=X[i];if(x.f===pr.f&&((x.id&&x.id===pr.id)||x.n===pr.n))return i;}
+    return -1;
+  }
+  function spotHtml(i){
+    var x=X[i]||{},f=byId[x.f],ic=ICONS['a:'+(x.k||'industry')]||'';
+    return '<div class="fm-pop fm-pw">'+(ic?'<img class="fm-akind" src="'+esc(ic)+'" alt="" width="42" height="42">':'')+
+      '<div><b>'+esc(x.n)+'</b><span class="fm-psub">'+esc(x.lab||'mapped Arctic asset')+(f?' \u00b7 '+esc(f.n)+' \u00b7 '+fmtAum(f.a):'')+'</span>'+
+      '<br><span class="fm-coord">'+esc(fmtCoord(Number(x.la),Number(x.lo)))+'</span>'+
+      (f?'<br><a href="'+esc(f.h)+'#assets">Open the fund registry \u2192</a>':'')+
+      '<div class="fm-spot"><button type="button" data-spot="prev" aria-label="Previous asset">\u2190 prev</button><button type="button" data-spot="next" aria-label="Next asset">next \u2192</button><span class="fm-spot-n">'+(i+1)+' / '+X.length+'</span></div></div></div>';
+  }
+  function spotStatus(i){
+    var st=document.getElementById('fm-spot-status'),x=X[i];
+    if(st)st.textContent=x?'Asset '+(i+1)+' of '+X.length+': '+x.n+' \u00b7 step with \u2190 \u2192, Esc closes':'Open a card, then step with \u2190 \u2192';
+  }
+  function openSpot(i,fly){
+    if(!X.length)return;
+    i=((i%X.length)+X.length)%X.length;
+    GAL_I=i;
+    var x=X[i],la=Number(x.la),lo=Number(x.lo);
+    Array.prototype.forEach.call(document.querySelectorAll('.fm-gal'),function(c,j){
+      c.classList.toggle('is-on',j===i);
+      if(j===i){c.setAttribute('aria-current','true');try{c.scrollIntoView({block:'nearest',inline:'center',behavior:RM?'auto':'smooth'});}catch(e){}}
+      else c.removeAttribute('aria-current');
+    });
+    if(!S.assets){S.assets=true;var tb=document.querySelector('[data-layer="assets"]');if(tb){tb.setAttribute('aria-pressed','true');tb.textContent='Assets \u00b7 on';}}
+    apply();
+    var show=function(){popup.setLngLat([lo,la]).setHTML(spotHtml(i)).addTo(map);};
+    if(!isFinite(la)||!isFinite(lo)){show();spotStatus(i);syncUrl();return;}
+    if(fly===true){
+      if(RM)map.jumpTo({center:[lo,la],zoom:Math.max(map.getZoom(),5.6),pitch:0});
+      else map.flyTo({center:[lo,la],zoom:LOW?4.6:5.6,pitch:LOW?0:55,bearing:-14,duration:1100});
+    }
+    show();spotStatus(i);syncUrl();
+  }
+  function closeSpot(){
+    GAL_I=-1;
+    Array.prototype.forEach.call(document.querySelectorAll('.fm-gal'),function(c){c.classList.remove('is-on');c.removeAttribute('aria-current');});
+    popup.remove();
+    var st=document.getElementById('fm-spot-status');
+    if(st)st.textContent='Open a card, then step with \u2190 \u2192';
+    syncUrl();
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target&&e.target.closest?e.target.closest('[data-spot]'):null;
+    if(!b)return;
+    var k=b.getAttribute('data-spot');
+    if(k==='prev')openSpot(GAL_I-1,true);
+    else if(k==='next')openSpot(GAL_I+1,true);
+    else if(k==='close')closeSpot();
+  });
+  document.addEventListener('keydown',function(e){
+    if(GAL_I<0)return;
+    var tg=(e.target&&e.target.tagName)||'';
+    if(/^(INPUT|TEXTAREA|SELECT)$/.test(tg))return;
+    if(e.key==='ArrowRight'){e.preventDefault();openSpot(GAL_I+1,true);}
+    else if(e.key==='ArrowLeft'){e.preventDefault();openSpot(GAL_I-1,true);}
+    else if(e.key==='Escape'){e.preventDefault();closeSpot();}
+  });
+  function syncUrl(){try{var u=new URLSearchParams(location.search);if(S.cls)u.set('cls',S.cls);else u.delete('cls');if(S.q)u.set('q',S.q);else u.delete('q');var hk=hiddenKinds();if(hk.length)u.set('hide',hk.join(','));else u.delete('hide');if(GAL_I>=0&&X[GAL_I])u.set('asset',keyOf(X[GAL_I],GAL_I));else u.delete('asset');history.replaceState(null,'',location.pathname+(u.toString()?'?'+u.toString():'')+location.hash);}catch(e){}}
   function fundFilter(){
     var a=[];
     if(MODE==='fund'&&focusFund)a.push(['any',['==',['get','id'],FOCUS],['==',['get','co'],focusFund.co]]);
@@ -533,6 +615,7 @@ ${gallery}<p class="fm-cap">OpenFreeMap vector basemap (OpenStreetMap data) · f
     READY=true;
     loadFaces();
     apply();bindHover();
+    if(SPOT0!==null){for(var s0=0;s0<X.length;s0++){if(keyOf(X[s0],s0)===SPOT0){openSpot(s0,true);break;}}}
     map.on('zoomend',rebuildPeople);
     loadIcons(function(){loadInfra();});
   }
@@ -571,7 +654,7 @@ ${gallery}<p class="fm-cap">OpenFreeMap vector basemap (OpenStreetMap data) · f
       return;
     }
     if(id==='fm-p-ini'||id==='fm-p-name'||id==='fm-p-bg'||id==='fm-p-face'){personPopup(pr,ll);return;}
-    if(id==='fm-assets'||id==='fm-assets-l'||id==='fm-assets-3d'){var f2=byId[pr.f];if(f2)popup.setLngLat(ll).setHTML('<div class="fm-pop fm-pw">'+(pr.b?'<img class="fm-brand" src="'+esc(pr.b)+'" alt="" width="44" height="44" loading="lazy">':'')+'<div><b>'+esc(pr.n)+'</b><span class="fm-psub">'+esc(pr.lab||'mapped Arctic asset')+' · '+esc(f2.n)+'</span><br><a href="'+esc(f2.h)+'#assets">Open the asset registry →</a></div></div>').addTo(map);return;}
+    if(id==='fm-assets'||id==='fm-assets-l'||id==='fm-assets-3d'){var si=spotIndex(pr);if(si>=0){openSpot(si,false);return;}var f2=byId[pr.f];if(f2)popup.setLngLat(ll).setHTML('<div class="fm-pop fm-pw">'+(pr.b?'<img class="fm-brand" src="'+esc(pr.b)+'" alt="" width="44" height="44" loading="lazy">':'')+'<div><b>'+esc(pr.n)+'</b><span class="fm-psub">'+esc(pr.lab||'mapped Arctic asset')+' · '+esc(f2.n)+'</span><br><a href="'+esc(f2.h)+'#assets">Open the asset registry →</a></div></div>').addTo(map);return;}
     if(id==='fm-infra'){infraPopup(pr,ll);return;}
     if(id==='fm-towers'){var t=byId[pr.id];if(t)fundPopup(t,e.lngLat);return;}
     if(id==='fm-lanes'){popup.setLngLat(e.lngLat).setHTML('<div class="fm-pop"><b>'+esc(pr.n)+'</b><span class="fm-psub">Arctic sea lane · atlas route geometry</span></div>').addTo(map);return;}
@@ -678,36 +761,15 @@ ${gallery}<p class="fm-cap">OpenFreeMap vector basemap (OpenStreetMap data) · f
     b.addEventListener('click',function(){var k=b.getAttribute('data-layer');if(k in S){S[k]=!S[k];b.setAttribute('aria-pressed',S[k]?'true':'false');apply();}});
   });  // Asset showcase: one card per mapped asset; the button flies the 3D map to
   // its pin (turning the asset layer back on if it was off) and opens its record.
-  Array.prototype.forEach.call(document.querySelectorAll('.fm-gal-go'),function(b){
-    b.addEventListener('click',function(){
-      var la=Number(b.getAttribute('data-la')),lo=Number(b.getAttribute('data-lo'));
-      if(!isFinite(la)||!isFinite(lo))return;
-      if(!S.assets){S.assets=true;var tb=document.querySelector('[data-layer="assets"]');if(tb)tb.setAttribute('aria-pressed','true');apply();}
-      var done=function(){
-        var f=byId[b.getAttribute('data-f')],n=b.getAttribute('data-n');
-        popup.setLngLat([lo,la]).setHTML('<div class="fm-pop"><b>'+esc(n)+'</b><span class="fm-psub">'+(f?esc(f.n):'mapped Arctic asset')+'</span><br><a href="'+(f?esc(f.h)+'#assets':'/funds')+'">Open the asset registry \u2192</a></div>').addTo(map);
-      };
-      if(RM){map.jumpTo({center:[lo,la],zoom:5.6,pitch:0});done();}
-      else{map.flyTo({center:[lo,la],zoom:LOW?4.6:5.6,pitch:55,duration:1100});map.once('moveend',done);}
-    });
-  });
+
   function syncTilt(){var on=map.getPitch()>8;var tb=document.querySelector('[data-fm="tilt"]');if(tb){tb.setAttribute('aria-pressed',on?'true':'false');tb.textContent=on?'3D · on':'3D · off';}tiltLayers(on);}
   map.on('pitchend',syncTilt);
   if(MODE==='fund'&&focusFund){map.jumpTo({center:[focusFund.lo,focusFund.la],zoom:LOW?3.4:4.2,pitch:LOW?0:44,bearing:-12});}
   else{map.jumpTo({center:[10,67.5],zoom:LOW?1.7:2.15,pitch:LOW?0:44,bearing:-6});}
+  // Asset showcase: one card per mapped asset; a card opens the spotlight --
+  // the 3D map flies to its pin, the popup steps prev/next, ?asset= reopens it.
   Array.prototype.forEach.call(document.querySelectorAll('.fm-gal-go'),function(b){
-    b.addEventListener('click',function(){
-      var la=Number(b.getAttribute('data-la')),lo=Number(b.getAttribute('data-lo'));
-      if(!isFinite(la)||!isFinite(lo))return;
-      if(!S.assets){S.assets=true;var tb=document.querySelector('[data-layer="assets"]');if(tb){tb.setAttribute('aria-pressed','true');tb.textContent='Assets \u00b7 on';}}
-      apply();
-      map.flyTo({center:[lo,la],zoom:5.6,pitch:RM?0:55,bearing:-14,duration:RM?0:1100});
-      map.once('moveend',function(){
-        var f=byId[b.getAttribute('data-f')];
-        var html='<div class="fm-pop fm-pw"><div><b>'+esc(b.getAttribute('data-n'))+'</b><span class="fm-psub">'+(f?esc(f.n)+' \u00b7 '+fmtAum(f.a):'mapped Arctic asset')+'</span><br><a href="'+(f?esc(f.h)+'#assets':'/funds')+'">Open the asset registry \u2192</a></div></div>';
-        popup.setLngLat([lo,la]).setHTML(html).addTo(map);
-      });
-    });
+    b.addEventListener('click',function(){openSpot(Number(b.getAttribute('data-i'))||0,true);});
   });
   syncTilt();
 })();

@@ -97,6 +97,24 @@ describe("funds live map", () => {
     expect(html).toContain("map.flyTo");
     expect(html).toContain("fm-gallery ul{scroll-behavior:auto}");
   });
+  test("the showcase opens one steppable spotlight, deep-linkable by ?asset=", () => {
+    const html = fundsPage("en");
+    const d = payload(html);
+    // exactly one wiring loop: a second click listener would fly twice and stack popups
+    expect((html.match(/querySelectorAll\('\.fm-gal-go'\)/g) || []).length).toBe(1);
+    expect(html).toContain('id="fm-spot-status"');
+    expect(html).toContain('role="status"');
+    expect(html).toContain('data-spot="prev"');
+    expect(html).toContain('data-spot="next"');
+    expect(html).toContain("e.key==='ArrowRight'");
+    expect(html).toContain("e.key==='ArrowLeft'");
+    expect(html).toContain("e.key==='Escape'");
+    expect(html).toContain("US.get('asset')");
+    expect(html).toContain("u.set('asset'");
+    expect(html).toContain("function openSpot");
+    expect(html).toContain("function spotIndex");
+    for (let i = 0; i < d.assets.length; i++) expect(html).toContain(`id="fm-gal-${i}" data-i="${i}"`);
+  });
   test("every locale edition carries the live map", () => {
     for (const l of ["en", "ru", "ja", "ar", "nn"] as const) {
       const html = fundsPage(l);
