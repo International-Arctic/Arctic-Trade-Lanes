@@ -361,6 +361,16 @@ function contributeBlock(): string {
       <a class="btn" href="${GH}/blob/main/dataset/arctic_pension_sovereign_funds.csv" rel="noopener" target="_blank">Fund dataset (CSV)</a>
       <a class="btn" href="${GH}/blob/main/data/fund-arctic-assets.json" rel="noopener" target="_blank">Asset registry (JSON)</a>
       <a class="btn" href="/contribute">All contribution paths</a>
+      <a class="btn" href="/partners">Partner with ATL</a>
+      <a class="btn" href="/fx">FX desk · 28 editions</a>
+    </div>
+    <h3 style="margin:16px 0 6px;font-size:16px">Funds, family offices and partners</h3>
+    <p>Institutional licensing, co-published dossiers and the x402 rail for funds, family offices and Arctic operators: the partner sprint runs 2026-2036 with do-follow interlinks, reviews, traffic and joint pages. Reads in your own currency on the <a href="/fx">FX desk</a>, and the same capital in 3D on the <a href="/funds-3d">Arctic infrastructure globe</a>.</p>
+    <div class="row">
+      <a class="btn" href="/partners">Partner sprint 2026-2036</a>
+      <a class="btn" href="/x402/pay">x402 route intel</a>
+      <a class="btn" href="/fx">FX desk</a>
+      <a class="btn" href="/funds-3d">3D Arctic globe</a>
     </div>
   </section>`;
 }

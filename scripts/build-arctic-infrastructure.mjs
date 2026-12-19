@@ -5,7 +5,12 @@
  *
  * Output: data/arctic-infrastructure.json
  *   { schema, as_of, source, counts, entries:[{id,n,cat,co,la,lo,href,rank,t}],
- *     lanes:[{n,co}], ice:{parts,source} }
+ *     lanes:[{n,co}], ice:{parts,source},
+ *     fleet:[{k,n,co,la,lo,t,href}], cities:[{n,co,la,lo,pop,href}] }
+ *
+ * `fleet` (icebreakers + tankers) and `cities` are the rest of the main atlas
+ * map's layers, so the funds map can carry the same picture without fetching
+ * the 2.4 MB atlas GeoJSON on a phone.
  *
  * Every row is an existing public atlas record; nothing is invented. The
  * category is a display class derived from the row's own `type` text, and
@@ -84,6 +89,43 @@ for (const f of atlas.features || []) {
 }
 entries.sort((a, b) => b.rank - a.rank || a.cat.localeCompare(b.cat) || a.id.localeCompare(b.id));
 
+const FLEET_LAYERS = { icebreakers: "icebreaker", tankers: "tanker" };
+const fleet = [];
+const cities = [];
+for (const f of atlas.features || []) {
+  const p = f.properties || {};
+  const layer = String(p.layer || "");
+  const kind = FLEET_LAYERS[layer];
+  if (!kind && layer !== "cities") continue;
+  const pt = pointOf(f);
+  if (!pt || !Number.isFinite(pt[0]) || !Number.isFinite(pt[1])) continue;
+  const id = String(p.id || `${layer}-${fleet.length + cities.length}`);
+  const name = String(p.name || id).replace(/\s+/g, " ").trim();
+  const n = name.length > 80 ? name.slice(0, 77) + "…" : name;
+  if (kind) {
+    fleet.push({
+      k: kind,
+      n,
+      co: String(p.iso2 || p.country || "").slice(0, 3),
+      la: r4(pt[1]),
+      lo: r4(pt[0]),
+      t: String(p.cargo || p.ice_class || p.operator || layer).replace(/\s+/g, " ").trim().slice(0, 60),
+      href: `/arctic-economic-atlas?layers=${layer}&sel=${encodeURIComponent(id)}`,
+    });
+  } else {
+    cities.push({
+      n,
+      co: String(p.iso2 || p.country || "").slice(0, 3),
+      la: r4(pt[1]),
+      lo: r4(pt[0]),
+      pop: Number(p.population) || 0,
+      href: `/arctic-economic-atlas?layers=cities&sel=${encodeURIComponent(id)}`,
+    });
+  }
+}
+fleet.sort((a, b) => a.k.localeCompare(b.k) || a.n.localeCompare(b.n));
+cities.sort((a, b) => b.pop - a.pop || a.n.localeCompare(b.n));
+
 const lanes = (atlas.features || [])
   .filter((f) => f.properties?.layer === "lanes" && f.geometry?.type === "LineString")
   .map((f) => ({ n: String(f.properties.name || "Arctic lane"), co: f.geometry.coordinates.map(([lo, la]) => [r4(lo), r4(la)]) }));
@@ -92,13 +134,17 @@ const counts = {};
 for (const e of entries) counts[e.cat] = (counts[e.cat] || 0) + 1;
 
 const payload = {
-  schema: "atl-arctic-infrastructure/1",
-  as_of: "2026-12-18",
-  source: "Arctic Trade Lanes atlas (atlas.wgs84.geojson: ports, industry, shipyards, rail, airports, rescue) + NSIDC Sea Ice Index v4.0 September median (public/atlas/arctic-ice-sept-median.json)",
+  schema: "atl-arctic-infrastructure/2",
+  as_of: "2026-12-19",
+  source: "Arctic Trade Lanes atlas (atlas.wgs84.geojson: ports, industry, shipyards, rail, airports, rescue, icebreakers, tankers, cities) + NSIDC Sea Ice Index v4.0 September median (public/atlas/arctic-ice-sept-median.json)",
   counts,
   entries,
   lanes,
   ice: { parts: ice.parts, source: ice.source, citation: ice.citation },
+  fleet_counts: { icebreaker: fleet.filter((r) => r.k === "icebreaker").length, tanker: fleet.filter((r) => r.k === "tanker").length },
+  atlas_counts: { icebreakers: fleet.filter((r) => r.k === "icebreaker").length, tankers: fleet.filter((r) => r.k === "tanker").length, cities: cities.length },
+  fleet,
+  cities,
 };
 
 const text = JSON.stringify(payload);
@@ -109,4 +155,4 @@ if (process.argv.includes("--check")) {
   process.exit(same ? 0 : 1);
 }
 writeFileSync(OUT, text);
-console.log(`wrote data/arctic-infrastructure.json: ${entries.length} entries ${JSON.stringify(counts)} · ${lanes.length} lanes · ice ${ice.parts.length} parts · ${(text.length / 1024).toFixed(0)} KB`);
+console.log(`wrote data/arctic-infrastructure.json: ${entries.length} entries ${JSON.stringify(counts)} · ${lanes.length} lanes · ice ${ice.parts.length} parts · fleet ${fleet.length} · cities ${cities.length} · ${(text.length / 1024).toFixed(0)} KB`);

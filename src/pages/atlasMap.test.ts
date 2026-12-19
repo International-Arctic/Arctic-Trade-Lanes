@@ -57,4 +57,14 @@ describe("atlas asset map", () => {
       expect(html).toContain(`data-layer="${layer}"`);
     }
   });
+
+  test("the page carries the 3D capital/infrastructure tower toggle", async () => {
+    const html = await atlasMapPage().text();
+    expect(html).toContain('id="t3d"');
+    expect(html).toContain("type: 'fill-extrusion'");
+    expect(html).toContain("'fill-extrusion-height':['get','h']".replace(/:/g, ": ").replace(/,/g, ", "));
+    expect(html).toContain("a.l === 'funds'");
+    expect(html).toContain("AUM (USD bn)");
+    expect(html).toContain("s3.setData(extrudeFC())");
+  });
 });

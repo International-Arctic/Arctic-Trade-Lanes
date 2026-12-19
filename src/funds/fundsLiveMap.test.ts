@@ -115,6 +115,18 @@ describe("funds live map", () => {
     expect(html).toContain("function spotIndex");
     for (let i = 0; i < d.assets.length; i++) expect(html).toContain(`id="fm-gal-${i}" data-i="${i}"`);
   });
+  test("the map bar carries the atlas fleet, cities and the $1T capital ring", () => {
+    const html = fundsPage("en");
+    expect(html).toContain('data-layer="fleet"');
+    expect(html).toContain('data-layer="cities"');
+    expect(html).toContain("INFRA.fleet");
+    expect(html).toContain("INFRA.cities");
+    expect(html).toContain("id:'fm-trillion'");
+    expect(html).toContain("$1T+");
+    // 8 of the 48 funds disclose $1T or more; the legend and the ring agree
+    expect((html.match(/\$1T\+ 8/) || []).length).toBe(1);
+    expect(html).toContain("disclosed AUM");
+  });
   test("every locale edition carries the live map", () => {
     for (const l of ["en", "ru", "ja", "ar", "nn"] as const) {
       const html = fundsPage(l);

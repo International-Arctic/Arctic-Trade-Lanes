@@ -410,6 +410,7 @@ footer a{color:#7fa4b8;text-decoration:none}
 <div class="bar" role="toolbar" aria-label="Asset filters">
   <button type="button" class="chip act" id="allBtn">All</button>
   <button type="button" class="chip act" id="noneBtn">None</button>
+  <button type="button" class="chip act" id="t3d" aria-pressed="false"><span aria-hidden="true">▮</span>3D towers</button>
   ${chips}
   <span class="sp"></span>
   <label class="srch" for="q"><span aria-hidden="true">⌕</span><input id="q" type="search" placeholder="Search name, country, operator" autocomplete="off" spellcheck="false"></label>
@@ -458,6 +459,7 @@ const CLIENT = String.raw`
   var active = {};
   Object.keys(CFG).forEach(function(k){ active[k] = !!CFG[k].on; });
   var q = '', selected = null;
+  var T3D = false;
 
   var map = new maplibregl.Map({
     container: 'map',
@@ -554,6 +556,30 @@ const CLIENT = String.raw`
     return e;
   }
 
+  function aumOf(a){
+    var v = a.p && a.p['AUM (USD bn)'];
+    var n = parseFloat(String(v == null ? '' : v).replace(/[^0-9.]/g, ''));
+    return isFinite(n) ? n : 0;
+  }
+  /* 3D towers: capital scales with disclosed AUM, infrastructure with a fixed
+     height per class. Same filtered rows as the pin map, so the extrusion can
+     never show an asset the chips have hidden. */
+  function extrudeFC(){
+    var feats = [];
+    ASSETS.forEach(function(a){
+      if (!active[a.l] || !matchQ(a)) return;
+      var h = 0, r = 0;
+      if (a.l === 'funds') { h = 180 + 30 * Math.sqrt(aumOf(a) || 1); r = 0.05; }
+      else if (a.l === 'ports') { h = 260; r = 0.02; }
+      else if (a.l === 'industry') { h = 210; r = 0.02; }
+      else if (a.l === 'shipyards') { h = 180; r = 0.02; }
+      else return;
+      feats.push({ type: 'Feature', properties: { l: a.l, h: h, col: (CFG[a.l] && CFG[a.l].color) || '#9fe8ff' },
+        geometry: { type: 'Polygon', coordinates: [[ [a.lo - r, a.la - r], [a.lo + r, a.la - r], [a.lo + r, a.la + r], [a.lo - r, a.la + r], [a.lo - r, a.la - r] ]] } });
+    });
+    return { type: 'FeatureCollection', features: feats };
+  }
+
   function addLayerSafe(def){
     try { if (!map.getLayer(def.id)) map.addLayer(def); } catch(e){ console.warn('layer', def.id, e && e.message); }
   }
@@ -580,6 +606,15 @@ const CLIENT = String.raw`
       'line-color': ['match', ['get', 'dif'], 'easy', '#38bdf8', 'moderate', '#fbbf24', 'hard', '#fb7185', 'extreme', '#ef4444', '#38bdf8'],
       'line-width': ['interpolate', ['linear'], ['zoom'], 0, 1, 4, 1.6, 8, 2.4],
       'line-opacity': 0.55
+    } });
+
+    addSourceSafe('atl-3d', { type: 'geojson', data: extrudeFC() });
+    addLayerSafe({ id: 'atl-3d', type: 'fill-extrusion', source: 'atl-3d', layout: { visibility: 'none' }, paint: {
+      'fill-extrusion-color': ['get', 'col'],
+      'fill-extrusion-height': ['get', 'h'],
+      'fill-extrusion-base': 0,
+      'fill-extrusion-opacity': 0.72,
+      'fill-extrusion-vertical-gradient': true
     } });
 
     GROUPS.forEach(function(g){
@@ -725,6 +760,8 @@ const CLIENT = String.raw`
       var src = map.getSource('src-' + g);
       if (src) src.setData(fc(rowsFor(g)));
     });
+    var s3 = map.getSource('atl-3d');
+    if (s3) s3.setData(extrudeFC());
     try { map.setLayoutProperty('atl-lanes-line', 'visibility', active.lanes ? 'visible' : 'none'); } catch(_) {}
     try { map.setLayoutProperty('atl-lanes-glow', 'visibility', active.lanes ? 'visible' : 'none'); } catch(_) {}
     updateMeta();
@@ -751,6 +788,15 @@ const CLIENT = String.raw`
     qi.addEventListener('input', function(){
       clearTimeout(t);
       t = setTimeout(function(){ q = qi.value.trim().toLowerCase(); refresh(); syncURL(); }, 120);
+    });
+    var t3 = document.getElementById('t3d');
+    if (t3) t3.addEventListener('click', function(){
+      T3D = !T3D;
+      t3.setAttribute('aria-pressed', String(T3D));
+      try { map.setLayoutProperty('atl-3d', 'visibility', T3D ? 'visible' : 'none'); } catch(_) {}
+      var opts = { pitch: T3D ? 50 : 0, duration: RM ? 0 : 600 };
+      if (T3D && map.getZoom() < 2.4) { opts.zoom = 2.4; opts.center = [20, 66]; }
+      if (RM) map.jumpTo(opts); else map.easeTo(opts);
     });
     document.getElementById('emptyReset').addEventListener('click', function(){
       Object.keys(active).forEach(function(k){ active[k] = CFG[k].on; });
