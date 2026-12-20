@@ -875,4 +875,10 @@
   <url><loc>https://arctictradelanes.com/dp-world</loc><lastmod>2026-12-12</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://arctictradelanes.com/partners</loc><lastmod>2026-12-18</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://arctictradelanes.com/partners/regolith</loc><lastmod>2026-12-18</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+    <url>
+    <loc>https://arctictradelanes.com/conductor</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arctictradelanes.com/conductor"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arctictradelanes.com/conductor"/>
+</url>
 </urlset>

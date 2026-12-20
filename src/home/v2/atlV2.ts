@@ -9,6 +9,7 @@ import { existsSync, readFileSync, statSync } from "node:fs";
 import { DEF_CUR, SW_CUR } from "../currency";
 import { LOCALE_NAMES } from "../homeExtras";
 import { regolithPartnerHeader, regolithSpaBootstrap, regolithPartnerStrip } from "./regolithPartner";
+import { siteNav, siteNavCss } from "../../platform/siteNav";
 
 type Dict = Record<string, string>;
 const ROOT = new URL("../../../", import.meta.url);
@@ -126,18 +127,20 @@ dl.kv{display:grid;grid-template-columns:minmax(110px,38%) minmax(0,1fr);gap:6px
 .ex-cur{margin:26px 0}.ex-lad{list-style:none;padding:0;margin:10px 0}.ex-lad li{display:flex;gap:10px;justify-content:space-between;align-items:baseline;border-bottom:1px dashed #1f2d44;padding:7px 0;flex-wrap:wrap}.ex-lad b{white-space:nowrap}.fxn{color:#fde047;font-variant-numeric:tabular-nums}
 .ex-faq h3{margin:16px 0 4px;font-size:15px}.ex-faq p{margin:0;color:#9fb0c6}
 .v2skip{position:absolute;left:8px;top:-60px;z-index:50;background:#fde047;color:#07121f;font-weight:700;padding:10px 16px;border-radius:0 0 10px 0;transition:top .15s ease}.v2skip:focus{top:0;text-decoration:none}
-header.v2h .v2nav{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;font-size:14px}header.v2h .v2nav a{color:#e5edf7}header.v2h .v2nav a[aria-current]{color:#fde047;text-decoration:underline;text-underline-offset:4px}
+header.v2h{position:sticky;top:0;z-index:60;border-bottom:1px solid #1f2d44;background:rgba(10,20,35,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}header.v2h::after{content:"";display:block;height:1px;background:linear-gradient(90deg,transparent,#22d3ee 18%,#a78bfa 50%,#34d399 82%,transparent);opacity:.55}
+.atl-nav .atl-nav-t{color:#e5edf7}
 footer.v2f .v2f-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px 28px;padding:2px 0 16px}
 .v2f-grid h2{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#7cc8ff;margin:0 0 6px;border:0;padding:0}
 .v2f-grid ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}.v2f-grid a{color:#e5edf7;font-size:13.5px}.v2f-grid a:hover{color:#22d3ee}
 .v2f-note{margin:18px 0 0;font-size:12.5px;color:#9fb0c6}
-@media (max-width:600px){header.v2h .w{padding:10px 12px;gap:8px}header.v2h .v2nav{width:100%;flex-wrap:nowrap;overflow-x:auto;gap:4px 16px;padding-bottom:2px;-webkit-overflow-scrolling:touch;scrollbar-width:none}header.v2h .v2nav::-webkit-scrollbar{display:none}header.v2h .v2nav a{white-space:nowrap;min-height:40px;display:inline-flex;align-items:center}footer.v2f{padding:16px 0 32px}footer.v2f .v2f-grid{gap:14px 18px}}
-@media (max-width:820px){input,select,textarea{font-size:16px!important}}`;
+@media (max-width:600px){header.v2h .w{padding:10px 12px;gap:8px}footer.v2f{padding:16px 0 32px}footer.v2f .v2f-grid{gap:14px 18px}}
+@media (max-width:820px){input,select,textarea{font-size:16px!important}}
+::selection{background:rgba(34,211,238,.28);color:#fff}
+:focus-visible{outline:2px solid #22d3ee;outline-offset:2px;border-radius:4px}
+.card{transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease}.card:hover{border-color:#2b4a66;box-shadow:0 10px 30px rgba(0,0,0,.28)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+${siteNavCss()}`;
 
-function curNav(path: string, href: string): string {
-  const p = String(path || "/").split("?")[0];
-  return p === href || (href !== "/" && p.startsWith(href + "/")) ? ' aria-current="page"' : "";
-}
 function flagStrip(lang: string, current = ""): string {
   const t = tr(lang);
   const li = (iso: string) => `<li><a href="${pre(lang)}/country/${iso}" hreflang="${lang}"${iso === current ? ' aria-current="page"' : ""}><span class="fl" aria-hidden="true">${flag(iso === "gl" ? "gl" : iso)}</span><span>${esc(countryName(iso, lang))}</span></a></li>`;
@@ -173,7 +176,7 @@ ${col(h[2], [[`${p}/space`, "Space"], [`${p}/edge`, "Edge"], [`${p}/sovereign-ai
 </div>`;
 }
 
-export function shell(lang: string, o: { title: string; desc: string; path: string; body: string; ld: unknown[]; noindex?: boolean }): string {
+export function shell(lang: string, o: { title: string; desc: string; path: string; body: string; ld: unknown[]; noindex?: boolean; hreflang?: "all" | "en"; extraCss?: string }): string {
   const t = tr(lang);
   const dir = RTL.has(lang) ? "rtl" : "ltr";
   const canonical = `${SITE}${pre(lang)}${o.path}`;
@@ -182,14 +185,14 @@ export function shell(lang: string, o: { title: string; desc: string; path: stri
 <title>${esc(o.title)}</title><meta name="description" content="${esc(o.desc)}">
 ${o.noindex ? '<meta name="robots" content="noindex,follow">' : '<meta name="robots" content="index,follow,max-image-preview:large">'}
 <link rel="canonical" href="${canonical}">
-${hreflangs(o.path)}
+${o.hreflang === "en" ? `<link rel="alternate" hreflang="en" href="${SITE}${o.path}">\n<link rel="alternate" hreflang="x-default" href="${SITE}${o.path}">` : hreflangs(o.path)}
 <meta property="og:type" content="website"><meta property="og:site_name" content="Arctic Trade Lanes"><meta property="og:title" content="${esc(o.title)}"><meta property="og:description" content="${esc(o.desc)}"><meta property="og:url" content="${canonical}"><meta property="og:image" content="${SITE}/og/funds/v2-default.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Arctic Trade Lanes: Arctic capital, trade lanes and the people behind them"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@alexdolbun"><meta name="twitter:image" content="${SITE}/og/funds/v2-default.png">
 ${verifyMeta()}<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<style>${PAGE_CSS}</style><link rel="stylesheet" href="/atl-regolith-partner.css?v=20261218b">
+<style>${PAGE_CSS}${o.extraCss || ""}</style><link rel="stylesheet" href="/atl-regolith-partner.css?v=20261218b">
 <script type="application/ld+json">${JSON.stringify(o.ld.length === 1 ? o.ld[0] : { "@context": "https://schema.org", "@graph": o.ld }).replace(/</g, "\\u003c")}</script>
 </head><body>
 <a class="v2skip" href="#main">${esc(SKIP_LBL[lang] || SKIP_LBL.en)}</a>
-<header class="v2h"><div class="w"><a class="v2brand" href="${pre(lang) || "/"}"><b>Arctic Trade Lanes</b></a><nav class="v2nav" aria-label="Sections"><a href="${pre(lang)}/companies"${curNav(o.path, "/companies")}>${esc(t.co_index_title)}</a><a href="${pre(lang)}/funds"${curNav(o.path, "/funds")}>Funds</a><a href="${pre(lang)}/fx"${curNav(o.path, "/fx")}>FX</a><a href="${pre(lang)}/explore"${curNav(o.path, "/explore")}>${esc(t.ex_nav)}</a></nav>${regolithPartnerHeader(lang)}</div></header>
+<header class="v2h"><div class="w"><a class="v2brand" href="${pre(lang) || "/"}" aria-label="Arctic Trade Lanes home"><b>Arctic Trade Lanes</b></a>${siteNav(lang, o.path)}${regolithPartnerHeader(lang)}</div></header>
 <main class="w" id="main">${o.body}</main>
 <footer class="v2f"><div class="w">${footerMenu(lang)}<div class="v2fl"><p class="v2flt">${esc(t.flags_title)}</p>${flagStrip(lang)}</div><p class="v2f-note">${esc(t.co_note)} <a href="${GH}/data/arctic-brands/README.md" rel="noopener">GitHub</a> · <a href="#main">Top</a></p><p class="v2f-note">AI stack: SubQ.ai Savant 1.4 · Zo Computer</p></div></footer>
 </body></html>`;
@@ -342,6 +345,7 @@ export const EXPLORE_GROUPS: ExGroup[] = [
   ] },
   { id: "agents", k: "ex_g_agents", items: [
     { h: "/agents", t: "Agent invitation", d: "Discovery endpoints, earn paths, quickstart snippets and the monitored registry of agentic OSS projects." },
+    { h: "/conductor", t: "Swarm conductor", d: "The platform control deck: six lanes, the swarm registry, the problem board, the payment ladder and an explicit autonomy boundary." },
     { h: "/join", l: "all", t: "Join", d: "What you can run and what you can earn - contributor and partner onboarding." },
     { h: "/contribute", l: "all", t: "Contribute", d: "Send a field note, tip or correction; approved notes publish to the open field-notes feed." },
     { h: "/api/edge/pool/contract.json", t: "Contribution contract", d: "Every channel, task kind, credit and limit as a machine-readable contract." },

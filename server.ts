@@ -50,7 +50,7 @@ import { atlasMapPage } from "./src/pages/atlasMap";
 import { publicAssetsPage } from "./src/public-assets/publicAssetsPage";
 import { arcticPublicAssetsCsv, arcticPublicAssetsGeoJSON, arcticPublicAssetsSchema, publicAssetsJson } from "./src/public-assets/register";
 import { arcticUniversitiesCsv, arcticUniversitiesGeoJSON, arcticUniversitiesJson, arcticUniversitiesPage, arcticUniversitiesSchema } from "./src/pages/arcticUniversities";
-import { challengeSolutionsJson, communityChallenges, communityChallengesGeoJSON, communityChallengesJson, communityChallengesPage } from "./src/pages/arcticCommunityChallenges";
+import { challengeSolutionsJson, communityChallenges, communityChallengesGeoJSON, communityChallengesJson, communityChallengesPage } from "./src/pages/arcticCommunityChallenges";import { conductorJson, conductorPage } from "./src/pages/conductor";
 import { DEVICE_GROUPS, FUNDS, GROUPS, INFRA, page3d } from "./src/pages/infrastructure3d";import { arcticInfrastructureJson, fundAssets, fundPage, fundsJson, fundsPage, fundsSitemap } from "./src/pages/fundsMap";import { leadersJson } from "./src/funds/leaders";import { countryAlphaJson } from "./src/funds/countryAlpha";import { horizonJson } from "./src/horizon/horizon";
 import { joinPage, joinSitemap, JOIN_LOCALES } from "./src/pages/join";
 import { contributePage, contributeSitemap } from "./src/pages/contribute";
@@ -344,7 +344,7 @@ app.get("/api/arctic-universities.geojson", (c) => cachedJson(c, "arctic-univers
 app.get("/api/arctic-universities.csv", (c) => c.body(arcticUniversitiesCsv(), 200, { "content-type": "text/csv; charset=utf-8", "cache-control": "public, max-age=3600", "access-control-allow-origin": "*" }));
 app.get("/api/schemas/arctic-universities.schema.json", (c) => cachedJson(c, "arctic-universities-schema", () => Response.json(arcticUniversitiesSchema())));
 // COMMUNITY-CHALLENGES-20261219: the hard open problems behind the universities register, with the computed solutions.
-app.get("/arctic-challenges", () => communityChallengesPage());
+app.get("/arctic-challenges", () => communityChallengesPage());app.get("/conductor", (c) => c.html(conductorPage()));app.get("/api/conductor.json", (c) => cachedJson(c, "conductor", () => conductorJson()));
 app.get("/api/arctic-community-challenges.json", (c) => cachedJson(c, "arctic-community-challenges", () => Response.json(communityChallengesJson())));
 app.get("/api/arctic-community-challenges.geojson", (c) => cachedJson(c, "arctic-community-challenges-geojson", () => Response.json(communityChallengesGeoJSON())));
 app.get("/api/arctic-challenge-solutions.json", (c) => cachedJson(c, "arctic-challenge-solutions", () => Response.json(challengeSolutionsJson())));

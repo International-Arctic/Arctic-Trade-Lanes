@@ -422,11 +422,11 @@
         "name": "SISA Pension",
         "country": "Greenland",
         "city": "Nuuk",
-        "lat": 64.1814,
-        "lon": -51.6941,
+        "lat": 64.183146,
+        "lon": -51.720718,
         "type": "Pension fund",
         "aum_bn": 1.3,
-        "km": 0
+        "km": 1.3
       },
       "funds_same_country": [
         {
@@ -434,33 +434,33 @@
           "name": "PFA Pension",
           "country": "Denmark",
           "city": "Copenhagen",
-          "lat": 55.6761,
-          "lon": 12.5683,
+          "lat": 55.708655,
+          "lon": 12.591288,
           "type": "Pension fund",
           "aum_bn": 139,
-          "km": 3533.9
+          "km": 3532.6
         },
         {
           "id": "ARC-FUND-022",
           "name": "ATP (Arbejdsmarkedets Tillaegspension)",
           "country": "Denmark",
           "city": "Hillerod",
-          "lat": 55.9279,
-          "lon": 12.3008,
+          "lat": 55.9313255,
+          "lon": 12.29196,
           "type": "Statutory pension",
           "aum_bn": 113,
-          "km": 3502.8
+          "km": 3502.1
         },
         {
           "id": "ARC-FUND-024",
           "name": "SISA Pension",
           "country": "Greenland",
           "city": "Nuuk",
-          "lat": 64.1814,
-          "lon": -51.6941,
+          "lat": 64.183146,
+          "lon": -51.720718,
           "type": "Pension fund",
           "aum_bn": 1.3,
-          "km": 0
+          "km": 1.3
         }
       ],
       "funds_within_1500km": {
@@ -518,11 +518,11 @@
         "name": "Keva",
         "country": "Finland",
         "city": "Helsinki",
-        "lat": 60.1699,
-        "lon": 24.9384,
+        "lat": 60.174766,
+        "lon": 24.9512732,
         "type": "Public pension",
         "aum_bn": 93,
-        "km": 618.3
+        "km": 617.9
       },
       "funds_same_country": [
         {
@@ -530,44 +530,44 @@
           "name": "AP7 (Sjalte AP-fonden)",
           "country": "Sweden",
           "city": "Stockholm",
-          "lat": 59.3293,
-          "lon": 18.0686,
+          "lat": 59.3325465,
+          "lon": 18.0618287,
           "type": "Pension default fund",
           "aum_bn": 143,
-          "km": 726.2
+          "km": 726
         },
         {
           "id": "ARC-FUND-015",
           "name": "AP3 (Tredje AP-fonden)",
           "country": "Sweden",
           "city": "Stockholm",
-          "lat": 59.3293,
-          "lon": 18.0686,
+          "lat": 59.3317588,
+          "lon": 18.0684109,
           "type": "Pension buffer fund",
           "aum_bn": 85,
-          "km": 726.2
+          "km": 726
         },
         {
           "id": "ARC-FUND-016",
           "name": "AP4 (Fjarde AP-fonden)",
           "country": "Sweden",
           "city": "Stockholm",
-          "lat": 59.3293,
-          "lon": 18.0686,
+          "lat": 59.3348892,
+          "lon": 18.0707314,
           "type": "Pension buffer fund",
           "aum_bn": 84,
-          "km": 726.2
+          "km": 725.6
         },
         {
           "id": "ARC-FUND-014",
           "name": "AP2 (Andra AP-fonden)",
           "country": "Sweden",
           "city": "Gothenburg",
-          "lat": 57.7089,
-          "lon": 11.9746,
+          "lat": 57.7054918,
+          "lon": 11.969436,
           "type": "Pension buffer fund",
           "aum_bn": 53,
-          "km": 1024.8
+          "km": 1025.3
         }
       ],
       "funds_within_1500km": {
@@ -621,15 +621,15 @@
       "people": 5,
       "challenges": 5,
       "nearest_fund": {
-        "id": "ARC-FUND-001",
-        "name": "Government Pension Fund Global (GPFG)",
+        "id": "ARC-FUND-002",
+        "name": "Government Pension Fund Norway (Folketrygdfondet)",
         "country": "Norway",
         "city": "Oslo",
-        "lat": 59.9139,
-        "lon": 10.7522,
-        "type": "Sovereign wealth fund",
-        "aum_bn": 2270,
-        "km": 838.4
+        "lat": 59.912877,
+        "lon": 10.731079,
+        "type": "Pension fund",
+        "aum_bn": 43,
+        "km": 838.8
       },
       "funds_same_country": [
         {
@@ -637,44 +637,44 @@
           "name": "Government Pension Fund Global (GPFG)",
           "country": "Norway",
           "city": "Oslo",
-          "lat": 59.9139,
-          "lon": 10.7522,
+          "lat": 59.908624,
+          "lon": 10.742356,
           "type": "Sovereign wealth fund",
           "aum_bn": 2270,
-          "km": 838.4
+          "km": 839.1
         },
         {
           "id": "ARC-FUND-004",
           "name": "Storebrand",
           "country": "Norway",
-          "city": "Lysaker (Oslo)",
-          "lat": 59.9135,
-          "lon": 10.635,
+          "city": "Lysaker",
+          "lat": 59.9115807,
+          "lon": 10.6305721,
           "type": "Pension and asset manager",
           "aum_bn": 166,
-          "km": 839.7
+          "km": 840
         },
         {
           "id": "ARC-FUND-003",
           "name": "KLP (Kommunal Landspensjonskasse)",
           "country": "Norway",
           "city": "Oslo",
-          "lat": 59.9139,
-          "lon": 10.7522,
+          "lat": 59.908265,
+          "lon": 10.75718,
           "type": "Pension fund",
           "aum_bn": 130,
-          "km": 838.4
+          "km": 839
         },
         {
           "id": "ARC-FUND-002",
           "name": "Government Pension Fund Norway (Folketrygdfondet)",
           "country": "Norway",
           "city": "Oslo",
-          "lat": 59.9139,
-          "lon": 10.7522,
+          "lat": 59.912877,
+          "lon": 10.731079,
           "type": "Pension fund",
           "aum_bn": 43,
-          "km": 838.4
+          "km": 838.8
         }
       ],
       "funds_within_1500km": {
@@ -736,11 +736,11 @@
         "name": "Keva",
         "country": "Finland",
         "city": "Helsinki",
-        "lat": 60.1699,
-        "lon": 24.9384,
+        "lat": 60.174766,
+        "lon": 24.9512732,
         "type": "Public pension",
         "aum_bn": 93,
-        "km": 936.7
+        "km": 935.8
       },
       "funds_same_country": [
         {
@@ -748,22 +748,22 @@
           "name": "National Wealth Fund (Russia)",
           "country": "Russia",
           "city": "Moscow",
-          "lat": 55.7558,
-          "lon": 37.6173,
+          "lat": 55.7562428,
+          "lon": 37.6294507,
           "type": "Sovereign wealth fund",
           "aum_bn": 159.3,
-          "km": 989.8
+          "km": 989.7
         },
         {
           "id": "ARC-FUND-030",
           "name": "RDIF (Russian Direct Investment Fund)",
           "country": "Russia",
           "city": "Moscow",
-          "lat": 55.7558,
-          "lon": 37.6173,
+          "lat": 55.7471791,
+          "lon": 37.5396663,
           "type": "Sovereign-backed investment fund",
           "aum_bn": 10,
-          "km": 989.8
+          "km": 991.5
         }
       ],
       "funds_within_1500km": {
@@ -817,11 +817,11 @@
         "name": "Keva",
         "country": "Finland",
         "city": "Helsinki",
-        "lat": 60.1699,
-        "lon": 24.9384,
+        "lat": 60.174766,
+        "lon": 24.9512732,
         "type": "Public pension",
         "aum_bn": 93,
-        "km": 987.2
+        "km": 986.7
       },
       "funds_same_country": [
         {
@@ -829,44 +829,44 @@
           "name": "Government Pension Fund Global (GPFG)",
           "country": "Norway",
           "city": "Oslo",
-          "lat": 59.9139,
-          "lon": 10.7522,
+          "lat": 59.908624,
+          "lon": 10.742356,
           "type": "Sovereign wealth fund",
           "aum_bn": 2270,
-          "km": 1165.8
+          "km": 1166.6
         },
         {
           "id": "ARC-FUND-004",
           "name": "Storebrand",
           "country": "Norway",
-          "city": "Lysaker (Oslo)",
-          "lat": 59.9135,
-          "lon": 10.635,
+          "city": "Lysaker",
+          "lat": 59.9115807,
+          "lon": 10.6305721,
           "type": "Pension and asset manager",
           "aum_bn": 166,
-          "km": 1168.6
+          "km": 1168.9
         },
         {
           "id": "ARC-FUND-003",
           "name": "KLP (Kommunal Landspensjonskasse)",
           "country": "Norway",
           "city": "Oslo",
-          "lat": 59.9139,
-          "lon": 10.7522,
+          "lat": 59.908265,
+          "lon": 10.75718,
           "type": "Pension fund",
           "aum_bn": 130,
-          "km": 1165.8
+          "km": 1166.2
         },
         {
           "id": "ARC-FUND-002",
           "name": "Government Pension Fund Norway (Folketrygdfondet)",
           "country": "Norway",
           "city": "Oslo",
-          "lat": 59.9139,
-          "lon": 10.7522,
+          "lat": 59.912877,
+          "lon": 10.731079,
           "type": "Pension fund",
           "aum_bn": 43,
-          "km": 1165.8
+          "km": 1166.4
         }
       ],
       "funds_within_1500km": {
@@ -928,11 +928,11 @@
         "name": "Keva",
         "country": "Finland",
         "city": "Helsinki",
-        "lat": 60.1699,
-        "lon": 24.9384,
+        "lat": 60.174766,
+        "lon": 24.9512732,
         "type": "Public pension",
         "aum_bn": 93,
-        "km": 1089.9
+        "km": 1089.5
       },
       "funds_same_country": [
         {
@@ -940,44 +940,44 @@
           "name": "Government Pension Fund Global (GPFG)",
           "country": "Norway",
           "city": "Oslo",
-          "lat": 59.9139,
-          "lon": 10.7522,
+          "lat": 59.908624,
+          "lon": 10.742356,
           "type": "Sovereign wealth fund",
           "aum_bn": 2270,
-          "km": 1147.8
+          "km": 1148.5
         },
         {
           "id": "ARC-FUND-004",
           "name": "Storebrand",
           "country": "Norway",
-          "city": "Lysaker (Oslo)",
-          "lat": 59.9135,
-          "lon": 10.635,
+          "city": "Lysaker",
+          "lat": 59.9115807,
+          "lon": 10.6305721,
           "type": "Pension and asset manager",
           "aum_bn": 166,
-          "km": 1149.6
+          "km": 1149.9
         },
         {
           "id": "ARC-FUND-003",
           "name": "KLP (Kommunal Landspensjonskasse)",
           "country": "Norway",
           "city": "Oslo",
-          "lat": 59.9139,
-          "lon": 10.7522,
+          "lat": 59.908265,
+          "lon": 10.75718,
           "type": "Pension fund",
           "aum_bn": 130,
-          "km": 1147.8
+          "km": 1148.3
         },
         {
           "id": "ARC-FUND-002",
           "name": "Government Pension Fund Norway (Folketrygdfondet)",
           "country": "Norway",
           "city": "Oslo",
-          "lat": 59.9139,
-          "lon": 10.7522,
+          "lat": 59.912877,
+          "lon": 10.731079,
           "type": "Pension fund",
           "aum_bn": 43,
-          "km": 1147.8
+          "km": 1148.2
         }
       ],
       "funds_within_1500km": {
@@ -1035,15 +1035,15 @@
       "people": 8,
       "challenges": 5,
       "nearest_fund": {
-        "id": "ARC-FUND-018",
-        "name": "Keva",
+        "id": "ARC-FUND-019",
+        "name": "Varma",
         "country": "Finland",
         "city": "Helsinki",
-        "lat": 60.1699,
-        "lon": 24.9384,
-        "type": "Public pension",
-        "aum_bn": 93,
-        "km": 473.9
+        "lat": 60.1661756,
+        "lon": 24.8989398,
+        "type": "Pension insurance",
+        "aum_bn": 84,
+        "km": 473.2
       },
       "funds_same_country": [
         {
@@ -1051,44 +1051,44 @@
           "name": "AP7 (Sjalte AP-fonden)",
           "country": "Sweden",
           "city": "Stockholm",
-          "lat": 59.3293,
-          "lon": 18.0686,
+          "lat": 59.3325465,
+          "lon": 18.0618287,
           "type": "Pension default fund",
           "aum_bn": 143,
-          "km": 513.2
+          "km": 513
         },
         {
           "id": "ARC-FUND-015",
           "name": "AP3 (Tredje AP-fonden)",
           "country": "Sweden",
           "city": "Stockholm",
-          "lat": 59.3293,
-          "lon": 18.0686,
+          "lat": 59.3317588,
+          "lon": 18.0684109,
           "type": "Pension buffer fund",
           "aum_bn": 85,
-          "km": 513.2
+          "km": 513
         },
         {
           "id": "ARC-FUND-016",
           "name": "AP4 (Fjarde AP-fonden)",
           "country": "Sweden",
           "city": "Stockholm",
-          "lat": 59.3293,
-          "lon": 18.0686,
+          "lat": 59.3348892,
+          "lon": 18.0707314,
           "type": "Pension buffer fund",
           "aum_bn": 84,
-          "km": 513.2
+          "km": 512.6
         },
         {
           "id": "ARC-FUND-014",
           "name": "AP2 (Andra AP-fonden)",
           "country": "Sweden",
           "city": "Gothenburg",
-          "lat": 57.7089,
-          "lon": 11.9746,
+          "lat": 57.7054918,
+          "lon": 11.969436,
           "type": "Pension buffer fund",
           "aum_bn": 53,
-          "km": 814.2
+          "km": 814.7
         }
       ],
       "funds_within_1500km": {
@@ -1142,15 +1142,15 @@
       "people": 3,
       "challenges": 5,
       "nearest_fund": {
-        "id": "ARC-FUND-026",
-        "name": "LSR (Pension Fund for State Employees, Iceland)",
+        "id": "ARC-FUND-028",
+        "name": "Birta Pension Fund",
         "country": "Iceland",
         "city": "Reykjavik",
-        "lat": 64.1466,
-        "lon": -21.9426,
+        "lat": 64.1501435,
+        "lon": -21.8717481,
         "type": "Pension fund",
-        "aum_bn": 13.2,
-        "km": 249
+        "aum_bn": 5.6,
+        "km": 246.3
       },
       "funds_same_country": [
         {
@@ -1158,33 +1158,33 @@
           "name": "LSR (Pension Fund for State Employees, Iceland)",
           "country": "Iceland",
           "city": "Reykjavik",
-          "lat": 64.1466,
-          "lon": -21.9426,
+          "lat": 64.1406767,
+          "lon": -21.888069,
           "type": "Pension fund",
           "aum_bn": 13.2,
-          "km": 249
+          "km": 247.6
         },
         {
           "id": "ARC-FUND-027",
           "name": "LV (Lifeyrissjodur verzlunarmanna)",
           "country": "Iceland",
           "city": "Reykjavik",
-          "lat": 64.1466,
-          "lon": -21.9426,
+          "lat": 64.1312737,
+          "lon": -21.8968556,
           "type": "Pension fund",
           "aum_bn": 12.4,
-          "km": 249
+          "km": 248.6
         },
         {
           "id": "ARC-FUND-028",
           "name": "Birta Pension Fund",
           "country": "Iceland",
           "city": "Reykjavik",
-          "lat": 64.1466,
-          "lon": -21.9426,
+          "lat": 64.1501435,
+          "lon": -21.8717481,
           "type": "Pension fund",
           "aum_bn": 5.6,
-          "km": 249
+          "km": 246.3
         }
       ],
       "funds_within_1500km": {
@@ -1232,11 +1232,11 @@
         "name": "Alaska Permanent Fund",
         "country": "United States",
         "city": "Juneau",
-        "lat": 58.3019,
-        "lon": -134.4197,
+        "lat": 58.301872,
+        "lon": -134.422167,
         "type": "Sovereign wealth fund",
         "aum_bn": 91.9,
-        "km": 1007.9
+        "km": 1007.8
       },
       "funds_same_country": [
         {
@@ -1244,33 +1244,33 @@
           "name": "Thrift Savings Plan (TSP)",
           "country": "United States",
           "city": "Washington, DC",
-          "lat": 38.9072,
-          "lon": -77.0369,
+          "lat": 38.9019993,
+          "lon": -77.0063631,
           "type": "Public pension",
           "aum_bn": 900,
-          "km": 5261.5
+          "km": 5263.5
         },
         {
           "id": "ARC-FUND-005",
           "name": "Alaska Permanent Fund",
           "country": "United States",
           "city": "Juneau",
-          "lat": 58.3019,
-          "lon": -134.4197,
+          "lat": 58.301872,
+          "lon": -134.422167,
           "type": "Sovereign wealth fund",
           "aum_bn": 91.9,
-          "km": 1007.9
+          "km": 1007.8
         },
         {
           "id": "ARC-FUND-006",
           "name": "Alaska Retirement Management Board",
           "country": "United States",
           "city": "Juneau",
-          "lat": 58.3019,
-          "lon": -134.4197,
+          "lat": 58.3009045,
+          "lon": -134.411597,
           "type": "Public pension",
           "aum_bn": 50.8,
-          "km": 1007.9
+          "km": 1008.3
         }
       ],
       "funds_within_1500km": {
@@ -1320,15 +1320,15 @@
       "people": 1,
       "challenges": 5,
       "nearest_fund": {
-        "id": "ARC-FUND-018",
-        "name": "Keva",
+        "id": "ARC-FUND-021",
+        "name": "VER (State Pension Fund of Finland)",
         "country": "Finland",
         "city": "Helsinki",
-        "lat": 60.1699,
-        "lon": 24.9384,
-        "type": "Public pension",
-        "aum_bn": 93,
-        "km": 0
+        "lat": 60.1713394,
+        "lon": 24.9454997,
+        "type": "State pension fund",
+        "aum_bn": 32,
+        "km": 0.4
       },
       "funds_same_country": [
         {
@@ -1336,44 +1336,44 @@
           "name": "Keva",
           "country": "Finland",
           "city": "Helsinki",
-          "lat": 60.1699,
-          "lon": 24.9384,
+          "lat": 60.174766,
+          "lon": 24.9512732,
           "type": "Public pension",
           "aum_bn": 93,
-          "km": 0
+          "km": 0.9
         },
         {
           "id": "ARC-FUND-019",
           "name": "Varma",
           "country": "Finland",
           "city": "Helsinki",
-          "lat": 60.1699,
-          "lon": 24.9384,
+          "lat": 60.1661756,
+          "lon": 24.8989398,
           "type": "Pension insurance",
           "aum_bn": 84,
-          "km": 0
+          "km": 2.2
         },
         {
           "id": "ARC-FUND-020",
           "name": "Ilmarinen",
           "country": "Finland",
           "city": "Helsinki",
-          "lat": 60.1699,
-          "lon": 24.9384,
+          "lat": 60.1649783,
+          "lon": 24.913599,
           "type": "Pension insurance",
           "aum_bn": 82,
-          "km": 0
+          "km": 1.5
         },
         {
           "id": "ARC-FUND-021",
           "name": "VER (State Pension Fund of Finland)",
           "country": "Finland",
           "city": "Helsinki",
-          "lat": 60.1699,
-          "lon": 24.9384,
+          "lat": 60.1713394,
+          "lon": 24.9454997,
           "type": "State pension fund",
           "aum_bn": 32,
-          "km": 0
+          "km": 0.4
         }
       ],
       "funds_within_1500km": {
@@ -1431,11 +1431,11 @@
         "name": "LSR (Pension Fund for State Employees, Iceland)",
         "country": "Iceland",
         "city": "Reykjavik",
-        "lat": 64.1466,
-        "lon": -21.9426,
+        "lat": 64.1406767,
+        "lon": -21.888069,
         "type": "Pension fund",
         "aum_bn": 13.2,
-        "km": 0
+        "km": 2.7
       },
       "funds_same_country": [
         {
@@ -1443,33 +1443,33 @@
           "name": "LSR (Pension Fund for State Employees, Iceland)",
           "country": "Iceland",
           "city": "Reykjavik",
-          "lat": 64.1466,
-          "lon": -21.9426,
+          "lat": 64.1406767,
+          "lon": -21.888069,
           "type": "Pension fund",
           "aum_bn": 13.2,
-          "km": 0
+          "km": 2.7
         },
         {
           "id": "ARC-FUND-027",
           "name": "LV (Lifeyrissjodur verzlunarmanna)",
           "country": "Iceland",
           "city": "Reykjavik",
-          "lat": 64.1466,
-          "lon": -21.9426,
+          "lat": 64.1312737,
+          "lon": -21.8968556,
           "type": "Pension fund",
           "aum_bn": 12.4,
-          "km": 0
+          "km": 2.8
         },
         {
           "id": "ARC-FUND-028",
           "name": "Birta Pension Fund",
           "country": "Iceland",
           "city": "Reykjavik",
-          "lat": 64.1466,
-          "lon": -21.9426,
+          "lat": 64.1501435,
+          "lon": -21.8717481,
           "type": "Pension fund",
           "aum_bn": 5.6,
-          "km": 0
+          "km": 3.5
         }
       ],
       "funds_within_1500km": {
@@ -1517,11 +1517,11 @@
         "name": "Keva",
         "country": "Finland",
         "city": "Helsinki",
-        "lat": 60.1699,
-        "lon": 24.9384,
+        "lat": 60.174766,
+        "lon": 24.9512732,
         "type": "Public pension",
         "aum_bn": 93,
-        "km": 705.4
+        "km": 704.8
       },
       "funds_same_country": [
         {
@@ -1529,44 +1529,44 @@
           "name": "Keva",
           "country": "Finland",
           "city": "Helsinki",
-          "lat": 60.1699,
-          "lon": 24.9384,
+          "lat": 60.174766,
+          "lon": 24.9512732,
           "type": "Public pension",
           "aum_bn": 93,
-          "km": 705.4
+          "km": 704.8
         },
         {
           "id": "ARC-FUND-019",
           "name": "Varma",
           "country": "Finland",
           "city": "Helsinki",
-          "lat": 60.1699,
-          "lon": 24.9384,
+          "lat": 60.1661756,
+          "lon": 24.8989398,
           "type": "Pension insurance",
           "aum_bn": 84,
-          "km": 705.4
+          "km": 705.9
         },
         {
           "id": "ARC-FUND-020",
           "name": "Ilmarinen",
           "country": "Finland",
           "city": "Helsinki",
-          "lat": 60.1699,
-          "lon": 24.9384,
+          "lat": 60.1649783,
+          "lon": 24.913599,
           "type": "Pension insurance",
           "aum_bn": 82,
-          "km": 705.4
+          "km": 706
         },
         {
           "id": "ARC-FUND-021",
           "name": "VER (State Pension Fund of Finland)",
           "country": "Finland",
           "city": "Helsinki",
-          "lat": 60.1699,
-          "lon": 24.9384,
+          "lat": 60.1713394,
+          "lon": 24.9454997,
           "type": "State pension fund",
           "aum_bn": 32,
-          "km": 705.4
+          "km": 705.2
         }
       ],
       "funds_within_1500km": {
@@ -1624,11 +1624,11 @@
         "name": "Keva",
         "country": "Finland",
         "city": "Helsinki",
-        "lat": 60.1699,
-        "lon": 24.9384,
+        "lat": 60.174766,
+        "lon": 24.9512732,
         "type": "Public pension",
         "aum_bn": 93,
-        "km": 539.1
+        "km": 538.5
       },
       "funds_same_country": [
         {
@@ -1636,44 +1636,44 @@
           "name": "Keva",
           "country": "Finland",
           "city": "Helsinki",
-          "lat": 60.1699,
-          "lon": 24.9384,
+          "lat": 60.174766,
+          "lon": 24.9512732,
           "type": "Public pension",
           "aum_bn": 93,
-          "km": 539.1
+          "km": 538.5
         },
         {
           "id": "ARC-FUND-019",
           "name": "Varma",
           "country": "Finland",
           "city": "Helsinki",
-          "lat": 60.1699,
-          "lon": 24.9384,
+          "lat": 60.1661756,
+          "lon": 24.8989398,
           "type": "Pension insurance",
           "aum_bn": 84,
-          "km": 539.1
+          "km": 539.6
         },
         {
           "id": "ARC-FUND-020",
           "name": "Ilmarinen",
           "country": "Finland",
           "city": "Helsinki",
-          "lat": 60.1699,
-          "lon": 24.9384,
+          "lat": 60.1649783,
+          "lon": 24.913599,
           "type": "Pension insurance",
           "aum_bn": 82,
-          "km": 539.1
+          "km": 539.7
         },
         {
           "id": "ARC-FUND-021",
           "name": "VER (State Pension Fund of Finland)",
           "country": "Finland",
           "city": "Helsinki",
-          "lat": 60.1699,
-          "lon": 24.9384,
+          "lat": 60.1713394,
+          "lon": 24.9454997,
           "type": "State pension fund",
           "aum_bn": 32,
-          "km": 539.1
+          "km": 538.9
         }
       ],
       "funds_within_1500km": {
@@ -1731,11 +1731,11 @@
         "name": "AIMCo",
         "country": "Canada",
         "city": "Edmonton",
-        "lat": 53.5461,
-        "lon": -113.4938,
+        "lat": 53.5440384,
+        "lon": -113.4942473,
         "type": "Public pension",
         "aum_bn": 153,
-        "km": 484.3
+        "km": 484.2
       },
       "funds_same_country": [
         {
@@ -1743,77 +1743,77 @@
           "name": "CPP Investments (CPPIB)",
           "country": "Canada",
           "city": "Toronto",
-          "lat": 43.6532,
-          "lon": -79.3832,
+          "lat": 43.64553,
+          "lon": -79.3785341,
           "type": "Public pension",
           "aum_bn": 580,
-          "km": 2224.8
+          "km": 2225.6
         },
         {
           "id": "ARC-FUND-008",
           "name": "CDPQ (La Caisse)",
           "country": "Canada",
           "city": "Montreal",
-          "lat": 45.5019,
-          "lon": -73.5674,
+          "lat": 45.5036975,
+          "lon": -73.5613571,
           "type": "Public pension",
           "aum_bn": 378,
-          "km": 2508.5
+          "km": 2508.8
         },
         {
           "id": "ARC-FUND-012",
           "name": "PSP Investments",
           "country": "Canada",
           "city": "Montreal",
-          "lat": 45.5019,
-          "lon": -73.5674,
+          "lat": 45.4971344,
+          "lon": -73.5702894,
           "type": "Public pension",
           "aum_bn": 234,
-          "km": 2508.5
+          "km": 2508.6
         },
         {
           "id": "ARC-FUND-009",
           "name": "Ontario Teachers' Pension Plan (OTPP)",
           "country": "Canada",
           "city": "Toronto",
-          "lat": 43.6532,
-          "lon": -79.3832,
+          "lat": 43.6450007,
+          "lon": -79.3845446,
           "type": "Public pension",
           "aum_bn": 221,
-          "km": 2224.8
+          "km": 2225.2
         },
         {
           "id": "ARC-FUND-011",
           "name": "BCI (British Columbia Investment Management)",
           "country": "Canada",
           "city": "Victoria",
-          "lat": 48.4284,
-          "lon": -123.3656,
+          "lat": 48.4273472,
+          "lon": -123.3603028,
           "type": "Public pension",
           "aum_bn": 164,
-          "km": 1252.4
+          "km": 1252.1
         },
         {
           "id": "ARC-FUND-010",
           "name": "AIMCo",
           "country": "Canada",
           "city": "Edmonton",
-          "lat": 53.5461,
-          "lon": -113.4938,
+          "lat": 53.5440384,
+          "lon": -113.4942473,
           "type": "Public pension",
           "aum_bn": 153,
-          "km": 484.3
+          "km": 484.2
         },
         {
           "id": "ARC-FUND-013",
           "name": "OMERS",
           "country": "Canada",
           "city": "Toronto",
-          "lat": 43.6532,
-          "lon": -79.3832,
+          "lat": 43.649652,
+          "lon": -79.382332,
           "type": "Public pension",
           "aum_bn": 106,
-          "km": 2224.8
+          "km": 2225
         }
       ],
       "funds_within_1500km": {
@@ -1875,11 +1875,11 @@
         "name": "LIV (Tryggingarfelagid LIV)",
         "country": "Faroe Islands",
         "city": "Torshavn",
-        "lat": 62.0079,
-        "lon": -6.7909,
+        "lat": 62.0114951,
+        "lon": -6.773017,
         "type": "Pension and insurance",
         "aum_bn": 0,
-        "km": 1
+        "km": 0.4
       },
       "funds_same_country": [
         {
@@ -1887,33 +1887,33 @@
           "name": "PFA Pension",
           "country": "Denmark",
           "city": "Copenhagen",
-          "lat": 55.6761,
-          "lon": 12.5683,
+          "lat": 55.708655,
+          "lon": 12.591288,
           "type": "Pension fund",
           "aum_bn": 139,
-          "km": 1309.1
+          "km": 1307.8
         },
         {
           "id": "ARC-FUND-022",
           "name": "ATP (Arbejdsmarkedets Tillaegspension)",
           "country": "Denmark",
           "city": "Hillerod",
-          "lat": 55.9279,
-          "lon": 12.3008,
+          "lat": 55.9313255,
+          "lon": 12.29196,
           "type": "Statutory pension",
           "aum_bn": 113,
-          "km": 1278.2
+          "km": 1277.6
         },
         {
           "id": "ARC-FUND-025",
           "name": "LIV (Tryggingarfelagid LIV)",
           "country": "Faroe Islands",
           "city": "Torshavn",
-          "lat": 62.0079,
-          "lon": -6.7909,
+          "lat": 62.0114951,
+          "lon": -6.773017,
           "type": "Pension and insurance",
           "aum_bn": 0,
-          "km": 1
+          "km": 0.4
         }
       ],
       "funds_within_1500km": {
@@ -1971,8 +1971,8 @@
         "name": "Alaska Permanent Fund",
         "country": "United States",
         "city": "Juneau",
-        "lat": 58.3019,
-        "lon": -134.4197,
+        "lat": 58.301872,
+        "lon": -134.422167,
         "type": "Sovereign wealth fund",
         "aum_bn": 91.9,
         "km": 271.4
@@ -1983,77 +1983,77 @@
           "name": "CPP Investments (CPPIB)",
           "country": "Canada",
           "city": "Toronto",
-          "lat": 43.6532,
-          "lon": -79.3832,
+          "lat": 43.64553,
+          "lon": -79.3785341,
           "type": "Public pension",
           "aum_bn": 580,
-          "km": 4082.2
+          "km": 4083.1
         },
         {
           "id": "ARC-FUND-008",
           "name": "CDPQ (La Caisse)",
           "country": "Canada",
           "city": "Montreal",
-          "lat": 45.5019,
-          "lon": -73.5674,
+          "lat": 45.5036975,
+          "lon": -73.5613571,
           "type": "Public pension",
           "aum_bn": 378,
-          "km": 4248.6
+          "km": 4248.8
         },
         {
           "id": "ARC-FUND-012",
           "name": "PSP Investments",
           "country": "Canada",
           "city": "Montreal",
-          "lat": 45.5019,
-          "lon": -73.5674,
+          "lat": 45.4971344,
+          "lon": -73.5702894,
           "type": "Public pension",
           "aum_bn": 234,
-          "km": 4248.6
+          "km": 4248.8
         },
         {
           "id": "ARC-FUND-009",
           "name": "Ontario Teachers' Pension Plan (OTPP)",
           "country": "Canada",
           "city": "Toronto",
-          "lat": 43.6532,
-          "lon": -79.3832,
+          "lat": 43.6450007,
+          "lon": -79.3845446,
           "type": "Public pension",
           "aum_bn": 221,
-          "km": 4082.2
+          "km": 4082.8
         },
         {
           "id": "ARC-FUND-011",
           "name": "BCI (British Columbia Investment Management)",
           "country": "Canada",
           "city": "Victoria",
-          "lat": 48.4284,
-          "lon": -123.3656,
+          "lat": 48.4273472,
+          "lon": -123.3603028,
           "type": "Public pension",
           "aum_bn": 164,
-          "km": 1555.6
+          "km": 1555.8
         },
         {
           "id": "ARC-FUND-010",
           "name": "AIMCo",
           "country": "Canada",
           "city": "Edmonton",
-          "lat": 53.5461,
-          "lon": -113.4938,
+          "lat": 53.5440384,
+          "lon": -113.4942473,
           "type": "Public pension",
           "aum_bn": 153,
-          "km": 1515.7
+          "km": 1515.9
         },
         {
           "id": "ARC-FUND-013",
           "name": "OMERS",
           "country": "Canada",
           "city": "Toronto",
-          "lat": 43.6532,
-          "lon": -79.3832,
+          "lat": 43.649652,
+          "lon": -79.382332,
           "type": "Public pension",
           "aum_bn": 106,
-          "km": 4082.2
+          "km": 4082.6
         }
       ],
       "funds_within_1500km": {

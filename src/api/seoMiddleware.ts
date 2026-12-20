@@ -493,6 +493,7 @@ export const SITEMAP_ROUTES = [
   "/arctic-economic-atlas",
   "/china-polar-silk-road",
   "/funds",
+  "/conductor",
 ] as const;
 
 /**

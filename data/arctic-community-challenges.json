@@ -466,9 +466,9 @@
         "computed_at": "2026-12-19",
         "grade": "C",
         "reproducible": "node scripts/solve-arctic-challenges.mjs",
-        "answer": "Keva (Helsinki, Finland) is the nearest mapped fund at 1089.9 km with $93bn disclosed AUM; 13 mapped funds totalling $3265bn sit within 1,500 km.",
+        "answer": "Keva (Helsinki, Finland) is the nearest mapped fund at 1089.5 km with $93bn disclosed AUM; 13 mapped funds totalling $3265bn sit within 1,500 km.",
         "metrics": {
-          "nearest_fund_km": 1089.9,
+          "nearest_fund_km": 1089.5,
           "nearest_fund_aum_bn": 93,
           "funds_within_1500km": 13,
           "aum_within_1500km_bn": 3265
