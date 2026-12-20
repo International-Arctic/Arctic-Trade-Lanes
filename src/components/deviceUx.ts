@@ -29,6 +29,20 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-c
   .atl-fx summary{min-height:48px;font-size:15px}
   .atl-fx-panel{width:min(360px,calc(100vw - 32px))}
 }
+@media (max-width:640px){
+  .maplibregl-ctrl-bottom-right{bottom:calc(60px + env(safe-area-inset-bottom))}
+}
+/* iOS WebKit -- Safari and the X/Instagram in-app webviews -- zooms the whole
+   page when a focused field is under 16px, which strands an overlay off screen;
+   16px is the floor that never triggers it. Rubber-banding over the map and
+   inner scrollers without momentum are the other in-app WebKit quirks. */
+@media (max-width:820px){
+  :where(input,select,textarea):where(:not([type=range]):not([type=checkbox]):not([type=radio])){font-size:16px!important}
+}
+@supports (-webkit-touch-callout:none){
+  html{overscroll-behavior-y:contain}
+  .atl-fx-panel,.fm-map .maplibregl-popup-content{-webkit-overflow-scrolling:touch}
+}
 @media (max-width:340px){
   :where(nav,header,footer){gap:4px}
   .atl-fx{inset-inline-end:6px;max-width:calc(100vw - 12px)}

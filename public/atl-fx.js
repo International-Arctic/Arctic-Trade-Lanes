@@ -88,7 +88,7 @@
     if ((cur === "RUB" || cur === "AED") && s.CBR && s.CBR.date) out.push("CBR " + s.CBR.date);
     return out.join(" / ");
   }
-  function note(msg) { if (noteEl) noteEl.textContent = msg; }
+  function note(msg) { if (noteEl && noteEl.textContent !== msg) noteEl.textContent = msg; }
 
   function paintOne(el, srcCode, value, compact) {
     if (!isFinite(value)) return;
@@ -136,7 +136,13 @@
     if (D.body && D.body.getAttribute("data-atl-fx-auto") === "off") return true;
     return /(?:^|\/)(?:x402|receipt)(?:\/|$)/.test(W.location.pathname);
   }
+  /* Text nodes this module creates carry an expando flag. The mutation observer
+     feeds every added node back into markTree; without the flag the leftover
+     "$20.6T" text is re-marked, replaced, re-added ... forever and the page
+     freezes. The flag breaks that cycle (ATL-FX-LOOP-20261219). */
+  function txt(s) { var t = D.createTextNode(s); t.__atlFx = 1; return t; }
   function markNode(node) {
+    if (node.__atlFx) return;
     var text = node.nodeValue || "", frag = null, last = 0, m;
     MONEY.lastIndex = 0;
     while ((m = MONEY.exec(text))) {
@@ -145,8 +151,8 @@
       else { val = Number(m[1].replace(/,/g, "")) * (function (u) { return u === undefined ? 1 : u; })(UNIT[String(m[2] || "").toLowerCase()]); attr = "data-usd"; }
       if (!isFinite(val) || val <= 0) continue;
       if (!frag) frag = D.createDocumentFragment();
-      if (m.index > last) frag.appendChild(D.createTextNode(text.slice(last, m.index)));
-      frag.appendChild(D.createTextNode(m[0]));
+      if (m.index > last) frag.appendChild(txt(text.slice(last, m.index)));
+      frag.appendChild(txt(m[0]));
       var s = D.createElement("span");
       s.className = "atl-fx-alt";
       s.setAttribute("data-fx-compact", "");
@@ -155,11 +161,11 @@
       last = m.index + m[0].length;
     }
     if (!frag) return;
-    if (last < text.length) frag.appendChild(D.createTextNode(text.slice(last)));
+    if (last < text.length) frag.appendChild(txt(text.slice(last)));
     node.parentNode.replaceChild(frag, node);
   }
   function markTree(root) {
-    if (!root || autoOff()) return;
+    if (!root || root.__atlFx || autoOff()) return;
     var host = root.nodeType === 3 ? root.parentNode : root;
     if (!host || host.nodeType !== 1) return;
     if (SKIP[host.tagName] || host.closest("[data-usd],[data-usdc],[data-amt],[data-no-fx],.atl-fx")) return;
@@ -193,7 +199,8 @@
     host.querySelectorAll("[data-fx-missing]").forEach(function () { miss++; });
     if (rateEl) {
       var one = snap && cur !== "USD" ? convert(1, "USD", cur) : null;
-      rateEl.textContent = one == null ? "" : "1 USD = " + fmt(one, cur);
+      var rateTxt = one == null ? "" : "1 USD = " + fmt(one, cur);
+      if (rateEl.textContent !== rateTxt) rateEl.textContent = rateTxt;
     }
     var src = sourceLine();
     note(miss ? "Rate unavailable for " + cur + " -- figures stay in their original currency." + (src ? " (" + src + ")" : "") : src ? src + (snap.stale ? " \u00b7 cached" : "") + " \u00b7 settles in USDC" : "");
@@ -281,7 +288,7 @@
       ".atl-fx summary::-webkit-details-marker{display:none}.atl-fx summary::marker{content:''}" +
       ".atl-fx[open] summary{border-color:#fde047;color:#fde047}" +
       ".atl-fx-code{font-weight:700;letter-spacing:.04em}.atl-fx-globe{font-size:14px;line-height:1}" +
-      ".atl-fx-panel{position:absolute;inset-inline-end:0;bottom:calc(100% + 8px);width:min(320px,calc(100vw - 24px));background:#0b1a2b;border:1px solid #18324d;border-radius:12px;padding:12px 14px;box-shadow:0 16px 40px rgba(0,0,0,.5)}" +
+      ".atl-fx-panel{position:absolute;inset-inline-end:0;bottom:calc(100% + 8px);width:min(320px,calc(100vw - 24px));max-height:calc(100vh - 140px);max-height:calc(100dvh - 140px);overflow:auto;overscroll-behavior:contain;background:#0b1a2b;border:1px solid #18324d;border-radius:12px;padding:12px 14px;box-shadow:0 16px 40px rgba(0,0,0,.5)}" +
       ".atl-fx-panel label{display:block;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:#8fa6bb;margin:0 0 6px}" +
       ".atl-fx-panel select{width:100%;background:#0f1a2c;color:#e6eef7;border:1px solid #18324d;border-radius:8px;padding:9px 10px;font:inherit;min-height:40px}" +
       ".atl-fx-note{font-size:12px;color:#8fa6bb;margin:8px 0 0;min-height:1em}" +
@@ -289,7 +296,9 @@
       ".atl-fx-alt{opacity:.8;font-size:.92em;margin-inline-start:.3em;font-variant-numeric:tabular-nums;white-space:nowrap}" +
       ".atl-fx-links{margin:10px 0 0;font-size:12.5px;display:flex;gap:10px;justify-content:space-between;align-items:center}.atl-fx-links a{color:#7cc8ff;text-decoration:none}.atl-fx-links button{background:none;border:0;color:#8fa6bb;cursor:pointer;font:inherit;padding:4px 2px;min-height:32px}" +
       "[data-fx-missing]{opacity:.55}" +
-      "@media print{.atl-fx{display:none}}@media (prefers-reduced-motion:reduce){.atl-fx *{transition:none!important;animation:none!important}}";
+      "@media print{.atl-fx{display:none}}@media (prefers-reduced-motion:reduce){.atl-fx *{transition:none!important;animation:none!important}}" +
+      "@media (max-width:640px){.atl-fx-code{display:none}.atl-fx summary{width:44px;height:44px;padding:0;justify-content:center;border-radius:50%}.atl-fx-panel{max-width:calc(100vw - 24px)}}" +
+      "@media (pointer:coarse){.atl-fx summary{min-height:44px}.atl-fx-hide,.atl-fx-links button{min-height:44px;padding:10px 2px}.atl-fx-panel select{min-height:44px;font-size:16px}}\n";
     D.head.appendChild(s);
   }
 

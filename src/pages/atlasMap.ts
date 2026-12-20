@@ -318,7 +318,7 @@ function render(): string {
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Arctic asset map: ports, ships, tankers, jets | Arctic Trade Lanes</title>
 <meta name="description" content="${total} Arctic assets as icons: ports, shipyards, icebreakers, tankers, airports, industry, rail, rescue, cities, 27 lanes. Filter, inspect fields, export GeoJSON.">
 <link rel="canonical" href="${ORIGIN}/arctic-economic-atlas">
@@ -365,7 +365,7 @@ header nav a:hover{color:#fff}
 .bar .srch input::placeholder{color:#5d7b8d}
 .bar .srch:focus-within{border-color:var(--ice);box-shadow:0 0 0 1px var(--ice) inset}
 .bar .meta{font-size:10.5px;color:#5d7b8d;white-space:nowrap;font-variant-numeric:tabular-nums}@media(min-width:900px){.bar{flex-wrap:wrap;overflow-x:visible}}
-@media(max-width:640px){.bar .srch{min-height:40px}.bar .srch input{width:128px}.bar .meta{display:none}}
+@media(max-width:640px){.bar .srch{min-height:40px}.bar .srch input{width:128px;font-size:16px}.bar .meta{display:none}}
 main{position:relative;flex:1;display:flex;min-height:0}
 #map{flex:1;min-height:0}
 #peek{position:absolute;z-index:20;pointer-events:none;max-width:250px;padding:7px 10px;border-radius:10px;border:1px solid #2c5670;background:rgba(6,18,26,.97);font-size:11.5px;line-height:1.35;opacity:0;transform:translateY(4px);transition:opacity .12s,transform .12s}
@@ -373,8 +373,7 @@ main{position:relative;flex:1;display:flex;min-height:0}
 #peek b{display:block;color:#fff;font-size:12.5px}
 #peek em{display:block;font-style:normal;color:#9fb6c4;font-size:10.5px;margin-top:1px}
 #panel{width:350px;max-width:46vw;border-left:1px solid var(--line);background:var(--panel);overflow-y:auto;padding:14px 16px;display:none}
-#panel.on{display:block}
-#panel h2{font-size:15px;margin-bottom:2px;line-height:1.3}
+#panel.on{display:block;z-index:30}#panel h2{font-size:15px;margin-bottom:2px;line-height:1.3}
 #panel .sub{font-size:11px;color:#9fb6c4;margin-bottom:8px}
 #panel .kv{font-size:11px;color:#88a2b2;margin:4px 0;display:flex;gap:8px;justify-content:space-between;border-bottom:1px dotted #1d3648;padding-bottom:3px}
 #panel .kv b{color:#dbe9f2;font-weight:600;text-align:right;max-width:64%;overflow-wrap:anywhere}
@@ -388,10 +387,13 @@ main{position:relative;flex:1;display:flex;min-height:0}
 #empty[hidden]{display:none}
 #empty button{border:1px solid #23445c;background:#12394f;color:#fff;border-radius:8px;padding:7px 12px;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap}
 .maplibregl-ctrl-attrib{font-size:10px;line-height:1.3;max-width:min(72vw,420px)}.maplibregl-ctrl-attrib a{font-size:10px}
-@media(pointer:coarse){#panel .close{min-width:44px;min-height:44px;font-size:22px}}
+@media(pointer:coarse){#panel .close{min-width:44px;min-height:44px;font-size:22px}.chip{min-height:44px}}
 footer{padding:6px 16px;border-top:1px solid var(--line);font-size:10px;color:#5d7b8d;display:flex;gap:12px;flex-wrap:wrap}
 footer a{color:#7fa4b8;text-decoration:none}
 @media(max-width:820px){#panel{position:absolute;right:0;left:0;bottom:0;top:auto;width:auto;max-width:none;max-height:46vh;max-height:46dvh;border-left:0;border-top:1px solid var(--line);border-radius:14px 14px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.6);padding-bottom:calc(14px + env(safe-area-inset-bottom))}}
+body.panel-open #panel{z-index:30}
+@media(max-width:820px){body.panel-open .maplibregl-ctrl-bottom-left,body.panel-open .maplibregl-ctrl-bottom-right{bottom:46dvh}}
+body.panel-open .maplibregl-ctrl-scale{display:none}
 @media(prefers-reduced-motion:reduce){#peek{transition:none}}
 </style>
 </head>
@@ -484,10 +486,10 @@ const CLIENT = String.raw`
   // --- URL state -------------------------------------------------------
   function urlState(){
     var u = new URLSearchParams(location.search);
-    var ls = u.get('layers');
+    var ls = u.get('layers') || u.get('layer');
     if (ls != null){
       Object.keys(active).forEach(function(k){ active[k] = false; });
-      ls.split(',').filter(Boolean).forEach(function(k){ if (k in active) active[k] = true; });
+      ls.split(/[,\s]+/).filter(Boolean).forEach(function(k){ if (k in active) active[k] = true; });
     }
     if (u.get('q')) q = u.get('q');
     var sel = u.get('sel');
@@ -681,6 +683,10 @@ const CLIENT = String.raw`
   }
 
   function bindPeek(id){
+    /* Coarse pointers (phones, tablets) emulate hover on tap and never fire
+       mouseleave, so the peek tooltip stuck over the map. A tap already opens
+       the full record panel -- no hover layer on touch. */
+    if(matchMedia('(pointer:coarse)').matches) return;
     map.on('mouseenter', id, function(e){
       var f = e.features && e.features[0]; if (!f) return;
       var a = byId[f.properties.i]; if (!a) return;
@@ -726,10 +732,12 @@ const CLIENT = String.raw`
   }
   function select(a, silent){
     selected = a;
+    peek.classList.remove('on');
+    if (document.body) document.body.classList.add('panel-open');
     panel.innerHTML = '<div class="panel-head"><div><h2>' + esc(a.n) + '</h2><div class="sub">' + esc(CFG[a.l].label) + (a.c ? ' · ' + esc(a.c) : '') + '</div></div><button type="button" class="close" aria-label="Close">×</button></div>'
       + rowsHTML(a.p)
       + '<div class="act"><a class="act" href="' + esc(a.h) + '">Open fact page →</a><a class="act" href="' + esc(location.origin) + '/atlas/atlas.geojson" download>Download GeoJSON</a></div>'
-      + '<div class="src">Source: Arctic Trade Lanes atlas · atlas.4326.geojson · coordinates WGS84. Public-record placement, not a live position.</div>';
+      + '<div class="src">Source: Arctic Trade Lanes atlas · atlas.4326.geojson · coordinates WGS84. Public-record placement, not a live position.<br>Basemap © OpenStreetMap contributors · OpenFreeMap.</div>';
     panel.classList.add('on');
     panel.querySelector('.close').addEventListener('click', closePanel);
     var src = map.getSource('atl-sel');
@@ -739,10 +747,12 @@ const CLIENT = String.raw`
   }
   function showLine(ln){
     selected = null;
+    peek.classList.remove('on');
+    if (document.body) document.body.classList.add('panel-open');
     panel.innerHTML = '<div class="panel-head"><div><h2>' + esc(ln.n) + '</h2><div class="sub">Trade lane · ' + esc(ln.p && ln.p.difficulty || 'mapped') + '</div></div><button type="button" class="close" aria-label="Close">×</button></div>'
       + rowsHTML(ln.p)
       + '<div class="act"><a class="act" href="/lanes">Open lane index →</a><a class="act" href="/atlas/atlas.geojson" download>Download GeoJSON</a></div>'
-      + '<div class="src">Source: Arctic Trade Lanes atlas · lane geometry is a published corridor, not a vessel track.</div>';
+      + '<div class="src">Source: Arctic Trade Lanes atlas · lane geometry is a published corridor, not a vessel track.<br>Basemap © OpenStreetMap contributors · OpenFreeMap.</div>';
     panel.classList.add('on');
     panel.querySelector('.close').addEventListener('click', closePanel);
     var mid = ln.co[Math.floor(ln.co.length / 2)] || ln.co[0];
@@ -750,6 +760,7 @@ const CLIENT = String.raw`
   }
   function closePanel(){
     panel.classList.remove('on');
+    if (document.body) document.body.classList.remove('panel-open');
     var src = map.getSource('atl-sel');
     if (src) src.setData({ type: 'FeatureCollection', features: [] });
     selected = null; syncURL();

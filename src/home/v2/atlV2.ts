@@ -131,7 +131,8 @@ footer.v2f .v2f-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(1
 .v2f-grid h2{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#7cc8ff;margin:0 0 6px;border:0;padding:0}
 .v2f-grid ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}.v2f-grid a{color:#e5edf7;font-size:13.5px}.v2f-grid a:hover{color:#22d3ee}
 .v2f-note{margin:18px 0 0;font-size:12.5px;color:#9fb0c6}
-@media (max-width:600px){header.v2h .w{padding:10px 12px;gap:8px}header.v2h .v2nav{width:100%;flex-wrap:nowrap;overflow-x:auto;gap:4px 16px;padding-bottom:2px;-webkit-overflow-scrolling:touch;scrollbar-width:none}header.v2h .v2nav::-webkit-scrollbar{display:none}header.v2h .v2nav a{white-space:nowrap;min-height:40px;display:inline-flex;align-items:center}footer.v2f{padding:16px 0 32px}footer.v2f .v2f-grid{gap:14px 18px}}`;
+@media (max-width:600px){header.v2h .w{padding:10px 12px;gap:8px}header.v2h .v2nav{width:100%;flex-wrap:nowrap;overflow-x:auto;gap:4px 16px;padding-bottom:2px;-webkit-overflow-scrolling:touch;scrollbar-width:none}header.v2h .v2nav::-webkit-scrollbar{display:none}header.v2h .v2nav a{white-space:nowrap;min-height:40px;display:inline-flex;align-items:center}footer.v2f{padding:16px 0 32px}footer.v2f .v2f-grid{gap:14px 18px}}
+@media (max-width:820px){input,select,textarea{font-size:16px!important}}`;
 
 function curNav(path: string, href: string): string {
   const p = String(path || "/").split("?")[0];
@@ -530,7 +531,8 @@ const HOME_CSS = `#atl-x .v2-hero{position:relative;width:100%;aspect-ratio:1280
 #atl-x .v2-ex a{border:1px solid var(--x-line);border-radius:999px;padding:5px 12px;font-size:13.5px;color:var(--x-ink);text-decoration:none!important}
 #atl-x .v2-ex a:hover{border-color:var(--x-acc)}
 #atl-x .v2-ex a.all{border-color:var(--x-acc);color:var(--x-acc);font-weight:700}
-@media (prefers-reduced-motion:reduce){#atl-x .v2-hero img{animation:none}#atl-x .v2-hero img:not(:first-child){display:none}#atl-x .v2-track{animation:none}#atl-x .v2-logos{overflow-x:auto;-webkit-mask:none;mask:none}}`;
+@media (prefers-reduced-motion:reduce){#atl-x .v2-hero img{animation:none}#atl-x .v2-hero img:not(:first-child){display:none}#atl-x .v2-track{animation:none}#atl-x .v2-logos{overflow-x:auto;-webkit-mask:none;mask:none}}
+@media (max-width:820px){#atl-x input,#atl-x select,#atl-x textarea{font-size:16px!important}}`;
 
 const SPRINT_AMOUNTS = [
   { name: "UArctic Entrepreneurship Fund", lo: 2000, hi: 5000, cur: "USD", src: "https://www.uarctic.org/activities/awards-grants/entrepreneurship-fund/apply-now/" },

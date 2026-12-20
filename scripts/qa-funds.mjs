@@ -387,6 +387,23 @@ check(countIn(en, /data-cls="(sovereign|pension|insurance)"/g) >= 48, "every fun
 check(oneFund.includes('class="atl-kpis"') && oneFund.includes("horizon events"), "the fund page hero carries its KPI line");
 check(oneFund.includes("north of the Arctic Circle") || oneFund.includes("south of the Arctic Circle"), "the fund KPI line carries the polar distance");
 
+// ---------- iPhone / in-app browser contract ----------
+// X and Instagram open shared links in their own WKWebViews on iPhone; these are
+// the invariants that keep those surfaces usable (blank iframe, sticky tooltip,
+// dead WebGL map, zoom-on-focus, a frozen FX observer).
+const src = (p) => readFileSync(new URL(p, import.meta.url), "utf8");
+const serverCode = src("../server.ts");
+check(!/c\.header\(\s*"X-Frame-Options"/.test(serverCode), "no X-Frame-Options header (it blanked the X/Instagram webview embeds)");
+check(/frame-ancestors[^"]*https:\/\/x\.com/.test(serverCode) && /frame-ancestors[^"]*instagram\.com/.test(serverCode), "CSP frame-ancestors names X and Instagram");
+const devUx = src("../src/components/deviceUx.ts");
+check(countIn(devUx, /:where\(input,select,textarea\):where\(:not\(\[type=range\]\)[^{]*\{font-size:16px!important\}/g) === 1, "exactly one 16px field rule (the iOS zoom floor), no duplicated blocks");
+check(countIn(devUx, /@supports \(-webkit-touch-callout:none\)/g) === 1, "exactly one iOS WebKit block in the device layer");
+const liveMap = src("../src/funds/fundsLiveMap.ts");
+check(/catch\(e\)\{[\s\S]{0,600}WebGL is unavailable/.test(liveMap), "the live map falls back to the polar projection when WebGL is unavailable");
+check(/function bindHoverOne\(id,fn\)\{[\s\S]{0,300}?if\(COARSE\|\|!map\.getLayer\(id\)\)return;/.test(liveMap), "hover readouts are not bound on touch (no sticky tooltip on iPhone)");
+const fxEngine = src("../public/atl-fx.js");
+check(fxEngine.includes("function txt(s) { var t = D.createTextNode(s); t.__atlFx = 1; return t; }"), "the FX engine flags its own text nodes (no mutation-observer loop)");
+
 // ---------- Render budget ----------
 for (let i = 0; i < 5; i++) fundsPage("ru");
 const t0 = performance.now();

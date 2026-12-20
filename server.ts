@@ -119,14 +119,24 @@ const renderCache = getRenderCache();
  * off hardware APIs no ATL page uses -- the x402 path is HTTP headers, not the
  * Payment Request API, so payment stays available for wallet flows.
  */
+/**
+ * FRAMING (2026-12-20): the X (Twitter) and Instagram in-app browsers open
+ * shared links inside their own webviews, and some surfaces embed the page in
+ * an iframe. `X-Frame-Options: SAMEORIGIN` + `frame-ancestors 'self'` made those
+ * embeds render blank on iPhone. XFO cannot express an allow-list, and every
+ * browser that honours CSP ignores it once frame-ancestors is present, so the
+ * header is dropped and the CSP names the social origins explicitly. No ATL
+ * page has a payment form or a state-changing button, so clickjacking exposure
+ * stays limited to read-only content.
+ */
+const FRAME_ANCESTORS = "frame-ancestors 'self' https://x.com https://twitter.com https://www.instagram.com https://instagram.com https://www.facebook.com https://facebook.com https://www.threads.net";
 app.use("*", async (c, next) => {
   await next();
   c.header("X-Content-Type-Options", "nosniff");
   c.header("Referrer-Policy", "strict-origin-when-cross-origin");
-  c.header("X-Frame-Options", "SAMEORIGIN");
   c.header("Permissions-Policy", "camera=(), microphone=(), geolocation=(), usb=(), serial=(), hid=(), midi=()");
   c.header("Strict-Transport-Security", "max-age=31536000");
-  c.header("Content-Security-Policy", "object-src 'none'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'");
+  c.header("Content-Security-Policy", `object-src 'none'; ${FRAME_ANCESTORS}; base-uri 'self'; form-action 'self'`);
 });
 /**
  * Host canonicalisation (2026-12-14): www.arctictradelanes.com serves the same

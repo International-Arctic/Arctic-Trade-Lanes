@@ -535,7 +535,7 @@ export function fundsPage(lang = "en", filterRaw: { year?: string; cat?: string;
 <html lang="${l}"${l === "ar" ? ' dir="rtl"' : ""}>
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 ${FUNDS_EDGE_HEAD}
 ${fundsLiveMapAssets()}
 <title>${esc(copy.title)} · ArcticTradeLanes</title>
@@ -795,7 +795,7 @@ export function fundPage(idRaw: string): string | null {
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 ${FUNDS_EDGE_HEAD}
 ${fundsLiveMapAssets()}
 <title>${esc(f.program_name)} · ${esc(f.country)} · Arctic capital</title>

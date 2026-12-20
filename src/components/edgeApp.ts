@@ -25,11 +25,11 @@ export const EDGE_HEAD = [
   deviceUxHead(),
 ].join("\n");
 
-// ?v=3 busts a long-lived edge copy of the boot script; bump together with the
+// ?v=4 busts a long-lived edge copy of the boot script; bump together with the
 // "/sw.js?v=N" registration in public/atl-edge.js when the worker changes.
 // ATL-FX-20261218: the multicurrency engine rides the same boot, so every page
 // that is already edge-first also reads its money in the visitor's currency.
-export const EDGE_BOOT = '<script src="/atl-edge.js?v=3" defer></script>\n' + FX_BOOT;
+export const EDGE_BOOT = '<script src="/atl-edge.js?v=4" defer></script>\n' + FX_BOOT;
 
 export function edgeHead(html: string): string {
   if (/rel=["']manifest["']/.test(html)) return html;

@@ -152,6 +152,14 @@ export function fundsChromeCss(): string {
 .atl-foot-nav a[aria-current]{color:var(--gold);border-bottom-color:var(--gold)}
 .atl-foot-line{font-size:12px;color:var(--mut);margin:6px 0 0}
 .atl-foot-line a{color:var(--acc)}
-@media (pointer:coarse){.atl-foot-nav a{min-height:44px;display:inline-flex;align-items:center}}
+@media (pointer:coarse){.atl-foot-nav a{min-height:44px;display:inline-flex;align-items:center}.atl-pill,.atl-quiet,.atl-ghost{min-height:44px;display:inline-flex;align-items:center}}
+@media (max-width:640px){
+.atl-bar-in{padding:8px 12px;gap:6px 10px}
+.atl-badge{display:none}
+.atl-pills{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;min-width:0;width:100%}
+.atl-pills::-webkit-scrollbar{display:none}
+.atl-pill,.atl-crumb{flex:0 0 auto}
+.atl-toolbar{position:static}
+}
 `;
 }

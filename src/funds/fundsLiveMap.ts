@@ -141,6 +141,7 @@ export function fundsLiveMapCss(): string {
 .fm-map .maplibregl-popup-content{background:#0b1a2b;color:#e6eef7;border:1px solid #18324d;border-radius:10px;padding:10px 12px;font:13px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 .fm-map .maplibregl-popup-tip{border-top-color:#0b1a2b!important;border-bottom-color:#0b1a2b!important}
 .fm-map .maplibregl-popup-close-button{color:#8fa6bb;font-size:16px;padding:2px 6px}
+@media (max-width:640px){.fm-map .maplibregl-popup-content{max-height:44dvh;max-height:44vh;overflow:auto;overscroll-behavior:contain}}
 .fm-pop b{display:block;margin-bottom:1px;font-size:13.5px}
 .fm-pop .fm-psub{color:#8fa6bb;font-size:12px}
 .fm-pop ul{margin:6px 0;padding-left:16px;font-size:12.5px}
@@ -184,7 +185,7 @@ export function fundsLiveMapCss(): string {
 @media (min-width:1600px){.fm-map{height:clamp(460px,60vh,620px)}.fm-map.is-fund{height:clamp(420px,52vh,560px)}.fm-bar{font-size:14px}}
 @media (prefers-reduced-motion: reduce){.fm-tgl{transition:none}}
 @media (min-width:1600px){.fm-map{height:clamp(460px,58vh,600px)}.fm-map.is-fund{height:clamp(420px,52vh,540px)}.fm-bar{font-size:14px}.fm-tgl{font-size:14px;padding:8px 14px}.fm-key{font-size:13px}.fm-cap{font-size:14px}}
-@media (pointer:coarse){.fm-tgl{padding:8px 13px}.fm-sw{padding:7px 12px}.fm-map{height:clamp(340px,56vh,500px)}}
+@media (pointer:coarse){.fm-tgl,.fm-sw{min-height:44px}.fm-tgl{padding:8px 13px}.fm-sw{padding:7px 12px}.fm-map{height:clamp(340px,56vh,500px)}.fm-map .maplibregl-popup-close-button{width:44px;height:44px;font-size:22px;padding:0}}
 .fm-pop .fm-face-rail{display:flex;flex-wrap:wrap;gap:4px;margin:5px 0 6px}
 .fm-pop .fm-face-rail img{width:26px;height:26px;border-radius:50%;object-fit:cover;border:1px solid #18324d}.fm-low .maplibregl-popup-content{backdrop-filter:none}
 .fm-map:focus-visible{outline:2px solid #fde047;outline-offset:-2px}
@@ -298,11 +299,42 @@ ${gallery}<p class="fm-cap">OpenFreeMap vector basemap (OpenStreetMap data) · f
   var hover=new maplibregl.Popup({closeButton:false,closeOnClick:false,offset:10,maxWidth:'280px',className:'fm-hover'});
   var byId={};F.forEach(function(f){byId[f.id]=f;});
   var focusFund=FOCUS?byId[FOCUS]:null;
-  var map=new maplibregl.Map({container:'fm-map',style:'https://tiles.openfreemap.org/styles/dark',center:[16,64],zoom:1.45,antialias:false,fadeDuration:120,attributionControl:{compact:false},maxTileCacheSize:LOW?36:COARSE?60:160,touchPitch:true,dragRotate:!COARSE,pitchWithRotate:true,maxPitch:72});
+  var map;
+  try{
+    map=new maplibregl.Map({container:'fm-map',style:'https://tiles.openfreemap.org/styles/dark',center:[16,64],zoom:1.45,antialias:false,fadeDuration:120,attributionControl:{compact:false},maxTileCacheSize:LOW?36:COARSE?60:160,touchPitch:true,dragRotate:!COARSE,pitchWithRotate:true,maxPitch:72});
+  }catch(e){
+    /* iOS in-app webViews (X, Instagram) can come up without a WebGL context.
+       The old code threw here and the whole script died: dead map, dead pins,
+       dead popups. Now the page says what happened and opens the no-JS polar
+       projection, which carries the same records. */
+    el.innerHTML='<p class="fm-note">The interactive basemap could not start on this device: WebGL is unavailable in this browser or in-app webview. The polar projection below carries every fund, key person and asset pin as text links.</p>';
+    var det=document.querySelector('.pm-details');
+    if(det){det.open=true;try{det.scrollIntoView({block:'nearest'});}catch(_){}}
+    return;
+  }
   if(!COARSE){map.addControl(new maplibregl.NavigationControl({showCompass:true}),'top-right');map.addControl(new maplibregl.FullscreenControl(),'top-right');}
   el.__map=map;  if(LOW)el.classList.add('fm-low');
   map.addControl(new maplibregl.ScaleControl({maxWidth:100,unit:'metric'}),'bottom-left');
   var popup=new maplibregl.Popup({offset:12,maxWidth:'320px',closeButton:true});
+  /* A popup anchored to a pin near the edge is clipped by the map box (iOS in-app
+     browsers make it worse: the toolbar and card below eat the screen). Every
+     record popup pans the map just enough to stay fully inside the map. */
+  function keepPopupInView(){
+    if(!popup||!map)return;
+    var tries=0;
+    function step(){
+      var pe=popup.getElement();if(!pe||tries++>3)return;
+      var r=pe.getBoundingClientRect(),c=map.getContainer().getBoundingClientRect();
+      var top=Math.max(c.top,0)+8,bot=Math.min(c.bottom,window.innerHeight)-8;
+      if(bot-top<80)return;
+      var dy=0;
+      if(r.top<top)dy=top-r.top;else if(r.bottom>bot)dy=bot-r.bottom;
+      if(Math.abs(dy)>1){map.panBy([0,dy],{duration:0});requestAnimationFrame(step);}
+    }
+    requestAnimationFrame(step);
+  }
+  var popupAddTo=popup.addTo.bind(popup);
+  popup.addTo=function(m){var out=popupAddTo(m);keepPopupInView();return out;};
   function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
   function fc(feats){return {type:'FeatureCollection',features:feats};}
   function pt(la,lo,props){return {type:'Feature',geometry:{type:'Point',coordinates:[lo,la]},properties:props};}
@@ -450,8 +482,14 @@ ${gallery}<p class="fm-cap">OpenFreeMap vector basemap (OpenStreetMap data) · f
     var show=function(){popup.setLngLat([lo,la]).setHTML(spotHtml(i)).addTo(map);};
     if(!isFinite(la)||!isFinite(lo)){show();spotStatus(i);syncUrl();return;}
     if(fly===true){
+      var narrow=window.innerWidth<=820,mEl=document.getElementById('fm-map');
+      /* On a phone the card scroll used to push the map (and its popup) off the
+         top of the screen. Bring the map fully back into view, then fly with a
+         top padding so the pin sits low and the popup grows upwards in view. */
+      if(narrow&&mEl){try{mEl.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'});}catch(e){}}
+      var pad=narrow?{top:Math.min(240,Math.round((mEl?mEl.clientHeight:420)*0.5)),bottom:16,left:10,right:10}:undefined;
       if(RM)map.jumpTo({center:[lo,la],zoom:Math.max(map.getZoom(),5.6),pitch:0});
-      else map.flyTo({center:[lo,la],zoom:LOW?4.6:5.6,pitch:LOW?0:55,bearing:-14,duration:1100});
+      else map.flyTo({center:[lo,la],zoom:LOW?4.6:5.6,pitch:LOW?0:55,bearing:-14,duration:1100,padding:pad});
     }
     show();spotStatus(i);syncUrl();
   }
@@ -698,7 +736,9 @@ ${gallery}<p class="fm-cap">OpenFreeMap vector basemap (OpenStreetMap data) · f
     ['fm-assets-3d'].forEach(function(id){if(map.getLayer(id))map.setLayoutProperty(id,'visibility',on?'visible':'none');});
   }
   function bindHoverOne(id,fn){
-    if(!map.getLayer(id))return;
+    /* Touch emulates hover on tap and never fires mouseleave, so the readout
+       stuck over the map on phones. The tap popup carries the same record. */
+    if(COARSE||!map.getLayer(id))return;
     map.on('mouseenter',id,function(){map.getCanvas().style.cursor='pointer';});
     map.on('mousemove',id,function(e){var html=fn(e.features&&e.features[0]?e.features[0].properties:{});if(!html)return;hover.setLngLat(e.lngLat).setHTML(html).addTo(map);});
     map.on('mouseleave',id,function(){map.getCanvas().style.cursor='';hover.remove();});

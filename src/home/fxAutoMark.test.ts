@@ -56,10 +56,16 @@ describe("fx auto-mark", () => {
   });
 
   test("appends a marker without removing the original text", () => {
-    expect(ENGINE).toContain("frag.appendChild(D.createTextNode(text.slice(last, m.index)))");
-    expect(ENGINE).toContain("frag.appendChild(D.createTextNode(text.slice(last)))");
+    expect(ENGINE).toContain("frag.appendChild(txt(text.slice(last, m.index)))");
+    expect(ENGINE).toContain("frag.appendChild(txt(text.slice(last)))");
     expect(ENGINE).toContain('s.className = "atl-fx-alt"');
     expect(ENGINE).not.toMatch(/nodeValue\s*=\s*["'`]/);
+  });
+
+  test("flags its own text nodes so the observer cannot re-mark them (ATL-FX-LOOP-20261219)", () => {
+    expect(ENGINE).toContain("function txt(s) { var t = D.createTextNode(s); t.__atlFx = 1; return t; }");
+    expect(ENGINE).toContain("if (node.__atlFx) return;");
+    expect(ENGINE).toContain("if (!root || root.__atlFx || autoOff()) return;");
   });
 
   test("is off on the x402 / receipt money path and behind an explicit opt-out", () => {

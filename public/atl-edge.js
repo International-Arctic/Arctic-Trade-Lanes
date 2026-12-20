@@ -101,13 +101,18 @@
       if (localStorage.getItem(DISMISS)) return;
     } catch (_) {}
     var t = chipText();
+    /* On a phone the chip sits above the FX pill instead of on top of it, and the
+       buttons keep a 44px touch target; a scroll of the page hides the chip so it
+       never parks over the map or the asset card (2026-12-20). */
+    var narrow = window.matchMedia && matchMedia("(max-width:640px)").matches;
+    var coarse = window.matchMedia && matchMedia("(pointer:coarse)").matches;
     chip = document.createElement("div");
     chip.setAttribute("role", "region");
     chip.setAttribute("aria-label", t[2]);
     chip.style.cssText = [
       "position:fixed",
       "left:max(12px,env(safe-area-inset-left))",
-      "bottom:max(12px,env(safe-area-inset-bottom))",
+      narrow ? "bottom:calc(60px + env(safe-area-inset-bottom))" : "bottom:max(12px,env(safe-area-inset-bottom))",
       "z-index:2147483000",
       "display:flex",
       "align-items:center",
@@ -123,12 +128,12 @@
     var go = document.createElement("button");
     go.type = "button";
     go.textContent = t[0];
-    go.style.cssText = "min-height:36px;padding:0 12px;border:0;border-radius:8px;background:#22d3ee;color:#061019;font:inherit;font-weight:700;cursor:pointer";
+    go.style.cssText = "min-height:" + (coarse ? 44 : 36) + "px;padding:0 12px;border:0;border-radius:8px;background:#22d3ee;color:#061019;font:inherit;font-weight:700;cursor:pointer";
     var no = document.createElement("button");
     no.type = "button";
     no.textContent = "×";
     no.setAttribute("aria-label", t[1]);
-    no.style.cssText = "width:36px;height:36px;border:0;border-radius:8px;background:transparent;color:#9fb0c6;font-size:18px;cursor:pointer";
+    no.style.cssText = "width:" + (coarse ? 44 : 36) + "px;height:" + (coarse ? 44 : 36) + "px;border:0;border-radius:8px;background:transparent;color:#9fb0c6;font-size:18px;cursor:pointer";
     go.addEventListener("click", function () {
       if (!deferred) return remove();
       deferred.prompt();
@@ -142,6 +147,13 @@
       } catch (_) {}
       remove();
     });
+    var hideOnScroll = function () {
+      if (window.scrollY > 240) {
+        remove();
+        removeEventListener("scroll", hideOnScroll);
+      }
+    };
+    addEventListener("scroll", hideOnScroll, { passive: true });
     chip.appendChild(go);
     chip.appendChild(no);
     document.body.appendChild(chip);
