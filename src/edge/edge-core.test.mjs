@@ -611,7 +611,11 @@ describe("hardware-adaptive RAG profiles (edge frontier)", () => {
     expect(guessFormFactor({ ua: "Mozilla/5.0 (X11; Linux x86_64) Bun" })).toBe("desktop");
     expect(guessFormFactor({ ua: "Mozilla/5.0 (Linux; Android 15; Pixel 9 Pro) Mobile Safari" })).toBe("phone");
     expect(guessFormFactor({ ua: "Mozilla/5.0 (Linux; Android 14; SM-X710) Safari" })).toBe("tablet");
-    expect(guessFormFactor({ ua: "Mozilla/5.0 (Web0S; Linux) SmartTV" })).toBe("tv");
+    expect(guessFormFactor({ ua: "Mozilla/5.0 (Web0S; Linux) SmartTV" })).toBe("tv");    expect(guessFormFactor({ ua: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Steam Deck" })).toBe("handheld");
+    expect(guessFormFactor({ ua: "Mozilla/5.0 (Linux; Android 12; PICO 4) Pico Browser" })).toBe("spatial");
+    expect(guessFormFactor({ ua: "Mozilla/5.0 (Macintosh; Intel Mac OS X) AppleWebKit Vision Pro" })).toBe("spatial");
+    expect(ragProfileFor({ tier: "hub", formFactor: "spatial" }).class).toBe("phone");
+    expect(ragProfileFor({ tier: "hub", formFactor: "handheld" }).class).toBe("laptop");
     expect(guessFormFactor({})).toBe("unknown");
   });
 });

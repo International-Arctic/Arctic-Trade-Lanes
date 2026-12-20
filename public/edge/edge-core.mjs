@@ -154,12 +154,14 @@ const PROFILE_ORDER = ["phone-lite", "phone", "laptop", "hub"];
 const FORM_SHARD_CAP = { phone: 0, tablet: 1, wearable: 0, tv: 0 };
 /* The probe over-reads a phone: deviceMemory is capped at 8 and 8 cores looks
  * like a workstation, so the form factor caps the budget CLASS too. */
-const FORM_PROFILE_CAP = { phone: "phone", tablet: "laptop", wearable: "phone-lite", tv: "phone-lite" };
+const FORM_PROFILE_CAP = { phone: "phone", tablet: "laptop", wearable: "phone-lite", tv: "phone-lite", spatial: "phone", handheld: "laptop" };
 
 /** Coarse form factor from whatever hints exist; never throws. */
 export function guessFormFactor({ mobile = null, platform = null, ua = "" } = {}) {
   const s = `${platform || ""} ${ua || ""}`.toLowerCase();
   if (/watch|wearable|watchos/.test(s)) return "wearable";
+  if (/headset|oculus|\bquest \d|pico (?:browser|\d)|visionos|vision pro|xreal|\bvive\b|playstation vr/.test(s)) return "spatial";
+  if (/steam ?deck|steamdeck|rog ally|legion go|aya ?neo|onexplayer|gpd win|msi claw/.test(s)) return "handheld";
   if (/smart-?tv|hbbtv|webos|tizen|\btv\b/.test(s)) return "tv";
   if (/ipad|tablet/.test(s)) return "tablet";
   if (/android/.test(s)) return /mobile/.test(s) || mobile === true ? "phone" : "tablet";
