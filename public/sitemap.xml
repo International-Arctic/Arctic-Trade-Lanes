@@ -944,4 +944,10 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://arctictradelanes.com/languages"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://arctictradelanes.com/languages"/>
 </url>
+    <url>
+    <loc>https://arctictradelanes.com/osint</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://arctictradelanes.com/osint"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://arctictradelanes.com/osint"/>
+</url>
 </urlset>

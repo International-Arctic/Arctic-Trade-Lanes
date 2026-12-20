@@ -14,6 +14,7 @@
  */
 
 import { FX_BOOT } from "../home/fxModule";import { readFileSync } from "node:fs";
+import { parseSources } from "../osint/provenance";
 
 const ORIGIN = "https://arctictradelanes.com";
 
@@ -33,6 +34,13 @@ type Row = {
   ic: string;
   h: string;
   p: Record<string, string>;
+  /* Provenance carried from the atlas row: source links, verification date,
+     confidence label and the coordinate basis, so a pin can show where it
+     comes from instead of only its name. */
+  s?: { u: string; t: string }[];
+  v?: string;
+  cf?: string;
+  pr?: string;
 };
 
 type LineRow = { l: string; n: string; co: [number, number][]; p: Record<string, string>; ic: string };
@@ -158,6 +166,14 @@ function propsFor(layer: string, p: Record<string, any>): Record<string, string>
   }
   return out;
 }
+/** The provenance block of one atlas row, trimmed for page weight. */
+function provenanceOf(p: Record<string, any>): Pick<Row, "s" | "v" | "cf" | "pr"> {
+  const refs = parseSources(p.sources);
+  const gs = typeof p.geo_source === "string" && /^https?:\/\//i.test(p.geo_source) ? [{ url: p.geo_source, text: "coordinate source", host: "" }] : [];
+  const s = [...refs, ...gs].slice(0, 8).map((x) => ({ u: x.url, t: x.text.slice(0, 120) }));
+  const pr = [p.geo_precision ? "geo: " + String(p.geo_precision) : "", p.position_quality ? String(p.position_quality).replace(/_/g, " ") : ""].filter(Boolean).join(" · ");
+  return { s, v: p.verified ? clean(p.verified) : "", cf: p.confidence != null ? String(p.confidence) : "", pr };
+}
 
 /* Fact-page linking: the atlas rows and the generated fact pages share the
  * same slugify() contract. Replicated here (build script is not importable
@@ -257,6 +273,7 @@ function data(): AtlasData {
       ic,
       h: factHref(layer, String(p.name || "")),
       p: propsFor(layer, p),
+      ...provenanceOf(p),
     });
   }
   for (const l of LAYERS) if (!chips[l.id]) chips[l.id] = badgeSvg("dot", l.color, 20);
@@ -381,6 +398,13 @@ main{position:relative;flex:1;display:flex;min-height:0}
 #panel a.act{flex:1;min-width:130px;text-align:center;padding:9px 10px;border-radius:8px;font-size:11px;font-weight:700;border:1px solid #23445c;background:#0c2231;color:#cfe3ee;text-decoration:none}
 #panel a.act:hover{border-color:var(--ice);color:#fff}
 #panel .src{margin-top:10px;font-size:10px;color:#5d7b8d;line-height:1.4}
+#panel .prov{margin-top:10px;border-top:1px dashed #23445c;padding-top:8px;font-size:10.5px;color:#9fb6c4}
+#panel .prov-h{margin:6px 0 3px;font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;color:#5d7b8d}
+#panel .prov .kv{display:flex;gap:8px;justify-content:space-between}
+#panel .prov .kv b{color:#cfe3ee;font-weight:600;text-align:right}
+#panel .prov-s{margin:2px 0 0;padding-left:16px;line-height:1.45;overflow-wrap:anywhere}
+#panel .prov-s li{margin:2px 0}
+#panel .prov-s a{color:#7dd3fc}
 #panel .close{background:transparent;border:0;color:#9fb6c4;font-size:18px;cursor:pointer;padding:2px 6px;line-height:1}
 .panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
 #empty{position:absolute;z-index:22;left:50%;top:46%;transform:translate(-50%,-50%);display:flex;gap:10px;align-items:center;padding:12px 16px;border:1px solid #2c5670;border-radius:12px;background:rgba(6,18,26,.96);font-size:12px;color:#cfe3ee;max-width:88vw}
@@ -729,6 +753,17 @@ const CLIENT = String.raw`
       if (v == null || v === '') return '';
       return '<div class="kv"><span>' + esc(humanize(k)) + '</span><b>' + esc(v) + '</b></div>';
     }).join('');
+  }  function provHTML(a){
+    var rows = [];
+    if (a.v) rows.push(['Verified', a.v]);
+    if (a.cf) rows.push(['Confidence', a.cf]);
+    if (a.pr) rows.push(['Coordinate basis', a.pr]);
+    var src = a.s || [];
+    var head = rows.length ? '<div class="prov-h">Provenance</div>' + rows.map(function(r){ return '<div class="kv"><span>' + esc(r[0]) + '</span><b>' + esc(r[1]) + '</b></div>'; }).join('') : '';
+    var list = src.length ? '<div class="prov-h">Sources (' + src.length + ')</div><ul class="prov-s">' + src.map(function(x){
+      return x.u ? '<li><a href="' + esc(x.u) + '" rel="noopener noreferrer nofollow" target="_blank">' + esc(x.t || x.u) + '</a></li>' : '<li>' + esc(x.t) + '</li>';
+    }).join('') + '</ul>' : '';
+    return (head || list) ? '<div class="prov">' + head + list + '</div>' : '';
   }
   function select(a, silent){
     selected = a;
@@ -736,6 +771,7 @@ const CLIENT = String.raw`
     if (document.body) document.body.classList.add('panel-open');
     panel.innerHTML = '<div class="panel-head"><div><h2>' + esc(a.n) + '</h2><div class="sub">' + esc(CFG[a.l].label) + (a.c ? ' · ' + esc(a.c) : '') + '</div></div><button type="button" class="close" aria-label="Close">×</button></div>'
       + rowsHTML(a.p)
+      + provHTML(a)
       + '<div class="act"><a class="act" href="' + esc(a.h) + '">Open fact page →</a><a class="act" href="' + esc(location.origin) + '/atlas/atlas.geojson" download>Download GeoJSON</a></div>'
       + '<div class="src">Source: Arctic Trade Lanes atlas · atlas.4326.geojson · coordinates WGS84. Public-record placement, not a live position.<br>Basemap © OpenStreetMap contributors · OpenFreeMap.</div>';
     panel.classList.add('on');

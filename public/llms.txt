@@ -67,3 +67,4 @@
 - Research access / data licence: partners@arctictradelanes.com
 - Contribute in any of 23 served locales: replace /contribute with /<locale>/contribute (e.g. /ja/contribute, /ar/contribute) -- the localized contribution pages are live, and field notes may be written in any language.
 - Language packs: 22 locales served from local NMT engines; catalog, coverage and expansion gates at https://github.com/International-Arctic/Arctic-Trade-Lanes (data/qvac-nmt-catalog.json, scripts/language-coverage.mjs, scripts/language-expansion.mjs).
+- [OSINT provenance desk](https://arctictradelanes.com/osint): source ledger for every published register - per register the records, how many carry a source, multi-host rows, coordinate basis (exact / site / settlement / derived / schematic), verification dates and stale rows, plus the top source hosts. Counts are source references, not independent confirmations. Machine-readable: /api/osint-quality.json.

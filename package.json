@@ -30,7 +30,9 @@
     "build:universities": "python3 scripts/build-arctic-universities.py",
     "build:challenges": "node scripts/solve-arctic-challenges.mjs",
     "qa:challenges": "node scripts/qa-community-challenges.mjs",
-    "qa:challenges:live": "node scripts/qa-community-challenges.mjs --live"
+    "qa:challenges:live": "node scripts/qa-community-challenges.mjs --live",
+    "qa:osint": "bun scripts/qa-osint-quality.mjs",
+    "qa:osint:live": "bun scripts/qa-osint-quality.mjs --live"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",

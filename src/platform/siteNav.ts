@@ -41,7 +41,7 @@ export const NAV_GROUPS: NavGroup[] = [
       L("/people-map", "People map", "People, organisations and events with faces"),
       L("/public-assets", "Public assets", "Arctic public bodies and their disclosed assets"),
       L("/arctic-universities", "Universities", "The Arctic university register"),
-      L("/funds-3d", "3D globe", "The infrastructure globe"),
+      L("/funds-3d", "3D globe", "The infrastructure globe"),      L("/languages", "Languages & currencies", "Every Arctic language, native name and the money of its region"),
     ],
   },
   {
@@ -62,6 +62,7 @@ export const NAV_GROUPS: NavGroup[] = [
     href: "/space",
     links: [
       L("/conductor", "Swarm conductor", "The platform control deck"),
+      L("/osint", "OSINT provenance desk", "Source ledger, freshness and coordinate basis for every register"),
       L("/arctic-challenges", "Challenges", "Open problems and sponsored business tracks"),
       L("/space", "Space", "Ground stations, launch sites and polar coverage"),
       L("/edge", "Edge", "Local-first search and the hardware pool"),
@@ -75,6 +76,7 @@ export const NAV_GROUPS: NavGroup[] = [
     href: "/collaborate",
     links: [
       L("/collaborate", "Partner with ATL", "Corridor partnerships and data alliances"),
+      L("/collaborate#commercial-desk", "Commercial desk 2026-2036", "Buy, sponsor, contribute or support"),
       L("/contribute", "Contribute", "Send a note, correction or dataset"),
       L("/join", "Join", "What you can run and earn"),
       L("/advertise", "Advertise", "Labelled placements for Arctic readers"),
