@@ -398,6 +398,9 @@ check(/frame-ancestors[^"]*https:\/\/x\.com/.test(serverCode) && /frame-ancestor
 const devUx = src("../src/components/deviceUx.ts");
 check(countIn(devUx, /:where\(input,select,textarea\):where\(:not\(\[type=range\]\)[^{]*\{font-size:16px!important\}/g) === 1, "exactly one 16px field rule (the iOS zoom floor), no duplicated blocks");
 check(countIn(devUx, /@supports \(-webkit-touch-callout:none\)/g) === 1, "exactly one iOS WebKit block in the device layer");
+const homeSrc = src("../src/home/v2/atlV2.ts");
+check(/@media\(pointer:coarse\)\{\.ol-zoom,\.ol-zoom-extent[^{]*\{display:none\}/.test(homeSrc), "the home map hides its zoom buttons on touch (pinch stays)");
+check(homeSrc.includes("#atl-x input,#atl-x select,#atl-x textarea{font-size:16px!important}"), "the home fields keep the 16px iOS zoom floor");
 const liveMap = src("../src/funds/fundsLiveMap.ts");
 check(/catch\(e\)\{[\s\S]{0,600}WebGL is unavailable/.test(liveMap), "the live map falls back to the polar projection when WebGL is unavailable");
 check(/function bindHoverOne\(id,fn\)\{[\s\S]{0,300}?if\(COARSE\|\|!map\.getLayer\(id\)\)return;/.test(liveMap), "hover readouts are not bound on touch (no sticky tooltip on iPhone)");

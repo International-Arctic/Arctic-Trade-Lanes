@@ -532,7 +532,8 @@ const HOME_CSS = `#atl-x .v2-hero{position:relative;width:100%;aspect-ratio:1280
 #atl-x .v2-ex a:hover{border-color:var(--x-acc)}
 #atl-x .v2-ex a.all{border-color:var(--x-acc);color:var(--x-acc);font-weight:700}
 @media (prefers-reduced-motion:reduce){#atl-x .v2-hero img{animation:none}#atl-x .v2-hero img:not(:first-child){display:none}#atl-x .v2-track{animation:none}#atl-x .v2-logos{overflow-x:auto;-webkit-mask:none;mask:none}}
-@media (max-width:820px){#atl-x input,#atl-x select,#atl-x textarea{font-size:16px!important}}`;
+@media (max-width:820px){#atl-x input,#atl-x select,#atl-x textarea{font-size:16px!important}}
+@media(pointer:coarse){.ol-zoom,.ol-zoom-extent,.maplibregl-ctrl-top-right{display:none}.atl-home-agenda-dot{width:44px!important;height:44px!important}[class*=atl-dock-chip],[class*=atl-dock-chip] button{min-height:44px!important}.atl-home-agenda-btn{min-height:44px;min-width:44px}}`;
 
 const SPRINT_AMOUNTS = [
   { name: "UArctic Entrepreneurship Fund", lo: 2000, hi: 5000, cur: "USD", src: "https://www.uarctic.org/activities/awards-grants/entrepreneurship-fund/apply-now/" },
