@@ -110,6 +110,12 @@ const ROUTE_SEO: Record<string, RouteSeo> = {
       "Polar Silk Road intelligence: Chinese Arctic shipping capacity, ice-container tonnage and NSR transit windows, mapped against public records.",
     jsonLdType: "WebPage",
   },
+  "/languages": {
+    title: "Arctic languages and currencies — native names, regions, money · ArcticTradeLanes.com",
+    description:
+      "Every language of the Arctic states and peoples with its native name, ISO code, region and the currency its speakers use, plus the eight Arctic currencies and their FX pages. Machine-readable registry at /api/arctic-languages.json.",
+    jsonLdType: "WebPage",
+  },
   "/agents": {
     title: "Agents — discover, earn and contribute · ArcticTradeLanes.com",
     description:
@@ -494,6 +500,7 @@ export const SITEMAP_ROUTES = [
   "/china-polar-silk-road",
   "/funds",
   "/conductor",
+  "/languages",
 ] as const;
 
 /**

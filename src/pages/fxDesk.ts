@@ -22,7 +22,7 @@ import { FX_BOOT } from "../home/fxModule";
 import { fundsTopBar, fundsHero, fundsH2, fundsChromeCss, fundsFooter } from "../funds/fundsChrome";
 import { commercialOffersJson } from "../api/commercialOffers";
 import { loadFx } from "../home/v2/v2Routes";
-import { fundsJson } from "./fundsMap";
+import { fundsJson } from "./fundsMap";import { ARCTIC_CURRENCIES, ARCTIC_LANGUAGES } from "../home/arcticLanguages";
 
 const ORIGIN = "https://arctictradelanes.com";
 export const FX_LOCALES = HOME_LOCALES;
@@ -99,9 +99,11 @@ function money(v: number, code: string, lang: string): string {
 type FxTable = NonNullable<Awaited<ReturnType<typeof loadFx>>>;
 
 function crossPerUsd(rates: Record<string, number>, code: string): number | null {
-  const usd = code === "EUR" ? 1 : Number(rates.USD);
+  const usd = Number(rates.USD);
+  if (!(usd > 0)) return null;
+  if (code === "USD") return 1;
   const r = code === "EUR" ? 1 : Number(rates[code]);
-  return usd > 0 && r > 0 ? r / usd : null;
+  return r > 0 ? r / usd : null;
 }
 
 function rateCodes(fx: FxTable | null): string[] {
@@ -168,6 +170,7 @@ const FX_CSS = `
 .fx-lad li,.fx-funds li{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;justify-content:space-between;border-bottom:1px dashed var(--line);padding:8px 0}
 .fx-funds li{justify-content:flex-start}
 .fx-funds b{margin-left:auto;color:var(--gold);font-variant-numeric:tabular-nums}
+.fx-arc{list-style:none;padding:0;margin:8px 0 0}.fx-arc li{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;border-bottom:1px dashed var(--line);padding:8px 0}.fx-arc li>a{text-decoration:none}.fx-arc b{color:var(--gold);font-variant-numeric:tabular-nums}
 .fx-vote{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 4px}
 .fx-vote button,.fx-chip{background:#0f1a2c;color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font:inherit;cursor:pointer;min-height:40px}
 .fx-vote button:hover,.fx-chip:hover{border-color:var(--acc)}
@@ -320,6 +323,16 @@ ${fundsTopBar({})}
     <p class="fx-note">Machine-readable: <a href="/api/atl-fx">/api/atl-fx</a> · settlement asset: USDC on Base (chain 8453) · <a href="/x402/pay">x402 pay sheet</a></p>
   </section>
 
+  <section class="card" id="fx-arctic" aria-label="Arctic currencies">
+    ${fundsH2("Arctic currencies", `all ${ARCTIC_CURRENCIES.length} currencies of the Arctic states · live reference rate · one FX page each`)}
+    <ul class="fx-arc">${ARCTIC_CURRENCIES.map((c) => {
+      const perUsd = fx ? crossPerUsd(fx.rates, c.code) : null;
+      const langs = ARCTIC_LANGUAGES.filter((x) => x.currency === c.code).length;
+      return `<li><a href="${p}/fx/${c.code}" hreflang="${l}"><b>${c.code}</b> <span class="fx-mut">${esc(c.symbol)}</span> ${esc(currencyName(c.code, l))}</a> <span class="fx-mut">${esc(c.region)} · ${langs} ${langs === 1 ? "language" : "languages"}</span> <b><bdi dir="ltr">${perUsd ? money(perUsd, c.code, l) : "·"}</bdi></b> <span class="fx-mut">per 1 USDC</span></li>`;
+    }).join("")}</ul>
+    <p class="fx-note">Every Arctic currency has its own FX-only page in every edition (<a href="${p}/fx/NOK">/fx/NOK</a>, <a href="${p}/fx/RUB">/fx/RUB</a>, <a href="${p}/fx/CAD">/fx/CAD</a>, <a href="${p}/fx/DKK">/fx/DKK</a>, <a href="${p}/fx/ISK">/fx/ISK</a>, <a href="${p}/fx/SEK">/fx/SEK</a>, <a href="${p}/fx/EUR">/fx/EUR</a>, <a href="${p}/fx/USD">/fx/USD</a>). Settlement stays in USDC on Base; these are reference conversions. The full catalogue of languages and money is <a href="/languages">/languages</a>.</p>
+  </section>
+
   <section class="card" id="fx-ladder" aria-label="x402 prices in local money">
     ${fundsH2("What the paid rail costs", "the one price list · USDC · converted for orientation")}
     <ul class="fx-lad">${ladderList()}</ul>
@@ -413,3 +426,4 @@ export function fxDeskSitemap(): string {
   ).join("\n");
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${rows}\n</urlset>`;
 }
+
