@@ -43,6 +43,29 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-c
   html{overscroll-behavior-y:contain}
   .atl-fx-panel,.fm-map .maplibregl-popup-content{-webkit-overflow-scrolling:touch}
 }
+/* EDGE-NATIVE-20261220: the native-surface behaviour each device class expects.
+   A tap is not a selection, an installed app does not rubber-band, a TV or
+   high-contrast browser keeps its system colours, a slow panel skips smooth
+   scrolling, and a sideways table swipe must not become an iOS back gesture. */
+@media (hover:none){
+  :where(button,summary,[role=button],.btn,.chip){-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+}
+@media (display-mode:standalone){ html{overscroll-behavior:none} }
+@media (update:fast){ html{scroll-behavior:smooth} }
+@media (pointer:coarse){ :where(.tbl-wrap){overscroll-behavior-x:contain} }
+@media (prefers-reduced-transparency:reduce){
+  .atl-fx-panel,.atl-fx summary,.atl-toolbar{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:#0b1a2b!important}
+}
+@media (forced-colors:active){
+  :where(button,select,summary,.btn,.chip,.badge){border:1px solid ButtonText}
+  :focus-visible{outline:3px solid Highlight}
+  :where(.aum .aul span,.map-legend .key i,.pm-pin){forced-color-adjust:none}
+}
+@media (max-height:520px) and (orientation:landscape){
+  .atl-fx-panel{max-height:calc(100dvh - 16px);overflow:auto}
+}
+:where(p,li,dd){text-wrap:pretty}
+:where(h1,h2,h3){text-wrap:balance}
 @media (max-width:340px){
   :where(nav,header,footer){gap:4px}
   .atl-fx{inset-inline-end:6px;max-width:calc(100vw - 12px)}
@@ -77,3 +100,4 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-c
 export function deviceUxHead(): string {
   return `<style id="atl-device-css">${DEVICE_UX_CSS}</style>`;
 }
+

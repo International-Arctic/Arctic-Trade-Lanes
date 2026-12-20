@@ -1,8 +1,8 @@
 {
-  "schema": "atl-fund-arctic-assets/1",
-  "as_of": "2026-12-18",
+  "schema": "atl-fund-arctic-assets/2",
+  "as_of": "2026-12-20",
   "generated_from": [
-    "dataset/arctic_pension_sovereign_funds.csv (arctic_assets, sources, official_url)",
+    "dataset/arctic_pension_sovereign_funds.csv (arctic_assets, sources, official_url, latitude, longitude, geo_precision, geo_source)",
     "public/atlas/atlas.4326.geojson (atlas_id coordinates)"
   ],
   "relations": [
@@ -13,6 +13,11 @@
     "mandate",
     "partnership"
   ],
+  "proximity": {
+    "from": "the register HQ point, at its published precision",
+    "to": "the 366 fixed infrastructure nodes in the atlas (ARC-PORT, ARC-FAC, ARC-RAIL, ARC-AIR, ARC-RSC, ARC-SHIP) -- not cities, funds, tankers or icebreakers",
+    "method": "great-circle (haversine, mean Earth radius 6371.0088 km), rounded to 0.1 km; a proximity read, never a holding claim"
+  },
   "entries": [
     {
       "fund": "ARC-FUND-001",
@@ -26,6 +31,20 @@
         "https://www.nbim.no"
       ],
       "official_url": "https://www.nbim.no",
+      "hq": {
+        "lat": 59.908624,
+        "lng": 10.742356,
+        "precision": "building",
+        "source": "https://www.nbim.no/en/about-us/contact-us/oslo-contact/"
+      },
+      "nearest": {
+        "atlas_id": "ARC-PORT-172",
+        "name": "Kristiansand Port (Agder / Sørlandet coastal freight & ferry hub)",
+        "short": "Kristiansand Port",
+        "kind": "ports",
+        "country": "Norway",
+        "km": 251.7
+      },
       "assets": [
         {
           "name": "Equinor",
@@ -60,6 +79,20 @@
         "https://www.leroyseafood.com/globalassets/02--documents/rapporter/kvartalsrapporter/2026-rapport/lsg-q3-2026-report.pdf"
       ],
       "official_url": "https://www.folketrygdfondet.no",
+      "hq": {
+        "lat": 59.912877,
+        "lng": 10.731079,
+        "precision": "building",
+        "source": "https://www.folketrygdfondet.no/en"
+      },
+      "nearest": {
+        "atlas_id": "ARC-PORT-172",
+        "name": "Kristiansand Port (Agder / Sørlandet coastal freight & ferry hub)",
+        "short": "Kristiansand Port",
+        "kind": "ports",
+        "country": "Norway",
+        "km": 251.6
+      },
       "assets": [
         {
           "name": "Northern Norwegian companies",
@@ -102,6 +135,20 @@
         "https://finanswatch.no/nyheter/pensjon/article18937342.ece"
       ],
       "official_url": "https://www.klp.no",
+      "hq": {
+        "lat": 59.908265,
+        "lng": 10.75718,
+        "precision": "building",
+        "source": "https://www.klp.no/kontakt-oss/vare-adresser"
+      },
+      "nearest": {
+        "atlas_id": "ARC-PORT-172",
+        "name": "Kristiansand Port (Agder / Sørlandet coastal freight & ferry hub)",
+        "short": "Kristiansand Port",
+        "kind": "ports",
+        "country": "Norway",
+        "km": 252.2
+      },
       "assets": [
         {
           "name": "Lofotkraft",
@@ -124,6 +171,20 @@
         "https://mowi.com/wp-content/uploads/2026/05/Mowi_Q3_2026_Report.pdf"
       ],
       "official_url": "https://www.storebrand.no",
+      "hq": {
+        "lat": 59.9115807,
+        "lng": 10.6305721,
+        "precision": "building",
+        "source": "https://www.storebrand.no/kontakt"
+      },
+      "nearest": {
+        "atlas_id": "ARC-PORT-172",
+        "name": "Kristiansand Port (Agder / Sørlandet coastal freight & ferry hub)",
+        "short": "Kristiansand Port",
+        "kind": "ports",
+        "country": "Norway",
+        "km": 248
+      },
       "assets": [
         {
           "name": "Mowi",
@@ -147,6 +208,20 @@
         "https://tradersunion.com/news/financial-news/show/3547776-alaska-permanent-fund-2026-annual-report"
       ],
       "official_url": "https://apfc.org",
+      "hq": {
+        "lat": 58.301872,
+        "lng": -134.422167,
+        "precision": "building",
+        "source": "https://apfc.org/contact-us/"
+      },
+      "nearest": {
+        "atlas_id": "ARC-PORT-107",
+        "name": "Juneau USCG Icebreaker Homeport Pier (USCGC Storis base - USD 300M shoreside infrastructure, completion target ~2029; second ASC homeport under consideration per Juneau Assembly resolution Jun 2026)",
+        "short": "Juneau USCG Icebreaker Homeport Pier",
+        "kind": "ports",
+        "country": "USA",
+        "km": 0.7
+      },
       "assets": [
         {
           "name": "Alaska oil and mineral royalties",
@@ -172,6 +247,20 @@
         "https://treasury.dor.alaska.gov/docs/treasurydivisionlibraries/armb/meetings-minutes/committees/education-working-group/meeting-packets/2026-07-08_armb_srac_packet_v-f-2_w-page-s.pdf"
       ],
       "official_url": "https://treasury.dor.alaska.gov",
+      "hq": {
+        "lat": 58.3009045,
+        "lng": -134.411597,
+        "precision": "building",
+        "source": "https://drb.alaska.gov/docs/reports/PERSinvestment_2025.pdf"
+      },
+      "nearest": {
+        "atlas_id": "ARC-PORT-107",
+        "name": "Juneau USCG Icebreaker Homeport Pier (USCGC Storis base - USD 300M shoreside infrastructure, completion target ~2029; second ASC homeport under consideration per Juneau Assembly resolution Jun 2026)",
+        "short": "Juneau USCG Icebreaker Homeport Pier",
+        "kind": "ports",
+        "country": "USA",
+        "km": 0.3
+      },
       "assets": []
     },
     {
@@ -185,6 +274,20 @@
         "https://www.universalassetowners.com/cpp-investments-vs-calpers"
       ],
       "official_url": "https://www.cppinvestments.com",
+      "hq": {
+        "lat": 43.64553,
+        "lng": -79.3785341,
+        "precision": "building",
+        "source": "https://www.cppinvestments.com/contact-us/"
+      },
+      "nearest": {
+        "atlas_id": "ARC-SHIP-018",
+        "name": "Davie Shipbuilding",
+        "short": "Davie Shipbuilding",
+        "kind": "shipyards",
+        "country": "Canada",
+        "km": 733.9
+      },
       "assets": []
     },
     {
@@ -198,6 +301,20 @@
         "https://globalswf.com/ranking"
       ],
       "official_url": "https://www.cdpq.com",
+      "hq": {
+        "lat": 45.5036975,
+        "lng": -73.5613571,
+        "precision": "street",
+        "source": "https://www.cdpq.com/en/contact-us"
+      },
+      "nearest": {
+        "atlas_id": "ARC-SHIP-018",
+        "name": "Davie Shipbuilding",
+        "short": "Davie Shipbuilding",
+        "kind": "shipyards",
+        "country": "Canada",
+        "km": 236.5
+      },
       "assets": []
     },
     {
@@ -211,6 +328,20 @@
         "https://globalswf.com/ranking"
       ],
       "official_url": "https://www.otpp.com",
+      "hq": {
+        "lat": 43.6450007,
+        "lng": -79.3845446,
+        "precision": "building",
+        "source": "https://www.otpp.com/en-ca/privacy"
+      },
+      "nearest": {
+        "atlas_id": "ARC-SHIP-018",
+        "name": "Davie Shipbuilding",
+        "short": "Davie Shipbuilding",
+        "kind": "shipyards",
+        "country": "Canada",
+        "km": 734.4
+      },
       "assets": []
     },
     {
@@ -224,6 +355,20 @@
         "https://globalswf.com/ranking"
       ],
       "official_url": "https://www.aimco.alberta.ca",
+      "hq": {
+        "lat": 53.5440384,
+        "lng": -113.4942473,
+        "precision": "building",
+        "source": "https://www.aimco.ca/contact"
+      },
+      "nearest": {
+        "atlas_id": "ARC-SHIP-067",
+        "name": "Seaspan MPI (Multi-Purpose Icebreaker) Polar Class 4 Design Program x Aker Arctic - trilateral ICE Pact ASC design & supply chain",
+        "short": "Seaspan MPI",
+        "kind": "shipyards",
+        "country": "Canada",
+        "km": 814.5
+      },
       "assets": []
     },
     {
@@ -236,6 +381,20 @@
         "https://globalswf.com/ranking"
       ],
       "official_url": "https://www.bci.ca",
+      "hq": {
+        "lat": 48.4273472,
+        "lng": -123.3603028,
+        "precision": "building",
+        "source": "https://www.bci.ca/contact"
+      },
+      "nearest": {
+        "atlas_id": "ARC-SHIP-019",
+        "name": "Seaspan Vancouver Shipyards",
+        "short": "Seaspan Vancouver Shipyards",
+        "kind": "shipyards",
+        "country": "Canada",
+        "km": 100.3
+      },
       "assets": []
     },
     {
@@ -249,6 +408,20 @@
         "https://globalswf.com/ranking"
       ],
       "official_url": "https://www.investpsp.com",
+      "hq": {
+        "lat": 45.4971344,
+        "lng": -73.5702894,
+        "precision": "building",
+        "source": "https://investpsp.com/en/offices"
+      },
+      "nearest": {
+        "atlas_id": "ARC-SHIP-018",
+        "name": "Davie Shipbuilding",
+        "short": "Davie Shipbuilding",
+        "kind": "shipyards",
+        "country": "Canada",
+        "km": 237.5
+      },
       "assets": []
     },
     {
@@ -261,6 +434,20 @@
         "https://www.universalassetowners.com/canadian-pension-giants-compared"
       ],
       "official_url": "https://www.omers.com",
+      "hq": {
+        "lat": 43.649652,
+        "lng": -79.382332,
+        "precision": "building",
+        "source": "https://www.omers.com/contact-us"
+      },
+      "nearest": {
+        "atlas_id": "ARC-SHIP-018",
+        "name": "Davie Shipbuilding",
+        "short": "Davie Shipbuilding",
+        "kind": "shipyards",
+        "country": "Canada",
+        "km": 734
+      },
       "assets": []
     },
     {
@@ -274,6 +461,20 @@
         "https://whoownsai.org/who-owns-ai.pdf"
       ],
       "official_url": "https://www.ap2.se",
+      "hq": {
+        "lat": 57.7054918,
+        "lng": 11.969436,
+        "precision": "building",
+        "source": "https://www.ap2.se/sv/kontakt/"
+      },
+      "nearest": {
+        "atlas_id": "ARC-SHIP-053",
+        "name": "Frederikshavn State-Owned Arctic Vessel Assembly Facility (planned)",
+        "short": "Frederikshavn State-Owned Arctic Vessel Assembly Facility",
+        "kind": "shipyards",
+        "country": "Denmark",
+        "km": 89.3
+      },
       "assets": []
     },
     {
@@ -287,6 +488,20 @@
         "https://www.ap4.se/en/news/press-releases-and-news/press-releases/the-consolidation-of-the-ap-funds---successfully-completed-by-the-stockholm-based-funds"
       ],
       "official_url": "https://www.ap3.se",
+      "hq": {
+        "lat": 59.3317588,
+        "lng": 18.0684109,
+        "precision": "building",
+        "source": "https://www.ap3.se/kontakta-ap3"
+      },
+      "nearest": {
+        "atlas_id": "ARC-SHIP-012",
+        "name": "Turku Shipyard",
+        "short": "Turku Shipyard",
+        "kind": "shipyards",
+        "country": "Finland",
+        "km": 258.7
+      },
       "assets": []
     },
     {
@@ -300,6 +515,20 @@
         "https://www.ap4.se/globalassets/rapporter-och-innehav/2026/ap4-interim_report_2026.pdf"
       ],
       "official_url": "https://www.ap4.se",
+      "hq": {
+        "lat": 59.3348892,
+        "lng": 18.0707314,
+        "precision": "building",
+        "source": "https://www.ap4.se/en/news/integrity-policy"
+      },
+      "nearest": {
+        "atlas_id": "ARC-SHIP-012",
+        "name": "Turku Shipyard",
+        "short": "Turku Shipyard",
+        "kind": "shipyards",
+        "country": "Finland",
+        "km": 258.4
+      },
       "assets": []
     },
     {
@@ -312,6 +541,20 @@
         "https://whoownsai.org/who-owns-ai.pdf"
       ],
       "official_url": "https://www.ap7.se",
+      "hq": {
+        "lat": 59.3325465,
+        "lng": 18.0618287,
+        "precision": "building",
+        "source": "https://www.ap7.se/kontakt/"
+      },
+      "nearest": {
+        "atlas_id": "ARC-SHIP-012",
+        "name": "Turku Shipyard",
+        "short": "Turku Shipyard",
+        "kind": "shipyards",
+        "country": "Finland",
+        "km": 259
+      },
       "assets": []
     },
     {
@@ -325,6 +568,20 @@
         "https://www.etk.fi/en/topical-issues/international-comparison-of-pension-funds-investment-performance-another-strong-year-for-finnish-investors"
       ],
       "official_url": "https://www.keva.fi",
+      "hq": {
+        "lat": 60.174766,
+        "lng": 24.9512732,
+        "precision": "building",
+        "source": "https://www.keva.fi/en/this-is-keva/contact"
+      },
+      "nearest": {
+        "atlas_id": "ARC-SHIP-009",
+        "name": "Arctech Helsinki Shipyard",
+        "short": "Arctech Helsinki Shipyard",
+        "kind": "shipyards",
+        "country": "Finland",
+        "km": 2.2
+      },
       "assets": [
         {
           "name": "Finnish Arctic (Lapland) public-sector pensions",
@@ -349,6 +606,20 @@
         "https://www.varma.fi/globalassets/tama-on-varma/varmas-interim-report-q3-2026.pdf"
       ],
       "official_url": "https://www.varma.fi",
+      "hq": {
+        "lat": 60.1661756,
+        "lng": 24.8989398,
+        "precision": "building",
+        "source": "https://www.varma.fi/en/contact-us/contact-us"
+      },
+      "nearest": {
+        "atlas_id": "ARC-SHIP-009",
+        "name": "Arctech Helsinki Shipyard",
+        "short": "Arctech Helsinki Shipyard",
+        "kind": "shipyards",
+        "country": "Finland",
+        "km": 1.9
+      },
       "assets": []
     },
     {
@@ -362,6 +633,20 @@
         "https://www.europeanpensions.net/ep/Largest-Finnish-pension-companies-investments-total-184bn-n-H1.php"
       ],
       "official_url": "https://www.ilmarinen.fi",
+      "hq": {
+        "lat": 60.1649783,
+        "lng": 24.913599,
+        "precision": "building",
+        "source": "https://www.ilmarinen.fi/en/contact-us"
+      },
+      "nearest": {
+        "atlas_id": "ARC-SHIP-009",
+        "name": "Arctech Helsinki Shipyard",
+        "short": "Arctech Helsinki Shipyard",
+        "kind": "shipyards",
+        "country": "Finland",
+        "km": 1.2
+      },
       "assets": []
     },
     {
@@ -374,6 +659,20 @@
         "https://www.europeanpensions.net/ep/Largest-Finnish-pension-companies-investments-total-184bn-n-H1.php"
       ],
       "official_url": "https://www.ver.fi",
+      "hq": {
+        "lat": 60.1713394,
+        "lng": 24.9454997,
+        "precision": "building",
+        "source": "https://www.ver.fi/en-US/Contacts"
+      },
+      "nearest": {
+        "atlas_id": "ARC-SHIP-009",
+        "name": "Arctech Helsinki Shipyard",
+        "short": "Arctech Helsinki Shipyard",
+        "kind": "shipyards",
+        "country": "Finland",
+        "km": 1.7
+      },
       "assets": []
     },
     {
@@ -388,6 +687,20 @@
         "https://pipelineroad.com/directory/atp"
       ],
       "official_url": "https://www.atp.dk",
+      "hq": {
+        "lat": 55.9313255,
+        "lng": 12.29196,
+        "precision": "building",
+        "source": "https://www.atp.dk/en/contact"
+      },
+      "nearest": {
+        "atlas_id": "ARC-SHIP-031",
+        "name": "Fayard A/S",
+        "short": "Fayard A/S",
+        "kind": "shipyards",
+        "country": "Denmark",
+        "km": 121.3
+      },
       "assets": []
     },
     {
@@ -400,6 +713,20 @@
         "https://globalswf.com/ranking"
       ],
       "official_url": "https://www.pfa.dk",
+      "hq": {
+        "lat": 55.708655,
+        "lng": 12.591288,
+        "precision": "building",
+        "source": "https://english.pfa.dk/contact"
+      },
+      "nearest": {
+        "atlas_id": "ARC-SHIP-031",
+        "name": "Fayard A/S",
+        "short": "Fayard A/S",
+        "kind": "shipyards",
+        "country": "Denmark",
+        "km": 131.7
+      },
       "assets": []
     },
     {
@@ -414,6 +741,20 @@
         "https://www.benefitsandpensionsmonitor.com/investments/esg-investing/nordic-pensions-quietly-test-how-much-us-risk-they-can-stomach/393019"
       ],
       "official_url": "https://www.sisa.gl",
+      "hq": {
+        "lat": 64.183146,
+        "lng": -51.720718,
+        "precision": "street",
+        "source": "https://www.sisa.gl/dk/kontakt/skriv-til-os/"
+      },
+      "nearest": {
+        "atlas_id": "ARC-SHIP-027",
+        "name": "Nuuk Værft",
+        "short": "Nuuk Værft",
+        "kind": "shipyards",
+        "country": "Greenland",
+        "km": 0.6
+      },
       "assets": [
         {
           "name": "Polar Seafood Greenland",
@@ -436,6 +777,20 @@
         "https://www.taks.fo/en/individuals/pension/pension-providers-in-the-faroe-islands"
       ],
       "official_url": "https://www.liv.fo/en",
+      "hq": {
+        "lat": 62.0114951,
+        "lng": -6.773017,
+        "precision": "building",
+        "source": "https://www.liv.fo/en"
+      },
+      "nearest": {
+        "atlas_id": "ARC-PORT-057",
+        "name": "Torshavn Port",
+        "short": "Torshavn Port",
+        "kind": "ports",
+        "country": "Faroe Islands",
+        "km": 1
+      },
       "assets": []
     },
     {
@@ -449,6 +804,20 @@
         "https://chamber.is/opinions/oversized-piggy-bank-pension-system"
       ],
       "official_url": "https://www.lsr.is",
+      "hq": {
+        "lat": 64.1406767,
+        "lng": -21.888069,
+        "precision": "street",
+        "source": "https://www.lsr.is/"
+      },
+      "nearest": {
+        "atlas_id": "ARC-PORT-012",
+        "name": "Reykjavik Port",
+        "short": "Reykjavik Port",
+        "kind": "ports",
+        "country": "Iceland",
+        "km": 1.8
+      },
       "assets": []
     },
     {
@@ -462,6 +831,20 @@
         "https://www.ipe.com/news/talks-to-create-icelands-biggest-pension-fund-stall-after-number-crunching/10136742.article"
       ],
       "official_url": "https://www.live.is",
+      "hq": {
+        "lat": 64.1312737,
+        "lng": -21.8968556,
+        "precision": "building",
+        "source": "https://www.live.is/en/contact-us"
+      },
+      "nearest": {
+        "atlas_id": "ARC-PORT-012",
+        "name": "Reykjavik Port",
+        "short": "Reykjavik Port",
+        "kind": "ports",
+        "country": "Iceland",
+        "km": 2.8
+      },
       "assets": []
     },
     {
@@ -474,6 +857,20 @@
         "https://www.europeanpensions.net/ep/Birta-Pension-Fund-reports-asset-growth-but-deficit-position-in-2025.php"
       ],
       "official_url": "https://www.birta.is",
+      "hq": {
+        "lat": 64.1501435,
+        "lng": -21.8717481,
+        "precision": "street",
+        "source": "https://birta.is/um-sjodinn/birta"
+      },
+      "nearest": {
+        "atlas_id": "ARC-PORT-066",
+        "name": "Vör — Reykjavík Cruise Terminal (Viðeyarsund)",
+        "short": "Vör — Reykjavík Cruise Terminal",
+        "kind": "ports",
+        "country": "Iceland",
+        "km": 0.7
+      },
       "assets": []
     },
     {
@@ -487,6 +884,20 @@
         "https://www.bofit.fi/en/monitoring/weekly/2026/vw202647_1"
       ],
       "official_url": "https://minfin.gov.ru",
+      "hq": {
+        "lat": 55.7562428,
+        "lng": 37.6294507,
+        "precision": "building",
+        "source": "https://minfin.gov.ru/en/ministry/contacts"
+      },
+      "nearest": {
+        "atlas_id": "ARC-FAC-345",
+        "name": "JSC Rusatom Arctic — NSR infrastructure operator + Northern Delivery single maritime operator",
+        "short": "JSC Rusatom Arctic — NSR infrastructure operator + Northern Delivery...",
+        "kind": "industry",
+        "country": "Russia",
+        "km": 1.9
+      },
       "assets": []
     },
     {
@@ -501,6 +912,20 @@
         "https://www.rferl.org/a/russia-rdif-investment-dmitriev-ukraine-negotiations/33886754.html"
       ],
       "official_url": "https://www.rdif.ru",
+      "hq": {
+        "lat": 55.7471791,
+        "lng": 37.5396663,
+        "precision": "building",
+        "source": "https://www.rdif.ru/Contacts"
+      },
+      "nearest": {
+        "atlas_id": "ARC-FAC-345",
+        "name": "JSC Rusatom Arctic — NSR infrastructure operator + Northern Delivery single maritime operator",
+        "short": "JSC Rusatom Arctic — NSR infrastructure operator + Northern Delivery...",
+        "kind": "industry",
+        "country": "Russia",
+        "km": 5.3
+      },
       "assets": []
     },
     {
@@ -514,6 +939,20 @@
         "https://www.yxinsights.com/p/how-pension-funds-invest"
       ],
       "official_url": "https://www.gpif.go.jp",
+      "hq": {
+        "lat": 35.6668445,
+        "lng": 139.7491506,
+        "precision": "building",
+        "source": "https://www.gpif.go.jp/about/access.html"
+      },
+      "nearest": {
+        "atlas_id": "ARC-SHIP-041",
+        "name": "Kawasaki Heavy Industries (Arctic)",
+        "short": "Kawasaki Heavy Industries",
+        "kind": "shipyards",
+        "country": "Japan",
+        "km": 558.9
+      },
       "assets": []
     },
     {
@@ -527,6 +966,20 @@
         "https://theplanetbrief.com/invest/worlds-largest-pension-funds-esg"
       ],
       "official_url": "https://www.nps.or.kr",
+      "hq": {
+        "lat": 35.8381937,
+        "lng": 127.0724283,
+        "precision": "street",
+        "source": "https://nps.or.kr/eng/ntnlpnssrvc/ognzcart/getOHAI0005M0.do?menuId=MN24001362"
+      },
+      "nearest": {
+        "atlas_id": "ARC-SHIP-035",
+        "name": "Daewoo Shipbuilding (Arctic)",
+        "short": "Daewoo Shipbuilding",
+        "kind": "shipyards",
+        "country": "South Korea",
+        "km": 182.6
+      },
       "assets": []
     },
     {
@@ -540,6 +993,20 @@
         "https://www.macrodiscovery.com/largest-sovereign-wealth-funds"
       ],
       "official_url": "https://www.kic.go.kr",
+      "hq": {
+        "lat": 37.5601376,
+        "lng": 126.982944,
+        "precision": "building",
+        "source": "https://www.kic.kr/ko/about-kic/location"
+      },
+      "nearest": {
+        "atlas_id": "ARC-PORT-114",
+        "name": "Port of Yeongilman (Pohang) Northern Sea Route Specialised Hub Feasibility Study (concept-study contract 19 May 2026 - 20 Apr 2027; KRW 186M ~ USD 120K)",
+        "short": "Port of Yeongilman",
+        "kind": "ports",
+        "country": "South Korea",
+        "km": 271.9
+      },
       "assets": []
     },
     {
@@ -553,6 +1020,20 @@
         "https://www.macrodiscovery.com/largest-sovereign-wealth-funds"
       ],
       "official_url": "https://www.china-inv.cn",
+      "hq": {
+        "lat": 39.9426407,
+        "lng": 116.4331962,
+        "precision": "street",
+        "source": "https://www.china-inv.cn/chinainven/home/Contact_Us.shtml"
+      },
+      "nearest": {
+        "atlas_id": "ARC-FAC-349",
+        "name": "Longkou Nanshan LNG Terminal (国家管网/Nanshan 龙口南山LNG接收站, PipeChina) — Arctic LNG 2 NSR Receiving Terminal",
+        "short": "Longkou Nanshan LNG Terminal",
+        "kind": "industry",
+        "country": "China",
+        "km": 413.4
+      },
       "assets": []
     },
     {
@@ -566,6 +1047,20 @@
         "https://x.com/EmmanuelMotelin/status/2051304067025207502"
       ],
       "official_url": "https://www.safe.gov.cn",
+      "hq": {
+        "lat": 39.907793,
+        "lng": 116.3541506,
+        "precision": "building",
+        "source": "https://www.safe.gov.cn/safe/lxwm/index.html"
+      },
+      "nearest": {
+        "atlas_id": "ARC-FAC-349",
+        "name": "Longkou Nanshan LNG Terminal (国家管网/Nanshan 龙口南山LNG接收站, PipeChina) — Arctic LNG 2 NSR Receiving Terminal",
+        "short": "Longkou Nanshan LNG Terminal",
+        "kind": "industry",
+        "country": "China",
+        "km": 416.6
+      },
       "assets": []
     },
     {
@@ -579,6 +1074,20 @@
         "https://pipelineroad.com/directory/national-council-social-security-china"
       ],
       "official_url": "https://www.ssf.gov.cn",
+      "hq": {
+        "lat": 39.9134644,
+        "lng": 116.3604275,
+        "precision": "area",
+        "source": "https://www.ssf.gov.cn/portal/xxgk/fdzdgknr/jgjs/jgzz/A0010030103index_1.htm"
+      },
+      "nearest": {
+        "atlas_id": "ARC-FAC-349",
+        "name": "Longkou Nanshan LNG Terminal (国家管网/Nanshan 龙口南山LNG接收站, PipeChina) — Arctic LNG 2 NSR Receiving Terminal",
+        "short": "Longkou Nanshan LNG Terminal",
+        "kind": "industry",
+        "country": "China",
+        "km": 416.5
+      },
       "assets": []
     },
     {
@@ -592,6 +1101,20 @@
         "https://globalswf.com/ranking"
       ],
       "official_url": "https://www.adia.ae",
+      "hq": {
+        "lat": 24.461675,
+        "lng": 54.322811,
+        "precision": "street",
+        "source": "https://www.adia.ae/en/contact"
+      },
+      "nearest": {
+        "atlas_id": "ARC-FAC-402",
+        "name": "DP World Group - global port and logistics operator; Rosatom partner on Northern Sea Route container logistics (Dubai HQ)",
+        "short": "DP World Group",
+        "kind": "industry",
+        "country": "United Arab Emirates",
+        "km": 94.2
+      },
       "assets": []
     },
     {
@@ -605,6 +1128,20 @@
         "https://globalswf.com/ranking"
       ],
       "official_url": "https://www.mubadala.com",
+      "hq": {
+        "lat": 24.466103,
+        "lng": 54.3930347,
+        "precision": "area",
+        "source": "https://www.sec.gov/Archives/edgar/data/1964504/000101143824000390/form_sc13g-aris.htm"
+      },
+      "nearest": {
+        "atlas_id": "ARC-FAC-402",
+        "name": "DP World Group - global port and logistics operator; Rosatom partner on Northern Sea Route container logistics (Dubai HQ)",
+        "short": "DP World Group",
+        "kind": "industry",
+        "country": "United Arab Emirates",
+        "km": 88.4
+      },
       "assets": [
         {
           "name": "RDIF partnership / Russian asset exposure",
@@ -628,6 +1165,20 @@
         "https://www.macrodiscovery.com/largest-sovereign-wealth-funds"
       ],
       "official_url": "https://www.qia.qa",
+      "hq": {
+        "lat": 25.3212282,
+        "lng": 51.525591,
+        "precision": "building",
+        "source": "https://qia.qa/en/Contact-us/Pages/default.aspx"
+      },
+      "nearest": {
+        "atlas_id": "ARC-FAC-402",
+        "name": "DP World Group - global port and logistics operator; Rosatom partner on Northern Sea Route container logistics (Dubai HQ)",
+        "short": "DP World Group",
+        "kind": "industry",
+        "country": "United Arab Emirates",
+        "km": 357.7
+      },
       "assets": [
         {
           "name": "Rosneft",
@@ -653,6 +1204,20 @@
         "https://www.macrodiscovery.com/largest-sovereign-wealth-funds"
       ],
       "official_url": "https://www.kia.gov.kw",
+      "hq": {
+        "lat": 29.3819948,
+        "lng": 47.9794316,
+        "precision": "building",
+        "source": "https://www.kia.gov.kw/contact-us"
+      },
+      "nearest": {
+        "atlas_id": "ARC-FAC-402",
+        "name": "DP World Group - global port and logistics operator; Rosatom partner on Northern Sea Route container logistics (Dubai HQ)",
+        "short": "DP World Group",
+        "kind": "industry",
+        "country": "United Arab Emirates",
+        "km": 854.1
+      },
       "assets": []
     },
     {
@@ -666,6 +1231,20 @@
         "https://www.macrodiscovery.com/largest-sovereign-wealth-funds"
       ],
       "official_url": "https://www.pif.gov.sa",
+      "hq": {
+        "lat": 24.7671203,
+        "lng": 46.645625,
+        "precision": "building",
+        "source": "https://www.sec.gov/Archives/edgar/data/1767640/0001104659-23-074791.txt"
+      },
+      "nearest": {
+        "atlas_id": "ARC-FAC-402",
+        "name": "DP World Group - global port and logistics operator; Rosatom partner on Northern Sea Route container logistics (Dubai HQ)",
+        "short": "DP World Group",
+        "kind": "industry",
+        "country": "United Arab Emirates",
+        "km": 849
+      },
       "assets": []
     },
     {
@@ -679,6 +1258,20 @@
         "https://www.macrodiscovery.com/largest-sovereign-wealth-funds"
       ],
       "official_url": "https://www.gic.com.sg",
+      "hq": {
+        "lat": 1.2776808,
+        "lng": 103.8476541,
+        "precision": "building",
+        "source": "https://www.gic.com.sg/contact-us"
+      },
+      "nearest": {
+        "atlas_id": "ARC-SHIP-033",
+        "name": "Sembcorp Marine (Arctic Capabilities)",
+        "short": "Sembcorp Marine",
+        "kind": "shipyards",
+        "country": "Singapore",
+        "km": 26.2
+      },
       "assets": []
     },
     {
@@ -692,6 +1285,20 @@
         "https://globalswf.com/ranking"
       ],
       "official_url": "https://www.temasek.com.sg",
+      "hq": {
+        "lat": 1.2999782,
+        "lng": 103.8455914,
+        "precision": "building",
+        "source": "https://www.temasek.com.sg/en/contact-us"
+      },
+      "nearest": {
+        "atlas_id": "ARC-SHIP-033",
+        "name": "Sembcorp Marine (Arctic Capabilities)",
+        "short": "Sembcorp Marine",
+        "kind": "shipyards",
+        "country": "Singapore",
+        "km": 26.3
+      },
       "assets": []
     },
     {
@@ -705,6 +1312,20 @@
         "https://www.marketsgroup.org/news/abp-expands-its-venture-capital-allocation-with-e250-million-bet"
       ],
       "official_url": "https://www.abp.nl",
+      "hq": {
+        "lat": 50.8844501,
+        "lng": 5.9728978,
+        "precision": "building",
+        "source": "https://www.dnb.nl/en/public-register/information-detail?registerCode=PWPNF&relationNumber=00030"
+      },
+      "nearest": {
+        "atlas_id": "ARC-SHIP-030",
+        "name": "Damen Shiprepair Amsterdam",
+        "short": "Damen Shiprepair Amsterdam",
+        "kind": "shipyards",
+        "country": "Netherlands",
+        "km": 185.2
+      },
       "assets": []
     },
     {
@@ -718,6 +1339,20 @@
         "https://rankiapro.com/en/insights/dutch-pension-reform-2027-transition"
       ],
       "official_url": "https://www.pfzw.nl",
+      "hq": {
+        "lat": 52.093832,
+        "lng": 5.2098438,
+        "precision": "building",
+        "source": "https://www.pfzw.nl/sociale-partners/actueel/archief/ontbijtsessie-2-oktober-2025.html"
+      },
+      "nearest": {
+        "atlas_id": "ARC-SHIP-030",
+        "name": "Damen Shiprepair Amsterdam",
+        "short": "Damen Shiprepair Amsterdam",
+        "kind": "shipyards",
+        "country": "Netherlands",
+        "km": 41.3
+      },
       "assets": []
     },
     {
@@ -730,6 +1365,20 @@
         "https://business20channel.tv/top-10-pension-funds-in-the-world-in-2026-uk-europe-north-america-asia-and-mena-05-01-2026"
       ],
       "official_url": "https://www.tsp.gov",
+      "hq": {
+        "lat": 38.9019993,
+        "lng": -77.0063631,
+        "precision": "building",
+        "source": "https://www.frtib.gov/contacts"
+      },
+      "nearest": {
+        "atlas_id": "ARC-SHIP-018",
+        "name": "Davie Shipbuilding",
+        "short": "Davie Shipbuilding",
+        "kind": "shipyards",
+        "country": "Canada",
+        "km": 1001.4
+      },
       "assets": []
     },
     {
@@ -744,6 +1393,20 @@
         "https://www.offshore-energy.biz/novatek-sells-yamal-lng-stake-to-chinas-silk-road-fund"
       ],
       "official_url": "https://www.silkroadfund.com.cn",
+      "hq": {
+        "lat": 39.9145299,
+        "lng": 116.3553958,
+        "precision": "area",
+        "source": "https://www.openstreetmap.org/way/1206226004"
+      },
+      "nearest": {
+        "atlas_id": "ARC-FAC-349",
+        "name": "Longkou Nanshan LNG Terminal (国家管网/Nanshan 龙口南山LNG接收站, PipeChina) — Arctic LNG 2 NSR Receiving Terminal",
+        "short": "Longkou Nanshan LNG Terminal",
+        "kind": "industry",
+        "country": "China",
+        "km": 416.9
+      },
       "assets": [
         {
           "name": "Yamal LNG",
@@ -770,6 +1433,20 @@
         "https://journal.jogmec.go.jp/content/300512163.pdf"
       ],
       "official_url": "https://www.jogmec.go.jp",
+      "hq": {
+        "lat": 35.6674729,
+        "lng": 139.7451545,
+        "precision": "building",
+        "source": "https://www.jogmec.go.jp/english/about/overview.html"
+      },
+      "nearest": {
+        "atlas_id": "ARC-SHIP-041",
+        "name": "Kawasaki Heavy Industries (Arctic)",
+        "short": "Kawasaki Heavy Industries",
+        "kind": "shipyards",
+        "country": "Japan",
+        "km": 558.5
+      },
       "assets": [
         {
           "name": "Arctic LNG 2",

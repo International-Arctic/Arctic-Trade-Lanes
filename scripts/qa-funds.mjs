@@ -54,7 +54,7 @@ function parseCsv(text) {
 
 // ---------- CSV ----------
 const rows = parseCsv(readFileSync(new URL("../dataset/arctic_pension_sovereign_funds.csv", import.meta.url), "utf8"));
-const required = ["program_id", "program_name", "country", "city", "latitude", "longitude", "program_type", "operator", "aum_usd_bn", "arctic_assets", "confidence", "label", "official_url", "sources", "last_verified"];
+const required = ["program_id", "program_name", "country", "city", "latitude", "longitude", "program_type", "operator", "aum_usd_bn", "arctic_assets", "confidence", "label", "official_url", "sources", "last_verified", "hq_address", "geo_precision", "geo_source"];
 check(rows.length === 48, `fund dataset has 48 rows (${rows.length})`);
 const byId = new Map(rows.map((r) => [r.program_id, r]));
 check(byId.size === rows.length, "program_id is unique");
@@ -68,11 +68,42 @@ check(rows.every((r) => r.sources.split(/\s+/).filter(Boolean).every((u) => u.st
 check(rows.every((r) => /^\d{4}-\d{2}-\d{2}$/.test(r.last_verified)), "every last_verified is a date");
 check(rows.every((r) => ["VERIFIED", "LIKELY", "SPECULATIVE", "UNRATED"].includes(r.label)), "every label is from the published scale");
 check(rows.every((r) => Number(r.confidence) >= 0 && Number(r.confidence) <= 100), "every confidence is 0-100");
+// ---------- Head-office geometry (FUND-HQ-GEO-20261220) ----------
+const PRECISIONS = new Set(["building", "street", "area", "city"]);
+// Rough national envelopes; they catch a swapped axis, a wrong continent or a
+// sign error, not a two-street mistake (the address itself is the source).
+const COUNTRY_BBOX = {
+  Norway: [57.9, 71.2, 4.4, 31.2], Sweden: [55.3, 69.1, 10.9, 24.2], Finland: [59.8, 70.1, 19.5, 31.6],
+  Denmark: [54.5, 57.8, 8.0, 15.2], Iceland: [63.3, 66.6, -24.6, -13.5], Greenland: [59.7, 83.7, -73.3, -11.3],
+  "Faroe Islands": [61.3, 62.4, -7.8, -6.2], Russia: [41.1, 82.0, 19.6, 180], Japan: [24.0, 45.7, 122.9, 146.0],
+  "South Korea": [33.0, 38.7, 124.5, 129.6], China: [18.1, 53.6, 73.5, 135.1],
+  "United Arab Emirates": [22.6, 26.1, 51.5, 56.4], Qatar: [24.4, 26.2, 50.7, 51.7], Kuwait: [28.5, 30.1, 46.5, 48.4],
+  "Saudi Arabia": [16.3, 32.2, 34.5, 55.7], Singapore: [1.1, 1.5, 103.6, 104.1], Netherlands: [50.7, 53.6, 3.3, 7.3],
+  "United States": [18.9, 71.4, -179.2, -66.9], Canada: [41.6, 83.2, -141.0, -52.6],
+};
+const inBox = (lat, lng, b) => b && lat >= b[0] && lat <= b[1] && lng >= b[2] && lng <= b[3];
+check(rows.every((r) => (r.hq_address || "").trim().length > 8), "every fund carries its head-office address");
+check(rows.every((r) => PRECISIONS.has(r.geo_precision)), "every geo_precision is building|street|area|city");
+check(rows.every((r) => /^https:\/\//.test(r.geo_source || "")), "every HQ point names an https source");
+const metreClose = rows.filter((r) => r.geo_precision === "building" || r.geo_precision === "street");
+check(metreClose.length >= 44, `${metreClose.length}/48 HQ points are metre-close (building or street geocode)`);
+const decimals = (v) => (String(v).split(".")[1] || "").length;
+check(rows.filter((r) => r.geo_precision !== "city").every((r) => decimals(r.latitude) >= 5 && decimals(r.longitude) >= 5), "every geocoded HQ point carries sub-10 m decimals");
+check(new Set(rows.map((r) => `${r.latitude},${r.longitude}`)).size === rows.length, "no two funds share a HQ coordinate");
+const outside = rows.filter((r) => !inBox(Number(r.latitude), Number(r.longitude), COUNTRY_BBOX[r.country]));
+check(outside.length === 0, `every HQ point sits inside its country envelope${outside.length ? " (outside: " + outside.map((r) => r.program_id).join(",") + ")" : ""}`);
+check(rows.every((r) => r.geo_precision === "city" || r.city), "every geocoded fund keeps its register city");
 
 // ---------- Atlas anchors ----------
 const atlas = JSON.parse(readFileSync(new URL("../public/atlas/atlas.4326.geojson", import.meta.url), "utf8"));
 const atlasById = new Map(atlas.features.filter((f) => f.properties?.id).map((f) => [f.properties.id, f]));
-check(atlasById.size > 1000, `atlas carries ${atlasById.size} identified features`);
+check(atlasById.size > 1000, `atlas carries ${atlasById.size} identified features`);const atlasFundDrift = rows.filter((r) => {
+  const f = atlasById.get(r.program_id);
+  if (!f || f.geometry?.type !== "Point") return true;
+  const [lng, lat] = f.geometry.coordinates;
+  return Math.abs(lat - Number(r.latitude)) > 1e-6 || Math.abs(lng - Number(r.longitude)) > 1e-6;
+});
+check(atlasFundDrift.length === 0, `every atlas fund feature carries the register HQ point${atlasFundDrift.length ? " (drift: " + atlasFundDrift.map((r) => r.program_id).join(",") + ")" : ""}`);
 
 // ---------- Asset registry ----------
 const entries = fundAssets();
@@ -104,6 +135,31 @@ for (const e of entries) {
   }
 }
 ok(`${assets} named assets, ${pins} polar pins validated against the atlas`);
+// ---------- Stack proximity (FUND-STACK-PROXIMITY-20261220) ----------
+const INFRA_ID = /^ARC-(PORT|FAC|RAIL|AIR|RSC|SHIP)-/;
+const infraPts = [...atlasById.values()]
+  .filter((f) => f.properties?.id && INFRA_ID.test(f.properties.id) && f.geometry?.type === "Point")
+  .map((f) => ({ id: f.properties.id, lat: f.geometry.coordinates[1], lng: f.geometry.coordinates[0] }));
+check(infraPts.length >= 300, `the atlas exposes ${infraPts.length} fixed infrastructure points`);
+const havKm = (la1, lo1, la2, lo2) => {
+  const rad = (d) => (d * Math.PI) / 180;
+  const a = Math.sin(rad(la2 - la1) / 2) ** 2 + Math.cos(rad(la1)) * Math.cos(rad(la2)) * Math.sin(rad(lo2 - lo1) / 2) ** 2;
+  return 2 * 6371.0088 * Math.asin(Math.min(1, Math.sqrt(a)));
+};
+let proxBad = 0;
+for (const e of entries) {
+  const row = byId.get(e.fund);
+  if (!row) continue;
+  if (!e.hq || !e.nearest) { proxBad++; bad(`${e.fund}: no hq/nearest in the registry`); continue; }
+  if (Math.abs(e.hq.lat - Number(row.latitude)) > 1e-9 || Math.abs(e.hq.lng - Number(row.longitude)) > 1e-9) { proxBad++; bad(`${e.fund}: hq drifts from the CSV point`); }
+  if (e.hq.precision !== row.geo_precision || e.hq.source !== row.geo_source) { proxBad++; bad(`${e.fund}: hq precision/source drift (${e.hq.precision}/${row.geo_precision})`); }
+  const node = infraPts.find((p) => p.id === e.nearest.atlas_id);
+  if (!node) { proxBad++; bad(`${e.fund}: nearest ${e.nearest.atlas_id} is not an atlas infrastructure point`); continue; }
+  const best = Math.min(...infraPts.map((p) => havKm(Number(row.latitude), Number(row.longitude), p.lat, p.lng)));
+  if (Math.abs(best - e.nearest.km) > 0.11) { proxBad++; bad(`${e.fund}: nearest ${e.nearest.atlas_id} at ${e.nearest.km} km but ${best.toFixed(2)} km is closer`); }
+  if (!e.nearest.short || e.nearest.short.length > 72) { proxBad++; bad(`${e.fund}: nearest short label is empty or over 72 chars`); }
+}
+check(proxBad === 0, `${entries.length} funds carry a nearest atlas node recomputed from their HQ point`);
 
 // ---------- Arctic horizon ----------
 const fundCountries = new Set(rows.map((r) => r.country));
@@ -181,7 +237,12 @@ const personPins = (svg) => (svg.match(/class="pm-pin[^"]*\bpm-person\b/g) || []
 check(personPins(svgOf(en)) === leaders.length, "the register map draws one pin per named leader");
 check(/pm-pin[^"]*pm-person[^"]*pm-rim[^"]*"[^>]*>/.test(svgOf(en)) && svgOf(en).includes("shown at the rim: outside the 45N map edge"), "leader pins outside the 45N edge sit on the rim and say so in the tooltip");
 check(!svgOf(fundsPage("en", {}, false)).includes("pm-person"), "?people=0 removes the people pins from the map");
-check(fundPage("ARC-FUND-001").includes('id="people"'), "the fund page carries the key-people card");// ---------- Live map (FUNDS-LIVE-MAP-20261218) ----------
+check(fundPage("ARC-FUND-001").includes('id="people"'), "the fund page carries the key-people card");check(en.includes('id="fund-stack"') && (en.match(/<section class="assets" id="fund-stack"/) || []).length === 1, "the register carries the stack table once");
+const stackTbl = en.match(/<table class="asset-tbl stack-tbl">([\s\S]*?)<\/table>/)?.[1] || "";
+check(new Set([...stackTbl.matchAll(/href="\/funds\/(ARC-FUND-\d+)"/g)].map((m) => m[1])).size === 48, "the stack table links all 48 institutions");
+check(stackTbl.includes(`$${(rows.reduce((s, r) => s + (Number(r.aum_usd_bn) || 0), 0) / 1000).toFixed(1)}T`), "the stack table restates the disclosed AUM total");
+check(fundPage("ARC-FUND-005").includes("Nearest atlas infrastructure") && fundPage("ARC-FUND-005").includes("HQ point precision"), "the fund page carries its nearest atlas node and HQ point precision");
+// ---------- Live map (FUNDS-LIVE-MAP-20261218) ----------
 const liveOf = (html) => {
   const m = html.match(/<script type="application\/json" id="fm-data">([\s\S]*?)<\/script>/);
   return m ? JSON.parse(m[1].replace(/\\u003c/g, "<")) : null;
@@ -397,7 +458,8 @@ check(!/c\.header\(\s*"X-Frame-Options"/.test(serverCode), "no X-Frame-Options h
 check(/frame-ancestors[^"]*https:\/\/x\.com/.test(serverCode) && /frame-ancestors[^"]*instagram\.com/.test(serverCode), "CSP frame-ancestors names X and Instagram");
 const devUx = src("../src/components/deviceUx.ts");
 check(countIn(devUx, /:where\(input,select,textarea\):where\(:not\(\[type=range\]\)[^{]*\{font-size:16px!important\}/g) === 1, "exactly one 16px field rule (the iOS zoom floor), no duplicated blocks");
-check(countIn(devUx, /@supports \(-webkit-touch-callout:none\)/g) === 1, "exactly one iOS WebKit block in the device layer");
+check(countIn(devUx, /@supports \(-webkit-touch-callout:none\)/g) === 1, "exactly one iOS WebKit block in the device layer");check(devUx.includes("@media (hover:none)") && devUx.includes("@media (display-mode:standalone)") && devUx.includes("@media (forced-colors:active)"), "the device layer keeps the native-surface blocks (tap selection, installed app, forced colours)");
+check(devUx.includes("@media (prefers-reduced-transparency:reduce)") && devUx.includes("overscroll-behavior-x:contain"), "the device layer honours reduced transparency and contains sideways table swipes");
 const homeSrc = src("../src/home/v2/atlV2.ts");
 check(/@media\(pointer:coarse\)\{\.ol-zoom,\.ol-zoom-extent[^{]*\{display:none\}/.test(homeSrc), "the home map hides its zoom buttons on touch (pinch stays)");
 check(homeSrc.includes("#atl-x input,#atl-x select,#atl-x textarea{font-size:16px!important}"), "the home fields keep the 16px iOS zoom floor");

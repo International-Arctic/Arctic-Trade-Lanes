@@ -7,6 +7,13 @@
  * URL the row already cites (or its official_url), and every `atlas_id` must
  * exist in the atlas -- qa-funds.mjs enforces all three.
  *
+ * FUND-STACK-PROXIMITY-20261220: every entry also carries `hq` (the register
+ * point with its published precision + source) and `nearest` (the closest
+ * mapped Arctic infrastructure node, great-circle km). The register HQ points
+ * are metre-close for most funds, so the distance is a real proximity read,
+ * not a city-centre guess -- and each `nearest.atlas_id` must exist in the
+ * atlas, which qa-funds.mjs proves.
+ *
  * Usage: node scripts/build-fund-arctic-assets.mjs [--check]
  *   (no flag)  write the JSON
  *   --check    regenerate in memory and fail if the committed file differs
@@ -17,13 +24,58 @@ const ROOT = new URL("../", import.meta.url);
 const CSV = new URL("dataset/arctic_pension_sovereign_funds.csv", ROOT);
 const OUT = new URL("data/fund-arctic-assets.json", ROOT);
 const ATLAS = new URL("public/atlas/atlas.4326.geojson", ROOT);
+const ATLAS_FEATURES = JSON.parse(readFileSync(ATLAS, "utf8")).features;
 const ATLAS_BY_ID = new Map(
-  JSON.parse(readFileSync(ATLAS, "utf8")).features
+  ATLAS_FEATURES
     .filter((f) => f?.properties?.id && f?.geometry?.type === "Point")
     .map((f) => [f.properties.id, f.geometry.coordinates]),
 );
 
 const ALLOWED_RELATIONS = ["direct-stake", "listed-exposure", "regional-anchor", "holding", "mandate", "partnership"];
+
+/** Fixed infrastructure only: funds are capital, cities are labels, tankers and
+ * icebreakers move -- so proximity measures a fund HQ against a facility. */
+const INFRA_PREFIX = /^ARC-(PORT|FAC|RAIL|AIR|RSC|SHIP)-/;
+const INFRA_POINTS = ATLAS_FEATURES
+  .filter((f) => f?.properties?.id && INFRA_PREFIX.test(f.properties.id) && f?.geometry?.type === "Point")
+  .map((f) => ({
+    id: f.properties.id,
+    name: f.properties.name || f.properties.id,
+    kind: f.properties.layer || "infrastructure",
+    country: f.properties.country || "",
+    lat: f.geometry.coordinates[1],
+    lng: f.geometry.coordinates[0],
+  }));
+
+/** Great-circle distance in km (haversine, mean Earth radius 6371.0088 km). */
+export function haversineKm(lat1, lng1, lat2, lng2) {
+  const R = 6371.0088;
+  const rad = (d) => (d * Math.PI) / 180;
+  const dLat = rad(lat2 - lat1);
+  const dLng = rad(lng2 - lng1);
+  const a = Math.sin(dLat / 2) ** 2 + Math.cos(rad(lat1)) * Math.cos(rad(lat2)) * Math.sin(dLng / 2) ** 2;
+  return 2 * R * Math.asin(Math.min(1, Math.sqrt(a)));
+}
+
+/** A human-sized label: the node's own name up to its first parenthetical or
+ * dash clause, capped at 72 chars -- the full name stays in the atlas popup. */
+export function shortLabel(name) {
+  const head = String(name || "").split(/\s+[-(\u2013]\s+|\s*\(/)[0].trim() || String(name || "");
+  return head.length > 72 ? head.slice(0, 69).trimEnd() + "..." : head;
+}
+
+/** The closest fixed infrastructure node to a point, or null without coordinates. */
+export function nearestInfra(lat, lng) {
+  if (!Number.isFinite(lat) || !Number.isFinite(lng)) return null;
+  let best = null;
+  for (const p of INFRA_POINTS) {
+    const km = haversineKm(lat, lng, p.lat, p.lng);
+    if (!best || km < best.km) best = { ...p, km };
+  }
+  if (!best) return null;
+  const { lat: _la, lng: _lo, ...rest } = best;
+  return { atlas_id: rest.id, name: rest.name, short: shortLabel(rest.name), kind: rest.kind, country: rest.country, km: Math.round(rest.km * 10) / 10 };
+}
 
 /** Curated asset rows per fund. `source` must already be cited by the fund row. */
 const OVERRIDES = {
@@ -159,6 +211,8 @@ export function buildRegistry() {
   const rows = parseCsv(readFileSync(CSV, "utf8"));
   const entries = rows.map((r) => {
     const sources = String(r.sources || "").split(/\s+/).filter((u) => /^https?:\/\//.test(u));
+    const lat = Number(r.latitude);
+    const lng = Number(r.longitude);
     return {
       fund: r.program_id,
       name: r.program_name,
@@ -167,6 +221,8 @@ export function buildRegistry() {
       evidence: r.arctic_assets,
       sources,
       official_url: r.official_url,
+      hq: { lat, lng, precision: r.geo_precision, source: r.geo_source },
+      nearest: nearestInfra(lat, lng),
       assets: (OVERRIDES[r.program_id] || []).map((a) => {
         const pin = Boolean(a.atlas_id);
         const f = pin ? ATLAS_BY_ID.get(a.atlas_id) : null;
@@ -175,13 +231,18 @@ export function buildRegistry() {
     };
   });
   return {
-    schema: "atl-fund-arctic-assets/1",
-    as_of: "2026-12-18",
+    schema: "atl-fund-arctic-assets/2",
+    as_of: "2026-12-20",
     generated_from: [
-      "dataset/arctic_pension_sovereign_funds.csv (arctic_assets, sources, official_url)",
+      "dataset/arctic_pension_sovereign_funds.csv (arctic_assets, sources, official_url, latitude, longitude, geo_precision, geo_source)",
       "public/atlas/atlas.4326.geojson (atlas_id coordinates)",
     ],
     relations: ALLOWED_RELATIONS,
+    proximity: {
+      from: "the register HQ point, at its published precision",
+      to: `the ${INFRA_POINTS.length} fixed infrastructure nodes in the atlas (ARC-PORT, ARC-FAC, ARC-RAIL, ARC-AIR, ARC-RSC, ARC-SHIP) -- not cities, funds, tankers or icebreakers`,
+      method: "great-circle (haversine, mean Earth radius 6371.0088 km), rounded to 0.1 km; a proximity read, never a holding claim",
+    },
     entries,
   };
 }

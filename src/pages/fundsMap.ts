@@ -188,7 +188,11 @@ const GH = "https://github.com/International-Arctic/Arctic-Trade-Lanes";
 const CLASS_COLOR = { sovereign: "#fde047", pension: "#7cc8ff", insurance: "#f472b6" } as const;
 
 type FundAsset = { name: string; stake?: string; pin?: boolean; atlas_id?: string | null; lat?: number; lng?: number; relation?: string };
-export type FundAssetEntry = { fund: string; kind: string; assets: FundAsset[]; evidence: string; sources: string[]; label: string; confidence?: number };
+/** The register HQ point as published: coordinates, precision class and the source of the point. */
+export type FundHq = { lat: number; lng: number; precision: string; source: string };
+/** The closest fixed infrastructure node in the Arctic atlas, with its great-circle distance. */
+export type FundNearest = { atlas_id: string; name: string; short: string; kind: string; country: string; km: number };
+export type FundAssetEntry = { fund: string; kind: string; assets: FundAsset[]; evidence: string; sources: string[]; label: string; confidence?: number; hq?: FundHq | null; nearest?: FundNearest | null };
 
 const ASSETS_URL = new URL("../../data/fund-arctic-assets.json", import.meta.url);
 let assetMemo: FundAssetEntry[] | null = null;
@@ -202,6 +206,21 @@ export function fundAssets(): FundAssetEntry[] {
 
 function assetsFor(id: string): FundAssetEntry[] {
   return fundAssets().filter((e) => e.fund === id);
+}
+/** The register HQ point for a fund (precision + source), or undefined. */
+function hqFor(id: string): FundHq | null | undefined {
+  return fundAssets().find((e) => e.fund === id)?.hq;
+}
+
+/** The nearest fixed atlas infrastructure node for a fund, or undefined. */
+function nearestFor(id: string): FundNearest | null | undefined {
+  return fundAssets().find((e) => e.fund === id)?.nearest;
+}
+
+/** A distance as a reader sees it: metres under a kilometre, one decimal above. */
+export function fmtKm(km: number): string {
+  if (!Number.isFinite(km)) return "-";
+  return km < 1 ? `${Math.round(km * 1000)} m` : `${km.toLocaleString("en-US", { maximumFractionDigits: 1 })} km`;
 }
 
 const INFRASTRUCTURE_URL = new URL("../../data/arctic-infrastructure.json", import.meta.url);
@@ -224,6 +243,12 @@ function infraCategory(id?: string): string | undefined {
     for (const e of arcticInfrastructureJson().entries || []) if (e.id && e.cat) infraCatMemo.set(e.id, e.cat);
   }
   return infraCatMemo.get(id);
+}
+/** atlas id -> the infrastructure document's own deep link, so a proximity row lands on the node. */
+function infraHref(id?: string): string | undefined {
+  if (!id) return undefined;
+  const e = (arcticInfrastructureJson().entries || []).find((x: any) => x.id === id);
+  return e?.href;
 }
 
 const BRANDS_URL = new URL("../../public/assets/brands/brands.json", import.meta.url);
@@ -491,6 +516,35 @@ export function fundsPage(lang = "en", filterRaw: { year?: string; cat?: string;
       <tbody>${assetRows.map(assetRow).join("")}</tbody>
     </table></div>
   </section>` : "";
+  const stackRows = [...list].sort((a, b) => (Number(b.aum_usd_bn) || 0) - (Number(a.aum_usd_bn) || 0));
+  const stackTxt = total >= 1000 ? `$${(total / 1000).toFixed(1)}T` : `$${Math.round(total)}B`;
+  const stackNode = (f: Fund) => {
+    const n = nearestFor(f.program_id);
+    if (!n) return `<span class="sub">no atlas node</span>`;
+    const href = infraHref(n.atlas_id) || `/arctic-economic-atlas?sel=${encodeURIComponent(n.atlas_id)}`;
+    return `<a href="${esc(href)}">${esc(n.short)}</a><br><span class="sub">${esc(n.atlas_id)} · ${esc(n.country)}</span>`;
+  };
+  const stackSection = stackRows.length ? `
+  <section class="assets" id="fund-stack" aria-label="The disclosed stack mapped fund by fund">
+    ${fundsH2("The disclosed stack, mapped", `${stackRows.length} funds · ${stackTxt} disclosed AUM · mixed dates`)}
+    <p class="lede">Every institution in the register, largest disclosed AUM first: its HQ point at its published precision, and the nearest fixed infrastructure node in the Arctic atlas measured great-circle from that point. This is a geographic proximity read, never a holding claim -- named holdings stay in the asset ledger above. Machine-readable: <a href="/api/fund-arctic-assets.json">/api/fund-arctic-assets.json</a>.</p>
+    <div class="tbl-wrap"><table class="asset-tbl stack-tbl">
+      <thead><tr><th>Fund</th><th>Class</th><th>HQ point</th><th>Disclosed AUM</th><th>Nearest atlas node</th><th>Distance</th></tr></thead>
+      <tbody>${stackRows.map((f) => {
+        const hq = hqFor(f.program_id);
+        const n = nearestFor(f.program_id);
+        return `<tr>
+        <td><a href="/funds/${esc(f.program_id)}">${esc(f.program_name)}</a><br><span class="sub">${esc(f.program_id)}</span></td>
+        <td><span class="chip">${esc(fundClass(f))}</span></td>
+        <td>${esc(f.city)}, ${esc(f.country)}${hq ? `<br><span class="sub">${esc(hq.precision)} point</span>` : ""}</td>
+        <td>${esc(usd(f.aum_usd_bn))}</td>
+        <td>${stackNode(f)}</td>
+        <td>${n ? esc(fmtKm(n.km)) : "-"}</td>
+      </tr>`;
+      }).join("")}</tbody>
+      <tfoot><tr><td colspan="3"><b>${stackRows.length} institutions</b></td><td><b>${stackTxt}</b> disclosed</td><td colspan="2"><span class="sub">nearest node is proximity, not ownership</span></td></tr></tfoot>
+    </table></div>
+  </section>` : "";
 
   const ld = {
     "@context": "https://schema.org",
@@ -622,7 +676,7 @@ ${POLAR_CSS}${polarMapCss()}${fundsLiveMapCss()}${horizonCss()}${edgeCss()}${fun
   <section class="map-card" id="polar-map" aria-label="Arctic capital map: fund headquarters, named leaders and mapped Arctic assets">  <nav class="atl-jump" aria-label="On this page">
     <a href="#polar-map">Fund map</a>
     <a href="#countries">Countries · ${countries.length}</a>
-    <a href="#fund-assets">Assets · ${assetRows.length}</a>
+    <a href="#fund-stack">Stack · ${list.length}</a>    <a href="#fund-assets">Assets · ${assetRows.length}</a>
     <a href="#horizon">Horizon · ${horizonFiltered({}).length}</a>
     <a href="#list">Fund records · ${list.length}</a>
     <a href="#contribute">GitHub</a>
@@ -664,7 +718,7 @@ ${POLAR_CSS}${polarMapCss()}${fundsLiveMapCss()}${horizonCss()}${edgeCss()}${fun
     <h3>GIS OSINT USPs on this register</h3>
     ${gisUsps()}
   </section>
-  ${assetTable}
+  ${assetTable}  ${stackSection}
   ${horizonSectionAll(filter, `${p}/funds#horizon`)}
   ${fundsH2("Fund records", `${list.length} rows · filter by text, type or map class`)}
   <div id="list">${list.map(card).join("")}</div>
@@ -782,6 +836,8 @@ export function fundPage(idRaw: string): string | null {
     title: `${f.program_name} -- Arctic polar map`,
   });
   const mine = assetsFor(f.program_id);
+  const near = nearestFor(f.program_id);
+  const hq = hqFor(f.program_id);
   const assetsSection = mine.length ? `
   <div class="card" id="assets">
     <h2>Arctic assets and exposures</h2>
@@ -855,6 +911,8 @@ ${fundsLiveMapAssets()}
   <dl>
     <div><dt>Manager</dt><dd>${esc(f.operator)}</dd></div>
     <div><dt>Headquarters</dt><dd>${esc(f.city)}, ${esc(f.country)} · ${esc(f.latitude)}, ${esc(f.longitude)}</dd></div>
+    <div><dt>HQ point precision</dt><dd>${esc(f.geo_precision || "city")}${hq ? "" : " (no registry entry)"} · <a href="${esc(f.geo_source)}" rel="noopener" target="_blank">coordinate source</a></dd></div>
+    <div><dt>Nearest atlas infrastructure</dt><dd>${near ? `${esc(near.short)} (${esc(near.atlas_id)}) · ${esc(fmtKm(near.km))} · <a href="${esc(infraHref(near.atlas_id) || `/arctic-economic-atlas?sel=${encodeURIComponent(near.atlas_id)}`)}">open on the atlas</a>` : "no atlas node"}</dd></div>
     <div><dt>Polar position</dt><dd>${(() => { const d = arcticDistanceKm(Number(f.latitude)); return d >= 0 ? `${Math.round(d).toLocaleString("en-US")} km north of the Arctic Circle` : `${Math.round(-d).toLocaleString("en-US")} km south of the Arctic Circle`; })()}</dd></div>
     <div><dt>Assets</dt><dd>${esc(f.key_benefits)}</dd></div>
     <div><dt>Arctic assets</dt><dd>${esc(f.arctic_assets)}</dd></div>
