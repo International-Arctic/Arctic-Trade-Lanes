@@ -63,6 +63,7 @@ export const NAV_GROUPS: NavGroup[] = [
     links: [
       L("/conductor", "Swarm conductor", "The platform control deck"),
       L("/osint", "OSINT provenance desk", "Source ledger, freshness and coordinate basis for every register"),
+      L("/growth", "Growth sprint", "Profitable Arctic businesses scored for 2027-2037"),
       L("/arctic-challenges", "Challenges", "Open problems and sponsored business tracks"),
       L("/space", "Space", "Ground stations, launch sites and polar coverage"),
       L("/edge", "Edge", "Local-first search and the hardware pool"),

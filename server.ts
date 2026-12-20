@@ -22,6 +22,7 @@ import { greecePersonPage, greecePeopleSitemap } from "./src/pages/greecePerson"
 import { capitalLinkShippingPage, capitalLinkShippingGeoJSON } from "./src/pages/capitalLinkShipping";
 import { arcticCapitalPage, arcticCapitalSitemap, arcticCapitalGeoJSON } from "./src/pages/arcticCapital";
 import { osintDeskPage } from "./src/pages/osintDesk";import { osintQuality } from "./src/osint/provenance";
+import { growthPage, growthJson, growthGeoJSON } from "./src/pages/growthDesk";
 import { proofOfTalkAbuDhabiPage, proofOfTalkAbuDhabiGeoJSON } from "./src/pages/proofOfTalkAbuDhabi";import { arcUaePage, arcUaeGeoJSON } from "./src/pages/arcUae";
 import {
   getGovernor,
@@ -386,6 +387,8 @@ app.get("/nb/radar/capital-link-shipping-webinar-series-2026", () => capitalLink
 app.get("/api/capital-link-shipping-2026.geojson", (c) => cachedJson(c, "shipping-geo", capitalLinkShippingGeoJSON));
 // ARCTIC-CAPITAL-20261211: sourced Arctic commercial roster (EN/RU/ZH/KO/JA/EL) + ports GeoJSON + sitemap.
 // OSINT-DESK-20261220: provenance ledger over every published register, plus its machine view.
+app.get("/growth", (c) => c.html(growthPage()));
+app.get("/api/arctic-businesses.json", (c) => cachedJson(c, "arctic-businesses", () => growthJson()));app.get("/api/arctic-businesses.geojson", (c) => cachedJson(c, "arctic-businesses-geojson", () => growthGeoJSON()));
 app.get("/osint", () => osintDeskPage());
 app.get("/api/osint-quality.json", (c) => cachedJson(c, "osint-quality", () => Response.json(osintQuality())));
 app.get("/arctic-capital", () => arcticCapitalPage());

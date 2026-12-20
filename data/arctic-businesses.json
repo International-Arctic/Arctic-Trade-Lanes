@@ -1,0 +1,1470 @@
+{
+ "schema": "atl-arctic-businesses/1",
+ "updated": "2026-12-20",
+ "title": "Arctic profitable businesses - growth sprint 2027-2037",
+ "method": "Each entry is a business we could place in an Arctic state from public reporting: its latest published revenue and profit metric, the source links behind them, a confidence label and an editorial sprint score. Figures are the company's own reported numbers in the company's own currency and period, never audited by us. Private companies without public accounts are marked as estimates or left without a profit figure. The 2027/2030/2037 outlooks are ATL assessments from published drivers, not company forecasts, and confidence falls with the horizon.",
+ "rubric": {
+  "online": "How much of the revenue is digital or online (0-20)",
+  "scale": "Size of the absolute profit pool (0-20)",
+  "moat": "Structural advantage: network effects, deposits, licences, capital (0-20)",
+  "arctic": "How rooted in the Arctic the business or its operating base is (0-20)",
+  "momentum": "Published growth evidence in the latest report (0-20)"
+ },
+ "entries": [
+  {
+   "id": "ATL-BIZ-01",
+   "name": "Visma",
+   "legal": "Visma AS",
+   "country": "NO",
+   "city": "Oslo",
+   "lat": 59.9139,
+   "lng": 10.7522,
+   "pin": "Oslo HQ",
+   "role": "arctic_state_hq",
+   "model": "online",
+   "sector": "Software (SaaS)",
+   "what": "Europe's largest private business-software group: accounting, payroll, invoicing and public-sector systems across the Nordics, Europe and Latin America.",
+   "period": "FY 2025",
+   "rev": {
+    "v": 2803,
+    "c": "EUR"
+   },
+   "prof": {
+    "v": 975,
+    "c": "EUR",
+    "k": "ebitda",
+    "m": "Adjusted EBITDA"
+   },
+   "status": "profitable",
+   "online": "90.7% of revenue from SaaS and cloud products",
+   "score": {
+    "online": 20,
+    "scale": 20,
+    "moat": 18,
+    "arctic": 8,
+    "momentum": 17
+   },
+   "outlook": [
+    {
+     "y": 2027,
+     "stance": "grow",
+     "why": "AI-native accounting products on top of 12-13% organic ARR growth and 2.4M customers.",
+     "conf": 80
+    },
+    {
+     "y": 2030,
+     "stance": "grow",
+     "why": "Nordic and European SMB software consolidates around recurring platforms; AI can lift price per seat.",
+     "conf": 65
+    },
+    {
+     "y": 2037,
+     "stance": "compound",
+     "why": "Mission-critical recurring software compounds, but private-equity ownership and AI replacing seat pricing are the two open risks.",
+     "conf": 45
+    }
+   ],
+   "notes": "Management's go-forward figures: EUR 2,803M revenue, EUR 975M adjusted EBITDA (35% margin), ARR EUR 2,794M. Consolidated group: EUR 3,168M revenue and EUR 1,024M adjusted EBITDA (32.3% margin).",
+   "sources": [
+    {
+     "t": "Visma: 2025 results",
+     "u": "https://www.visma.com/news/visma-delivers-strong-2025-with-record-customer-intake-and-continued-ai-led-innovation"
+    },
+    {
+     "t": "Visma Annual Report 2025 (via MFN)",
+     "u": "https://mfn.se/all/pr/visma/visma-releases-annual-and-sustainability-reports-for-2025"
+    },
+    {
+     "t": "Apideck: Visma group financials",
+     "u": "https://www.apideck.com/blog/visma-api-portfolio"
+    }
+   ],
+   "verified": "2026-12-20",
+   "conf": 95,
+   "label": "VERIFIED"
+  },
+  {
+   "id": "ATL-BIZ-02",
+   "name": "Vend (ex-Schibsted Marketplaces)",
+   "legal": "Vend ASA",
+   "country": "NO",
+   "city": "Oslo",
+   "lat": 59.9139,
+   "lng": 10.7522,
+   "pin": "Oslo HQ",
+   "role": "arctic_state_hq",
+   "model": "online",
+   "sector": "Online marketplaces",
+   "what": "Nordic classifieds and marketplace group (Finn.no, Blocket, Tori) monetising listings, transactions and advertising.",
+   "period": "Q4 2025",
+   "rev": {
+    "v": 1500,
+    "c": "NOK"
+   },
+   "prof": {
+    "v": 491,
+    "c": "NOK",
+    "k": "ebitda",
+    "m": "EBITDA"
+   },
+   "status": "profitable",
+   "online": "100% online marketplace revenue",
+   "score": {
+    "online": 20,
+    "scale": 16,
+    "moat": 19,
+    "arctic": 8,
+    "momentum": 14
+   },
+   "outlook": [
+    {
+     "y": 2027,
+     "stance": "grow",
+     "why": "Real-estate and mobility transactional models plus ARPA growth on Finn.no.",
+     "conf": 75
+    },
+    {
+     "y": 2030,
+     "stance": "steady",
+     "why": "Marketplace network effects are durable, but advertising revenue is cyclical.",
+     "conf": 60
+    },
+    {
+     "y": 2037,
+     "stance": "compound",
+     "why": "Classifieds compound with online commerce unless AI agents disintermediate listings.",
+     "conf": 40
+    }
+   ],
+   "notes": "Q4 2025 only: revenue NOK 1.5bn, EBITDA NOK 491M (+53% YoY). Q1 2025: revenue NOK 2,015M, EBITDA NOK 394M. The register records a quarter, not a year, and the annual totals exclude it.",
+   "sources": [
+    {
+     "t": "AIM Group: Vend Q4 2025",
+     "u": "https://aimgroup.com/2026/02/05/vend-marketplaces-q4-2025-revenue-dips-ebitda-soars"
+    },
+    {
+     "t": "Vend: Q1 2025 interim report",
+     "u": "https://vend.com/news/interim-report-q1-2025-for-schibsted-marketplaces"
+    },
+    {
+     "t": "Online Marketplaces: Schibsted Marketplaces 2025",
+     "u": "https://www.onlinemarketplaces.com/articles/schibsted-marketplaces-delivers-solid-first-chapter-ahead-of-rebrand"
+    }
+   ],
+   "verified": "2026-12-20",
+   "conf": 90,
+   "label": "VERIFIED"
+  },
+  {
+   "id": "ATL-BIZ-03",
+   "name": "AutoStore",
+   "legal": "AutoStore Holdings Ltd",
+   "country": "NO",
+   "city": "Nedre Vats",
+   "lat": 59.48,
+   "lng": 5.73,
+   "pin": "Nedre Vats HQ",
+   "role": "arctic_state_hq",
+   "model": "hybrid",
+   "sector": "Warehouse automation",
+   "what": "Cube-storage warehouse automation (robots, grid and control software) shipped worldwide from Rogaland.",
+   "period": "FY 2025",
+   "rev": {
+    "v": 538.6,
+    "c": "USD"
+   },
+   "prof": {
+    "v": 228.1,
+    "c": "USD",
+    "k": "ebitda",
+    "m": "Adjusted EBITDA"
+   },
+   "status": "profitable",
+   "online": "Software-orchestrated robots; revenue is hardware plus software",
+   "score": {
+    "online": 14,
+    "scale": 16,
+    "moat": 18,
+    "arctic": 9,
+    "momentum": 10
+   },
+   "outlook": [
+    {
+     "y": 2027,
+     "stance": "cycle",
+     "why": "Q4 order intake rebounded to USD 194M and backlog is USD 557M, but 2025 revenue fell 10.4%.",
+     "conf": 65
+    },
+    {
+     "y": 2030,
+     "stance": "grow",
+     "why": "Warehouse automation demand compounds with e-commerce and labour costs.",
+     "conf": 60
+    },
+    {
+     "y": 2037,
+     "stance": "compound",
+     "why": "A real hardware moat, but capital-cyclical and exposed to customer capex pauses.",
+     "conf": 40
+    }
+   ],
+   "notes": "Net income USD 81.8M (down 40% on 2024); adjusted EBITDA margin 42.3%.",
+   "sources": [
+    {
+     "t": "AutoStore Q4 2025 results",
+     "u": "https://news.cision.com/autostore-as/r/autostore--q4-2025-financial-results,c4306434"
+    },
+    {
+     "t": "Quartr: AutoStore Q4 2025 summary",
+     "u": "https://quartr.com/events/autostore-holdings-ltd-auto-q4-2025_ojasFaF1"
+    },
+    {
+     "t": "MekaWire: AutoStore 2025",
+     "u": "https://mekawire.com/news/autostore-q4-2025-record-orders-fy-revenue-down-10-percent-20260212"
+    }
+   ],
+   "verified": "2026-12-20",
+   "conf": 95,
+   "label": "VERIFIED"
+  },
+  {
+   "id": "ATL-BIZ-04",
+   "name": "Mowi",
+   "legal": "Mowi ASA",
+   "country": "NO",
+   "city": "Bergen",
+   "lat": 60.3913,
+   "lng": 5.3221,
+   "pin": "Bergen HQ",
+   "role": "arctic_state_hq",
+   "model": "resource",
+   "sector": "Salmon farming",
+   "what": "The world's largest Atlantic salmon farmer, headquartered in Bergen with farming in northern Norway and other North Atlantic waters.",
+   "period": "FY 2025",
+   "rev": {
+    "v": 5729,
+    "c": "EUR"
+   },
+   "prof": {
+    "v": 727,
+    "c": "EUR",
+    "k": "op_ebit",
+    "m": "Operational EBIT"
+   },
+   "status": "profitable",
+   "online": "None material; consumer products are branded, not online",
+   "score": {
+    "online": 4,
+    "scale": 20,
+    "moat": 15,
+    "arctic": 16,
+    "momentum": 14
+   },
+   "outlook": [
+    {
+     "y": 2027,
+     "stance": "grow",
+     "why": "Guides 605k tonnes for 2026 (+8%); salmon demand is positive while prices cycle.",
+     "conf": 70
+    },
+    {
+     "y": 2030,
+     "stance": "steady",
+     "why": "Permit and biology constraints cap volume; prices drive profit.",
+     "conf": 55
+    },
+    {
+     "y": 2037,
+     "stance": "steady",
+     "why": "A global protein business, not a compounder; resource tax and climate are the swing factors.",
+     "conf": 35
+    }
+   ],
+   "notes": "Record revenue and 559k tonnes harvested in 2025; operational EBIT fell from EUR 1,000M in 2024 on lower salmon prices. ROCE 13.3%.",
+   "sources": [
+    {
+     "t": "Mowi: record 2025 results",
+     "u": "https://mowi.com/corporate/a-record-fourth-quarter-ends-a-record-year-for-mowi"
+    },
+    {
+     "t": "Mowi Annual Report 2025",
+     "u": "https://mowi.com/wp-content/uploads/2025/05/Mowi-Annual-Report-2025.pdf"
+    },
+    {
+     "t": "Seafood Media: Mowi 2025",
+     "u": "https://seafood.media/fis/worldnews/worldnews.asp?monthyear=2-2026&day=13&id=137225&l=e&country=0&special=0&ndb=1&df=0"
+    }
+   ],
+   "verified": "2026-12-20",
+   "conf": 95,
+   "label": "VERIFIED"
+  },
+  {
+   "id": "ATL-BIZ-05",
+   "name": "Embla Medical (Ossur)",
+   "legal": "Embla Medical hf",
+   "country": "IS",
+   "city": "Reykjavik",
+   "lat": 64.1466,
+   "lng": -21.9426,
+   "pin": "Reykjavik HQ",
+   "role": "arctic_hq",
+   "model": "hybrid",
+   "sector": "Medtech",
+   "what": "Reykjavik-based prosthetics and bracing maker (Ossur brand plus Fior & Gentz and College Park) selling in 40+ countries.",
+   "period": "FY 2025",
+   "rev": {
+    "v": 929,
+    "c": "USD"
+   },
+   "prof": {
+    "v": 84,
+    "c": "USD",
+    "k": "net",
+    "m": "Net profit"
+   },
+   "status": "profitable",
+   "online": "Digital fittings and connected prosthetics are growing, but the product is physical",
+   "score": {
+    "online": 10,
+    "scale": 14,
+    "moat": 16,
+    "arctic": 18,
+    "momentum": 15
+   },
+   "outlook": [
+    {
+     "y": 2027,
+     "stance": "grow",
+     "why": "Ageing and active populations, 5-8% organic guidance and a 20-22% EBITDA target.",
+     "conf": 75
+    },
+    {
+     "y": 2030,
+     "stance": "grow",
+     "why": "Unmet mobility demand and clinic expansion across EMEA and the Americas.",
+     "conf": 60
+    },
+    {
+     "y": 2037,
+     "stance": "compound",
+     "why": "Medical devices compound slowly and defensively; reimbursement is the main risk.",
+     "conf": 40
+    }
+   ],
+   "notes": "EBITDA USD 186M (20% margin); net profit up 21%.",
+   "sources": [
+    {
+     "t": "Embla Medical 2025 annual report",
+     "u": "https://emblamedical.com/prismic/generic/annual-report"
+    },
+    {
+     "t": "Embla Q4 2025 interim report",
+     "u": "https://media.ossur.com/image/upload/embla-investor-relations/financial-reports/2025/interim-report-q4-2025/interim-report-q4-2025.pdf"
+    }
+   ],
+   "verified": "2026-12-20",
+   "conf": 95,
+   "label": "VERIFIED"
+  },
+  {
+   "id": "ATL-BIZ-06",
+   "name": "Alvotech",
+   "legal": "Alvotech hf",
+   "country": "IS",
+   "city": "Reykjavik",
+   "lat": 64.1355,
+   "lng": -21.8954,
+   "pin": "Reykjavik HQ",
+   "role": "arctic_hq",
+   "model": "hybrid",
+   "sector": "Biotech (biosimilars)",
+   "what": "Reykjavik biosimilar developer and manufacturer, US-listed, the Arctic's largest pure biotech by revenue.",
+   "period": "FY 2025",
+   "rev": {
+    "v": 586.3,
+    "c": "USD"
+   },
+   "prof": {
+    "v": 27.9,
+    "c": "USD",
+    "k": "net",
+    "m": "Net profit"
+   },
+   "status": "thin",
+   "online": "Digital operations are minor; the value is IP and manufacturing",
+   "score": {
+    "online": 8,
+    "scale": 12,
+    "moat": 15,
+    "arctic": 18,
+    "momentum": 16
+   },
+   "outlook": [
+    {
+     "y": 2027,
+     "stance": "risk",
+     "why": "Biosimilar launches can grow revenue fast, but debt service and price erosion are real.",
+     "conf": 55
+    },
+    {
+     "y": 2030,
+     "stance": "grow",
+     "why": "If the pipeline converts, Reykjavik manufacturing scale is an advantage.",
+     "conf": 45
+    },
+    {
+     "y": 2037,
+     "stance": "compound",
+     "why": "Depends on a handful of products and approvals.",
+     "conf": 30
+    }
+   ],
+   "notes": "Operating profit USD 78.2M; the net figure was helped by non-operating items and carries a USD 108.4M tax charge. Total debt USD 1.3bn and negative equity at 2025 year-end: a thin profit, not a durable margin.",
+   "sources": [
+    {
+     "t": "StockTitan: Alvotech FY2025 financials",
+     "u": "https://stocktitan.net/financials/ALVO"
+    },
+    {
+     "t": "Celsmar: Alvotech 2025",
+     "u": "https://celsmar.com/en/stocks/alvotech"
+    },
+    {
+     "t": "KoalaGains: Alvotech analysis",
+     "u": "https://koalagains.com/stocks/NASDAQ/ALVO/financial-statement-analysis"
+    }
+   ],
+   "verified": "2026-12-20",
+   "conf": 85,
+   "label": "VERIFIED"
+  },
+  {
+   "id": "ATL-BIZ-07",
+   "name": "LKAB",
+   "legal": "Luossavaara-Kiirunavaara AB",
+   "country": "SE",
+   "city": "Kiruna",
+   "lat": 67.8558,
+   "lng": 20.2253,
+   "pin": "Kiruna mine and HQ",
+   "role": "arctic_hq",
+   "model": "resource",
+   "sector": "Iron ore and minerals",
+   "what": "Swedish state-owned iron-ore and minerals group mining Kiruna, Malmberget and Svappavaara and developing rare earths and fossil-free iron.",
+   "period": "FY 2025",
+   "rev": {
+    "v": 33325,
+    "c": "SEK"
+   },
+   "prof": {
+    "v": 3274,
+    "c": "SEK",
+    "k": "ebit",
+    "m": "Operating profit"
+   },
+   "status": "profitable",
+   "online": "None material",
+   "score": {
+    "online": 4,
+    "scale": 20,
+    "moat": 17,
+    "arctic": 20,
+    "momentum": 10
+   },
+   "outlook": [
+    {
+     "y": 2027,
+     "stance": "cycle",
+     "why": "Iron-ore prices and the Kiruna relocation costs dominate the near term.",
+     "conf": 60
+    },
+    {
+     "y": 2030,
+     "stance": "grow",
+     "why": "Rare earths and sponge iron could add revenue if permits land.",
+     "conf": 50
+    },
+    {
+     "y": 2037,
+     "stance": "grow",
+     "why": "Critical-minerals demand is structurally higher, but a mine is a 20-year decision.",
+     "conf": 35
+    }
+   ],
+   "notes": "Operating profit fell from SEK 8,722M in 2024 on a weaker USD, lower iron-ore prices and about SEK 4.6bn of extra urban-transformation provisions. Profit for the year SEK 2,976M. Per Geijer's rare earths are a resource, not yet revenue.",
+   "sources": [
+    {
+     "t": "LKAB: Year-end report 2025",
+     "u": "https://lkab.com/en/press/year-end-report-2025-lower-earnings-in-the-quarter-despite-stable-underlying-operations"
+    },
+    {
+     "t": "LKAB Annual and Sustainability Report 2025",
+     "u": "https://lkab.com/wp-content/uploads/2026/04/LKAB_Annual-and-Sustainability-Report-2025_260423.pdf"
+    }
+   ],
+   "verified": "2026-12-20",
+   "conf": 95,
+   "label": "VERIFIED"
+  },
+  {
+   "id": "ATL-BIZ-08",
+   "name": "Boliden",
+   "legal": "Boliden AB",
+   "country": "SE",
+   "city": "Stockholm",
+   "lat": 67.1333,
+   "lng": 20.65,
+   "pin": "Gallivare (Aitik mine); HQ Stockholm",
+   "role": "arctic_operations",
+   "model": "resource",
+   "sector": "Metals mining and smelting",
+   "what": "Nordic metals miner and smelter whose Aitik copper mine sits at Gallivare in Arctic Sweden.",
+   "period": "FY 2025",
+   "rev": {
+    "v": 93509,
+    "c": "SEK"
+   },
+   "prof": {
+    "v": 13192,
+    "c": "SEK",
+    "k": "ebit",
+    "m": "Operating profit"
+   },
+   "status": "profitable",
+   "online": "None material",
+   "score": {
+    "online": 4,
+    "scale": 20,
+    "moat": 14,
+    "arctic": 14,
+    "momentum": 13
+   },
+   "outlook": [
+    {
+     "y": 2027,
+     "stance": "grow",
+     "why": "Copper and precious-metal prices plus the Somincor and Zinkgruvan consolidation.",
+     "conf": 65
+    },
+    {
+     "y": 2030,
+     "stance": "cycle",
+     "why": "Electrification pulls copper demand; smelter margins cycle.",
+     "conf": 55
+    },
+    {
+     "y": 2037,
+     "stance": "compound",
+     "why": "Long-run electrification demand, with mine life and permitting risk.",
+     "conf": 40
+    }
+   ],
+   "notes": "Net profit SEK 9,404M; EPS SEK 33.39. Aitik is one of Europe's largest copper mines.",
+   "sources": [
+    {
+     "t": "Boliden Annual Report 2025 (Boliden Mineral AB)",
+     "u": "https://investors.boliden.com/sites/boliden-ir/files/files/Debt%20programmes/Annual%20Report%20Boliden%20Mineral%20AB%202025.pdf"
+    },
+    {
+     "t": "Celsmar: Boliden 2025",
+     "u": "https://celsmar.com/en/stocks/boliden"
+    }
+   ],
+   "verified": "2026-12-20",
+   "conf": 90,
+   "label": "VERIFIED"
+  },
+  {
+   "id": "ATL-BIZ-09",
+   "name": "Kittila gold mine",
+   "legal": "Agnico Eagle Finland Oy",
+   "country": "FI",
+   "city": "Kittila",
+   "lat": 67.6667,
+   "lng": 24.9167,
+   "pin": "Kittila municipality (Suurikuusikko mine)",
+   "role": "arctic_hq",
+   "model": "resource",
+   "sector": "Gold mining",
+   "what": "Europe's largest gold mine, at Suurikuusikko near Kittila, operated by Agnico Eagle's Finnish subsidiary.",
+   "period": "FY 2025",
+   "rev": {
+    "v": 658,
+    "c": "EUR"
+   },
+   "prof": null,
+   "status": "not_disclosed",
+   "online": "None material",
+   "score": {
+    "online": 3,
+    "scale": 10,
+    "moat": 14,
+    "arctic": 20,
+    "momentum": 12
+   },
+   "outlook": [
+    {
+     "y": 2027,
+     "stance": "steady",
+     "why": "Gold price drives margin; the mine has operated since 2009.",
+     "conf": 60
+    },
+    {
+     "y": 2030,
+     "stance": "cycle",
+     "why": "Reserve life and the gold price decide the outcome.",
+     "conf": 45
+    },
+    {
+     "y": 2037,
+     "stance": "steady",
+     "why": "A maturing asset that depends on reserve additions.",
+     "conf": 30
+    }
+   ],
+   "notes": "2025 output 217,379 oz, revenue EUR 658M, tax footprint EUR 111M and about EUR 70M invested. The Agnico Eagle group reported USD 4.46bn net income in 2025, but the mine's own profit is not published, so no profit is attributed to it here.",
+   "sources": [
+    {
+     "t": "Agnico Eagle Finland: Kittila and the regional economy",
+     "u": "https://agnicoeagle.fi/fi/kittilan-kaivos-vahvistaa-lapin-aluetaloutta"
+    },
+    {
+     "t": "Agnico Eagle Q4 and FY 2025 results",
+     "u": "https://www.agnicoeagle.com/English/news-and-media/news-releases/news-details/2026/AGNICO-EAGLE-REPORTS-FOURTH-QUARTER-AND-FULL-YEAR-2025-RESULTS---RECORD-QUARTERLY-AND-ANNUAL-FREE-CASH-FLOW-2025-PRODUCTION-GUIDANCE-ACHIEVED-TOTAL-2025-SHAREHOLDER-RETURNS-OF-1-4-BILLION-DIVIDEND-INCREASED-BY-12-5-UPDATED-THREE-YEAR-GUIDANCE/default.aspx"
+    }
+   ],
+   "verified": "2026-12-20",
+   "conf": 75,
+   "label": "LIKELY"
+  },
+  {
+   "id": "ATL-BIZ-10",
+   "name": "Levi Ski Resort",
+   "legal": "Oy Levi Ski Resort Ltd",
+   "country": "FI",
+   "city": "Sirkka (Kittila)",
+   "lat": 67.8053,
+   "lng": 24.8014,
+   "pin": "Levi, Sirkka",
+   "role": "arctic_hq",
+   "model": "hybrid",
+   "sector": "Tourism and leisure",
+   "what": "Finland's largest ski resort and year-round destination at Levi, running lifts, ski school, rental, restaurants and the levi.fi booking platform.",
+   "period": "FY Sep 2025",
+   "rev": {
+    "v": 26.3,
+    "c": "EUR"
+   },
+   "prof": {
+    "v": 4.048,
+    "c": "EUR",
+    "k": "ebit",
+    "m": "Operating profit"
+   },
+   "status": "profitable",
+   "online": "Online lift passes and a booking platform aggregating ~700 accommodation properties",
+   "score": {
+    "online": 8,
+    "scale": 4,
+    "moat": 10,
+    "arctic": 20,
+    "momentum": 14
+   },
+   "outlook": [
+    {
+     "y": 2027,
+     "stance": "grow",
+     "why": "Record seasons and direct flights; a EUR 60M hotel expansion is planned for 2027-2029.",
+     "conf": 65
+    },
+    {
+     "y": 2030,
+     "stance": "grow",
+     "why": "Lapland tourism demand keeps rising, with international visitors at 26% of lift sales.",
+     "conf": 50
+    },
+    {
+     "y": 2037,
+     "stance": "steady",
+     "why": "Climate and seasonality are structural risks for snow tourism.",
+     "conf": 30
+    }
+   ],
+   "notes": "Operating profit EUR 4.05M (15.1% margin); the company result was near zero after depreciation and financing. The 2025/26 season set a record 599k ski-ticket days.",
+   "sources": [
+    {
+     "t": "Asiakastieto: Oy Levi Ski Resort Ltd 2025",
+     "u": "https://www.asiakastieto.fi/yritykset/fi/oy-levi-ski-resort-ltd/02357804/taloustiedot"
+    },
+    {
+     "t": "ArcticToday: Levi's EUR 60M investment plan",
+     "u": "https://www.arctictoday.com/finlands-largest-ski-resort-unveils-e60-million-investment-plan"
+    }
+   ],
+   "verified": "2026-12-20",
+   "conf": 90,
+   "label": "VERIFIED"
+  },
+  {
+   "id": "ATL-BIZ-11",
+   "name": "The Bank of Greenland",
+   "legal": "Gronlandsbanken A/S",
+   "country": "GL",
+   "city": "Nuuk",
+   "lat": 64.1814,
+   "lng": -51.6941,
+   "pin": "Nuuk HQ",
+   "role": "arctic_hq",
+   "model": "online",
+   "sector": "Banking",
+   "what": "Greenland's listed local bank, serving households and companies from Nuuk and its branches.",
+   "period": "FY 2025",
+   "rev": null,
+   "prof": {
+    "v": 181.4,
+    "c": "DKK",
+    "k": "net",
+    "m": "Profit before tax"
+   },
+   "status": "profitable",
+   "online": "Digital banking is the core channel; branches serve settlements",
+   "score": {
+    "online": 16,
+    "scale": 6,
+    "moat": 12,
+    "arctic": 20,
+    "momentum": 10
+   },
+   "outlook": [
+    {
+     "y": 2027,
+     "stance": "steady",
+     "why": "Rate cuts reduce core earnings; 2026 guidance is DKK 145-175M.",
+     "conf": 55
+    },
+    {
+     "y": 2030,
+     "stance": "grow",
+     "why": "Greenland's economy and resource projects could widen the customer base.",
+     "conf": 40
+    },
+    {
+     "y": 2037,
+     "stance": "compound",
+     "why": "A small bank with a regional moat and a tiny addressable market.",
+     "conf": 30
+    }
+   ],
+   "notes": "Profit before tax DKK 181.4M (2024: DKK 245.7M), ROE 12.4%, capital ratio 27.8%, dividend DKK 80 per share. Net profit is not in the release excerpt; only the pre-tax figure is recorded.",
+   "sources": [
+    {
+     "t": "Bank of Greenland: Annual Report 2025",
+     "u": "https://mfn.se/all/a/gronlandsbanken/the-bank-of-greenlands-annual-report-2025-857a4c02"
+    },
+    {
+     "t": "Bank of Greenland: Annual Report 2025 (Nasdaq attachment)",
+     "u": "https://attachment.news.eu.nasdaq.com/a2e136cf8610f88e42f83c53326d29f7a"
+    }
+   ],
+   "verified": "2026-12-20",
+   "conf": 95,
+   "label": "VERIFIED"
+  },
+  {
+   "id": "ATL-BIZ-12",
+   "name": "Polar Seafood Greenland",
+   "legal": "Polar Seafood Greenland A/S",
+   "country": "GL",
+   "city": "Nuuk",
+   "lat": 64.1814,
+   "lng": -51.6941,
+   "pin": "Nuuk HQ",
+   "role": "arctic_hq",
+   "model": "resource",
+   "sector": "Seafood",
+   "what": "Nuuk-headquartered private seafood group catching and processing shrimp, halibut, cod and crab, and part-owner of Polar Seafood Denmark.",
+   "period": "FY 2025 (group)",
+   "rev": {
+    "v": 1743.896,
+    "c": "DKK"
+   },
+   "prof": {
+    "v": 240.981,
+    "c": "DKK",
+    "k": "net",
+    "m": "Net profit"
+   },
+   "status": "profitable",
+   "online": "None material",
+   "score": {
+    "online": 6,
+    "scale": 10,
+    "moat": 12,
+    "arctic": 20,
+    "momentum": 12
+   },
+   "outlook": [
+    {
+     "y": 2027,
+     "stance": "cycle",
+     "why": "Quotas and shrimp prices decide the result.",
+     "conf": 55
+    },
+    {
+     "y": 2030,
+     "stance": "grow",
+     "why": "Full Greenlandic ownership of the Danish sales arm and market access.",
+     "conf": 45
+    },
+    {
+     "y": 2037,
+     "stance": "steady",
+     "why": "Wild-catch volume is capped by quotas.",
+     "conf": 30
+    }
+   ],
+   "notes": "Group figures: revenue DKK 1,743.9M and net profit DKK 241.0M (operating profit DKK 236.5M). The A/S entity alone reported revenue DKK 969.9M and net profit DKK 212.1M; 508 average employees.",
+   "sources": [
+    {
+     "t": "DataPublica: Polar Seafood Greenland 2025",
+     "u": "https://datapublica.dk/en/companies/11812910"
+    },
+    {
+     "t": "CVR API: Polar Seafood Greenland accounts",
+     "u": "https://cvrapi.dk/virksomhed/dk/polar-seafood-greenland-as/11812910"
+    },
+    {
+     "t": "Polar Seafood Greenland on LinkedIn",
+     "u": "https://www.linkedin.com/company/polar-seafood-greenland"
+    }
+   ],
+   "verified": "2026-12-20",
+   "conf": 85,
+   "label": "VERIFIED"
+  },
+  {
+   "id": "ATL-BIZ-13",
+   "name": "Royal Greenland",
+   "legal": "Royal Greenland A/S",
+   "country": "GL",
+   "city": "Nuuk",
+   "lat": 64.1814,
+   "lng": -51.6941,
+   "pin": "Nuuk HQ",
+   "role": "arctic_hq",
+   "model": "resource",
+   "sector": "Seafood",
+   "what": "State-owned Greenland seafood group, the country's largest non-public employer, selling cold-water shrimp, halibut and cod.",
+   "period": "FY 2025",
+   "rev": {
+    "v": 5677,
+    "c": "DKK"
+   },
+   "prof": {
+    "v": 299,
+    "c": "DKK",
+    "k": "ebit",
+    "m": "Operating profit (EBIT)"
+   },
+   "status": "operating_profit",
+   "online": "None material",
+   "score": {
+    "online": 5,
+    "scale": 15,
+    "moat": 12,
+    "arctic": 20,
+    "momentum": 8
+   },
+   "outlook": [
+    {
+     "y": 2027,
+     "stance": "steady",
+     "why": "The turnaround lifted EBIT to DKK 299M; financial costs still swallow it.",
+     "conf": 55
+    },
+    {
+     "y": 2030,
+     "stance": "cycle",
+     "why": "Quotas and market prices are the main variables.",
+     "conf": 40
+    },
+    {
+     "y": 2037,
+     "stance": "steady",
+     "why": "Consolidation and climate change are the swing factors.",
+     "conf": 25
+    }
+   ],
+   "notes": "Net profit was negative: DKK -107M (-155M attributable to the owner) after DKK 347M of net financials. EBIT margin 6.2%. Recorded as an operating profit, not a profit.",
+   "sources": [
+    {
+     "t": "Royal Greenland: 2025 annual report",
+     "u": "https://www.royalgreenland.com/a/royal-greenland-releases-its-2025-annual-report-1"
+    },
+    {
+     "t": "Royal Greenland: facts and figures",
+     "u": "https://www.royalgreenland.com/facts-and-figures"
+    }
+   ],
+   "verified": "2026-12-20",
+   "conf": 95,
+   "label": "VERIFIED"
+  },
+  {
+   "id": "ATL-BIZ-14",
+   "name": "Nornickel",
+   "legal": "MMC Norilsk Nickel",
+   "country": "RU",
+   "city": "Norilsk",
+   "lat": 69.3535,
+   "lng": 88.2027,
+   "pin": "Norilsk HQ",
+   "role": "arctic_hq",
+   "model": "resource",
+   "sector": "Nickel, palladium and copper",
+   "what": "Norilsk-based nickel, palladium, platinum and copper producer, one of the world's largest PGM miners.",
+   "period": "FY 2025",
+   "rev": {
+    "v": 13763,
+    "c": "USD"
+   },
+   "prof": {
+    "v": 2470,
+    "c": "USD",
+    "k": "net",
+    "m": "Net profit"
+   },
+   "status": "profitable",
+   "online": "None material",
+   "score": {
+    "online": 3,
+    "scale": 20,
+    "moat": 17,
+    "arctic": 20,
+    "momentum": 10
+   },
+   "outlook": [
+    {
+     "y": 2027,
+     "stance": "cycle",
+     "why": "Metal prices and sanctions; nickel fell 10% in 2025.",
+     "conf": 55
+    },
+    {
+     "y": 2030,
+     "stance": "steady",
+     "why": "Palladium demand depends on auto catalysts; copper supports the mix.",
+     "conf": 40
+    },
+    {
+     "y": 2037,
+     "stance": "risk",
+     "why": "Sanctions, Arctic costs and the energy transition.",
+     "conf": 30
+    }
+   ],
+   "notes": "EBITDA USD 5,668M (41% margin); capex USD 2,628M; net debt/EBITDA 1.6x. Profit rose 36% partly on rouble exchange effects.",
+   "sources": [
+    {
+     "t": "Nornickel FY2025 IFRS report",
+     "u": "https://nornik-upload.storage.yandexcloud.net/iblock/41d/41d5883e9fc4d95be771fa2aae1055eb/IFRS_review_2025_ENG_full.pdf"
+    },
+    {
+     "t": "Nornickel 2025 annual report: financial overview",
+     "u": "https://ar2025.nornickel.com/business-overview/financial-overview"
+    },
+    {
+     "t": "Mining.com: Nornickel net profit up 36%",
+     "u": "https://www.mining.com/web/nornickel-reports-36-rise-in-net-profit"
+    }
+   ],
+   "verified": "2026-12-20",
+   "conf": 95,
+   "label": "VERIFIED"
+  },
+  {
+   "id": "ATL-BIZ-15",
+   "name": "Novatek",
+   "legal": "PAO NOVATEK",
+   "country": "RU",
+   "city": "Tarko-Sale (Yamal-Nenets)",
+   "lat": 64.9153,
+   "lng": 77.7664,
+   "pin": "Registered HQ, Tarko-Sale",
+   "role": "arctic_hq",
+   "model": "resource",
+   "sector": "Natural gas and LNG",
+   "what": "Russia's largest independent gas producer and operator of Yamal LNG, headquartered in the Yamal-Nenets district with Moscow operations.",
+   "period": "FY 2025",
+   "rev": {
+    "v": 1445593,
+    "c": "RUB"
+   },
+   "prof": {
+    "v": 183027,
+    "c": "RUB",
+    "k": "net",
+    "m": "Net profit attributable to shareholders"
+   },
+   "status": "profitable",
+   "online": "None material",
+   "score": {
+    "online": 3,
+    "scale": 20,
+    "moat": 16,
+    "arctic": 20,
+    "momentum": 12
+   },
+   "outlook": [
+    {
+     "y": 2027,
+     "stance": "grow",
+     "why": "LNG capacity and Asian demand; sanctions are the cap.",
+     "conf": 55
+    },
+    {
+     "y": 2030,
+     "stance": "grow",
+     "why": "Arctic LNG 2 and new trains if financing and shipping are solved.",
+     "conf": 40
+    },
+    {
+     "y": 2037,
+     "stance": "compound",
+     "why": "LNG is a long-cycle growth business, geopolitically exposed.",
+     "conf": 30
+    }
+   ],
+   "notes": "Normalized EBITDA RUB 859.3B; normalized profit RUB 206.5B. Revenue fell 6.5% and profit 63%, hit by one-off non-cash items of RUB 301B.",
+   "sources": [
+    {
+     "t": "Novatek: FY2025 results",
+     "u": "https://www.novatek.ru/en/press/releases/index.php?id_4=7574&newsFilterFormMode_4=releases"
+    },
+    {
+     "t": "LNG Prime: Novatek 2025 net profit dips",
+     "u": "https://lngprime.com/corporate/novateks-2025-net-profit-dips/177390"
+    },
+    {
+     "t": "TASS: Novatek H1 2025",
+     "u": "https://tass.com/economy/1995877"
+    }
+   ],
+   "verified": "2026-12-20",
+   "conf": 95,
+   "label": "VERIFIED"
+  },
+  {
+   "id": "ATL-BIZ-16",
+   "name": "ALROSA",
+   "legal": "PJSC ALROSA",
+   "country": "RU",
+   "city": "Mirny (Yakutia)",
+   "lat": 62.5353,
+   "lng": 113.9611,
+   "pin": "Mirny HQ",
+   "role": "arctic_state_hq",
+   "model": "resource",
+   "sector": "Diamonds",
+   "what": "The world's largest diamond miner by volume, with mines in Mirny and across Arctic Yakutia.",
+   "period": "FY 2025",
+   "rev": {
+    "v": 235100,
+    "c": "RUB"
+   },
+   "prof": {
+    "v": 36200,
+    "c": "RUB",
+    "k": "net",
+    "m": "Net profit"
+   },
+   "status": "thin",
+   "online": "None material",
+   "score": {
+    "online": 3,
+    "scale": 16,
+    "moat": 12,
+    "arctic": 18,
+    "momentum": 6
+   },
+   "outlook": [
+    {
+     "y": 2027,
+     "stance": "risk",
+     "why": "Sanctions and lab-grown diamond competition.",
+     "conf": 55
+    },
+    {
+     "y": 2030,
+     "stance": "risk",
+     "why": "Diamond demand is structurally pressured by synthetics.",
+     "conf": 40
+    },
+    {
+     "y": 2037,
+     "stance": "risk",
+     "why": "Long-run decline unless the export markets reopen.",
+     "conf": 25
+    }
+   ],
+   "notes": "Net profit includes the RUB 15.9bn sale of the 41% Catoca stake; H1 profit was RUB 40.6bn, so H2 was a loss. G7/EU sanctions on Russian diamonds constrain sales.",
+   "sources": [
+    {
+     "t": "Rough & Polished: ALROSA 2025",
+     "u": "https://rough-polished.expert/en/news/144571.html"
+    },
+    {
+     "t": "Mining.com: ALROSA net profit up 88%",
+     "u": "https://www.mining.com/web/alrosa-reports-net-profit-in-2025-up-88-3"
+    },
+    {
+     "t": "Kitco: ALROSA 2025",
+     "u": "https://www.kitco.com/news/off-the-wire/2026-03-02/alrosa-reports-net-profit-2025-883"
+    }
+   ],
+   "verified": "2026-12-20",
+   "conf": 90,
+   "label": "VERIFIED"
+  },
+  {
+   "id": "ATL-BIZ-17",
+   "name": "Agnico Eagle Mines",
+   "legal": "Agnico Eagle Mines Limited",
+   "country": "CA",
+   "city": "Toronto (HQ); Nunavut operations",
+   "lat": 62.8084,
+   "lng": -92.0853,
+   "pin": "Rankin Inlet area, Nunavut; HQ Toronto",
+   "role": "arctic_operations",
+   "model": "resource",
+   "sector": "Gold mining",
+   "what": "Gold producer with major Nunavut mines (Meliadine, Meadowbank, Hope Bay) plus Kittila in Finland; headquartered in Toronto.",
+   "period": "FY 2025",
+   "rev": {
+    "v": 11908,
+    "c": "USD"
+   },
+   "prof": {
+    "v": 4461,
+    "c": "USD",
+    "k": "net",
+    "m": "Net profit"
+   },
+   "status": "profitable",
+   "online": "None material",
+   "score": {
+    "online": 3,
+    "scale": 20,
+    "moat": 16,
+    "arctic": 16,
+    "momentum": 17
+   },
+   "outlook": [
+    {
+     "y": 2027,
+     "stance": "grow",
+     "why": "Gold price and Nunavut ramp-ups; the company cites 20-30% production growth potential.",
+     "conf": 65
+    },
+    {
+     "y": 2030,
+     "stance": "grow",
+     "why": "Gold demand as a reserve asset.",
+     "conf": 50
+    },
+    {
+     "y": 2037,
+     "stance": "cycle",
+     "why": "Commodity-price dependent.",
+     "conf": 35
+    }
+   ],
+   "notes": "EBITDA USD 8,440M; record free cash flow USD 4,399M; 3.45M oz payable gold.",
+   "sources": [
+    {
+     "t": "Agnico Eagle Q4 and FY 2025 results",
+     "u": "https://www.agnicoeagle.com/English/news-and-media/news-releases/news-details/2026/AGNICO-EAGLE-REPORTS-FOURTH-QUARTER-AND-FULL-YEAR-2025-RESULTS---RECORD-QUARTERLY-AND-ANNUAL-FREE-CASH-FLOW-2025-PRODUCTION-GUIDANCE-ACHIEVED-TOTAL-2025-SHAREHOLDER-RETURNS-OF-1-4-BILLION-DIVIDEND-INCREASED-BY-12-5-UPDATED-THREE-YEAR-GUIDANCE/default.aspx"
+    },
+    {
+     "t": "Farmonaut: Agnico Eagle overview",
+     "u": "https://farmonaut.com/mining/agnico-eagle-mines-company-overview-2026-gold-growth"
+    }
+   ],
+   "verified": "2026-12-20",
+   "conf": 95,
+   "label": "VERIFIED"
+  },
+  {
+   "id": "ATL-BIZ-18",
+   "name": "Northwestel",
+   "legal": "Northwestel Inc.",
+   "country": "CA",
+   "city": "Whitehorse",
+   "lat": 60.7212,
+   "lng": -135.0568,
+   "pin": "Whitehorse HQ",
+   "role": "arctic_hq",
+   "model": "online",
+   "sector": "Telecom and broadband",
+   "what": "Whitehorse telecom serving about 120,000 northern Canadians in 96-97 communities across Yukon, NWT, Nunavut and northern BC/Alberta; a 2024 agreement would sell it to a consortium of Indigenous organisations for up to C$1bn.",
+   "period": "FY estimate",
+   "rev": {
+    "v": 250,
+    "c": "CAD"
+   },
+   "prof": {
+    "v": 135,
+    "c": "CAD",
+    "k": "ebitda",
+    "m": "EBITDA (estimate)"
+   },
+   "status": "estimate",
+   "online": "Internet, wireless, TV and phone: 100% connectivity",
+   "score": {
+    "online": 16,
+    "scale": 10,
+    "moat": 12,
+    "arctic": 20,
+    "momentum": 8
+   },
+   "outlook": [
+    {
+     "y": 2027,
+     "stance": "grow",
+     "why": "Northern broadband demand and federal funding.",
+     "conf": 60
+    },
+    {
+     "y": 2030,
+     "stance": "grow",
+     "why": "LEO satellite and fibre competition will change the market.",
+     "conf": 45
+    },
+    {
+     "y": 2037,
+     "stance": "steady",
+     "why": "A utility-like regional moat, but capital-hungry.",
+     "conf": 30
+    }
+   ],
+   "notes": "Estimates only: about C$250M revenue and C$135M EBITDA from a National Bank of Canada estimate reported by Edgepedia. BCE subsidiary, no public net income. The C$1bn sale price is the strongest market signal. The sale to Sixty North Unity remained incomplete a year after the June 2024 announcement.",
+   "sources": [
+    {
+     "t": "Edgepedia: Northwestel",
+     "u": "https://www.edgepedia.org/northwestel"
+    },
+    {
+     "t": "ZoomInfo: Northwestel profile",
+     "u": "https://www.zoominfo.com/c/northwestel-inc/87476425"
+    }
+   ],
+   "verified": "2026-12-20",
+   "conf": 55,
+   "label": "ESTIMATE"
+  },
+  {
+   "id": "ATL-BIZ-19",
+   "name": "Arctic Slope Regional Corporation",
+   "legal": "Arctic Slope Regional Corporation",
+   "country": "US",
+   "city": "Utqiagvik",
+   "lat": 71.2906,
+   "lng": -156.7886,
+   "pin": "Utqiagvik HQ",
+   "role": "arctic_hq",
+   "model": "hybrid",
+   "sector": "Diversified services and energy",
+   "what": "Inupiat-owned regional corporation with about 14,000 shareholders, operating oilfield services, refining, industrial services and government contracts.",
+   "period": "FY 2025",
+   "rev": {
+    "v": 5700,
+    "c": "USD"
+   },
+   "prof": null,
+   "status": "unquantified",
+   "online": "Some digital and government-services subsidiaries; mostly field services",
+   "score": {
+    "online": 6,
+    "scale": 18,
+    "moat": 15,
+    "arctic": 20,
+    "momentum": 10
+   },
+   "outlook": [
+    {
+     "y": 2027,
+     "stance": "grow",
+     "why": "North Slope oil activity and defense services.",
+     "conf": 60
+    },
+    {
+     "y": 2030,
+     "stance": "steady",
+     "why": "Oil dependent.",
+     "conf": 45
+    },
+    {
+     "y": 2037,
+     "stance": "risk",
+     "why": "Energy transition and North Slope production decline.",
+     "conf": 30
+    }
+   ],
+   "notes": "Revenue USD 5.7bn in 2025, the second consecutive year above USD 5bn, with a record dividend of USD 122 per share. Net income is not disclosed in the cited coverage, so none is recorded. Craft.co lists USD 6.0bn for FY2025.",
+   "sources": [
+    {
+     "t": "Prism News: ASRC revenue and dividend",
+     "u": "https://www.prismedia.ai/news/arctic-slope-regional-corporation-posts-57-billion-revenue-record-dividend"
+    },
+    {
+     "t": "Craft.co: ASRC financials",
+     "u": "https://craft.co/arctic-slope-regional/executives"
+    },
+    {
+     "t": "ASRC strategic plan",
+     "u": "https://www.asrc.com/strategic-plan"
+    }
+   ],
+   "verified": "2026-12-20",
+   "conf": 75,
+   "label": "LIKELY"
+  },
+  {
+   "id": "ATL-BIZ-20",
+   "name": "GCI (GCI Liberty)",
+   "legal": "GCI Holdings / GCI Liberty, Inc.",
+   "country": "US",
+   "city": "Anchorage",
+   "lat": 61.2181,
+   "lng": -149.9003,
+   "pin": "Anchorage HQ",
+   "role": "arctic_state_hq",
+   "model": "online",
+   "sector": "Broadband and wireless",
+   "what": "Alaska's largest broadband and wireless provider, headquartered in Anchorage and public as GCI Liberty since July 2025.",
+   "period": "FY 2025",
+   "rev": {
+    "v": 1000,
+    "c": "USD"
+   },
+   "prof": {
+    "v": 403,
+    "c": "USD",
+    "k": "ebitda",
+    "m": "Adjusted OIBDA"
+   },
+   "status": "profitable",
+   "online": "100% connectivity and digital services",
+   "score": {
+    "online": 18,
+    "scale": 16,
+    "moat": 14,
+    "arctic": 18,
+    "momentum": 13
+   },
+   "outlook": [
+    {
+     "y": 2027,
+     "stance": "grow",
+     "why": "Broadband expansion and wireless growth.",
+     "conf": 65
+    },
+    {
+     "y": 2030,
+     "stance": "grow",
+     "why": "Federal broadband subsidies and rural demand.",
+     "conf": 50
+    },
+    {
+     "y": 2037,
+     "stance": "steady",
+     "why": "Capital-intensive connectivity with a strong regional position.",
+     "conf": 35
+    }
+   ],
+   "notes": "Record revenue of over USD 1bn (+3%) and record adjusted OIBDA of USD 403M (+12%) in 2025; figures are rounded as the company reports them.",
+   "sources": [
+    {
+     "t": "GCI Liberty 2025 annual report",
+     "u": "https://www.sec.gov/Archives/edgar/data/2057463/000110465926035276/tm266902d4_ars.pdf"
+    },
+    {
+     "t": "Alpha Spread: GCI Q4 2025 call",
+     "u": "https://www.alphaspread.com/security/nasdaq/gliba/investor-relations/earnings-call/q4-2025"
+    }
+   ],
+   "verified": "2026-12-20",
+   "conf": 90,
+   "label": "VERIFIED"
+  },
+  {
+   "id": "ATL-BIZ-21",
+   "name": "Northrim BanCorp",
+   "legal": "Northrim BanCorp, Inc.",
+   "country": "US",
+   "city": "Anchorage",
+   "lat": 61.2181,
+   "lng": -149.9003,
+   "pin": "Anchorage HQ",
+   "role": "arctic_state_hq",
+   "model": "online",
+   "sector": "Banking",
+   "what": "Anchorage-based bank holding company (Northrim Bank) with 20-21 branches across Alaska.",
+   "period": "FY 2025",
+   "rev": {
+    "v": 255.6,
+    "c": "USD"
+   },
+   "prof": {
+    "v": 64.6,
+    "c": "USD",
+    "k": "net",
+    "m": "Net profit"
+   },
+   "status": "profitable",
+   "online": "Digital banking plus branches",
+   "score": {
+    "online": 16,
+    "scale": 8,
+    "moat": 10,
+    "arctic": 18,
+    "momentum": 12
+   },
+   "outlook": [
+    {
+     "y": 2027,
+     "stance": "steady",
+     "why": "The Alaska economy and interest rates.",
+     "conf": 55
+    },
+    {
+     "y": 2030,
+     "stance": "grow",
+     "why": "Alaska infrastructure and oil investment.",
+     "conf": 40
+    },
+    {
+     "y": 2037,
+     "stance": "compound",
+     "why": "A regional bank, cycle exposed.",
+     "conf": 30
+    }
+   ],
+   "notes": "Record net income, +75% on 2024, helped by a one-time gain on Pacific Wealth Advisors' asset sale; net interest income also rose 21%.",
+   "sources": [
+    {
+     "t": "Northrim 2025 annual report to shareholders",
+     "u": "https://www.stocktitan.net/sec-filings/NRIM/ars-northrim-bancorp-inc-sec-filing-bb551be7a120.html"
+    },
+    {
+     "t": "Celsmar: Northrim 2025",
+     "u": "https://celsmar.com/en/stocks/northrim-bancorp"
+    }
+   ],
+   "verified": "2026-12-20",
+   "conf": 95,
+   "label": "VERIFIED"
+  }
+ ]
+}
