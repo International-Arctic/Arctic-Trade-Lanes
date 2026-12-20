@@ -12,7 +12,7 @@
  */
 
 /** The one script tag. `?v=` busts a long-lived edge copy; bump with the file. */
-export const FX_BOOT = '<script src="/atl-fx.js?v=20261220a" defer></script>';
+export const FX_BOOT = '<script src="/atl-fx.js?v=20261220b" defer></script>';
 
 /** Adds the multicurrency boot once per document, before </body>. */
 export function fxBoot(html: string): string {
