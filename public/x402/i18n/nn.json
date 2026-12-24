@@ -7,7 +7,7 @@
   "nav_atlas": "Atlas GeoJSON",
   "nav_github": "GitHub",
   "h1": "Betal 5.00 USDC over x402",
-  "lede": "Fem steg, éin oppgjerdsveg. Sjå kva du kjøper, opne Bankr, kontroller beløp og nett, betal på Base, lås så opp korridor-ruteinformasjonen og ta vare på kvitteringa.",
+  "lede": "Betal 5.00 USDC over x402 v2. Berre testnett — og ingen betalingsknapp: eit menneske kan ikkje fullføre denne betalinga for hand.",
   "settle_heading": "Kva du betaler for",
   "settle_amount_label": "Beløp",
   "settle_amount_value": "5.00 USDC",
@@ -68,5 +68,12 @@
   "ladder_err": "Prislista er utilgjengeleg no; enkeltkøyringa kan framleis betalast.",
   "ladder_need_tx": "Eit pass blir utskrive etter betaling: betal {amount}, og opne så denne sida med ?tx=<transaksjonshash>.",
   "ladder_pass_token": "Pass-token (hald han hemmeleg): {token}",
-  "ladder_upsell": "Neste trinn: {name} for {price} USDC (spar {pct}%)."
+  "ladder_upsell": "Neste trinn: {name} for {price} USDC (spar {pct}%).",
+  "notice_heading": "Korleis betalinga fungerer",
+  "notice_step1": "`GET /api/x402/fulfill` svarar med `402` og ei `x402Version: 2`-utfordring som nemner nettverket, aktivumet, beløpet og mottakaren.",
+  "notice_step2": "Ein x402-klient betalar utfordringa og sender førespurnaden på nytt med ein `X-PAYMENT`-header.",
+  "notice_step3": "Tenaren stadfester betalinga, gjer opp, og returnerer først då dataa med ein `X-PAYMENT-RESPONSE`-header.",
+  "notice_fact1": "Berre testnett: 5 USDC på Base Sepolia (eip155:84532). Ingen mainnet blir tilbode, så ingen verkelege pengar blir overførte.",
+  "notice_fact2": "Tron og BNB blir ikkje tilbodne. $ATL er ikkje prega, har ingen kontraktadresse og er ikkje til sals.",
+  "notice_human": "Eit menneske kan ikkje fullføre denne betalinga for hand: det finst ikkje kort, bankoverføring eller betalingsknapp. Peik ein x402-klient mot endepunktet."
 }

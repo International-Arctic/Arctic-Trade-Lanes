@@ -7,7 +7,7 @@
   "nav_atlas": "Mapa GeoJSON",
   "nav_github": "GitHub",
   "h1": "Paga 5.00 USDC mediante x402",
-  "lede": "Cinco pasos, un único carril de liquidación. Mira lo que compras, abre Bankr, comprueba el importe y la red, paga en Base y después desbloquea la inteligencia de rutas del corredor y guarda el recibo.",
+  "lede": "Paga 5.00 USDC con x402 v2. Solo testnet — y sin botón de pago: una persona no puede completar este pago a mano.",
   "settle_heading": "Lo que pagas",
   "settle_amount_label": "Importe",
   "settle_amount_value": "5.00 USDC",
@@ -68,5 +68,12 @@
   "ladder_err": "La lista de precios no está disponible; la ejecución única sigue siendo pagable.",
   "ladder_need_tx": "El pase se emite tras el pago: pague {amount} y vuelva a abrir esta página con ?tx=<hash de la transacción>.",
   "ladder_pass_token": "Token del pase (manténgalo en secreto): {token}",
-  "ladder_upsell": "Siguiente nivel: {name} por {price} USDC (ahorre {pct}%)."
+  "ladder_upsell": "Siguiente nivel: {name} por {price} USDC (ahorre {pct}%).",
+  "notice_heading": "Cómo funciona el pago",
+  "notice_step1": "`GET /api/x402/fulfill` devuelve `402` con una solicitud de pago `x402Version: 2` que indica la red, el activo, el importe y el beneficiario.",
+  "notice_step2": "Un cliente x402 paga esa solicitud y reenvía la petición con una cabecera `X-PAYMENT`.",
+  "notice_step3": "El servidor verifica, liquida y devuelve los datos con una cabecera `X-PAYMENT-RESPONSE`.",
+  "notice_fact1": "Solo testnet: 5 USDC en Base Sepolia (eip155:84532). No se ofrece mainnet, así que no se mueve dinero real.",
+  "notice_fact2": "Tron y BNB no se ofrecen. $ATL no está acuñado, no tiene dirección de contrato y no está en venta.",
+  "notice_human": "Una persona no puede completar este pago a mano: no hay tarjeta, ni transferencia bancaria, ni botón de pago. Apunta un cliente x402 al endpoint."
 }

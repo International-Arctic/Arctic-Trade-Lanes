@@ -7,7 +7,7 @@
   "nav_atlas": "Atlas GeoJSON",
   "nav_github": "GitHub",
   "h1": "Zaplaťte 5.00 USDC přes x402",
-  "lede": "Pět kroků, jedna zúčtovací větev. Podívejte se, co kupujete, otevřete Bankr, zkontrolujte částku a síť, zaplaťte na Base, odemkněte koridorovou dopravní inteligenci a uschovejte potvrzení.",
+  "lede": "Zaplaťte 5.00 USDC přes x402 v2. Pouze testnet — a žádné platební tlačítko: člověk tuto platbu nemůže dokončit ručně.",
   "settle_heading": "Co platíte",
   "settle_amount_label": "Částka",
   "settle_amount_value": "5.00 USDC",
@@ -24,7 +24,7 @@
   "bankr_label": "Bankr",
   "bankr_cta": "Otevřít Bankr a zaplatit 5.00 USDC",
   "refcode_label": "Referral kód",
-  "discovery_label": "Discovery",
+  "discovery_label": "Objevování",
   "steps_heading": "Krok za krokem",
   "steps_intro": "Každý krok níže se vypořádá v 5.00 USDC na Base. Tato stránka nikdy nestrhává vaši místní měnu.",
   "step1_t": "1 · Podívejte se, co kupujete",
@@ -68,5 +68,12 @@
   "ladder_err": "Ceník teď není dostupný; jeden běh lze stále zaplatit.",
   "ladder_need_tx": "Průkaz se vydává po platbě: zaplaťte {amount} a znovu otevřete stránku s ?tx=<hash transakce>.",
   "ladder_pass_token": "Token průkazu (uchovejte v tajnosti): {token}",
-  "ladder_upsell": "Další stupeň: {name} za {price} USDC (úspora {pct} %)."
+  "ladder_upsell": "Další stupeň: {name} za {price} USDC (úspora {pct} %).",
+  "notice_heading": "Jak platba funguje",
+  "notice_step1": "`GET /api/x402/fulfill` vrátí `402` s výzvou `x402Version: 2`, která uvádí síť, aktivum, částku a příjemce.",
+  "notice_step2": "Klient x402 tuto výzvu zaplatí a pošle požadavek znovu s hlavičkou `X-PAYMENT`.",
+  "notice_step3": "Server platbu ověří, vypořádá ji a teprve pak vrátí data s hlavičkou `X-PAYMENT-RESPONSE`.",
+  "notice_fact1": "Pouze testnet: 5 USDC na Base Sepolia (eip155:84532). Není nabízen žádný mainnet, takže se nepřevádějí skutečné peníze.",
+  "notice_fact2": "Tron ani BNB nejsou nabízeny. $ATL není vydán, nemá adresu kontraktu a není na prodej.",
+  "notice_human": "Člověk tuto platbu nemůže dokončit ručně: není zde karta, bankovní převod ani platební tlačítko. Nasměrujte na koncový bod klienta x402."
 }

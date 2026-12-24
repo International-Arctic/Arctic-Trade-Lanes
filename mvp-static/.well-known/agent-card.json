@@ -22,12 +22,12 @@
     "extensions": [
       {
         "uri": "https://x402.org",
-        "description": "Legacy x402 v1 (custom x402-payment request header) on POST /api/alpha/route-optimize and /api/x402/*: 5 USDC on Base. Discovery document: https://arctictradelanes.com/.well-known/x402.json. x402 v2 is planned, not live.",
+        "description": "x402 v2 on GET /api/x402/fulfill and /api/alpha/route-optimize: the endpoint answers 402 with a challenge (network, asset, amount, payee), an x402 client pays it and resends the request with an X-PAYMENT header, and the server verifies, settles, then returns the payload with X-PAYMENT-RESPONSE. 5 USDC, testnet only (Base Sepolia, eip155:84532), no mainnet; Tron and BNB are not offered. $ATL is not minted and not for sale. Discovery document: https://arctictradelanes.com/.well-known/x402.json.",
         "required": false,
         "params": {
-          "x402Version": 1,
+          "x402Version": 2,
           "discovery": "https://arctictradelanes.com/.well-known/x402.json",
-          "network": "base",
+          "network": "eip155:84532",
           "asset": "USDC",
           "payTo": "0x211D91beD006f7bB3Eaf97496260a8F905298Cea"
         }
@@ -44,9 +44,9 @@
     },
     "x402Payment": {
       "apiKeySecurityScheme": {
-        "description": "Legacy x402 v1 payment proof header for paid calls (format x402:<payer>:<amount>, see /.well-known/x402.json).",
+        "description": "x402 v2 payment proof: base64 JSON of the signed payment for the 402 challenge, returned by an x402 client (see /.well-known/x402.json).",
         "location": "header",
-        "name": "x402-payment"
+        "name": "X-PAYMENT"
       }
     }
   },

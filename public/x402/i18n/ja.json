@@ -7,7 +7,7 @@
   "nav_atlas": "アトラス GeoJSON",
   "nav_github": "GitHub",
   "h1": "x402 で 5.00 USDC を支払う",
-  "lede": "5 つのステップ、1 つの決済レール。購入内容を確認し、Bankr を開き、金額とネットワークを確認して Base で支払い、回廊の航路インテリジェンスを解除して領収書を受け取ります。",
+  "lede": "x402 v2 で 5.00 USDC を支払います。テストネットのみ — 決済ボタンはありません。この支払いは手作業では完了できません。",
   "settle_heading": "支払う内容",
   "settle_amount_label": "金額",
   "settle_amount_value": "5.00 USDC",
@@ -68,5 +68,12 @@
   "ladder_err": "価格表を取得できません。単発の実行は引き続き支払えます。",
   "ladder_need_tx": "パスは支払い後に発行されます：{amount} を支払い、?tx=<トランザクションハッシュ> を付けてこのページを開き直してください。",
   "ladder_pass_token": "パストークン（厳重に保管）：{token}",
-  "ladder_upsell": "次の段階：{name} を {price} USDC で（{pct}% お得）。"
+  "ladder_upsell": "次の段階：{name} を {price} USDC で（{pct}% お得）。",
+  "notice_heading": "支払いの流れ",
+  "notice_step1": "`GET /api/x402/fulfill` は `402` とともに `x402Version: 2` の支払い要求を返し、ネットワーク、アセット、金額、受取先を示します。",
+  "notice_step2": "x402 クライアントがその要求を支払い、`X-PAYMENT` ヘッダーを付けてリクエストを再送します。",
+  "notice_step3": "サーバーが検証・決済したうえで、`X-PAYMENT-RESPONSE` ヘッダーとともにデータを返します。",
+  "notice_fact1": "テストネットのみ：Base Sepolia（eip155:84532）の 5 USDC。メインネットは提供しないため、実際の資金は移動しません。",
+  "notice_fact2": "Tron と BNB は提供していません。$ATL は未発行で、コントラクトアドレスも販売もありません。",
+  "notice_human": "この支払いは手作業では完了できません。カードも銀行振込も決済ボタンもありません。x402 クライアントをエンドポイントに向けてください。"
 }

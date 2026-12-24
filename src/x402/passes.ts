@@ -14,9 +14,17 @@ import { createHmac, randomBytes } from "node:crypto";
 import { appendFileSync, existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { skuById, type LadderSku } from "./catalog";
 
-const DIR = process.env.ATL_X402_DEMAND_DIR || "/home/workspace/ArcticTradeLanes.com/_private-intake";
-const PASS_LOG = `${DIR}/x402-passes.ndjson`;
-const SECRET_FILE = `${DIR}/.x402-pass-secret`;
+/* Resolved per call, not at import: the test suite points ATL_X402_DEMAND_DIR
+   at a throwaway dir after another test file has already loaded this module. */
+function intakeDir(): string {
+  return process.env.ATL_X402_DEMAND_DIR || "/home/workspace/ArcticTradeLanes.com/_private-intake";
+}
+function passLog(): string {
+  return `${intakeDir()}/x402-passes.ndjson`;
+}
+function secretFile(): string {
+  return `${intakeDir()}/.x402-pass-secret`;
+}
 
 export type Pass = { id: string; sku: string; runs: number; issuedAt: number; expiresAt: number; sig: string };
 export type Redemption = { ok: true; sku: string; remaining: number } | { ok: false; reason: string };
@@ -26,15 +34,15 @@ function secret(): string {
   if (secretCache) return secretCache;
   if (process.env.ATL_PASS_SECRET) return (secretCache = process.env.ATL_PASS_SECRET);
   try {
-    const fromFile = readFileSync(SECRET_FILE, "utf8").trim();
+    const fromFile = readFileSync(secretFile(), "utf8").trim();
     if (fromFile) return (secretCache = fromFile);
   } catch {
     /* first use: mint below */
   }
   const fresh = randomBytes(32).toString("hex");
   try {
-    if (!existsSync(DIR)) mkdirSync(DIR, { recursive: true, mode: 0o700 });
-    writeFileSync(SECRET_FILE, fresh + "\n", { mode: 0o600 });
+    if (!existsSync(intakeDir())) mkdirSync(intakeDir(), { recursive: true, mode: 0o700 });
+    writeFileSync(secretFile(), fresh + "\n", { mode: 0o600 });
   } catch {
     /* an unwritable dir still signs for this process's lifetime */
   }
@@ -76,7 +84,7 @@ let ledgerKey = "";
 function loadConsumed(): Map<string, number> {
   let key = "none";
   try {
-    const st = statSync(PASS_LOG);
+    const st = statSync(passLog());
     key = `${st.size}:${st.mtimeMs}`;
   } catch {
     consumed.clear();
@@ -87,7 +95,7 @@ function loadConsumed(): Map<string, number> {
   consumed.clear();
   let text = "";
   try {
-    text = readFileSync(PASS_LOG, "utf8");
+    text = readFileSync(passLog(), "utf8");
   } catch {
     return consumed;
   }
@@ -108,8 +116,8 @@ function record(p: Pass, now: number): void {
   const counts = loadConsumed();
   counts.set(p.id, (counts.get(p.id) || 0) + 1);
   try {
-    if (!existsSync(DIR)) mkdirSync(DIR, { recursive: true, mode: 0o700 });
-    appendFileSync(PASS_LOG, JSON.stringify({ t: now, id: p.id, sku: p.sku }) + "\n", { mode: 0o600 });
+    if (!existsSync(intakeDir())) mkdirSync(intakeDir(), { recursive: true, mode: 0o700 });
+    appendFileSync(passLog(), JSON.stringify({ t: now, id: p.id, sku: p.sku }) + "\n", { mode: 0o600 });
   } catch {
     /* the in-memory count still holds for this process */
   }

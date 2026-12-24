@@ -2,8 +2,14 @@
  *
  * Server-rendered copy only: every string comes from the page's locale pack, so
  * this file stays language-neutral and can never leak English onto the money
- * surface. The unlock posts the same x402-payment header the page shows and
- * renders the receipt lines the server localises for this locale.
+ * surface.
+ *
+ * There is no browser payment path and none is pretended: x402 v2 requires a
+ * client to answer a 402 challenge and sign a payment, which a page cannot do.
+ * Pressing the button therefore fetches the live challenge for the selected SKU
+ * (no payment header of any kind) and shows its terms — network, asset, amount,
+ * payee — so the buyer can see exactly what an x402 client has to settle.
+ * Receipts supplied by a real settlement are rendered from the ?tx= deep link.
  */
 (function () {
   "use strict";
@@ -95,16 +101,26 @@
     err.hidden = false;
   }
 
+  /* The page cannot pay. It can show what payment is being asked for: a plain
+   * GET on the endpoint returns the x402 v2 challenge for the selected SKU, and
+   * its terms are rendered with the locale's own receipt templates. */
+  function challengeLines(res) {
+    var body = res.data || {};
+    var accepts = (body.accepts && body.accepts[0]) || {};
+    var amountText = accepts.amount
+      ? (Number(accepts.amount) / 1e6).toFixed(2) + " USDC"
+      : t.amount;
+    return [
+      t.receiptAmount.replace("{amount}", amountText),
+      t.receiptNetwork.replace("{network}", accepts.network || t.network),
+      t.receiptPayto.replace("{payto}", accepts.payTo || boot.payTo),
+      t.receiptStatus.replace("{status}", String(res.status))
+    ];
+  }
+
   var unlock = $("unlock");
   if (unlock) {
     unlock.addEventListener("click", function () {
-      /* A multi-run SKU is prepaid value: the server issues its pass only
-       * against a verified Base settlement, so without ?tx= the request would
-       * be refused. Say why here, in the page's own language, before sending. */
-      if (selected && selected.runs > 1 && !suppliedTx) {
-        fail(fill(labels.needTx, { amount: fmtAmount(selected.price) }));
-        return;
-      }
       var original = unlock.textContent;
       unlock.disabled = true;
       unlock.textContent = t.busy;
@@ -114,32 +130,34 @@
         if (q) slug = q;
       } catch (e) { /* ignore */ }
 
-      fetch(boot.endpoint + "?slug=" + encodeURIComponent(slug) + "&lang=" + encodeURIComponent(boot.locale) + (suppliedTx ? "&tx=" + encodeURIComponent(suppliedTx) : ""), {
-        method: "POST",
+      var url = boot.endpoint + "?slug=" + encodeURIComponent(slug) + "&lang=" + encodeURIComponent(boot.locale);
+      if (selected && selected.id) url += "&sku=" + encodeURIComponent(selected.id);
+
+      fetch(url, {
+        method: "GET",
         headers: {
-          "Content-Type": "application/json",
           "Accept": "application/json",
-          "Accept-Language": boot.locale,
-          "x402-payment": boot.header
-        },
-        body: JSON.stringify({ slug: slug, locale: boot.locale })
+          "Accept-Language": boot.locale
+        }
       })
         .then(function (r) {
           return r.text().then(function (body) {
             var data = null;
             try { data = JSON.parse(body); } catch (e) { data = null; }
-            return { ok: r.ok, status: r.status, data: data };
+            return { status: r.status, data: data };
           });
         })
         .then(function (res) {
-          if (!res.data || res.data.ok !== true || !res.data.receipt) {
-            fail((res.data && (res.data.hint || res.data.error)) || t.errHeader);
+          if (!res.data || !res.data.accepts) {
+            fail(t.errNetwork);
             return;
           }
-          render(res.data.receipt);
-
-          if (res.data.pass && res.data.pass.token) showPass(res.data.pass.token);
-          if (res.data.upsell) showUpsell(res.data.upsell);
+          render({ lines: challengeLines(res) });
+          /* A multi-run SKU is prepaid value: its pass is issued only after a
+           * verified settlement, so say how to claim it once paid. */
+          if (selected && selected.runs > 1 && !suppliedTx) {
+            fail(fill(labels.needTx, { amount: fmtAmount(selected.price) }));
+          }
         })
         .catch(function () { fail(t.errNetwork); })
         .then(function () {
@@ -147,35 +165,6 @@
           unlock.textContent = original;
         });
     });
-  }
-
-  /* A pass token is the only thing a pack buyer needs to keep: show it once,
-   * in one copyable LTR line, without prose to translate. */
-  function showPass(token) {
-    var sec = $("receipt");
-    if (!sec) return;
-    var old = $("r-pass");
-    if (old) old.parentNode.removeChild(old);
-    var pre = document.createElement("pre");
-    pre.id = "r-pass";
-    pre.setAttribute("dir", "ltr");
-    pre.textContent = "x402-pass: " + token;
-    sec.appendChild(pre);
-  }
-
-  /* The next rung up, offered right after a successful unlock: a product name
-   * and a price are the same in every language. */
-  function showUpsell(u) {
-    var sec = $("receipt");
-    if (!sec || !u.buy) return;
-    var old = $("r-upsell");
-    if (old) old.parentNode.removeChild(old);
-    var a = document.createElement("a");
-    a.id = "r-upsell";
-    a.className = "cta";
-    a.href = u.buy;
-    a.textContent = u.name + " · " + u.price + " USDC" + (u.savePct ? " · " + fill(labels.badge, { pct: u.savePct }) : "");
-    sec.appendChild(a);
   }
 
   var copy = $("copy");
@@ -248,8 +237,8 @@
   /* Price ladder (2026-12-16): the pay sheet sells more than one run. Rows
    * come from /api/x402/status, which reads data/commercial-offers.json, so a
    * price shown here is one the rail honours. The page ships single-run
-   * markup; selecting a row rewrites the amount, the request header and the
-   * local-currency reference in place, and keeps ?sku= shareable. */
+   * markup; selecting a row rewrites the amount and the local-currency
+   * reference in place, and keeps ?sku= shareable. */
   var labels = {
     heading: "Choose a pass",
     note: "One price list for every run: a pass is paid once and redeemed run by run.",
@@ -295,12 +284,7 @@
     if (err) err.hidden = true;
     replaceAmountInText(document.body, shownAmount, next);
     shownAmount = next;
-    boot.header = row.header;
     boot.amount = row.price;
-    var codes = document.querySelectorAll("pre code");
-    for (var i = 0; i < codes.length; i += 1) {
-      codes[i].textContent = codes[i].textContent.replace(/x402:0x[0-9a-fA-F]+:\d+(?:\.\d+)?/, row.header);
-    }
     paintLocalReference();
     var opts = document.querySelectorAll("[data-sku-opt]");
     for (var j = 0; j < opts.length; j += 1) {
@@ -435,4 +419,3 @@
     payloadBox();
   }
 })();
-
