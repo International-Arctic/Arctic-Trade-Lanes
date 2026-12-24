@@ -1,0 +1,4717 @@
+{
+ "schema": "atl-arctic-public-assets/1",
+ "title": "Arctic public assets register",
+ "description": "Publicly owned or publicly funded Arctic assets: nuclear icebreakers and nuclear cargo ships, scientific stations, satellite ground stations, spaceports, Norwegian public structures, icebreakers, coast guard and research vessels. Every fact carries a source index and an A/B/C grade.",
+ "as_of": "2026-12-19",
+ "origin": "https://arctictradelanes.com",
+ "license": {
+  "data": "CC-BY-4.0",
+  "attribution": "ArcticTradeLanes.com",
+  "url": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "crs": {
+  "coordinates": "EPSG:4326",
+  "polar_display": "EPSG:3996"
+ },
+ "grades": {
+  "A": "primary record: operator, government, institute, law or official register",
+  "B": "reliable secondary record: Wikipedia, OSM object, press or filed report",
+  "C": "our inference or a settlement-level placement, stated as such"
+ },
+ "counts": {
+  "total": 68,
+  "by_kind": {
+   "research_station": 28,
+   "nuclear_icebreaker": 13,
+   "icebreaker": 10,
+   "public_structure": 7,
+   "coast_guard_vessel": 4,
+   "research_vessel": 2,
+   "satellite_ground_station": 2,
+   "nuclear_cargo_ship": 1,
+   "spaceport": 1
+  },
+  "by_country": {
+   "RU": 19,
+   "NO": 16,
+   "US": 7,
+   "CA": 6,
+   "FI": 5,
+   "SE": 4,
+   "GL": 3,
+   "CN": 1,
+   "DE": 1,
+   "DK": 1,
+   "GB": 1,
+   "IN": 1,
+   "IS": 1,
+   "IT": 1,
+   "PL": 1
+  },
+  "by_status": {
+   "in_service": 58,
+   "under_construction": 5,
+   "laid_up": 2,
+   "seasonal": 2,
+   "museum": 1
+  },
+  "by_band": {
+   "arctic": 49,
+   "gateway": 11,
+   "subarctic": 8
+  },
+  "sources": 111,
+  "facts": 201
+ },
+ "assets": [
+  {
+   "id": "ARC-PA-KNUD-RASMUSSEN",
+   "kind": "coast_guard_vessel",
+   "name": "HDMS Knud Rasmussen",
+   "country": "Denmark",
+   "iso2": "DK",
+   "operator": "Royal Danish Navy",
+   "ownership": "military",
+   "status": "in_service",
+   "location": {
+    "lat": 64.176705,
+    "lon": -51.736144,
+    "place": "Nuuk, Greenland",
+    "role": "homeport",
+    "precision": "port",
+    "precision_m": 4000,
+    "arctic_band": "subarctic"
+   },
+   "facts": [
+    {
+     "k": "role",
+     "v": "Royal Danish Navy offshore patrol vessel of the Knud Rasmussen class, used in Greenland waters.",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "class",
+     "v": "The lead ship of her class.",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "publisher": "Wikipedia",
+     "title": "HDMS Knud Rasmussen",
+     "url": "https://en.wikipedia.org/wiki/HDMS_Knud_Rasmussen",
+     "retrieved": "2026-12-19",
+     "kind": "encyclopedia",
+     "license": "CC BY-SA 4.0"
+    }
+   ],
+   "tags": [
+    "navy",
+    "denmark",
+    "greenland",
+    "patrol"
+   ],
+   "name_local": "Knud Rasmussen",
+   "class": "Knud Rasmussen class (P570)",
+   "commissioned": 2008,
+   "note": "Greenland operations are wide-ranging; pinned at Nuuk for a visible base, not a live position."
+  },
+  {
+   "id": "ARC-PA-THOR",
+   "kind": "coast_guard_vessel",
+   "name": "ICGV Þór",
+   "country": "Iceland",
+   "iso2": "IS",
+   "operator": "Icelandic Coast Guard",
+   "ownership": "state",
+   "status": "in_service",
+   "location": {
+    "lat": 64.123675,
+    "lon": -21.932607,
+    "place": "Landhelgisgæslan headquarters, Reykjavík, Iceland",
+    "role": "homeport",
+    "precision": "port",
+    "precision_m": 800,
+    "arctic_band": "subarctic"
+   },
+   "facts": [
+    {
+     "k": "role",
+     "v": "Icelandic Coast Guard offshore patrol vessel and current flagship.",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "built",
+     "v": "The 2009-built Þór is the current vessel of the name.",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "coordinate",
+     "v": "Landhelgisgæslan headquarters, OSM way 1563633900.",
+     "grade": "B",
+     "src": [
+      1
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "publisher": "Wikipedia",
+     "title": "ICGV Þór",
+     "url": "https://en.wikipedia.org/wiki/ICGV_Þór",
+     "retrieved": "2026-12-19",
+     "kind": "encyclopedia",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "publisher": "OpenStreetMap contributors",
+     "title": "Landhelgisgæslan headquarters, Reykjavík",
+     "url": "https://www.openstreetmap.org/way/1563633900",
+     "retrieved": "2026-12-19",
+     "kind": "map",
+     "license": "ODbL 1.0"
+    }
+   ],
+   "tags": [
+    "coast-guard",
+    "iceland",
+    "patrol"
+   ],
+   "name_local": "Þór",
+   "class": "Offshore patrol vessel",
+   "commissioned": 2009,
+   "note": "Pinned at the Icelandic Coast Guard headquarters, not at sea."
+  },
+  {
+   "id": "ARC-PA-KV-JAN-MAYEN",
+   "kind": "coast_guard_vessel",
+   "name": "NoCGV Jan Mayen",
+   "country": "Norway",
+   "iso2": "NO",
+   "operator": "Norwegian Coast Guard (Royal Norwegian Navy)",
+   "ownership": "military",
+   "status": "in_service",
+   "location": {
+    "lat": 68.767296,
+    "lon": 15.367918,
+    "place": "Sortland, Vesterålen, Norway",
+    "role": "homeport",
+    "precision": "port",
+    "precision_m": 3000,
+    "arctic_band": "arctic"
+   },
+   "facts": [
+    {
+     "k": "class",
+     "v": "A Jan Mayen-class offshore patrol vessel; first of three built by VARD for the Norwegian Defence Materiel Agency.",
+     "grade": "A",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "size",
+     "v": "136.4 m long and 22 m wide.",
+     "grade": "B",
+     "src": [
+      1
+     ]
+    },
+    {
+     "k": "base",
+     "v": "Home base is the coast guard station at Sortland, Vesterålen.",
+     "grade": "B",
+     "src": [
+      1
+     ]
+    },
+    {
+     "k": "delivered",
+     "v": "Handed over in 2023; docked for the first time at Sortland on 19 June 2023.",
+     "grade": "B",
+     "src": [
+      1,
+      2
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "publisher": "VARD",
+     "title": "KV Jan Mayen",
+     "url": "https://www.vard.com/shipbuilding/references/kv-jan-mayen",
+     "retrieved": "2026-12-19",
+     "kind": "primary"
+    },
+    {
+     "publisher": "High North News",
+     "title": "Norway's newest coast guard vessel ready for operations in the High North",
+     "url": "https://www.highnorthnews.com/en/norways-newest-coast-guard-vessel-ready-operations-high-north",
+     "retrieved": "2026-12-19",
+     "kind": "press"
+    },
+    {
+     "publisher": "Wikipedia",
+     "title": "Jan Mayen-class patrol vessel",
+     "url": "https://en.wikipedia.org/wiki/Jan_Mayen-class_patrol_vessel",
+     "retrieved": "2026-12-19",
+     "kind": "encyclopedia",
+     "license": "CC BY-SA 4.0"
+    }
+   ],
+   "tags": [
+    "coast-guard",
+    "norway",
+    "arctic"
+   ],
+   "name_local": "KV Jan Mayen",
+   "class": "Jan Mayen class",
+   "commissioned": 2023,
+   "note": "Pinned at the Sortland coast guard base, not at sea."
+  },
+  {
+   "id": "ARC-PA-KV-SVALBARD",
+   "kind": "coast_guard_vessel",
+   "name": "NoCGV Svalbard",
+   "country": "Norway",
+   "iso2": "NO",
+   "operator": "Norwegian Coast Guard (Royal Norwegian Navy)",
+   "ownership": "military",
+   "status": "in_service",
+   "location": {
+    "lat": 68.767296,
+    "lon": 15.367918,
+    "place": "Sortland, Vesterålen, Norway",
+    "role": "homeport",
+    "precision": "port",
+    "precision_m": 3000,
+    "arctic_band": "arctic"
+   },
+   "facts": [
+    {
+     "k": "role",
+     "v": "The Norwegian Coast Guard's icebreaker and offshore patrol vessel, operating off Norway, around Svalbard and in Arctic waters.",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "size",
+     "v": "6,375 t gross tonnage, 103.7 m length, 19.1 m beam, 6.5 m draught.",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "crew",
+     "v": "Crew of 48, with accommodation for 90.",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "delivered",
+     "v": "Delivered in 2002.",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "coordinate",
+     "v": "Sortland town object; the vessel is mobile.",
+     "grade": "B",
+     "src": [
+      1
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "publisher": "Wikipedia",
+     "title": "NoCGV Svalbard",
+     "url": "https://en.wikipedia.org/wiki/NoCGV_Svalbard",
+     "retrieved": "2026-12-19",
+     "kind": "encyclopedia",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "publisher": "OpenStreetMap contributors",
+     "title": "Sortland, Vesterålen",
+     "url": "https://www.openstreetmap.org/relation/408484",
+     "retrieved": "2026-12-19",
+     "kind": "map",
+     "license": "ODbL 1.0"
+    }
+   ],
+   "tags": [
+    "coast-guard",
+    "norway",
+    "svalbard",
+    "icebreaker"
+   ],
+   "name_local": "KV Svalbard",
+   "class": "Svalbard-class offshore patrol vessel",
+   "commissioned": 2002,
+   "note": "Pinned at the Sortland coast guard base, not at sea."
+  },
+  {
+   "id": "ARC-PA-ARPATUUQ",
+   "kind": "icebreaker",
+   "name": "CCGS Arpatuuq",
+   "country": "Canada",
+   "iso2": "CA",
+   "operator": "Canadian Coast Guard",
+   "ownership": "state",
+   "status": "under_construction",
+   "location": {
+    "lat": 60.16662,
+    "lon": 24.943541,
+    "place": "Helsinki, Finland",
+    "role": "homeport",
+    "precision": "port",
+    "precision_m": 5000,
+    "arctic_band": "subarctic"
+   },
+   "facts": [
+    {
+     "k": "programme",
+     "v": "Canada's future polar icebreaker, built by Davie with hull work at Helsinki Shipyard.",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "built",
+     "v": "Construction began at Helsinki Shipyard in August 2025; delivery expected around 2030.",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "capability",
+     "v": "22,800 t, 138.5 m long, Polar Class 2; designed to break 2.5 m of ice, including multi-year ice.",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "publisher": "Wikipedia",
+     "title": "CCGS Arpatuuq",
+     "url": "https://en.wikipedia.org/wiki/CCGS_Arpatuuq",
+     "retrieved": "2026-12-19",
+     "kind": "encyclopedia",
+     "license": "CC BY-SA 4.0"
+    }
+   ],
+   "tags": [
+    "icebreaker",
+    "canada",
+    "coast-guard",
+    "under-construction"
+   ],
+   "name_local": "Polar Icebreaker",
+   "class": "Polar Class 2",
+   "note": "Pinned at Helsinki Shipyard while under construction; outfitting is planned at Davie, Lévis, Quebec."
+  },
+  {
+   "id": "ARC-PA-LOUIS",
+   "kind": "icebreaker",
+   "name": "CCGS Louis S. St-Laurent",
+   "country": "Canada",
+   "iso2": "CA",
+   "operator": "Canadian Coast Guard",
+   "ownership": "state",
+   "status": "in_service",
+   "location": {
+    "lat": 47.557253,
+    "lon": -52.706488,
+    "place": "Canadian Coast Guard Southside Base, St. John's, Newfoundland, Canada",
+    "role": "homeport",
+    "precision": "port",
+    "precision_m": 500,
+    "arctic_band": "gateway"
+   },
+   "facts": [
+    {
+     "k": "role",
+     "v": "Largest icebreaker and flagship of the Canadian Coast Guard.",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "homeport",
+     "v": "St. John's, Newfoundland.",
+     "grade": "B",
+     "src": [
+      0,
+      1
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "publisher": "Wikipedia",
+     "title": "CCGS Louis S. St-Laurent",
+     "url": "https://en.wikipedia.org/wiki/CCGS_Louis_S._St-Laurent",
+     "retrieved": "2026-12-19",
+     "kind": "encyclopedia",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "publisher": "OpenStreetMap contributors",
+     "title": "Canadian Coast Guard Southside Base, St. John's",
+     "url": "https://www.openstreetmap.org/way/352992443",
+     "retrieved": "2026-12-19",
+     "kind": "map",
+     "license": "ODbL 1.0"
+    }
+   ],
+   "tags": [
+    "icebreaker",
+    "canada",
+    "coast-guard"
+   ],
+   "class": "Heavy polar icebreaker",
+   "commissioned": 1969,
+   "note": "Pinned at the St. John's coast guard base, not at sea."
+  },
+  {
+   "id": "ARC-PA-TERRY-FOX",
+   "kind": "icebreaker",
+   "name": "CCGS Terry Fox",
+   "country": "Canada",
+   "iso2": "CA",
+   "operator": "Canadian Coast Guard",
+   "ownership": "state",
+   "status": "in_service",
+   "location": {
+    "lat": 47.557253,
+    "lon": -52.706488,
+    "place": "Canadian Coast Guard Southside Base, St. John's, Newfoundland, Canada",
+    "role": "homeport",
+    "precision": "port",
+    "precision_m": 500,
+    "arctic_band": "gateway"
+   },
+   "facts": [
+    {
+     "k": "homeport",
+     "v": "St. John's, Newfoundland.",
+     "grade": "B",
+     "src": [
+      0,
+      1
+     ]
+    },
+    {
+     "k": "role",
+     "v": "Arctic Class 4 icebreaker used for Arctic science missions.",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "publisher": "Wikipedia",
+     "title": "CCGS Terry Fox",
+     "url": "https://en.wikipedia.org/wiki/CCGS_Terry_Fox",
+     "retrieved": "2026-12-19",
+     "kind": "encyclopedia",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "publisher": "OpenStreetMap contributors",
+     "title": "Canadian Coast Guard Southside Base, St. John's",
+     "url": "https://www.openstreetmap.org/way/352992443",
+     "retrieved": "2026-12-19",
+     "kind": "map",
+     "license": "ODbL 1.0"
+    }
+   ],
+   "tags": [
+    "icebreaker",
+    "canada",
+    "coast-guard"
+   ],
+   "class": "Arctic Class 4 icebreaker",
+   "note": "Pinned at the St. John's coast guard base, not at sea."
+  },
+  {
+   "id": "ARC-PA-POLARIS",
+   "kind": "icebreaker",
+   "name": "IB Polaris",
+   "country": "Finland",
+   "iso2": "FI",
+   "operator": "Arctia Ltd. for the Finnish Transport Infrastructure Agency",
+   "ownership": "state_enterprise",
+   "status": "in_service",
+   "location": {
+    "lat": 60.16662,
+    "lon": 24.943541,
+    "place": "Helsinki, Finland",
+    "role": "homeport",
+    "precision": "port",
+    "precision_m": 5000,
+    "arctic_band": "subarctic"
+   },
+   "facts": [
+    {
+     "k": "built",
+     "v": "Delivered in 2016.",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "first",
+     "v": "The world's first dual-fuel LNG icebreaker.",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "power",
+     "v": "The most powerful Finnish-flagged icebreaker.",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "base",
+     "v": "Helsinki icebreaker base.",
+     "grade": "B",
+     "src": [
+      1
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "publisher": "Wikipedia",
+     "title": "Polaris (icebreaker)",
+     "url": "https://en.wikipedia.org/wiki/Polaris_(icebreaker)",
+     "retrieved": "2026-12-19",
+     "kind": "encyclopedia",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "publisher": "OpenStreetMap contributors",
+     "title": "Helsinki",
+     "url": "https://www.openstreetmap.org/relation/34914",
+     "retrieved": "2026-12-19",
+     "kind": "map",
+     "license": "ODbL 1.0"
+    }
+   ],
+   "tags": [
+    "icebreaker",
+    "finland",
+    "lng"
+   ],
+   "class": "Icebreaker",
+   "commissioned": 2016,
+   "note": "Pinned at the Helsinki icebreaker base, not at sea."
+  },
+  {
+   "id": "ARC-PA-URHO",
+   "kind": "icebreaker",
+   "name": "IB Urho",
+   "country": "Finland",
+   "iso2": "FI",
+   "operator": "Arctia Ltd.",
+   "ownership": "state_enterprise",
+   "status": "in_service",
+   "location": {
+    "lat": 60.16662,
+    "lon": 24.943541,
+    "place": "Helsinki, Finland",
+    "role": "homeport",
+    "precision": "port",
+    "precision_m": 5000,
+    "arctic_band": "subarctic"
+   },
+   "facts": [
+    {
+     "k": "built",
+     "v": "Built in 1975; 104.6 m long with a crew of 23.",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "operator",
+     "v": "Arctia Ltd.",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "base",
+     "v": "Helsinki icebreaker base.",
+     "grade": "B",
+     "src": [
+      1
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "publisher": "Wikipedia",
+     "title": "Urho (icebreaker)",
+     "url": "https://en.wikipedia.org/wiki/Urho_(icebreaker)",
+     "retrieved": "2026-12-19",
+     "kind": "encyclopedia",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "publisher": "OpenStreetMap contributors",
+     "title": "Helsinki",
+     "url": "https://www.openstreetmap.org/relation/34914",
+     "retrieved": "2026-12-19",
+     "kind": "map",
+     "license": "ODbL 1.0"
+    }
+   ],
+   "tags": [
+    "icebreaker",
+    "finland"
+   ],
+   "class": "Urho class",
+   "commissioned": 1975,
+   "note": "Pinned at the Helsinki icebreaker base, not at sea."
+  },
+  {
+   "id": "ARC-PA-ODEN",
+   "kind": "icebreaker",
+   "name": "IB Oden",
+   "country": "Sweden",
+   "iso2": "SE",
+   "operator": "Swedish Maritime Administration",
+   "ownership": "state",
+   "status": "in_service",
+   "location": {
+    "lat": 65.58312,
+    "lon": 22.14595,
+    "place": "Luleå, Sweden",
+    "role": "homeport",
+    "precision": "port",
+    "precision_m": 4000,
+    "arctic_band": "subarctic"
+   },
+   "facts": [
+    {
+     "k": "built",
+     "v": "Completed in 1988.",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "milestone",
+     "v": "In 1991 the first non-nuclear surface vessel to reach the North Pole.",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "base",
+     "v": "Based at Luleå.",
+     "grade": "B",
+     "src": [
+      1
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "publisher": "Wikipedia",
+     "title": "Oden (icebreaker)",
+     "url": "https://en.wikipedia.org/wiki/Oden_(icebreaker)",
+     "retrieved": "2026-12-19",
+     "kind": "encyclopedia",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "publisher": "OpenStreetMap contributors",
+     "title": "Luleå",
+     "url": "https://www.openstreetmap.org/relation/175915",
+     "retrieved": "2026-12-19",
+     "kind": "map",
+     "license": "ODbL 1.0"
+    }
+   ],
+   "tags": [
+    "icebreaker",
+    "sweden",
+    "research"
+   ],
+   "class": "Icebreaker",
+   "commissioned": 1988,
+   "note": "Pinned at the Luleå icebreaker base, not at sea."
+  },
+  {
+   "id": "ARC-PA-YMER",
+   "kind": "icebreaker",
+   "name": "IB Ymer",
+   "country": "Sweden",
+   "iso2": "SE",
+   "operator": "Swedish Maritime Administration",
+   "ownership": "state",
+   "status": "in_service",
+   "location": {
+    "lat": 65.58312,
+    "lon": 22.14595,
+    "place": "Luleå, Sweden",
+    "role": "homeport",
+    "precision": "port",
+    "precision_m": 4000,
+    "arctic_band": "subarctic"
+   },
+   "facts": [
+    {
+     "k": "built",
+     "v": "Built in 1977; sister ships Atle and Frej.",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "operator",
+     "v": "Swedish Maritime Administration.",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "base",
+     "v": "Based at Luleå.",
+     "grade": "B",
+     "src": [
+      1
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "publisher": "Wikipedia",
+     "title": "Ymer (1976 icebreaker)",
+     "url": "https://en.wikipedia.org/wiki/Ymer_(1976_icebreaker)",
+     "retrieved": "2026-12-19",
+     "kind": "encyclopedia",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "publisher": "OpenStreetMap contributors",
+     "title": "Luleå",
+     "url": "https://www.openstreetmap.org/relation/175915",
+     "retrieved": "2026-12-19",
+     "kind": "map",
+     "license": "ODbL 1.0"
+    }
+   ],
+   "tags": [
+    "icebreaker",
+    "sweden"
+   ],
+   "class": "Atle class",
+   "commissioned": 1977,
+   "note": "Pinned at the Luleå icebreaker base, not at sea."
+  },
+  {
+   "id": "ARC-PA-HEALY",
+   "kind": "icebreaker",
+   "name": "USCGC Healy",
+   "country": "United States",
+   "iso2": "US",
+   "operator": "United States Coast Guard",
+   "ownership": "military",
+   "status": "in_service",
+   "location": {
+    "lat": 47.589859,
+    "lon": -122.342815,
+    "place": "USCG Base Seattle, Pier 36, Seattle, Washington, USA",
+    "role": "homeport",
+    "precision": "port",
+    "precision_m": 500,
+    "arctic_band": "gateway"
+   },
+   "facts": [
+    {
+     "k": "role",
+     "v": "The largest United States icebreaker and a polar research platform.",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "homeport",
+     "v": "Seattle, Washington.",
+     "grade": "B",
+     "src": [
+      0,
+      1
+     ]
+    },
+    {
+     "k": "milestone",
+     "v": "In 2015 the first US surface vessel to reach the North Pole unaccompanied.",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "publisher": "Wikipedia",
+     "title": "USCGC Healy",
+     "url": "https://en.wikipedia.org/wiki/USCGC_Healy",
+     "retrieved": "2026-12-19",
+     "kind": "encyclopedia",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "publisher": "OpenStreetMap contributors",
+     "title": "USCG Base Seattle, Pier 36",
+     "url": "https://www.openstreetmap.org/way/173365517",
+     "retrieved": "2026-12-19",
+     "kind": "map",
+     "license": "ODbL 1.0"
+    }
+   ],
+   "tags": [
+    "icebreaker",
+    "usa",
+    "coast-guard",
+    "research"
+   ],
+   "class": "WAGB-20",
+   "commissioned": 1999,
+   "note": "Pinned at the Seattle homeport, not at sea."
+  },
+  {
+   "id": "ARC-PA-POLAR-SEA",
+   "kind": "icebreaker",
+   "name": "USCGC Polar Sea",
+   "country": "United States",
+   "iso2": "US",
+   "operator": "United States Coast Guard",
+   "ownership": "military",
+   "status": "laid_up",
+   "location": {
+    "lat": 38.071655,
+    "lon": -122.097906,
+    "place": "Suisun Bay Reserve Fleet, California, USA",
+    "role": "mothball",
+    "precision": "facility",
+    "precision_m": 2000,
+    "arctic_band": "gateway"
+   },
+   "facts": [
+    {
+     "k": "status",
+     "v": "Out of service since 2010.",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "now",
+     "v": "Kept in mothballs at Suisun Bay, California, from 2024.",
+     "grade": "B",
+     "src": [
+      0,
+      1
+     ]
+    },
+    {
+     "k": "commissioned",
+     "v": "Commissioned in 1978.",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "publisher": "Wikipedia",
+     "title": "USCGC Polar Sea",
+     "url": "https://en.wikipedia.org/wiki/USCGC_Polar_Sea",
+     "retrieved": "2026-12-19",
+     "kind": "encyclopedia",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "publisher": "OpenStreetMap contributors",
+     "title": "Suisun Bay Reserve Fleet",
+     "url": "https://www.openstreetmap.org/way/860512098",
+     "retrieved": "2026-12-19",
+     "kind": "map",
+     "license": "ODbL 1.0"
+    }
+   ],
+   "tags": [
+    "icebreaker",
+    "usa",
+    "coast-guard",
+    "laid-up"
+   ],
+   "class": "Polar class (WAGB-11)",
+   "commissioned": 1978,
+   "note": "Mothballed at Suisun Bay; the pin is the reserve fleet, not the ship's live position."
+  },
+  {
+   "id": "ARC-PA-POLAR-STAR",
+   "kind": "icebreaker",
+   "name": "USCGC Polar Star",
+   "country": "United States",
+   "iso2": "US",
+   "operator": "United States Coast Guard",
+   "ownership": "military",
+   "status": "in_service",
+   "location": {
+    "lat": 47.589859,
+    "lon": -122.342815,
+    "place": "USCG Base Seattle, Pier 36, Seattle, Washington, USA",
+    "role": "homeport",
+    "precision": "port",
+    "precision_m": 500,
+    "arctic_band": "gateway"
+   },
+   "facts": [
+    {
+     "k": "role",
+     "v": "After Polar Sea's deactivation, the only US heavy icebreaker in service.",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "homeport",
+     "v": "Seattle, Washington.",
+     "grade": "B",
+     "src": [
+      0,
+      1
+     ]
+    },
+    {
+     "k": "commissioned",
+     "v": "Commissioned in 1976.",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "publisher": "Wikipedia",
+     "title": "USCGC Polar Star",
+     "url": "https://en.wikipedia.org/wiki/USCGC_Polar_Star",
+     "retrieved": "2026-12-19",
+     "kind": "encyclopedia",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "publisher": "OpenStreetMap contributors",
+     "title": "USCG Base Seattle, Pier 36",
+     "url": "https://www.openstreetmap.org/way/173365517",
+     "retrieved": "2026-12-19",
+     "kind": "map",
+     "license": "ODbL 1.0"
+    }
+   ],
+   "tags": [
+    "icebreaker",
+    "usa",
+    "coast-guard"
+   ],
+   "class": "Polar class (WAGB-10)",
+   "commissioned": 1976,
+   "note": "Pinned at the Seattle homeport, not at sea."
+  },
+  {
+   "id": "ARC-PA-SEVMORPUT",
+   "kind": "nuclear_cargo_ship",
+   "name": "NS Sevmorput",
+   "country": "Russia",
+   "iso2": "RU",
+   "operator": "FSUE Atomflot (Rosatom)",
+   "ownership": "state_enterprise",
+   "status": "laid_up",
+   "location": {
+    "lat": 69.043463,
+    "lon": 33.073306,
+    "place": "Atomflot base, Murmansk, Murmansk Oblast, Russia",
+    "role": "homeport",
+    "precision": "port",
+    "precision_m": 5000,
+    "arctic_band": "arctic",
+    "note": "Vessel homeport. A mobile asset is never given a fake live position here."
+   },
+   "facts": [
+    {
+     "k": "rare",
+     "v": "One of only four nuclear-powered merchant ships ever built",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "history",
+     "v": "Completed 31 December 1988; returned to service in 2016 after an extensive refit",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "publisher": "Wikipedia",
+     "title": "Sevmorput",
+     "url": "https://en.wikipedia.org/wiki/Sevmorput",
+     "retrieved": "2026-12-19",
+     "kind": "encyclopedia",
+     "license": "CC BY-SA 4.0"
+    }
+   ],
+   "tags": [
+    "nuclear",
+    "cargo",
+    "lighter-aboard-ship"
+   ],
+   "name_local": "Севморпуть",
+   "class": "LASH nuclear cargo ship",
+   "commissioned": 1988,
+   "note": "Wikipedia records her as laid up; other trackers have listed her in operation. No live AIS fix is kept here. Pinned at the Atomflot homeport."
+  },
+  {
+   "id": "ARC-PA-50LET",
+   "kind": "nuclear_icebreaker",
+   "name": "NS 50 Let Pobedy",
+   "country": "Russia",
+   "iso2": "RU",
+   "operator": "FSUE Atomflot (Rosatom)",
+   "ownership": "state_enterprise",
+   "status": "in_service",
+   "location": {
+    "lat": 69.043463,
+    "lon": 33.073306,
+    "place": "Atomflot base, Murmansk, Murmansk Oblast, Russia",
+    "role": "homeport",
+    "precision": "port",
+    "precision_m": 5000,
+    "arctic_band": "arctic",
+    "note": "Vessel homeport. A mobile asset is never given a fake live position here."
+   },
+   "facts": [
+    {
+     "k": "history",
+     "v": "Laid down 1989, construction halted 1994, restarted 2003, completed 2007",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "homeport",
+     "v": "Murmansk",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "publisher": "Wikipedia",
+     "title": "50 Let Pobedy",
+     "url": "https://en.wikipedia.org/wiki/50_Let_Pobedy",
+     "retrieved": "2026-12-19",
+     "kind": "encyclopedia",
+     "license": "CC BY-SA 4.0"
+    }
+   ],
+   "tags": [
+    "nuclear",
+    "icebreaker",
+    "arctic-class"
+   ],
+   "name_local": "50 лет Победы",
+   "class": "Project 10521 (Arktika class)",
+   "commissioned": 2007,
+   "note": "Pinned at the Atomflot base, not at sea."
+  },
+  {
+   "id": "ARC-PA-ARKTIKA",
+   "kind": "nuclear_icebreaker",
+   "name": "NS Arktika",
+   "country": "Russia",
+   "iso2": "RU",
+   "operator": "FSUE Atomflot (Rosatom)",
+   "ownership": "state_enterprise",
+   "status": "in_service",
+   "location": {
+    "lat": 69.043463,
+    "lon": 33.073306,
+    "place": "Atomflot base, Murmansk, Murmansk Oblast, Russia",
+    "role": "homeport",
+    "precision": "port",
+    "precision_m": 5000,
+    "arctic_band": "arctic",
+    "note": "Vessel homeport. A mobile asset is never given a fake live position here."
+   },
+   "facts": [
+    {
+     "k": "class",
+     "v": "Lead ship of Project 22220; the largest and most powerful icebreaker class built at the time",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "builder",
+     "v": "Baltic Shipyard, Saint Petersburg",
+     "grade": "B",
+     "src": [
+      0,
+      1
+     ]
+    },
+    {
+     "k": "service",
+     "v": "Entered service in October 2020; 60 MW on shafts; 40-year design life",
+     "grade": "A",
+     "src": [
+      2
+     ]
+    },
+    {
+     "k": "vessel.reactors",
+     "v": "Two RITM-200 reactors, 175 MW thermal each",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "vessel.propulsion_mw",
+     "v": "60 MW",
+     "grade": "A",
+     "src": [
+      2
+     ]
+    },
+    {
+     "k": "vessel.length_m",
+     "v": "173.3 m",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "vessel.beam_m",
+     "v": "34 m",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "vessel.displacement_t",
+     "v": "33,327 t",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "vessel.ice_class",
+     "v": "RMRS Icebreaker9",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "publisher": "Wikipedia",
+     "title": "Arktika (2016 icebreaker)",
+     "url": "https://en.wikipedia.org/wiki/Arktika_(2016_icebreaker)",
+     "retrieved": "2026-12-19",
+     "kind": "encyclopedia",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "publisher": "OpenStreetMap contributors",
+     "title": "Baltic Shipyard, Saint Petersburg",
+     "url": "https://www.openstreetmap.org/relation/8702900",
+     "retrieved": "2026-12-19",
+     "kind": "map",
+     "license": "ODbL 1.0"
+    },
+    {
+     "publisher": "World Nuclear Association",
+     "title": "Nuclear Power in Russia",
+     "url": "https://world-nuclear.org/information-library/country-profiles/countries-o-s/russia-nuclear-power",
+     "retrieved": "2026-12-19",
+     "kind": "primary"
+    }
+   ],
+   "tags": [
+    "nuclear",
+    "icebreaker",
+    "northern-sea-route",
+    "22220"
+   ],
+   "name_local": "Арктика",
+   "class": "Project 22220 (LK-60Ya)",
+   "commissioned": 2020,
+   "note": "Pinned at the Atomflot base. A vessel is a mobile asset: this is a homeport, not a live AIS position.",
+   "vessel": {
+    "ice_class": "RMRS Icebreaker9",
+    "length_m": 173.3,
+    "beam_m": 34,
+    "displacement_t": 33327,
+    "propulsion_mw": 60,
+    "reactors": [
+     {
+      "type": "RITM-200",
+      "count": 2,
+      "thermal_mw": 175
+     }
+    ]
+   }
+  },
+  {
+   "id": "ARC-PA-CHUKOTKA",
+   "kind": "nuclear_icebreaker",
+   "name": "NS Chukotka",
+   "country": "Russia",
+   "iso2": "RU",
+   "operator": "FSUE Atomflot (Rosatom)",
+   "ownership": "state_enterprise",
+   "status": "under_construction",
+   "location": {
+    "lat": 59.923534,
+    "lon": 30.260156,
+    "place": "Baltic Shipyard, Saint Petersburg, Russia",
+    "role": "builder",
+    "precision": "facility",
+    "precision_m": 800,
+    "arctic_band": "gateway"
+   },
+   "facts": [
+    {
+     "k": "builder",
+     "v": "Baltic Shipyard, Saint Petersburg; laid down December 2020, launched November 2024",
+     "grade": "B",
+     "src": [
+      0,
+      1
+     ]
+    },
+    {
+     "k": "schedule",
+     "v": "Mooring trials under way in March 2026; delivery deadline deferred to 2027 by a June 2026 government decree",
+     "grade": "A",
+     "src": [
+      1
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "publisher": "Wikipedia",
+     "title": "Chukotka (icebreaker)",
+     "url": "https://en.wikipedia.org/wiki/Chukotka_(icebreaker)",
+     "retrieved": "2026-12-19",
+     "kind": "encyclopedia",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "publisher": "World Nuclear Association",
+     "title": "Nuclear Power in Russia",
+     "url": "https://world-nuclear.org/information-library/country-profiles/countries-o-s/russia-nuclear-power",
+     "retrieved": "2026-12-19",
+     "kind": "primary"
+    }
+   ],
+   "tags": [
+    "nuclear",
+    "icebreaker",
+    "22220"
+   ],
+   "name_local": "Чукотка",
+   "class": "Project 22220 (LK-60Ya)",
+   "note": "Pinned at the building yard while under construction."
+  },
+  {
+   "id": "ARC-PA-LENIN",
+   "kind": "nuclear_icebreaker",
+   "name": "NS Lenin",
+   "country": "Russia",
+   "iso2": "RU",
+   "operator": "Murmansk Shipping Company (historic); museum",
+   "ownership": "state",
+   "status": "museum",
+   "location": {
+    "lat": 68.974695,
+    "lon": 33.059435,
+    "place": "Icebreaker Lenin museum berth, Murmansk, Russia",
+    "role": "museum_berth",
+    "precision": "site",
+    "precision_m": 120,
+    "arctic_band": "arctic"
+   },
+   "facts": [
+    {
+     "k": "first",
+     "v": "The world's first nuclear-powered surface ship and first nuclear-powered civilian vessel",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "service",
+     "v": "Entered operation in 1959; worked the northern sea routes; decommissioned 1989",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "museum",
+     "v": "Preserved as a museum ship permanently based at Murmansk",
+     "grade": "B",
+     "src": [
+      0,
+      1
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "publisher": "Wikipedia",
+     "title": "Lenin (1957 icebreaker)",
+     "url": "https://en.wikipedia.org/wiki/Lenin_(1957_icebreaker)",
+     "retrieved": "2026-12-19",
+     "kind": "encyclopedia",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "publisher": "OpenStreetMap contributors",
+     "title": "Icebreaker Lenin, Murmansk",
+     "url": "https://www.openstreetmap.org/way/544468106",
+     "retrieved": "2026-12-19",
+     "kind": "map",
+     "license": "ODbL 1.0"
+    }
+   ],
+   "tags": [
+    "nuclear",
+    "icebreaker",
+    "museum",
+    "historic"
+   ],
+   "name_local": "Ленин",
+   "class": "Project 1493",
+   "commissioned": 1959,
+   "note": "Pinned on the OSM museum-berth object."
+  },
+  {
+   "id": "ARC-PA-LENINGRAD",
+   "kind": "nuclear_icebreaker",
+   "name": "NS Leningrad",
+   "country": "Russia",
+   "iso2": "RU",
+   "operator": "FSUE Atomflot (Rosatom)",
+   "ownership": "state_enterprise",
+   "status": "under_construction",
+   "location": {
+    "lat": 59.923534,
+    "lon": 30.260156,
+    "place": "Baltic Shipyard, Saint Petersburg, Russia",
+    "role": "builder",
+    "precision": "facility",
+    "precision_m": 800,
+    "arctic_band": "gateway"
+   },
+   "facts": [
+    {
+     "k": "builder",
+     "v": "Baltic Shipyard, Saint Petersburg",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "schedule",
+     "v": "Commissioning scheduled for December 2028",
+     "grade": "A",
+     "src": [
+      1
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "publisher": "Wikipedia",
+     "title": "Leningrad (2028 icebreaker)",
+     "url": "https://en.wikipedia.org/wiki/Leningrad_(2028_icebreaker)",
+     "retrieved": "2026-12-19",
+     "kind": "encyclopedia",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "publisher": "World Nuclear Association",
+     "title": "Nuclear Power in Russia",
+     "url": "https://world-nuclear.org/information-library/country-profiles/countries-o-s/russia-nuclear-power",
+     "retrieved": "2026-12-19",
+     "kind": "primary"
+    }
+   ],
+   "tags": [
+    "nuclear",
+    "icebreaker",
+    "22220"
+   ],
+   "name_local": "Ленинград",
+   "class": "Project 22220 (LK-60Ya)",
+   "note": "Pinned at the building yard while under construction."
+  },
+  {
+   "id": "ARC-PA-ROSSIYA",
+   "kind": "nuclear_icebreaker",
+   "name": "NS Rossiya",
+   "country": "Russia",
+   "iso2": "RU",
+   "operator": "FSUE Atomflot (Rosatom)",
+   "ownership": "state_enterprise",
+   "status": "under_construction",
+   "location": {
+    "lat": 43.112119,
+    "lon": 132.35091,
+    "place": "Bolshoy Kamen, Primorsky Krai, Russia",
+    "role": "builder",
+    "precision": "locality",
+    "precision_m": 8000,
+    "arctic_band": "gateway"
+   },
+   "facts": [
+    {
+     "k": "class",
+     "v": "Lead ship of the Project 10510 Leader series, intended to supersede Project 22220",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "builder",
+     "v": "Zvezda shipbuilding complex, Bolshoy Kamen, Primorsky Krai; construction underway since 2020",
+     "grade": "B",
+     "src": [
+      0,
+      1
+     ]
+    },
+    {
+     "k": "schedule",
+     "v": "Commissioning now scheduled for 2030, three years later than originally planned",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "publisher": "MarineLink",
+     "title": "Commissioning of Russia's 120MW Nuclear Icebreaker Postponed",
+     "url": "https://www.marinelink.com/news/commissioning-russias-mw-nuclear-513869",
+     "retrieved": "2026-12-19",
+     "kind": "press"
+    },
+    {
+     "publisher": "OpenStreetMap contributors",
+     "title": "Bolshoy Kamen, Primorsky Krai",
+     "url": "https://www.openstreetmap.org/relation/6039852",
+     "retrieved": "2026-12-19",
+     "kind": "map",
+     "license": "ODbL 1.0"
+    }
+   ],
+   "tags": [
+    "nuclear",
+    "icebreaker",
+    "leader",
+    "10510"
+   ],
+   "name_local": "Россия",
+   "class": "Project 10510 (Leader)",
+   "note": "Pinned at the town of Bolshoy Kamen (Zvezda yard area), a locality-level placement, while under construction."
+  },
+  {
+   "id": "ARC-PA-SIBIR",
+   "kind": "nuclear_icebreaker",
+   "name": "NS Sibir",
+   "country": "Russia",
+   "iso2": "RU",
+   "operator": "FSUE Atomflot (Rosatom)",
+   "ownership": "state_enterprise",
+   "status": "in_service",
+   "location": {
+    "lat": 69.043463,
+    "lon": 33.073306,
+    "place": "Atomflot base, Murmansk, Murmansk Oblast, Russia",
+    "role": "homeport",
+    "precision": "port",
+    "precision_m": 5000,
+    "arctic_band": "arctic",
+    "note": "Vessel homeport. A mobile asset is never given a fake live position here."
+   },
+   "facts": [
+    {
+     "k": "builder",
+     "v": "Baltic Shipyard, Saint Petersburg; laid down 2015, launched 2017, delivered December 2021",
+     "grade": "B",
+     "src": [
+      0,
+      1
+     ]
+    },
+    {
+     "k": "service",
+     "v": "Second Project 22220 ship; entered service in 2021",
+     "grade": "A",
+     "src": [
+      2
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "publisher": "Wikipedia",
+     "title": "Sibir (2017 icebreaker)",
+     "url": "https://en.wikipedia.org/wiki/Sibir_(2017_icebreaker)",
+     "retrieved": "2026-12-19",
+     "kind": "encyclopedia",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "publisher": "OpenStreetMap contributors",
+     "title": "Baltic Shipyard, Saint Petersburg",
+     "url": "https://www.openstreetmap.org/relation/8702900",
+     "retrieved": "2026-12-19",
+     "kind": "map",
+     "license": "ODbL 1.0"
+    },
+    {
+     "publisher": "World Nuclear Association",
+     "title": "Nuclear Power in Russia",
+     "url": "https://world-nuclear.org/information-library/country-profiles/countries-o-s/russia-nuclear-power",
+     "retrieved": "2026-12-19",
+     "kind": "primary"
+    }
+   ],
+   "tags": [
+    "nuclear",
+    "icebreaker",
+    "22220"
+   ],
+   "name_local": "Сибирь",
+   "class": "Project 22220 (LK-60Ya)",
+   "commissioned": 2021,
+   "note": "Pinned at the Atomflot base, not at sea."
+  },
+  {
+   "id": "ARC-PA-STALINGRAD",
+   "kind": "nuclear_icebreaker",
+   "name": "NS Stalingrad",
+   "country": "Russia",
+   "iso2": "RU",
+   "operator": "FSUE Atomflot (Rosatom)",
+   "ownership": "state_enterprise",
+   "status": "under_construction",
+   "location": {
+    "lat": 59.923534,
+    "lon": 30.260156,
+    "place": "Baltic Shipyard, Saint Petersburg, Russia",
+    "role": "builder",
+    "precision": "facility",
+    "precision_m": 800,
+    "arctic_band": "gateway"
+   },
+   "facts": [
+    {
+     "k": "builder",
+     "v": "Baltic Shipyard, Saint Petersburg",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "schedule",
+     "v": "Commissioning scheduled for December 2030",
+     "grade": "A",
+     "src": [
+      1
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "publisher": "Wikipedia",
+     "title": "Stalingrad (icebreaker)",
+     "url": "https://en.wikipedia.org/wiki/Stalingrad_(icebreaker)",
+     "retrieved": "2026-12-19",
+     "kind": "encyclopedia",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "publisher": "World Nuclear Association",
+     "title": "Nuclear Power in Russia",
+     "url": "https://world-nuclear.org/information-library/country-profiles/countries-o-s/russia-nuclear-power",
+     "retrieved": "2026-12-19",
+     "kind": "primary"
+    }
+   ],
+   "tags": [
+    "nuclear",
+    "icebreaker",
+    "22220"
+   ],
+   "name_local": "Сталинград",
+   "class": "Project 22220 (LK-60Ya)",
+   "note": "Pinned at the building yard while under construction."
+  },
+  {
+   "id": "ARC-PA-TAYMYR",
+   "kind": "nuclear_icebreaker",
+   "name": "NS Taymyr",
+   "country": "Russia",
+   "iso2": "RU",
+   "operator": "FSUE Atomflot (Rosatom)",
+   "ownership": "state_enterprise",
+   "status": "in_service",
+   "location": {
+    "lat": 69.043463,
+    "lon": 33.073306,
+    "place": "Atomflot base, Murmansk, Murmansk Oblast, Russia",
+    "role": "homeport",
+    "precision": "port",
+    "precision_m": 5000,
+    "arctic_band": "arctic",
+    "note": "Vessel homeport. A mobile asset is never given a fake live position here."
+   },
+   "facts": [
+    {
+     "k": "builder",
+     "v": "Helsinki Shipyard (Wärtsilä Marine) for the Soviet Union; delivered 7 April 1988",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "role",
+     "v": "Shallow-draft nuclear icebreaker for river-mouth and estuarine work; sister ship Vaygach",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "publisher": "Wikipedia",
+     "title": "Taymyr (1987 icebreaker)",
+     "url": "https://en.wikipedia.org/wiki/Taymyr_(1987_icebreaker)",
+     "retrieved": "2026-12-19",
+     "kind": "encyclopedia",
+     "license": "CC BY-SA 4.0"
+    }
+   ],
+   "tags": [
+    "nuclear",
+    "icebreaker",
+    "shallow-draft"
+   ],
+   "name_local": "Таймыр",
+   "class": "Project 10521 (Taymyr class)",
+   "commissioned": 1989,
+   "note": "Pinned at the Atomflot base, not at sea."
+  },
+  {
+   "id": "ARC-PA-URAL",
+   "kind": "nuclear_icebreaker",
+   "name": "NS Ural",
+   "country": "Russia",
+   "iso2": "RU",
+   "operator": "FSUE Atomflot (Rosatom)",
+   "ownership": "state_enterprise",
+   "status": "in_service",
+   "location": {
+    "lat": 69.043463,
+    "lon": 33.073306,
+    "place": "Atomflot base, Murmansk, Murmansk Oblast, Russia",
+    "role": "homeport",
+    "precision": "port",
+    "precision_m": 5000,
+    "arctic_band": "arctic",
+    "note": "Vessel homeport. A mobile asset is never given a fake live position here."
+   },
+   "facts": [
+    {
+     "k": "builder",
+     "v": "Baltic Shipyard, Saint Petersburg; laid down 2016, launched 2019, delivered 2022",
+     "grade": "B",
+     "src": [
+      0,
+      1
+     ]
+    },
+    {
+     "k": "service",
+     "v": "Third Project 22220 ship; entered service in 2022",
+     "grade": "A",
+     "src": [
+      2
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "publisher": "Wikipedia",
+     "title": "Ural (icebreaker)",
+     "url": "https://en.wikipedia.org/wiki/Ural_(icebreaker)",
+     "retrieved": "2026-12-19",
+     "kind": "encyclopedia",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "publisher": "OpenStreetMap contributors",
+     "title": "Baltic Shipyard, Saint Petersburg",
+     "url": "https://www.openstreetmap.org/relation/8702900",
+     "retrieved": "2026-12-19",
+     "kind": "map",
+     "license": "ODbL 1.0"
+    },
+    {
+     "publisher": "World Nuclear Association",
+     "title": "Nuclear Power in Russia",
+     "url": "https://world-nuclear.org/information-library/country-profiles/countries-o-s/russia-nuclear-power",
+     "retrieved": "2026-12-19",
+     "kind": "primary"
+    }
+   ],
+   "tags": [
+    "nuclear",
+    "icebreaker",
+    "22220"
+   ],
+   "name_local": "Урал",
+   "class": "Project 22220 (LK-60Ya)",
+   "commissioned": 2022,
+   "note": "Pinned at the Atomflot base, not at sea."
+  },
+  {
+   "id": "ARC-PA-VAYGACH",
+   "kind": "nuclear_icebreaker",
+   "name": "NS Vaygach",
+   "country": "Russia",
+   "iso2": "RU",
+   "operator": "FSUE Atomflot (Rosatom)",
+   "ownership": "state_enterprise",
+   "status": "in_service",
+   "location": {
+    "lat": 69.043463,
+    "lon": 33.073306,
+    "place": "Atomflot base, Murmansk, Murmansk Oblast, Russia",
+    "role": "homeport",
+    "precision": "port",
+    "precision_m": 5000,
+    "arctic_band": "arctic",
+    "note": "Vessel homeport. A mobile asset is never given a fake live position here."
+   },
+   "facts": [
+    {
+     "k": "builder",
+     "v": "Helsinki Shipyard (Wärtsilä Marine); KLT-40 reactor installed at Baltic Shipyard, Saint Petersburg",
+     "grade": "B",
+     "src": [
+      0,
+      1
+     ]
+    },
+    {
+     "k": "role",
+     "v": "Shallow-draught nuclear icebreaker; sister ship Taymyr",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "publisher": "Wikipedia",
+     "title": "Vaygach (1989 icebreaker)",
+     "url": "https://en.wikipedia.org/wiki/Vaygach_(1989_icebreaker)",
+     "retrieved": "2026-12-19",
+     "kind": "encyclopedia",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "publisher": "OpenStreetMap contributors",
+     "title": "Baltic Shipyard, Saint Petersburg",
+     "url": "https://www.openstreetmap.org/relation/8702900",
+     "retrieved": "2026-12-19",
+     "kind": "map",
+     "license": "ODbL 1.0"
+    }
+   ],
+   "tags": [
+    "nuclear",
+    "icebreaker",
+    "shallow-draft"
+   ],
+   "name_local": "Вайгач",
+   "class": "Project 10521 (Taymyr class)",
+   "commissioned": 1990,
+   "note": "Pinned at the Atomflot base, not at sea."
+  },
+  {
+   "id": "ARC-PA-YAKUTIA",
+   "kind": "nuclear_icebreaker",
+   "name": "NS Yakutia",
+   "country": "Russia",
+   "iso2": "RU",
+   "operator": "FSUE Atomflot (Rosatom)",
+   "ownership": "state_enterprise",
+   "status": "in_service",
+   "location": {
+    "lat": 69.043463,
+    "lon": 33.073306,
+    "place": "Atomflot base, Murmansk, Murmansk Oblast, Russia",
+    "role": "homeport",
+    "precision": "port",
+    "precision_m": 5000,
+    "arctic_band": "arctic",
+    "note": "Vessel homeport. A mobile asset is never given a fake live position here."
+   },
+   "facts": [
+    {
+     "k": "builder",
+     "v": "Baltic Shipyard, Saint Petersburg; laid down 2020, launched 2022, delivered in early 2025",
+     "grade": "B",
+     "src": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "k": "service",
+     "v": "Fourth Project 22220 ship",
+     "grade": "A",
+     "src": [
+      1
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "publisher": "Wikipedia",
+     "title": "Yakutiya (icebreaker)",
+     "url": "https://en.wikipedia.org/wiki/Yakutiya_(icebreaker)",
+     "retrieved": "2026-12-19",
+     "kind": "encyclopedia",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "publisher": "World Nuclear Association",
+     "title": "Nuclear Power in Russia",
+     "url": "https://world-nuclear.org/information-library/country-profiles/countries-o-s/russia-nuclear-power",
+     "retrieved": "2026-12-19",
+     "kind": "primary"
+    },
+    {
+     "publisher": "OpenStreetMap contributors",
+     "title": "Baltic Shipyard, Saint Petersburg",
+     "url": "https://www.openstreetmap.org/relation/8702900",
+     "retrieved": "2026-12-19",
+     "kind": "map",
+     "license": "ODbL 1.0"
+    }
+   ],
+   "tags": [
+    "nuclear",
+    "icebreaker",
+    "22220"
+   ],
+   "name_local": "Якутия",
+   "class": "Project 22220 (LK-60Ya)",
+   "commissioned": 2025,
+   "note": "Pinned at the Atomflot base, not at sea."
+  },
+  {
+   "id": "ARC-PA-YAMAL",
+   "kind": "nuclear_icebreaker",
+   "name": "NS Yamal",
+   "country": "Russia",
+   "iso2": "RU",
+   "operator": "FSUE Atomflot (Rosatom)",
+   "ownership": "state_enterprise",
+   "status": "in_service",
+   "location": {
+    "lat": 69.043463,
+    "lon": 33.073306,
+    "place": "Atomflot base, Murmansk, Murmansk Oblast, Russia",
+    "role": "homeport",
+    "precision": "port",
+    "precision_m": 5000,
+    "arctic_band": "arctic",
+    "note": "Vessel homeport. A mobile asset is never given a fake live position here."
+   },
+   "facts": [
+    {
+     "k": "history",
+     "v": "Laid down in Leningrad in 1986; commissioned October 1992 after the Soviet breakup",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "hull",
+     "v": "Double hull with a polymer coating and shiftable water ballast for icebreaking",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "publisher": "Wikipedia",
+     "title": "Yamal (icebreaker)",
+     "url": "https://en.wikipedia.org/wiki/Yamal_(icebreaker)",
+     "retrieved": "2026-12-19",
+     "kind": "encyclopedia",
+     "license": "CC BY-SA 4.0"
+    }
+   ],
+   "tags": [
+    "nuclear",
+    "icebreaker",
+    "arctic-class"
+   ],
+   "name_local": "Ямал",
+   "class": "Project 10521 (Arktika class)",
+   "commissioned": 1992,
+   "note": "Pinned at the Atomflot base, not at sea."
+  },
+  {
+   "id": "ARC-PA-ARCTIC-CATHEDRAL",
+   "kind": "public_structure",
+   "name": "Arctic Cathedral",
+   "country": "Norway",
+   "iso2": "NO",
+   "operator": "Tromsdalen Church (Church of Norway)",
+   "ownership": "state",
+   "status": "in_service",
+   "location": {
+    "lat": 69.648032,
+    "lon": 18.987421,
+    "place": "Tromsdalen, Tromsø, Norway",
+    "role": "site",
+    "precision": "site",
+    "precision_m": 30,
+    "arctic_band": "arctic"
+   },
+   "facts": [
+    {
+     "k": "type",
+     "v": "Church.",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "architect",
+     "v": "Jan Inge Hovig",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "opened",
+     "v": "1965",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "architecture",
+     "v": "A 1965 church of concrete and metal, designed by Jan Inge Hovig.",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "capacity",
+     "v": "Seats about 600 people.",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "coordinate",
+     "v": "OSM node 1274836794.",
+     "grade": "B",
+     "src": [
+      1
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "publisher": "Wikipedia",
+     "title": "Arctic Cathedral",
+     "url": "https://en.wikipedia.org/wiki/Arctic_Cathedral",
+     "retrieved": "2026-12-19",
+     "kind": "encyclopedia",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "publisher": "OpenStreetMap contributors",
+     "title": "Arctic Cathedral, Tromsø",
+     "url": "https://www.openstreetmap.org/node/1274836794",
+     "retrieved": "2026-12-19",
+     "kind": "map",
+     "license": "ODbL 1.0"
+    }
+   ],
+   "tags": [
+    "norway",
+    "structure",
+    "architecture",
+    "tromso"
+   ],
+   "name_local": "Tromsdalen kirke / Ishavskatedralen",
+   "structure": {
+    "type": "church",
+    "architect": "Jan Inge Hovig",
+    "opened": 1965
+   }
+  },
+  {
+   "id": "ARC-PA-HAMSUN",
+   "kind": "public_structure",
+   "name": "Knut Hamsun Centre",
+   "country": "Norway",
+   "iso2": "NO",
+   "operator": "Hamsun Centre Foundation",
+   "ownership": "state",
+   "status": "in_service",
+   "location": {
+    "lat": 68.0847,
+    "lon": 15.6456,
+    "place": "Presteid, Hamarøy, Nordland, Norway",
+    "role": "site",
+    "precision": "site",
+    "precision_m": 50,
+    "arctic_band": "arctic"
+   },
+   "facts": [
+    {
+     "k": "type",
+     "v": "Museum and cultural centre.",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "architect",
+     "v": "Steven Holl",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "purpose",
+     "v": "A museum and educational centre devoted to the author Knut Hamsun, in Hamarøy.",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "architecture",
+     "v": "Designed by Steven Holl Architects.",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "publisher": "Wikipedia",
+     "title": "Knut Hamsun Centre",
+     "url": "https://en.wikipedia.org/wiki/Knut_Hamsun_Centre",
+     "retrieved": "2026-12-19",
+     "kind": "encyclopedia",
+     "license": "CC BY-SA 4.0"
+    }
+   ],
+   "tags": [
+    "norway",
+    "structure",
+    "museum",
+    "architecture"
+   ],
+   "name_local": "Hamsunsenteret",
+   "structure": {
+    "type": "museum and cultural centre",
+    "architect": "Steven Holl"
+   }
+  },
+  {
+   "id": "ARC-PA-NORTH-CAPE",
+   "kind": "public_structure",
+   "name": "North Cape Hall",
+   "country": "Norway",
+   "iso2": "NO",
+   "operator": "North Cape visitor centre",
+   "ownership": "state",
+   "status": "in_service",
+   "location": {
+    "lat": 71.169818,
+    "lon": 25.783443,
+    "place": "North Cape, Nordkapp, Finnmark, Norway",
+    "role": "site",
+    "precision": "site",
+    "precision_m": 50,
+    "arctic_band": "arctic"
+   },
+   "facts": [
+    {
+     "k": "type",
+     "v": "Visitor centre on the North Cape plateau.",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "feature",
+     "v": "A cliff rising 307 m above the Arctic Ocean.",
+     "grade": "B",
+     "src": [
+      1
+     ]
+    },
+    {
+     "k": "road",
+     "v": "The northern terminus of European route E69.",
+     "grade": "B",
+     "src": [
+      1
+     ]
+    },
+    {
+     "k": "claim",
+     "v": "The northernmost point in Europe reachable by car.",
+     "grade": "B",
+     "src": [
+      1
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "publisher": "OpenStreetMap contributors",
+     "title": "North Cape Hall visitor centre",
+     "url": "https://www.openstreetmap.org/node/2374221447",
+     "retrieved": "2026-12-19",
+     "kind": "map",
+     "license": "ODbL 1.0"
+    },
+    {
+     "publisher": "Wikipedia",
+     "title": "North Cape (Norway)",
+     "url": "https://en.wikipedia.org/wiki/North_Cape_(Norway)",
+     "retrieved": "2026-12-19",
+     "kind": "encyclopedia",
+     "license": "CC BY-SA 4.0"
+    }
+   ],
+   "tags": [
+    "norway",
+    "structure",
+    "landmark",
+    "tourism"
+   ],
+   "name_local": "Nordkapp",
+   "structure": {
+    "type": "cliff-top visitor centre"
+   }
+  },
+  {
+   "id": "ARC-PA-ALTA-CATHEDRAL",
+   "kind": "public_structure",
+   "name": "Northern Lights Cathedral",
+   "country": "Norway",
+   "iso2": "NO",
+   "operator": "Church of Norway, Alta",
+   "ownership": "state",
+   "status": "in_service",
+   "location": {
+    "lat": 69.965107,
+    "lon": 23.266816,
+    "place": "Alta, Finnmark, Norway",
+    "role": "site",
+    "precision": "site",
+    "precision_m": 30,
+    "arctic_band": "arctic"
+   },
+   "facts": [
+    {
+     "k": "type",
+     "v": "Church.",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "opened",
+     "v": "2013",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "architecture",
+     "v": "Designed by LINK arkitektur and Schmidt Hammer Lassen; built 2013.",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "capacity",
+     "v": "Seats about 350 people.",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "coordinate",
+     "v": "OSM way 144511619.",
+     "grade": "B",
+     "src": [
+      1
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "publisher": "Wikipedia",
+     "title": "Northern Lights Cathedral",
+     "url": "https://en.wikipedia.org/wiki/Northern_Lights_Cathedral",
+     "retrieved": "2026-12-19",
+     "kind": "encyclopedia",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "publisher": "OpenStreetMap contributors",
+     "title": "Northern Lights Cathedral, Alta",
+     "url": "https://www.openstreetmap.org/way/144511619",
+     "retrieved": "2026-12-19",
+     "kind": "map",
+     "license": "ODbL 1.0"
+    }
+   ],
+   "tags": [
+    "norway",
+    "structure",
+    "architecture",
+    "alta"
+   ],
+   "name_local": "Nordlyskatedralen",
+   "structure": {
+    "type": "church",
+    "opened": 2013
+   }
+  },
+  {
+   "id": "ARC-PA-STEILNESET",
+   "kind": "public_structure",
+   "name": "Steilneset Memorial",
+   "country": "Norway",
+   "iso2": "NO",
+   "operator": "Vardø municipality / national heritage",
+   "ownership": "state",
+   "status": "in_service",
+   "location": {
+    "lat": 70.368806,
+    "lon": 31.093308,
+    "place": "Vardø, Finnmark, Norway",
+    "role": "site",
+    "precision": "site",
+    "precision_m": 30,
+    "arctic_band": "arctic"
+   },
+   "facts": [
+    {
+     "k": "type",
+     "v": "Memorial.",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "architect",
+     "v": "Peter Zumthor with Louise Bourgeois",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "opened",
+     "v": "2011",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "commemoration",
+     "v": "Commemorates the 1621 witchcraft trial and execution of 91 people in Vardø.",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "design",
+     "v": "Designed by Peter Zumthor with artist Louise Bourgeois; opened in 2011.",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "coordinate",
+     "v": "OSM way 437984183.",
+     "grade": "B",
+     "src": [
+      1
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "publisher": "Wikipedia",
+     "title": "Steilneset Memorial",
+     "url": "https://en.wikipedia.org/wiki/Steilneset_Memorial",
+     "retrieved": "2026-12-19",
+     "kind": "encyclopedia",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "publisher": "OpenStreetMap contributors",
+     "title": "Steilneset Memorial, Vardø",
+     "url": "https://www.openstreetmap.org/way/437984183",
+     "retrieved": "2026-12-19",
+     "kind": "map",
+     "license": "ODbL 1.0"
+    }
+   ],
+   "tags": [
+    "norway",
+    "structure",
+    "memorial",
+    "architecture"
+   ],
+   "name_local": "Steilneset minnested",
+   "structure": {
+    "type": "memorial",
+    "architect": "Peter Zumthor with Louise Bourgeois",
+    "opened": 2011
+   }
+  },
+  {
+   "id": "ARC-PA-SEED-VAULT",
+   "kind": "public_structure",
+   "name": "Svalbard Global Seed Vault",
+   "country": "Norway",
+   "iso2": "NO",
+   "operator": "Government of Norway with the Crop Trust and NordGen",
+   "ownership": "state",
+   "status": "in_service",
+   "location": {
+    "lat": 78.23499,
+    "lon": 15.491111,
+    "place": "Adventdalen, Svalbard, Norway",
+    "role": "site",
+    "precision": "site",
+    "precision_m": 30,
+    "arctic_band": "arctic"
+   },
+   "facts": [
+    {
+     "k": "type",
+     "v": "A secured seed storage facility.",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "purpose",
+     "v": "A secure backup for crop seed diversity held by genebanks around the world.",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "geometry",
+     "v": "A 130 m tunnel into permafrost rock, with the vault about 130 m (430 ft) above sea level.",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "governance",
+     "v": "Tripartite agreement between the Government of Norway, the Crop Trust and NordGen.",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "coordinate",
+     "v": "OSM way 438236362.",
+     "grade": "B",
+     "src": [
+      1
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "publisher": "Wikipedia",
+     "title": "Svalbard Global Seed Vault",
+     "url": "https://en.wikipedia.org/wiki/Svalbard_Global_Seed_Vault",
+     "retrieved": "2026-12-19",
+     "kind": "encyclopedia",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "publisher": "OpenStreetMap contributors",
+     "title": "Svalbard Global Seed Vault",
+     "url": "https://www.openstreetmap.org/way/438236362",
+     "retrieved": "2026-12-19",
+     "kind": "map",
+     "license": "ODbL 1.0"
+    }
+   ],
+   "tags": [
+    "norway",
+    "structure",
+    "food-security",
+    "svalbard"
+   ],
+   "name_local": "Svalbard globale frøhvelv",
+   "structure": {
+    "type": "seed storage"
+   }
+  },
+  {
+   "id": "ARC-PA-VARDOHUS",
+   "kind": "public_structure",
+   "name": "Vardøhus Fortress",
+   "country": "Norway",
+   "iso2": "NO",
+   "operator": "Norwegian Armed Forces / museum",
+   "ownership": "state",
+   "status": "in_service",
+   "location": {
+    "lat": 70.372115,
+    "lon": 31.095311,
+    "place": "Vardø, Finnmark, Norway",
+    "role": "site",
+    "precision": "site",
+    "precision_m": 50,
+    "arctic_band": "arctic"
+   },
+   "facts": [
+    {
+     "k": "type",
+     "v": "Fortress.",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "position",
+     "v": "A fortress in Vardø on the Barents Sea, near the Russian border.",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "coordinate",
+     "v": "OSM way 438020014.",
+     "grade": "B",
+     "src": [
+      1
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "publisher": "Wikipedia",
+     "title": "Vardøhus Fortress",
+     "url": "https://en.wikipedia.org/wiki/Vardøhus_Fortress",
+     "retrieved": "2026-12-19",
+     "kind": "encyclopedia",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "publisher": "OpenStreetMap contributors",
+     "title": "Vardøhus Fortress",
+     "url": "https://www.openstreetmap.org/way/438020014",
+     "retrieved": "2026-12-19",
+     "kind": "map",
+     "license": "ODbL 1.0"
+    }
+   ],
+   "tags": [
+    "norway",
+    "structure",
+    "fortress",
+    "vardø"
+   ],
+   "name_local": "Vardøhus festning",
+   "structure": {
+    "type": "fortress"
+   }
+  },
+  {
+   "id": "ARC-PA-ALERT",
+   "kind": "research_station",
+   "name": "Alert Atmospheric Observatory",
+   "country": "Canada",
+   "iso2": "CA",
+   "operator": "Environment and Climate Change Canada at CFS Alert",
+   "ownership": "military",
+   "status": "in_service",
+   "location": {
+    "lat": 82.499167,
+    "lon": -62.345833,
+    "place": "Alert, Ellesmere Island, Nunavut, Canada",
+    "role": "site",
+    "precision": "site",
+    "precision_m": 500,
+    "arctic_band": "arctic"
+   },
+   "facts": [
+    {
+     "k": "position",
+     "v": "CFS Alert is the northernmost permanently inhabited place in the world.",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "observatory",
+     "v": "The Dr. Neil Trivett Global Atmosphere Watch Observatory operates at Alert.",
+     "grade": "B",
+     "src": [
+      1
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "publisher": "Astronomy North",
+     "title": "Alert Observatory, Nunavut",
+     "url": "https://www.astronomynorth.com/",
+     "retrieved": "2026-12-19",
+     "kind": "primary"
+    },
+    {
+     "publisher": "Wikipedia",
+     "title": "List of research stations in the Arctic",
+     "url": "https://en.wikipedia.org/wiki/List_of_research_stations_in_the_Arctic",
+     "retrieved": "2026-12-19",
+     "kind": "encyclopedia",
+     "license": "CC BY-SA 4.0"
+    }
+   ],
+   "tags": [
+    "research",
+    "atmosphere",
+    "observatory",
+    "canada",
+    "ca"
+   ],
+   "name_local": "Dr. Neil Trivett Global Atmosphere Watch Observatory"
+  },
+  {
+   "id": "ARC-PA-CHARS",
+   "kind": "research_station",
+   "name": "Canadian High Arctic Research Station",
+   "country": "Canada",
+   "iso2": "CA",
+   "operator": "Polar Knowledge Canada",
+   "ownership": "state",
+   "status": "in_service",
+   "location": {
+    "lat": 69.120581,
+    "lon": -105.041691,
+    "place": "Cambridge Bay, Nunavut, Canada",
+    "role": "site",
+    "precision": "site",
+    "precision_m": 100,
+    "arctic_band": "arctic"
+   },
+   "facts": [
+    {
+     "k": "operator",
+     "v": "Polar Knowledge Canada, the federal polar research agency, operates the CHARS campus.",
+     "grade": "A",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "position",
+     "v": "A High Arctic research campus in Cambridge Bay, Nunavut.",
+     "grade": "B",
+     "src": [
+      1
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "publisher": "Polar Knowledge Canada",
+     "title": "Canadian High Arctic Research Station (CHARS)",
+     "url": "https://www.polarknowledge.ca/chars",
+     "retrieved": "2026-12-19",
+     "kind": "primary"
+    },
+    {
+     "publisher": "Wikipedia",
+     "title": "List of research stations in the Arctic",
+     "url": "https://en.wikipedia.org/wiki/List_of_research_stations_in_the_Arctic",
+     "retrieved": "2026-12-19",
+     "kind": "encyclopedia",
+     "license": "CC BY-SA 4.0"
+    }
+   ],
+   "tags": [
+    "research",
+    "canada",
+    "high-arctic",
+    "ca"
+   ],
+   "note": "OSM research institute object in Cambridge Bay."
+  },
+  {
+   "id": "ARC-PA-PEARL",
+   "kind": "research_station",
+   "name": "Polar Environment Atmospheric Research Laboratory",
+   "country": "Canada",
+   "iso2": "CA",
+   "operator": "Environment and Climate Change Canada (site) with university researchers",
+   "ownership": "mixed",
+   "status": "in_service",
+   "location": {
+    "lat": 80.053265,
+    "lon": -86.417247,
+    "place": "Eureka, Ellesmere Island, Nunavut, Canada",
+    "role": "site",
+    "precision": "site",
+    "precision_m": 100,
+    "arctic_band": "arctic"
+   },
+   "facts": [
+    {
+     "k": "opened",
+     "v": "PEARL opened in 2006; the Eureka weather station ('Foggy') was established in 1947.",
+     "grade": "A",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "position",
+     "v": "One of the northernmost atmospheric observatories, at about 80 N on Ellesmere Island.",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "publisher": "Canadian Network for the Detection of Atmospheric Change",
+     "title": "PEARL at Eureka",
+     "url": "https://www.candac.ca/pearl/",
+     "retrieved": "2026-12-19",
+     "kind": "primary"
+    }
+   ],
+   "tags": [
+    "research",
+    "atmosphere",
+    "observatory",
+    "canada",
+    "ca"
+   ],
+   "name_local": "PEARL",
+   "note": "OSM research object at Eureka."
+  },
+  {
+   "id": "ARC-PA-YELLOW-RIVER",
+   "kind": "research_station",
+   "name": "Yellow River Station",
+   "country": "China",
+   "iso2": "CN",
+   "operator": "Polar Research Institute of China (PRIC)",
+   "ownership": "state",
+   "status": "in_service",
+   "location": {
+    "lat": 78.9232,
+    "lon": 11.9347,
+    "place": "Ny-Ålesund, Svalbard, Norway",
+    "role": "site",
+    "precision": "site",
+    "precision_m": 100,
+    "arctic_band": "arctic"
+   },
+   "facts": [
+    {
+     "k": "country",
+     "v": "China's scientific research station in Ny-Ålesund, Svalbard.",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "capacity",
+     "v": "A permanent, year-round station with accommodation for 18 staff, hosting about 50 researchers a year.",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "publisher": "Wikipedia",
+     "title": "Yellow River Station",
+     "url": "https://en.wikipedia.org/wiki/Yellow_River_Station",
+     "retrieved": "2026-12-19",
+     "kind": "encyclopedia",
+     "license": "CC BY-SA 4.0"
+    }
+   ],
+   "tags": [
+    "svalbard",
+    "research",
+    "ny-alesund",
+    "cn"
+   ],
+   "name_local": "黄河站",
+   "note": "Hosted in Norway; the ISO2 code is the operating country, not the host country."
+  },
+  {
+   "id": "ARC-PA-KILPISJARVI",
+   "kind": "research_station",
+   "name": "Kilpisjärvi Biological Station",
+   "country": "Finland",
+   "iso2": "FI",
+   "operator": "University of Helsinki",
+   "ownership": "university",
+   "status": "in_service",
+   "location": {
+    "lat": 69.05,
+    "lon": 20.8333,
+    "place": "Kilpisjärvi, Enontekiö, Lapland, Finland",
+    "role": "site",
+    "precision": "site",
+    "precision_m": 1000,
+    "arctic_band": "arctic"
+   },
+   "facts": [
+    {
+     "k": "operator",
+     "v": "A biological research station of the University of Helsinki.",
+     "grade": "A",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "coordinate",
+     "v": "69°03' N, 20°50' E.",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "publisher": "Wikipedia",
+     "title": "Kilpisjärvi Biological Station",
+     "url": "https://en.wikipedia.org/wiki/Kilpisjärvi_Biological_Station",
+     "retrieved": "2026-12-19",
+     "kind": "encyclopedia",
+     "license": "CC BY-SA 4.0"
+    }
+   ],
+   "tags": [
+    "research",
+    "biology",
+    "fi"
+   ],
+   "name_local": "Kilpisjärven biologinen asema"
+  },
+  {
+   "id": "ARC-PA-SODANKYLA-SPACE",
+   "kind": "research_station",
+   "name": "Sodankylä Arctic Space Centre",
+   "country": "Finland",
+   "iso2": "FI",
+   "operator": "Finnish Meteorological Institute (FMI)",
+   "ownership": "state",
+   "status": "in_service",
+   "location": {
+    "lat": 67.368,
+    "lon": 26.633,
+    "place": "Sodankylä, Lapland, Finland",
+    "role": "site",
+    "precision": "locality",
+    "precision_m": 2000,
+    "arctic_band": "arctic"
+   },
+   "facts": [
+    {
+     "k": "role",
+     "v": "FMI's Arctic Space Centre (FMI-ARC) in Sodankylä. FMI describes it as a research station for space and atmospheric observations.",
+     "grade": "A",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "network",
+     "v": "Pallas-Sodankylä is listed as an INTERACT observation station in the EU-funded AWARE project's infrastructure list.",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "coordinate",
+     "v": "67.368 N, 26.633 E, the Sodankylä geophysical observatory area.",
+     "grade": "B",
+     "src": [
+      1
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "publisher": "Finnish Meteorological Institute",
+     "title": "Arctic Space Centre (FMI-ARC), Sodankylä",
+     "url": "https://space.fmi.fi/en/",
+     "retrieved": "2026-12-19",
+     "kind": "primary"
+    },
+    {
+     "publisher": "Sodankylä Geophysical Observatory",
+     "title": "Sodankylä Geophysical Observatory",
+     "url": "https://www.sgo.fi/",
+     "retrieved": "2026-12-19",
+     "kind": "primary"
+    }
+   ],
+   "tags": [
+    "research",
+    "space",
+    "atmosphere",
+    "fi"
+   ],
+   "name_local": "Sodankylän arktinen avaruuskeskus",
+   "note": "Placed at the Sodankylä observatory area (67.368 N, 26.633 E); a locality-level fix, not a building outline."
+  },
+  {
+   "id": "ARC-PA-SGO",
+   "kind": "research_station",
+   "name": "Sodankylä Geophysical Observatory",
+   "country": "Finland",
+   "iso2": "FI",
+   "operator": "University of Oulu",
+   "ownership": "university",
+   "status": "in_service",
+   "location": {
+    "lat": 67.3667,
+    "lon": 26.6333,
+    "place": "Sodankylä, Lapland, Finland",
+    "role": "site",
+    "precision": "site",
+    "precision_m": 500,
+    "arctic_band": "arctic"
+   },
+   "facts": [
+    {
+     "k": "status",
+     "v": "A research institute and a separate institute of the University of Oulu.",
+     "grade": "A",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "coordinate",
+     "v": "67°22' N, 26°38' E.",
+     "grade": "A",
+     "src": [
+      0
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "publisher": "Sodankylä Geophysical Observatory",
+     "title": "Sodankylä Geophysical Observatory",
+     "url": "https://www.sgo.fi/",
+     "retrieved": "2026-12-19",
+     "kind": "primary"
+    }
+   ],
+   "tags": [
+    "research",
+    "geophysics",
+    "aurora",
+    "fi"
+   ],
+   "name_local": "Sodankylän geofysiikan observatorio"
+  },
+  {
+   "id": "ARC-PA-UK-ARCTIC",
+   "kind": "research_station",
+   "name": "UK Arctic Research Station",
+   "country": "United Kingdom",
+   "iso2": "GB",
+   "operator": "Natural Environment Research Council (NERC), managed by the British Antarctic Survey",
+   "ownership": "research_institute",
+   "status": "seasonal",
+   "location": {
+    "lat": 78.916667,
+    "lon": 11.933333,
+    "place": "Ny-Ålesund, Svalbard, Norway",
+    "role": "site",
+    "precision": "site",
+    "precision_m": 100,
+    "arctic_band": "arctic"
+   },
+   "facts": [
+    {
+     "k": "history",
+     "v": "The UK has maintained a research station at Ny-Ålesund continuously since 1972; the NERC station opened in 1991.",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "capacity",
+     "v": "Supports roughly 10-15 projects and 40-50 scientists a year.",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "coordinate",
+     "v": "Published station coordinate 78.916667 N, 11.933333 E.",
+     "grade": "A",
+     "src": [
+      0
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "publisher": "British Antarctic Survey",
+     "title": "UK Arctic Research Station",
+     "url": "https://www.bas.ac.uk/polar-capabilities/supporting-scientific-discovery/uk-arctic-research-station",
+     "retrieved": "2026-12-19",
+     "kind": "primary"
+    }
+   ],
+   "tags": [
+    "svalbard",
+    "research",
+    "ny-alesund",
+    "gb"
+   ],
+   "name_local": "Harland-Cox Huset",
+   "note": "Primarily March-September; hosted in Norway."
+  },
+  {
+   "id": "ARC-PA-STATION-NORD",
+   "kind": "research_station",
+   "name": "Station Nord",
+   "country": "Greenland (Denmark)",
+   "iso2": "GL",
+   "operator": "Danish Defence Command",
+   "ownership": "military",
+   "status": "in_service",
+   "location": {
+    "lat": 81.599167,
+    "lon": -16.636667,
+    "place": "Kronprins Christian Land, Northeast Greenland",
+    "role": "site",
+    "precision": "site",
+    "precision_m": 1000,
+    "arctic_band": "arctic"
+   },
+   "facts": [
+    {
+     "k": "role",
+     "v": "A Danish Defence Command base in North Greenland, also used for scientific and logistical support.",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "staffing",
+     "v": "Five NCOs serve 26-month tours at the station.",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "facilities",
+     "v": "About 35 buildings on the site.",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "publisher": "Wikipedia",
+     "title": "Station Nord, Greenland",
+     "url": "https://en.wikipedia.org/wiki/Station_Nord,_Greenland",
+     "retrieved": "2026-12-19",
+     "kind": "encyclopedia",
+     "license": "CC BY-SA 4.0"
+    }
+   ],
+   "tags": [
+    "military",
+    "research-support",
+    "greenland",
+    "dk"
+   ],
+   "name_local": "Station Nord"
+  },
+  {
+   "id": "ARC-PA-SUMMIT",
+   "kind": "research_station",
+   "name": "Summit Station",
+   "country": "Greenland (Denmark)",
+   "iso2": "GL",
+   "operator": "U.S. National Science Foundation via Battelle ARO",
+   "ownership": "state",
+   "status": "in_service",
+   "location": {
+    "lat": 72.579689,
+    "lon": -38.460405,
+    "place": "Summit Station, Greenland ice sheet",
+    "role": "site",
+    "precision": "site",
+    "precision_m": 100,
+    "arctic_band": "arctic"
+   },
+   "facts": [
+    {
+     "k": "position",
+     "v": "On the Greenland ice sheet, about 3,216 m (10,550 ft) above sea level and near the highest point of the ice sheet.",
+     "grade": "A",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "population",
+     "v": "Winter staff of 5, summer staff of 52.",
+     "grade": "A",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "operator",
+     "v": "Owned by the U.S. National Science Foundation and managed by Battelle ARO.",
+     "grade": "A",
+     "src": [
+      0
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "publisher": "GEOSummit",
+     "title": "Summit Station",
+     "url": "https://geosummit.org/",
+     "retrieved": "2026-12-19",
+     "kind": "primary"
+    }
+   ],
+   "tags": [
+    "research",
+    "ice-sheet",
+    "greenland",
+    "us"
+   ],
+   "name_local": "Summit Station",
+   "station": {
+    "elevation_m": 3216
+   }
+  },
+  {
+   "id": "ARC-PA-ZACKENBERG",
+   "kind": "research_station",
+   "name": "Zackenberg Research Station",
+   "country": "Greenland (Denmark)",
+   "iso2": "GL",
+   "operator": "Government of Greenland; Aarhus University",
+   "ownership": "state",
+   "status": "in_service",
+   "location": {
+    "lat": 74.469743,
+    "lon": -20.573509,
+    "place": "Zackenberg, Northeast Greenland",
+    "role": "site",
+    "precision": "site",
+    "precision_m": 500,
+    "arctic_band": "arctic"
+   },
+   "facts": [
+    {
+     "k": "established",
+     "v": "Established in 1995 as a high-Arctic ecosystem-monitoring station.",
+     "grade": "A",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "owner",
+     "v": "Owned by the Government of Greenland.",
+     "grade": "A",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "operator",
+     "v": "Station operations are run by the Department of Ecoscience, Aarhus University.",
+     "grade": "A",
+     "src": [
+      0
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "publisher": "Zackenberg Research Station",
+     "title": "Zackenberg",
+     "url": "https://zackenberg.dk/",
+     "retrieved": "2026-12-19",
+     "kind": "primary"
+    }
+   ],
+   "tags": [
+    "research",
+    "ecosystem",
+    "greenland",
+    "dk"
+   ],
+   "name_local": "Zackenberg Forskningsstation"
+  },
+  {
+   "id": "ARC-PA-HIMADRI",
+   "kind": "research_station",
+   "name": "Himadri Station",
+   "country": "India",
+   "iso2": "IN",
+   "operator": "National Centre for Polar and Ocean Research (NCPOR)",
+   "ownership": "state",
+   "status": "in_service",
+   "location": {
+    "lat": 78.9167,
+    "lon": 11.9333,
+    "place": "Ny-Ålesund, Svalbard, Norway",
+    "role": "site",
+    "precision": "site",
+    "precision_m": 500,
+    "arctic_band": "arctic"
+   },
+   "facts": [
+    {
+     "k": "role",
+     "v": "India's first permanent Arctic research station, at the International Arctic Research base in Ny-Ålesund.",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "inaugurated",
+     "v": "1 July 2008, during India's second Arctic expedition.",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "distance",
+     "v": "About 1,200 km from the North Pole.",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "publisher": "Wikipedia",
+     "title": "Himadri (research station)",
+     "url": "https://en.wikipedia.org/wiki/Himadri_(research_station)",
+     "retrieved": "2026-12-19",
+     "kind": "encyclopedia",
+     "license": "CC BY-SA 4.0"
+    }
+   ],
+   "tags": [
+    "svalbard",
+    "research",
+    "ny-alesund",
+    "in"
+   ],
+   "name_local": "हिमाद्रि",
+   "note": "Hosted in Norway; the ISO2 code is the operating country."
+  },
+  {
+   "id": "ARC-PA-DIRIGIBILE",
+   "kind": "research_station",
+   "name": "Dirigibile Italia Arctic Station",
+   "country": "Italy",
+   "iso2": "IT",
+   "operator": "National Research Council of Italy (CNR)",
+   "ownership": "research_institute",
+   "status": "in_service",
+   "location": {
+    "lat": 78.923513,
+    "lon": 11.925347,
+    "place": "Ny-Ålesund, Svalbard, Norway",
+    "role": "site",
+    "precision": "site",
+    "precision_m": 100,
+    "arctic_band": "arctic"
+   },
+   "facts": [
+    {
+     "k": "operator",
+     "v": "Managed by the National Research Council of Italy (CNR); inaugurated in May 1997 in memory of the Italia airship expedition.",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "facility",
+     "v": "A 330 m2 permanent station with laboratories and offices, able to host up to seven people during active projects.",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "climate tower",
+     "v": "Runs the Amundsen-Nobile Climate Change Tower, inaugurated 30 April 2009.",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "publisher": "Wikipedia",
+     "title": "Dirigibile Italia Arctic Station",
+     "url": "https://en.wikipedia.org/wiki/Dirigibile_Italia_Arctic_Station",
+     "retrieved": "2026-12-19",
+     "kind": "encyclopedia",
+     "license": "CC BY-SA 4.0"
+    }
+   ],
+   "tags": [
+    "svalbard",
+    "research",
+    "ny-alesund",
+    "it"
+   ],
+   "name_local": "Base artica Dirigibile Italia",
+   "note": "OSM research object at the station; hosted in Norway, operated by Italy."
+  },
+  {
+   "id": "ARC-PA-AWIPEV",
+   "kind": "research_station",
+   "name": "AWIPEV Arctic Research Station",
+   "country": "Norway",
+   "iso2": "NO",
+   "operator": "Alfred Wegener Institute (AWI) and French Polar Institute (IPEV)",
+   "ownership": "research_institute",
+   "status": "in_service",
+   "location": {
+    "lat": 78.92553,
+    "lon": 11.92917,
+    "place": "Ny-Ålesund, Svalbard, Norway",
+    "role": "site",
+    "precision": "locality",
+    "precision_m": 1500,
+    "arctic_band": "arctic"
+   },
+   "facts": [
+    {
+     "k": "partnership",
+     "v": "A French-German station run jointly by the Alfred Wegener Institute and the French Polar Institute (IPEV).",
+     "grade": "A",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "programme",
+     "v": "The station supports atmospheric, glaciological, marine and terrestrial research in Kongsfjorden.",
+     "grade": "A",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "host",
+     "v": "Ny-Ålesund facilities are operated by Kings Bay AS under the Norwegian Ministry of Climate and Environment.",
+     "grade": "B",
+     "src": [
+      1
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "publisher": "AWIPEV Arctic Research Station",
+     "title": "AWIPEV: About",
+     "url": "https://www.awipev.eu/about",
+     "retrieved": "2026-12-19",
+     "kind": "primary"
+    },
+    {
+     "publisher": "Wikipedia",
+     "title": "Ny-Ålesund",
+     "url": "https://en.wikipedia.org/wiki/Ny-Ålesund",
+     "retrieved": "2026-12-19",
+     "kind": "encyclopedia",
+     "license": "CC BY-SA 4.0"
+    }
+   ],
+   "tags": [
+    "svalbard",
+    "research",
+    "ny-alesund",
+    "fr",
+    "de"
+   ],
+   "name_local": "Station AWIPEV",
+   "note": "French-German station inside the Ny-Ålesund village; the settlement coordinate is used."
+  },
+  {
+   "id": "ARC-PA-SVERDRUP",
+   "kind": "research_station",
+   "name": "Sverdrup Station",
+   "country": "Norway",
+   "iso2": "NO",
+   "operator": "Norwegian Polar Institute",
+   "ownership": "research_institute",
+   "status": "in_service",
+   "location": {
+    "lat": 78.92553,
+    "lon": 11.92917,
+    "place": "Ny-Ålesund, Svalbard, Norway",
+    "role": "site",
+    "precision": "locality",
+    "precision_m": 1500,
+    "arctic_band": "arctic"
+   },
+   "facts": [
+    {
+     "k": "role",
+     "v": "The Norwegian Polar Institute's research station in Ny-Ålesund, one of the national stations in the international research village.",
+     "grade": "A",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "community",
+     "v": "Ny-Ålesund is an international research village run by Kings Bay AS, with facilities for 19 institutions from 11 countries.",
+     "grade": "B",
+     "src": [
+      1
+     ]
+    },
+    {
+     "k": "population",
+     "v": "A permanent population of 30-35, rising to 114 in summer.",
+     "grade": "B",
+     "src": [
+      1
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "publisher": "Norwegian Polar Institute",
+     "title": "Sverdrup Station",
+     "url": "https://npolar.no/en/sverdrup",
+     "retrieved": "2026-12-19",
+     "kind": "primary"
+    },
+    {
+     "publisher": "Wikipedia",
+     "title": "Ny-Ålesund",
+     "url": "https://en.wikipedia.org/wiki/Ny-Ålesund",
+     "retrieved": "2026-12-19",
+     "kind": "encyclopedia",
+     "license": "CC BY-SA 4.0"
+    }
+   ],
+   "tags": [
+    "svalbard",
+    "research",
+    "ny-alesund"
+   ],
+   "name_local": "Sverdrupstasjonen",
+   "note": "Inside the Ny-Ålesund research village; the register keeps the published settlement coordinate rather than inventing a building fix."
+  },
+  {
+   "id": "ARC-PA-UNIS",
+   "kind": "research_station",
+   "name": "University Centre in Svalbard",
+   "country": "Norway",
+   "iso2": "NO",
+   "operator": "University Centre in Svalbard AS (state-owned)",
+   "ownership": "university",
+   "status": "in_service",
+   "location": {
+    "lat": 78.222259,
+    "lon": 15.657308,
+    "place": "Longyearbyen, Svalbard, Norway",
+    "role": "site",
+    "precision": "site",
+    "precision_m": 100,
+    "arctic_band": "arctic"
+   },
+   "facts": [
+    {
+     "k": "status",
+     "v": "A Norwegian state-owned limited company, wholly owned by the Ministry of Education and Research.",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "position",
+     "v": "The world's northernmost research and higher-education institution, at 78 N in Longyearbyen.",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "disciplines",
+     "v": "Courses in Arctic biology, geology, geophysics, technology and safety.",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "publisher": "Wikipedia",
+     "title": "University Centre in Svalbard",
+     "url": "https://en.wikipedia.org/wiki/University_Centre_in_Svalbard",
+     "retrieved": "2026-12-19",
+     "kind": "encyclopedia",
+     "license": "CC BY-SA 4.0"
+    }
+   ],
+   "tags": [
+    "svalbard",
+    "education",
+    "research",
+    "longyearbyen"
+   ],
+   "name_local": "Universitetssenteret på Svalbard",
+   "note": "OSM object for the UNIS campus in Longyearbyen."
+  },
+  {
+   "id": "ARC-PA-ZEPPELIN",
+   "kind": "research_station",
+   "name": "Zeppelin Observatory",
+   "country": "Norway",
+   "iso2": "NO",
+   "operator": "NILU (Norwegian Institute for Air Research) with the Norwegian Meteorological Institute and Stockholm University",
+   "ownership": "research_institute",
+   "status": "in_service",
+   "location": {
+    "lat": 78.906721,
+    "lon": 11.88881,
+    "place": "Zeppelin Mountain, Ny-Ålesund, Svalbard, Norway",
+    "role": "site",
+    "precision": "site",
+    "precision_m": 100,
+    "arctic_band": "arctic"
+   },
+   "facts": [
+    {
+     "k": "setting",
+     "v": "An atmospheric observatory on Zeppelin Mountain above the Ny-Ålesund research village.",
+     "grade": "B",
+     "src": [
+      0,
+      1
+     ]
+    },
+    {
+     "k": "coordinate",
+     "v": "The pin is the OSM-mapped observatory building, not the village centre.",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "publisher": "OpenStreetMap contributors",
+     "title": "Zeppelin Observatory, Ny-Ålesund",
+     "url": "https://www.openstreetmap.org/node/14188805468",
+     "retrieved": "2026-12-19",
+     "kind": "map",
+     "license": "ODbL 1.0"
+    },
+    {
+     "publisher": "Ny-Ålesund Research Station",
+     "title": "Ny-Ålesund Research Station",
+     "url": "https://nyalesundresearch.no",
+     "retrieved": "2026-12-19",
+     "kind": "primary"
+    }
+   ],
+   "tags": [
+    "svalbard",
+    "atmosphere",
+    "observatory",
+    "ny-alesund"
+   ],
+   "name_local": "Zeppelinobservatoriet",
+   "note": "OSM node 14188805468 (Zeppelinobservatoriet)."
+  },
+  {
+   "id": "ARC-PA-HORNSUND",
+   "kind": "research_station",
+   "name": "Polish Polar Station, Hornsund",
+   "country": "Poland",
+   "iso2": "PL",
+   "operator": "Polish Academy of Sciences",
+   "ownership": "research_institute",
+   "status": "in_service",
+   "location": {
+    "lat": 77.0,
+    "lon": 15.55,
+    "place": "Isbjørnhamna, Hornsund, Svalbard, Norway",
+    "role": "site",
+    "precision": "site",
+    "precision_m": 2000,
+    "arctic_band": "arctic"
+   },
+   "facts": [
+    {
+     "k": "operating_since",
+     "v": "A Polish research station at Isbjørnhamna in Hornsund fjord, operated since 1957.",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "publisher": "Wikipedia",
+     "title": "Polish Polar Station, Hornsund",
+     "url": "https://en.wikipedia.org/wiki/Polish_Polar_Station,_Hornsund",
+     "retrieved": "2026-12-19",
+     "kind": "encyclopedia",
+     "license": "CC BY-SA 4.0"
+    }
+   ],
+   "tags": [
+    "svalbard",
+    "research",
+    "hornsund",
+    "pl"
+   ],
+   "name_local": "Polska Stacja Polarna Hornsund",
+   "note": "Hosted in Norway; the ISO2 code is the operating country. Coordinate is the Wikipedia station value."
+  },
+  {
+   "id": "ARC-PA-AARI",
+   "kind": "research_station",
+   "name": "Arctic and Antarctic Research Institute",
+   "country": "Russia",
+   "iso2": "RU",
+   "operator": "Federal Service for Hydrometeorology and Environmental Monitoring (Roshydromet)",
+   "ownership": "state",
+   "status": "in_service",
+   "location": {
+    "lat": 59.946528,
+    "lon": 30.233333,
+    "place": "Saint Petersburg, Russia",
+    "role": "operator_hq",
+    "precision": "site",
+    "precision_m": 200,
+    "arctic_band": "gateway"
+   },
+   "facts": [
+    {
+     "k": "role",
+     "v": "One of Russia's principal Arctic research institutes, under Roshydromet.",
+     "grade": "A",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "expeditions",
+     "v": "Has organised more than 1,000 Arctic expeditions, including dozens of North Pole drifting stations.",
+     "grade": "A",
+     "src": [
+      0
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "publisher": "Arctic and Antarctic Research Institute",
+     "title": "AARI",
+     "url": "https://www.aari.ru/en/",
+     "retrieved": "2026-12-19",
+     "kind": "primary"
+    }
+   ],
+   "tags": [
+    "research",
+    "institute",
+    "ice",
+    "ru"
+   ],
+   "name_local": "Арктический и антарктический научно-исследовательский институт",
+   "note": "An institute headquarters south of the Arctic Circle, marked as a gateway node: it manages Arctic stations rather than sitting inside them."
+  },
+  {
+   "id": "ARC-PA-CAPE-BARANOV",
+   "kind": "research_station",
+   "name": "Cape Baranov Ice Base",
+   "country": "Russia",
+   "iso2": "RU",
+   "operator": "Arctic and Antarctic Research Institute (AARI)",
+   "ownership": "state",
+   "status": "in_service",
+   "location": {
+    "lat": 79.28,
+    "lon": 101.62,
+    "place": "Bolshevik Island, Severnaya Zemlya, Russia",
+    "role": "site",
+    "precision": "site",
+    "precision_m": 1000,
+    "arctic_band": "arctic"
+   },
+   "facts": [
+    {
+     "k": "history",
+     "v": "Opened in 1986, abandoned in 1996 and reopened in 2013.",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "staffing",
+     "v": "A year-round station with about 20 people at a time.",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "position",
+     "v": "On Bolshevik Island in the Severnaya Zemlya archipelago.",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "publisher": "MDPI Land",
+     "title": "Remote sensing of the Russian Arctic station network at Cape Baranov",
+     "url": "https://www.mdpi.com/2073-445X/12/3/530",
+     "retrieved": "2026-12-19",
+     "kind": "report"
+    }
+   ],
+   "tags": [
+    "research",
+    "ice-base",
+    "severnaya-zemlya",
+    "ru"
+   ],
+   "name_local": "Ледовая база мыса Баранова"
+  },
+  {
+   "id": "ARC-PA-CHOKURDAKH",
+   "kind": "research_station",
+   "name": "Chokurdakh Tundra Station",
+   "country": "Russia",
+   "iso2": "RU",
+   "operator": "INTERACT network member",
+   "ownership": "research_institute",
+   "status": "in_service",
+   "location": {
+    "lat": 70.618864,
+    "lon": 147.90095,
+    "place": "Chokurdakh, Indigirka River, Sakha Republic, Russia",
+    "role": "site",
+    "precision": "locality",
+    "precision_m": 1500,
+    "arctic_band": "arctic"
+   },
+   "facts": [
+    {
+     "k": "network",
+     "v": "Listed as an INTERACT Arctic research station.",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "setting",
+     "v": "Tundra field research near Chokurdakh on the Indigirka River, Sakha Republic.",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "publisher": "INTERACT",
+     "title": "INTERACT Station Catalogue",
+     "url": "https://epic.awi.de/32087/1/INTERACT_Station_Catalogue.pdf",
+     "retrieved": "2026-12-19",
+     "kind": "report"
+    }
+   ],
+   "tags": [
+    "research",
+    "tundra",
+    "interact",
+    "ru"
+   ],
+   "name_local": "Чокурдах",
+   "note": "Pinned at the Chokurdakh settlement; the tundra station is a field site in the surrounding Indigirka lowland."
+  },
+  {
+   "id": "ARC-PA-SAMOYLOV",
+   "kind": "research_station",
+   "name": "Samoylov Research Station",
+   "country": "Russia",
+   "iso2": "RU",
+   "operator": "Trofimuk Institute of Petroleum Geology and Geophysics (SB RAS) with AWI coordination",
+   "ownership": "research_institute",
+   "status": "in_service",
+   "location": {
+    "lat": 72.3667,
+    "lon": 126.4833,
+    "place": "Samoylov Island, Lena River Delta, Sakha Republic, Russia",
+    "role": "site",
+    "precision": "site",
+    "precision_m": 200,
+    "arctic_band": "arctic"
+   },
+   "facts": [
+    {
+     "k": "position",
+     "v": "Southern coast of Samoylov Island, southern Lena River Delta, near Tiksi (72°22' N, 126°29' E).",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "ownership",
+     "v": "The station is owned and run by the Trofimuk Institute, SB RAS.",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "cooperation",
+     "v": "International work at the station has been coordinated with the Alfred Wegener Institute; the German-Russian programme was frozen after 2022.",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "publisher": "Alfred Wegener Institute",
+     "title": "Research Station Samoylov Island",
+     "url": "https://www.awi.de/",
+     "retrieved": "2026-12-19",
+     "kind": "primary"
+    }
+   ],
+   "tags": [
+    "research",
+    "permafrost",
+    "lena-delta",
+    "ru",
+    "de"
+   ],
+   "name_local": "Исследовательская станция остров Самойлов"
+  },
+  {
+   "id": "ARC-PA-SEVERNY-POLYUS",
+   "kind": "research_station",
+   "name": "Severny Polyus drifting platform",
+   "country": "Russia",
+   "iso2": "RU",
+   "operator": "Arctic and Antarctic Research Institute (AARI)",
+   "ownership": "state",
+   "status": "seasonal",
+   "location": {
+    "lat": 69.043463,
+    "lon": 33.073306,
+    "place": "Homeport: Murmansk; drift position varies",
+    "role": "homeport",
+    "precision": "port",
+    "precision_m": 5000,
+    "arctic_band": "arctic"
+   },
+   "facts": [
+    {
+     "k": "platform",
+     "v": "The first ice-resistant, self-propelled research platform, with up to 15 laboratories.",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "endurance",
+     "v": "Designed to drift for up to two years, replacing the ice-floe stations that became unsafe as ice thinned.",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "drift",
+     "v": "North Pole-41 began on 2 October 2022 at 82°37' N 155°31' E and completed after 19 months; North Pole-42 was planned for late summer 2024.",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "publisher": "Polar Journal",
+     "title": "Research platform Severny Polyus on test run",
+     "url": "https://polarjournal.net/research-platform-severny-polyus-on-test-run",
+     "retrieved": "2026-12-19",
+     "kind": "press"
+    }
+   ],
+   "tags": [
+    "research",
+    "drift",
+    "ice",
+    "ru"
+   ],
+   "name_local": "Северный полюс",
+   "note": "A mobile drifting platform: this pin is the AARI/Murmansk homeport, not a live position. The register keeps no fabricated fix."
+  },
+  {
+   "id": "ARC-PA-ABISKO",
+   "kind": "research_station",
+   "name": "Abisko Scientific Research Station",
+   "country": "Sweden",
+   "iso2": "SE",
+   "operator": "Swedish Polar Research Secretariat",
+   "ownership": "state",
+   "status": "in_service",
+   "location": {
+    "lat": 68.354565,
+    "lon": 18.815692,
+    "place": "Abisko, Kiruna Municipality, Norrbotten, Sweden",
+    "role": "site",
+    "precision": "site",
+    "precision_m": 150,
+    "arctic_band": "arctic"
+   },
+   "facts": [
+    {
+     "k": "founded",
+     "v": "The scientific research station at Abisko was founded in 1913.",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "operator",
+     "v": "Operated by the Swedish Polar Research Secretariat.",
+     "grade": "A",
+     "src": [
+      0
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "publisher": "Wikipedia",
+     "title": "Abisko Scientific Research Station",
+     "url": "https://en.wikipedia.org/wiki/Abisko_Scientific_Research_Station",
+     "retrieved": "2026-12-19",
+     "kind": "encyclopedia",
+     "license": "CC BY-SA 4.0"
+    }
+   ],
+   "tags": [
+    "research",
+    "subarctic",
+    "se"
+   ],
+   "name_local": "Abisko vetenskapliga forskningsstation",
+   "note": "OSM object for the station."
+  },
+  {
+   "id": "ARC-PA-TARFALA",
+   "kind": "research_station",
+   "name": "Tarfala Research Station",
+   "country": "Sweden",
+   "iso2": "SE",
+   "operator": "Stockholm University",
+   "ownership": "university",
+   "status": "in_service",
+   "location": {
+    "lat": 67.911111,
+    "lon": 18.611111,
+    "place": "Tarfala Valley, Kebnekaise, Sweden",
+    "role": "site",
+    "precision": "site",
+    "precision_m": 500,
+    "arctic_band": "arctic"
+   },
+   "facts": [
+    {
+     "k": "operator",
+     "v": "Run by Stockholm University, in the Kebnekaise massif.",
+     "grade": "A",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "history",
+     "v": "Scientific activity began in the 1940s; the station building was inaugurated in 1961.",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "elevation_m",
+     "v": "1,135 m above sea level.",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "publisher": "Wikipedia",
+     "title": "Tarfala research station",
+     "url": "https://en.wikipedia.org/wiki/Tarfala_research_station",
+     "retrieved": "2026-12-19",
+     "kind": "encyclopedia",
+     "license": "CC BY-SA 4.0"
+    }
+   ],
+   "tags": [
+    "research",
+    "glaciology",
+    "se"
+   ],
+   "name_local": "Tarfala forskningsstation",
+   "station": {
+    "elevation_m": 1135
+   }
+  },
+  {
+   "id": "ARC-PA-BASC",
+   "kind": "research_station",
+   "name": "Barrow Arctic Research Center",
+   "country": "United States",
+   "iso2": "US",
+   "operator": "UIC Science (Ukpeaġvik Iñupiat Corporation)",
+   "ownership": "community_corporation",
+   "status": "in_service",
+   "location": {
+    "lat": 71.2906,
+    "lon": -156.7887,
+    "place": "Utqiaġvik, Alaska, USA",
+    "role": "site",
+    "precision": "locality",
+    "precision_m": 1500,
+    "arctic_band": "arctic"
+   },
+   "facts": [
+    {
+     "k": "support",
+     "v": "The BASC/BARC complex supports fieldwork on the North Slope and Beaufort Sea coast.",
+     "grade": "A",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "capacity",
+     "v": "Year-round research support, with capacity for up to 50 people.",
+     "grade": "A",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "local_control",
+     "v": "Operated by UIC Science, a subsidiary of the Ukpeaġvik Iñupiat Corporation, the village corporation of Utqiaġvik.",
+     "grade": "A",
+     "src": [
+      0
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "publisher": "Ukpeaġvik Iñupiat Corporation",
+     "title": "UIC Science / Barrow Arctic Research Center",
+     "url": "https://www.uicscience.com/",
+     "retrieved": "2026-12-19",
+     "kind": "primary"
+    }
+   ],
+   "tags": [
+    "research",
+    "alaska",
+    "iñupiat",
+    "us"
+   ],
+   "name_local": "Barrow Arctic Science Center",
+   "note": "Pinned at Utqiaġvik; the building itself is not separately mapped in the public dataset used here."
+  },
+  {
+   "id": "ARC-PA-NOAA-BARROW",
+   "kind": "research_station",
+   "name": "NOAA Barrow Observatory",
+   "country": "United States",
+   "iso2": "US",
+   "operator": "NOAA Global Monitoring Laboratory",
+   "ownership": "state",
+   "status": "in_service",
+   "location": {
+    "lat": 71.323,
+    "lon": -156.6114,
+    "place": "Point Barrow, Alaska, USA",
+    "role": "site",
+    "precision": "site",
+    "precision_m": 50,
+    "arctic_band": "arctic"
+   },
+   "facts": [
+    {
+     "k": "established",
+     "v": "Established in 1973.",
+     "grade": "A",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "place",
+     "v": "About 8 km north-east of Utqiaġvik, at 11 m elevation.",
+     "grade": "A",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "staffing",
+     "v": "Staffed by two people.",
+     "grade": "A",
+     "src": [
+      0
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "publisher": "NOAA Global Monitoring Laboratory",
+     "title": "Barrow Observatory",
+     "url": "https://gml.noaa.gov/obop/brw/",
+     "retrieved": "2026-12-19",
+     "kind": "primary"
+    }
+   ],
+   "tags": [
+    "research",
+    "atmosphere",
+    "observatory",
+    "alaska",
+    "us"
+   ],
+   "station": {
+    "elevation_m": 11
+   }
+  },
+  {
+   "id": "ARC-PA-TOOLIK",
+   "kind": "research_station",
+   "name": "Toolik Field Station",
+   "country": "United States",
+   "iso2": "US",
+   "operator": "University of Alaska Fairbanks, Institute of Arctic Biology",
+   "ownership": "university",
+   "status": "in_service",
+   "location": {
+    "lat": 68.62765,
+    "lon": -149.594271,
+    "place": "Toolik Lake, North Slope Borough, Alaska, USA",
+    "role": "site",
+    "precision": "site",
+    "precision_m": 100,
+    "arctic_band": "arctic"
+   },
+   "facts": [
+    {
+     "k": "operator",
+     "v": "Operated by the University of Alaska Fairbanks Institute of Arctic Biology.",
+     "grade": "A",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "established",
+     "v": "Established in 1975; the station marked its 50th year in 2025.",
+     "grade": "A",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "monitoring",
+     "v": "A Long-Term Ecological Monitoring site on Arctic tundra.",
+     "grade": "B",
+     "src": [
+      1
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "publisher": "University of Alaska Fairbanks",
+     "title": "Toolik Field Station",
+     "url": "https://toolik.uaf.edu/",
+     "retrieved": "2026-12-19",
+     "kind": "primary"
+    },
+    {
+     "publisher": "Wikipedia",
+     "title": "Toolik Lake",
+     "url": "https://en.wikipedia.org/wiki/Toolik_Lake",
+     "retrieved": "2026-12-19",
+     "kind": "encyclopedia",
+     "license": "CC BY-SA 4.0"
+    }
+   ],
+   "tags": [
+    "research",
+    "tundra",
+    "long-term",
+    "us"
+   ],
+   "note": "OSM object for Toolik Field Station."
+  },
+  {
+   "id": "ARC-PA-POLARSTERN",
+   "kind": "research_vessel",
+   "name": "R/V Polarstern",
+   "country": "Germany",
+   "iso2": "DE",
+   "operator": "Alfred Wegener Institute (AWI)",
+   "ownership": "research_institute",
+   "status": "in_service",
+   "location": {
+    "lat": 53.550539,
+    "lon": 8.585195,
+    "place": "Bremerhaven, Germany",
+    "role": "homeport",
+    "precision": "port",
+    "precision_m": 5000,
+    "arctic_band": "gateway"
+   },
+   "facts": [
+    {
+     "k": "role",
+     "v": "Germany's polar research icebreaker, operated by the Alfred Wegener Institute.",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "built",
+     "v": "Commissioned in 1982.",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "homeport",
+     "v": "Bremerhaven.",
+     "grade": "B",
+     "src": [
+      0,
+      1
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "publisher": "Wikipedia",
+     "title": "RV Polarstern",
+     "url": "https://en.wikipedia.org/wiki/RV_Polarstern",
+     "retrieved": "2026-12-19",
+     "kind": "encyclopedia",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "publisher": "OpenStreetMap contributors",
+     "title": "Bremerhaven",
+     "url": "https://www.openstreetmap.org/relation/62658",
+     "retrieved": "2026-12-19",
+     "kind": "map",
+     "license": "ODbL 1.0"
+    }
+   ],
+   "tags": [
+    "research",
+    "germany",
+    "icebreaker",
+    "vessel"
+   ],
+   "class": "Research icebreaker",
+   "commissioned": 1982,
+   "note": "Pinned at the Bremerhaven homeport, not at sea."
+  },
+  {
+   "id": "ARC-PA-SIKULIAQ",
+   "kind": "research_vessel",
+   "name": "R/V Sikuliaq",
+   "country": "United States",
+   "iso2": "US",
+   "operator": "University of Alaska Fairbanks for the US National Science Foundation",
+   "ownership": "university",
+   "status": "in_service",
+   "location": {
+    "lat": 60.101395,
+    "lon": -149.440428,
+    "place": "Seward, Alaska, USA",
+    "role": "homeport",
+    "precision": "port",
+    "precision_m": 4000,
+    "arctic_band": "subarctic"
+   },
+   "facts": [
+    {
+     "k": "owner",
+     "v": "Owned by the US National Science Foundation and operated by the University of Alaska Fairbanks.",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "built",
+     "v": "Commissioned in 2014.",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "homeport",
+     "v": "Seward, Alaska.",
+     "grade": "B",
+     "src": [
+      0,
+      1
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "publisher": "Wikipedia",
+     "title": "RV Sikuliaq",
+     "url": "https://en.wikipedia.org/wiki/RV_Sikuliaq",
+     "retrieved": "2026-12-19",
+     "kind": "encyclopedia",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "publisher": "OpenStreetMap contributors",
+     "title": "Seward, Alaska",
+     "url": "https://www.openstreetmap.org/relation/16770731",
+     "retrieved": "2026-12-19",
+     "kind": "map",
+     "license": "ODbL 1.0"
+    }
+   ],
+   "tags": [
+    "research",
+    "usa",
+    "ice-capable",
+    "vessel"
+   ],
+   "class": "Global-class research vessel",
+   "commissioned": 2014,
+   "note": "Pinned at the Seward homeport, not at sea."
+  },
+  {
+   "id": "ARC-PA-SVALSAT",
+   "kind": "satellite_ground_station",
+   "name": "Svalbard Satellite Station",
+   "country": "Norway",
+   "iso2": "NO",
+   "operator": "Space Norway / KSAT",
+   "ownership": "state_enterprise",
+   "status": "in_service",
+   "location": {
+    "lat": 78.22821,
+    "lon": 15.399642,
+    "place": "Platåberget, Longyearbyen, Svalbard, Norway",
+    "role": "site",
+    "precision": "site",
+    "precision_m": 100,
+    "arctic_band": "arctic"
+   },
+   "facts": [
+    {
+     "k": "opened",
+     "v": "Opened in 1997.",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "operator",
+     "v": "Operated by Kongsberg Satellite Services (KSAT).",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "capacity",
+     "v": "Had 100 antennas by 2021.",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "geometry",
+     "v": "Together with TrollSat, the only ground station able to see every polar-orbit revolution.",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "publisher": "Wikipedia",
+     "title": "Svalbard Satellite Station",
+     "url": "https://en.wikipedia.org/wiki/Svalbard_Satellite_Station",
+     "retrieved": "2026-12-19",
+     "kind": "encyclopedia",
+     "license": "CC BY-SA 4.0"
+    }
+   ],
+   "tags": [
+    "space",
+    "ground-station",
+    "svalbard",
+    "norway"
+   ],
+   "name_local": "Svalbard satelittstasjon (SvalSat)"
+  },
+  {
+   "id": "ARC-PA-TSS",
+   "kind": "satellite_ground_station",
+   "name": "Tromsø Satellite Station",
+   "country": "Norway",
+   "iso2": "NO",
+   "operator": "Space Norway / KSAT",
+   "ownership": "state_enterprise",
+   "status": "in_service",
+   "location": {
+    "lat": 69.662238,
+    "lon": 18.941428,
+    "place": "Tromsø, Norway",
+    "role": "site",
+    "precision": "site",
+    "precision_m": 100,
+    "arctic_band": "arctic"
+   },
+   "facts": [
+    {
+     "k": "established",
+     "v": "Established in 1967.",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "operator",
+     "v": "Operated by Kongsberg Satellite Services (KSAT).",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "capacity",
+     "v": "Serves about 30 satellites and is the backbone for SvalSat and TrollSat.",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "publisher": "Wikipedia",
+     "title": "Tromsø Satellite Station",
+     "url": "https://en.wikipedia.org/wiki/Tromsø_Satellite_Station",
+     "retrieved": "2026-12-19",
+     "kind": "encyclopedia",
+     "license": "CC BY-SA 4.0"
+    }
+   ],
+   "tags": [
+    "space",
+    "ground-station",
+    "tromso",
+    "norway"
+   ],
+   "name_local": "Tromsø satellittstasjon"
+  },
+  {
+   "id": "ARC-PA-ANDOYA-SPACEPORT",
+   "kind": "spaceport",
+   "name": "Andøya Spaceport",
+   "country": "Norway",
+   "iso2": "NO",
+   "operator": "Andøya Space",
+   "ownership": "state_enterprise",
+   "status": "in_service",
+   "location": {
+    "lat": 69.108391,
+    "lon": 15.58937,
+    "place": "Andøya, Nordland, Norway",
+    "role": "site",
+    "precision": "site",
+    "precision_m": 200,
+    "arctic_band": "arctic"
+   },
+   "facts": [
+    {
+     "k": "milestone",
+     "v": "First successful orbital launch from Northern Europe: Isar Aerospace's Spectrum, September 2026.",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "operator",
+     "v": "Operated by Andøya Space.",
+     "grade": "B",
+     "src": [
+      0
+     ]
+    },
+    {
+     "k": "coordinate",
+     "v": "OSM Pad A, way 1372369263.",
+     "grade": "B",
+     "src": [
+      1
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "publisher": "Wikipedia",
+     "title": "Andøya Spaceport",
+     "url": "https://en.wikipedia.org/wiki/Andøya_Spaceport",
+     "retrieved": "2026-12-19",
+     "kind": "encyclopedia",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "publisher": "OpenStreetMap contributors",
+     "title": "Andøya Spaceport Pad A",
+     "url": "https://www.openstreetmap.org/way/1372369263",
+     "retrieved": "2026-12-19",
+     "kind": "map",
+     "license": "ODbL 1.0"
+    }
+   ],
+   "tags": [
+    "space",
+    "launch-site",
+    "norway"
+   ],
+   "name_local": "Andøya Spaceport"
+  }
+ ]
+}

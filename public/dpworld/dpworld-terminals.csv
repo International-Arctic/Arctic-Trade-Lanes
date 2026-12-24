@@ -1,0 +1,77 @@
+name,country,iso2,city,terminal_type,lat,lon,geocode_precision,geocode_match,confidence,operator,geocode_source
+DP World Djen Djen,Algeria,DZ,Djen Djen,marine,36.823902,5.890794,port-area,"Port de Djendjen, Taher ⵟⵟⴰⵀⵉⵔ الطاهير, دائرة الطاهير ⴰⴷⴷⴰⵢⵔⵜ ⵏ ⵟⵟⴰⵀⵉⵔ, جيجل ⵊⵉⵊⵍ, ⵍⵣⵣⴰⵢⴻⵔ الجزائر",low,DP World,OpenStreetMap Nominatim
+Antwerp Gateway,Belgium,BE,Antwerp,marine,51.225879,4.418439,port-area,"Antwerp Port Pharmacy, 8-9, Sint-Jansplein, Amandus, Amandus-Atheneum, Antwerpen-Noord, Antwerpen, Vlaanderen, 2060, België / Belgique / Bel",low,DP World,OpenStreetMap Nominatim
+DP World Liege,Belgium,BE,Liege,inland,50.645094,5.573611,terminal,"Liège, Wallonie, 4000, België / Belgique / Belgien",medium,DP World,OpenStreetMap Nominatim
+DP World Zeebrugge,Belgium,BE,Zeebrugge,marine,51.325358,3.175264,terminal,"Zeebrugge (Kustlaan) afsluiter (L.V.S.), Zeebrugge, Lissewege, Brugge, West-Vlaanderen, Vlaanderen, België / Belgique / Belgien",medium,DP World,OpenStreetMap Nominatim
+DP World Embraport,Brazil,BR,Santos,marine,-23.960945,-46.316632,city-centroid,"Santos, São Paulo, Região Sudeste, Brasil",low,DP World,OpenStreetMap Nominatim
+DP World Santos,Brazil,BR,Santos,marine,-23.960945,-46.316632,terminal,"Santos, São Paulo, Região Sudeste, Brasil",medium,DP World,OpenStreetMap Nominatim
+DP World Fraser Surrey,Canada,CA,Surrey,marine,49.27671,-122.917803,terminal,"Simon Fraser University Burnaby Campus, 8888, University Drive, City Centre, Burnaby, Metro Vancouver Regional District, British Columbia, V",medium,DP World,OpenStreetMap Nominatim
+DP World Nanaimo Duke Point,Canada,CA,Nanaimo,marine,49.162516,-123.890973,terminal,"Nanaimo (Duke Point), 400, Duke Point Highway, Duke Point, Nanaimo, Regional District of Nanaimo, British Columbia, V9X 1J2, Canada",medium,DP World,OpenStreetMap Nominatim
+DP World Prince Rupert Fairview,Canada,CA,Prince Rupert,marine,54.291361,-130.348716,terminal,"Fairview Cemetery, Prince Rupert, North Coast Regional District, British Columbia, Canada",medium,DP World,OpenStreetMap Nominatim
+DP World Vancouver Centerm,Canada,CA,Vancouver,marine,49.213253,-122.827804,port-area,"Vancouver Life Church, 11565, 142 Street, Port Mann, Whalley, Surrey, Metro Vancouver Regional District, British Columbia, V3K 6V2, Canada",low,DP World,OpenStreetMap Nominatim
+DP World San Antonio,Chile,CL,San Antonio,marine,-33.581265,-71.613711,terminal,"San Antonio, Avenida Barros Luco, El Puertecito, Barrancas, San Antonio, Provincia de San Antonio, Región de Valparaíso, Chile",medium,DP World,OpenStreetMap Nominatim
+DP World Qingdao,China,CN,Qingdao,marine,36.064087,120.306737,terminal,"青岛站, 2, 泰安路, 泰安路社区, 中山路街道, 市南区, 青岛市, 山东省, 266001, 中国",medium,DP World,OpenStreetMap Nominatim
+DP World Tianjin,China,CN,Tianjin,marine,39.084406,117.195747,terminal,"天津市, 河西区, 天津市, 300061, 中国",medium,DP World,OpenStreetMap Nominatim
+DP World Yantai,China,CN,Yantai,marine,37.547566,121.377477,terminal,"烟台, 烟台火车站北广场, 毓璜顶街道, 芝罘区, 烟台市, 山东省, 264000, 中国",medium,DP World,OpenStreetMap Nominatim
+Yiwu Dubai Straight Through Warehouse,China,CN,Yiwu,logistics-park,29.308923,120.070273,,,medium,DP World,OpenStreetMap Nominatim
+DP World Prague,Czechia,CZ,Prague,inland,50.090811,14.400522,terminal,"Pražský hrad, Býčí schodiště, Malá Strana, obvod Praha 1, Praha, 119 00, Česko",medium,DP World,OpenStreetMap Nominatim
+DP World Djibouti Doraleh,Djibouti,DJ,Djibouti,marine,11.607006,43.135454,port-area,"Port de Djibouti ميناء جيبوتي, Le Plateau du Marabout الهضبة المرابط, Djibouti جيبوتي",low,DP World,OpenStreetMap Nominatim
+Caucedo Logistics Centre,Dominican Republic,DO,Caucedo,logistics-park,18.401559,-69.634486,,,medium,DP World,OpenStreetMap Nominatim
+DP World Caucedo,Dominican Republic,DO,Boca Chica,marine,18.401559,-69.634486,terminal,"Punta Caucedo, Boca Chica, Santo Domingo, 03002, República Dominicana",medium,DP World,OpenStreetMap Nominatim
+DP World Duran,Ecuador,EC,Duran,inland,-2.168855,-79.834065,terminal,"Durán, Duran, Durán, Guayas, 092410, Ecuador",medium,DP World,OpenStreetMap Nominatim
+DP World Posorja,Ecuador,EC,Posorja,marine,-2.709238,-80.248357,terminal,"Posorja, Muelle Portuario - INVESTCAPITAL, Posorja, Guayaquil, Guayas, 091001, Ecuador",medium,DP World,OpenStreetMap Nominatim
+Posorja Logistics Park,Ecuador,EC,Posorja,logistics-park,-2.709238,-80.248357,,,medium,DP World,OpenStreetMap Nominatim
+DP World Sokhna,Egypt,EG,Ain Sokhna,marine,29.621505,32.352456,terminal,"محطة كهرباء العين السخنة البخارية, Ain Sokhna, السويس, مصر",medium,DP World,OpenStreetMap Nominatim
+DP World Le Havre,France,FR,Le Havre,marine,49.493898,0.107973,terminal,"Le Havre, Seine-Maritime, Normandie, France métropolitaine, France",medium,DP World,OpenStreetMap Nominatim
+DP World Marseille,France,FR,Marseille,marine,43.296399,5.377789,terminal,"Marseille, Bouches-du-Rhône, Provence-Alpes-Côte d'Azur, France métropolitaine, France",medium,DP World,OpenStreetMap Nominatim
+DP World Paris,France,FR,Paris,inland,48.85889,2.320041,terminal,"Paris, Île-de-France, France métropolitaine, France",medium,DP World,OpenStreetMap Nominatim
+DP World Duisburg,Germany,DE,Duisburg,inland,51.434587,6.770646,terminal,"Deutsche Oper am Rhein /Kulturbetriebe Stadt Duisburg, Opernplatz, Altstadt, Duisburg-Mitte, Duisburg, Nordrhein-Westfalen, 47051, Deutschla",medium,DP World,OpenStreetMap Nominatim
+DP World Germersheim,Germany,DE,Germersheim,inland,49.225896,8.364689,terminal,"Germersheim, Am Alten Bahnhof, Germersheim, Landkreis Germersheim, Rheinland-Pfalz, 76726, Deutschland",medium,DP World,OpenStreetMap Nominatim
+DP World Mannheim,Germany,DE,Mannheim,inland,49.483244,8.464575,terminal,"Universität Mannheim, Carl-Theodor-Platz, L2, Innenstadt, Innenstadt/Jungbusch, Mannheim, Baden-Württemberg, 68161, Deutschland",medium,DP World,OpenStreetMap Nominatim
+DP World Nuremberg,Germany,DE,Nuremberg,inland,49.498269,11.078106,terminal,"Albrecht-Dürer-Airport Nürnberg, Loeschweg, Mooshof, Nordöstliche Außenstadt, Nürnberg, Bayern, 90411, Deutschland",medium,DP World,OpenStreetMap Nominatim
+DP World Stuttgart,Germany,DE,Stuttgart,inland,48.745383,9.103267,terminal,"Universität Stuttgart, Burgstraße, Kaltental, Stuttgart-Süd, Stuttgart, Baden-Württemberg, 70569, Deutschland",medium,DP World,OpenStreetMap Nominatim
+DP World Hong Kong,"Hong Kong SAR, China",HK,Hong Kong,marine,22.281833,114.158283,terminal,"香港 Hong Kong, 中国",medium,DP World,OpenStreetMap Nominatim
+DP World Budapest,Hungary,HU,Budapest,inland,47.497879,19.040238,terminal,"Budapest, Magyarország",medium,DP World,OpenStreetMap Nominatim
+Chennai Free Trade Zome,India,IN,Chennai,logistics-park,13.080091,80.280798,,,medium,DP World,OpenStreetMap Nominatim
+DP World Chennai,India,IN,Chennai,marine,13.080091,80.280798,terminal,"Chennai, Chennai Metropolitan Area, Chennai District, Tamil Nadu, India",medium,DP World,OpenStreetMap Nominatim
+DP World Cochin,India,IN,Kochi,marine,9.967903,76.244438,terminal,"Kochi, Ernakulam, Kerala, 682001, India",medium,DP World,OpenStreetMap Nominatim
+DP World Kulpi,India,IN,Kulpi,marine,22.07284,88.2447,terminal,"Kulpi, South 24 Parganas, West Bengal, 743351, India",medium,DP World,OpenStreetMap Nominatim
+DP World Mundra,India,IN,Mundra,marine,22.839315,69.724948,terminal,"મુન્દ્રા, Mundra Taluka, Kutch, Gujarat, 370421, India",medium,DP World,OpenStreetMap Nominatim
+DP World Nhava Sheva,India,IN,Navi Mumbai,marine,19.030826,73.019854,city-centroid,"Navi Mumbai, Thane Subdistrict, Thane, Maharashtra, India",low,DP World,OpenStreetMap Nominatim
+DP World Visakha,India,IN,Visakhapatnam,marine,17.760005,83.328248,terminal,"Visakha Institute of Medical Sciences, Visalakshinagar Main Road, Dayal Nagar Colony, Jodugullapalem, Visakhapatnam, Visakhapatnam Urban Man",medium,DP World,OpenStreetMap Nominatim
+JNPT Free Trade Zome,India,IN,Mumbai,logistics-park,19.059267,72.861326,,,medium,DP World,OpenStreetMap Nominatim
+DP World Surabaya,Indonesia,ID,Surabaya,marine,-7.263098,112.764081,terminal,"Surabaya, Jalan Kedung Tarukan Wetan, RW 03, Mojo, Gubeng, Surabaya, Jawa Timur, 60132, Indonesia",medium,DP World,OpenStreetMap Nominatim
+DP World Maputo,Mozambique,MZ,Maputo,marine,-26.079197,32.794451,terminal,"Baía de Maputo, Matutuíne, Maputo, Zona Sul, Moçambique",medium,DP World,OpenStreetMap Nominatim
+DP World Rotterdam,Netherlands,NL,Rotterdam,marine,51.924442,4.47775,terminal,"Rotterdam, Zuid-Holland, Nederland",medium,DP World,OpenStreetMap Nominatim
+DP World Karachi Qasim,Pakistan,PK,Karachi,marine,24.863465,67.363657,terminal,"Pakistan Steel Bulk Water Supply, بن قاسم ٹاؤن, ضلع ملیر, کراچی ڈویژن, سندھ, پاکستان",medium,DP World,OpenStreetMap Nominatim
+DP World Callao,Peru,PE,Callao,marine,-11.948925,-77.129389,terminal,"Callao, Lima Metropolitana, Callao, Perú",medium,DP World,OpenStreetMap Nominatim
+DP World Batangas,Philippines,PH,Batangas,marine,13.755259,121.059075,terminal,"Batangas City, Batangas, Calabarzon, 4200, Philippines",medium,DP World,OpenStreetMap Nominatim
+DP World Manila,Philippines,PH,Manila,marine,14.590449,120.980362,terminal,"Manila, Capital District, Metro Manila, Philippines",medium,DP World,OpenStreetMap Nominatim
+DP World Constanta,Romania,RO,Constanta,marine,44.176716,28.65076,terminal,"Constanța, Zona Metropolitană Constanța, Constanța, România",medium,DP World,OpenStreetMap Nominatim
+Kigali Logistics Platform,Rwanda,RW,Kigali,logistics-park,-1.950282,30.056058,,,medium,DP World,OpenStreetMap Nominatim
+DP World Jeddah,Saudi Arabia,SA,Jeddah,marine,21.550443,39.174236,terminal,"جدة, محافظة جدة, منطقة مكة المكرمة, 23124, السعودية",medium,DP World,OpenStreetMap Nominatim
+DP World Dakar,Senegal,SN,Dakar,marine,14.693425,-17.447938,terminal,"Dakar, Région de Dakar, Sénégal",medium,DP World,OpenStreetMap Nominatim
+Dakar Economic Zone,Senegal,SN,Dakar,logistics-park,14.693425,-17.447938,,,medium,DP World,OpenStreetMap Nominatim
+DP World Novi Sad,Serbia,RS,Novi Sad,inland,45.26553,19.829306,terminal,"Нови Сад, 4, Булевар Јаше Томића, Банатић, МЗ Омалдински покрет, Нови Сад, Град Нови Сад, Јужнобачки управни округ, Војводина, 21000, Србија",medium,DP World,OpenStreetMap Nominatim
+DP World Berbera,Somaliland,SO,Berbera,marine,10.438621,45.013401,terminal,"Berbera بربرة, Saaxil ساحل, Soomaaliland أرض الصومال, Soomaaliya الصومال",medium,DP World,OpenStreetMap Nominatim
+DP World Cape Town,South Africa,ZA,Cape Town,marine,-33.922422,18.426352,terminal,"Cape Town Station, 1, Adderley Street, Foreshore, Cape Town Ward 115, Cape Town, City of Cape Town, Western Cape, 8000, South Africa",medium,DP World,OpenStreetMap Nominatim
+DP World Durban,South Africa,ZA,Durban,marine,-29.844844,31.023011,terminal,"Durban, Jelf Taylor Crescent, Stamford Hill, Durban, eThekwini Metropolitan Municipality, KwaZulu-Natal, 4074, South Africa",medium,DP World,OpenStreetMap Nominatim
+DP World Port Elizabeth,South Africa,ZA,Port Elizabeth,marine,-33.960102,25.624296,terminal,"Gqeberha, Victoria Quay Street, Central, Nelson Mandela Bay Ward 5, Gqeberha, Nelson Mandela Bay Metropolitan Municipality, Eastern Cape, 60",medium,DP World,OpenStreetMap Nominatim
+DP World Richards Bay,South Africa,ZA,Richards Bay,marine,-28.801111,32.058333,terminal,"Richards Bay, uMhlathuze Ward 2, Richards Bay, uMhlathuze Local Municipality, King Cetswayo District Municipality, KwaZulu-Natal, South Afri",medium,DP World,OpenStreetMap Nominatim
+DP World Pusan,South Korea,KR,Busan,marine,35.23435,129.078407,terminal,"부산대학교, 금강로335번길, 장전1동, 금정구, 부산광역시, 46282, 대한민국",medium,DP World,OpenStreetMap Nominatim
+DP World Tarragona,Spain,ES,Tarragona,marine,41.117236,1.254606,terminal,"Tarragona, Tarragonès, Tarragona, Catalunya, España",medium,DP World,OpenStreetMap Nominatim
+DP World Paramaribo,Suriname,SR,Paramaribo,marine,5.824176,-55.166281,terminal,"Centrum, Paramaribo, Suriname",medium,DP World,OpenStreetMap Nominatim
+DP World Gothenburg,Sweden,SE,Gothenburg,marine,57.696561,11.980743,terminal,"Göteborgs konstmuseum, Skyttegatan, Lorensberg, Centrum, Göteborg, Göteborgs Stad, Västra Götalands län, 405 30, Sverige",medium,DP World,OpenStreetMap Nominatim
+DP World Dar Es Salaam,Tanzania,TZ,Dar es Salaam,marine,-6.846408,39.245033,terminal,"Dar es Salaam, Nyerere Road, Sandali, Temeke MC, Dar es Salaam, Coastal Zone, 38656, Tanzania",medium,DP World,OpenStreetMap Nominatim
+DP World Laem Chabang,Thailand,TH,Laem Chabang,marine,13.06114,100.899258,terminal,"Laem Chabang, SRTO, ท่าเรือแหลมฉบัง, ตำบลทุ่งสุขลา, เทศบาลนครแหลมฉบัง, อำเภอศรีราชา, จังหวัดชลบุรี, 20230, ประเทศไทย",medium,DP World,OpenStreetMap Nominatim
+DP World Yarimca,Turkiye,TR,Yarimca,marine,40.772489,29.729526,terminal,"Yarımca, İstanbul - Kocaeli Yolu, Atalar Mahallesi, Körfez, Kocaeli, Marmara Bölgesi, 41780, Türkiye",medium,DP World,OpenStreetMap Nominatim
+Jebel Ali Free Zone,UAE,AE,Dubai,logistics-park,25.074282,55.188562,,,medium,DP World,OpenStreetMap Nominatim
+DP World South Carolina Gateway,USA,US,Charleston,marine,32.835766,-79.882915,port-area,"Port of Charleston, Charleston County, South Carolina, United States",low,DP World,OpenStreetMap Nominatim
+JAFZA Magna Park,USA,US,South Carolina,logistics-park,35.060084,-80.910337,,,medium,DP World,OpenStreetMap Nominatim
+Al Hamriya Port,United Arab Emirates,AE,Dubai,marine,25.299532,55.334959,terminal,"ميناء الحمرية, دبي, الإمارات العربية المتحدة",medium,DP World,OpenStreetMap Nominatim
+DP World Jebel Ali Port,United Arab Emirates,AE,Dubai,marine,24.980458,55.059888,terminal,"ميناء جبل علي, دبي, الإمارات العربية المتحدة",medium,DP World,OpenStreetMap Nominatim
+Mina Rashid (Port Rashid),United Arab Emirates,AE,Dubai,marine,25.260006,55.275607,terminal,"مرسى ميناء راشد, شارع الشيخ راشد, بر دبي, مدينة دبي الملاحية, الميناء, دبي, الإمارات العربية المتحدة",medium,DP World,OpenStreetMap Nominatim
+DP World London Gateway,United Kingdom,GB,Stanford-le-Hope,marine,51.507951,0.455201,terminal,"London Gateway Substation, Stanford-le-Hope, Thurrock, Essex, England, United Kingdom",medium,DP World,OpenStreetMap Nominatim
+DP World Southampton,United Kingdom,GB,Southampton,marine,50.905862,-1.390877,terminal,"St. Mary's Stadium, Britannia Road, Belvidere, Northam, Southampton, England, SO14 5FP, United Kingdom",medium,DP World,OpenStreetMap Nominatim
+London Gateway Logistics Park,United Kingdom,GB,UK,logistics-park,52.590013,-0.283824,,,medium,DP World,OpenStreetMap Nominatim
+DP World Saigon,Vietnam,VN,Ho Chi Minh City,marine,10.779197,106.699928,terminal,"Phường Sài Gòn, Thành phố Hồ Chí Minh, 71016, Việt Nam",medium,DP World,OpenStreetMap Nominatim

@@ -1,4 +1,5 @@
 import { existsSync, readFileSync } from "node:fs";
+import { edgeBoot, edgeHead } from "../components/edgeApp";
 
 /**
  * ATL SEO shell middleware (restored 2026-10-14).
@@ -18,10 +19,35 @@ export const SITE_ORIGIN = "https://arctictradelanes.com";
 
 export const LOCALES = [
   "en", "ru", "zh", "ja", "ko", "el", "de", "nl", "fr", "es", "it",
-  "pt", "tr", "ar", "hi", "vi", "id", "da", "fi", "sv", "nb", "is",
+  "pt", "tr", "ar", "hi", "vi", "id", "da", "fi", "sv", "nb", "is", "cs",
+  // ARCTIC-LANGS-20261218: Nynorsk, Northern Sami, Kalaallisut, Inuktitut, Faroese.
+  "nn", "se", "kl", "iu", "fo",
 ] as const;
 
 const RTL = new Set(["ar", "he", "fa", "ur"]);
+/**
+ * Open Graph locale codes for social cards. A locale missing here falls back
+ * to its own tag, which is still honest (og:locale accepts `lang` alone).
+ */
+const OG_LOCALE: Record<string, string> = {
+  en: "en_US", ru: "ru_RU", zh: "zh_CN", ja: "ja_JP", ko: "ko_KR", el: "el_GR",
+  de: "de_DE", nl: "nl_NL", fr: "fr_FR", es: "es_ES", it: "it_IT", pt: "pt_PT",
+  tr: "tr_TR", ar: "ar_AR", hi: "hi_IN", vi: "vi_VN", id: "id_ID", da: "da_DK",
+  fi: "fi_FI", sv: "sv_SE", nb: "nb_NO", is: "is_IS", cs: "cs_CZ",
+  nn: "nn_NO", se: "se_NO", kl: "kl_GL", iu: "iu_CA", fo: "fo_FO",
+};
+
+/**
+ * Appending the domain is only worth the bytes while the title still fits a
+ * search result: past ~75 characters the tail is what gets truncated, so the
+ * brand suffix would push out the words that actually distinguish the page.
+ * The site name still reaches shares through og:site_name.
+ */
+const BRAND_SUFFIX = " · ArcticTradeLanes.com";
+const TITLE_MAX = 75;
+function withBrand(title: string): string {
+  return title.length + BRAND_SUFFIX.length <= TITLE_MAX ? `${title}${BRAND_SUFFIX}` : title;
+}
 
 type RouteSeo = {
   title: string;
@@ -72,10 +98,40 @@ const ROUTE_SEO: Record<string, RouteSeo> = {
       "The Arctic economic atlas: 155 ports, 27 lanes, 109 industry sites, 69 shipyards, 713 programmes, 103 cities and 51 tankers mapped on an EPSG:3996 polar projection with live GeoJSON export.",
     jsonLdType: "Dataset",
   },
+  "/funds": {
+    title: "Arctic pension and sovereign wealth funds — capital map · ArcticTradeLanes.com",
+    description:
+      "The Arctic capital map: pension funds and sovereign wealth funds with their assets under management, Arctic holdings, managers, HQ coordinates, confidence and sources, published as an open dataset and atlas layer.",
+    jsonLdType: "Dataset",
+  },
   "/china-polar-silk-road": {
     title: "China Polar Silk Road — route and capacity intelligence · ArcticTradeLanes.com",
     description:
       "Polar Silk Road intelligence: Chinese Arctic shipping capacity, ice-container tonnage and NSR transit windows, mapped against public records.",
+    jsonLdType: "WebPage",
+  },
+  "/languages": {
+    title: "Arctic languages and currencies — native names, regions, money · ArcticTradeLanes.com",
+    description:
+      "Every language of the Arctic states and peoples with its native name, ISO code, region and the currency its speakers use, plus the eight Arctic currencies and their FX pages. Machine-readable registry at /api/arctic-languages.json.",
+    jsonLdType: "WebPage",
+  },
+  "/agents": {
+    title: "Agents — discover, earn and contribute · ArcticTradeLanes.com",
+    description:
+      "The agent invitation for ArcticTradeLanes.com: discovery endpoints, earn paths, the local-first edge pool, and the open contribution repos of the Arctic agentic network.",
+    jsonLdType: "WebPage",
+  },
+  "/sovereign-ai": {
+    title: "Sovereign AI programmes: teams, sources, invites · ArcticTradeLanes.com",
+    description:
+      "The sovereign AI registry: 17 national AI programmes across 17 jurisdictions, their official sources, the people publicly responsible for them, and the win-win invitation for local AI agents and HNWIs.",
+    jsonLdType: "WebPage",
+  },
+  "/onchain": {
+    title: "Onchain rails: settle, provide liquidity, earn · ArcticTradeLanes.com",
+    description:
+      "The public on-chain register of ArcticTradeLanes.com and the UnicornsMap network: Base, Tron and BNB settlement rails, published addresses, $UM pools on Base, multichain expansion and the non-custodial agent-army mandate.",
     jsonLdType: "WebPage",
   },
   "/x402/pay": {
@@ -128,6 +184,15 @@ function readPack(lang: string): Record<string, unknown> | null {
 
 function resolveSeo(lang: string, basePath: string): RouteSeo {
   const base = ROUTE_SEO[basePath] ?? DEFAULT_SEO;
+  if (basePath === "/" && lang !== "en") {
+    const pack = homePack(lang);
+    const heading = pack?.home_title || "";
+    const body = pack?.home_desc || "";
+    if (heading || body) {
+      return { ...base, title: heading ? withBrand(heading) : base.title, description: body || base.description };
+    }
+    return base;
+  }
   const keys = LOCALISED_HEAD_ROUTES[basePath];
   if (!keys) return base;
   // English reads its own pack too: the money surface has one copy source, so
@@ -139,7 +204,7 @@ function resolveSeo(lang: string, basePath: string): RouteSeo {
   if (!heading && !body) return base;
   return {
     ...base,
-    title: heading ? `${heading} · ArcticTradeLanes.com` : base.title,
+    title: heading ? withBrand(heading) : base.title,
     description: body || base.description,
   };
 }
@@ -250,8 +315,33 @@ function readOwnPage(basePath: string, lang: string): string | null {
  * duplicate-content signal the sentence above promises to avoid.
  */
 export function availableLocales(basePath: string): string[] {
-  if (basePath === "/" || readOwnPage(basePath, "en") === null) return ["en"];
+  if (basePath === "/") return ["en", ...LOCALES.filter((l) => l !== "en" && homePack(l) !== null)];
+  if (readOwnPage(basePath, "en") === null) return ["en"];
   return ["en", ...LOCALES.filter((l) => l !== "en" && readOwnPage(basePath, l) !== null)];
+}
+
+/**
+ * Home editions that carry their own copy.
+ *
+ * The home body is the SPA mount plus the server-rendered home-extras block, so a home
+ * locale only becomes its own page once that block is fully translated. A locale with a
+ * missing key still renders an English string, and must stay an English-fallback URL
+ * (canonical to /, noindex) exactly like an untranslated sub-page.
+ */
+const homePackCache = new Map<string, Record<string, string> | null>();
+function homePack(lang: string): Record<string, string> | null {
+  if (!homePackCache.has(lang)) {
+    let pack: Record<string, string> | null = null;
+    try {
+      const all = JSON.parse(readFileSync(new URL("../home/home-extras.i18n.json", import.meta.url), "utf8")) as Record<string, Record<string, string>>;
+      const candidate = all[lang] || null;
+      pack = candidate && Object.keys(all.en).every((k) => k in candidate) ? candidate : null;
+    } catch {
+      pack = null;
+    }
+    homePackCache.set(lang, pack);
+  }
+  return homePackCache.get(lang)!;
 }
 
 type HeadContext = {
@@ -310,10 +400,16 @@ function headBlock(ctx: HeadContext): string {
     ...(noindex ? [`    <meta name="robots" content="noindex, follow" />`] : []),
     `    <meta property="og:type" content="${seo.ogType ?? "website"}" />`,
     `    <meta property="og:site_name" content="ArcticTradeLanes.com" />`,
+    `    <meta property="og:locale" content="${OG_LOCALE[contentLang] ?? contentLang}" />`,
     `    <meta property="og:title" content="${escapeHtml(seo.title)}" />`,
     `    <meta property="og:description" content="${escapeHtml(seo.description)}" />`,
     `    <meta property="og:url" content="${escapeHtml(canonical)}" />`,
-    `    <meta name="twitter:card" content="summary_large_image" />`,
+    `    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@alexdolbun" />`,
+    `    <link rel="alternate" type="application/rss+xml" title="ArcticTradeLanes.com · RSS" href="${SITE_ORIGIN}/rss${contentLang === "en" ? "" : `-${contentLang}`}.xml" />`,
+    `    <link rel="alternate" type="application/atom+xml" title="ArcticTradeLanes.com · Atom" href="${SITE_ORIGIN}/atom${contentLang === "en" ? "" : `-${contentLang}`}.xml" />`,
+    `    <meta name="twitter:title" content="${escapeHtml(seo.title)}" />`,
+    `    <meta name="twitter:description" content="${escapeHtml(seo.description)}" />`,
     `    <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>`,
   ].join("\n");
 }
@@ -329,7 +425,10 @@ function headBlock(ctx: HeadContext): string {
  */
 const VENDORED_HEAD_TAGS = [
   /<link\s+rel=["']alternate["'][^>]*>\s*/gi,
+  /<link\s+rel=["']canonical["'][^>]*>\s*/gi,
   /<meta\s+property=["']og:locale(?::alternate)?["'][^>]*>\s*/gi,
+  /<meta\s+property=["']og:(?:title|description|url|type)["'][^>]*>\s*/gi,
+  /<meta\s+name=["']twitter:(?:title|description)["'][^>]*>\s*/gi,
   /<meta\s+name=["']robots["'][^>]*>\s*/gi,
 ];
 
@@ -359,10 +458,11 @@ function inject(html: string, ctx: HeadContext): string {
   if (!/<html[^>]*\blang=/i.test(out) && out.includes("<html")) {
     out = out.replace(/<html/i, `<html lang="${contentLang}"`);
   }
-  if (RTL.has(contentLang)) {
+  if (RTL.has(contentLang) && !/<html[^>]*\bdir=/i.test(out)) {
     out = out.replace(/<html([^>]*)>/i, `<html$1 dir="rtl">`);
   }
-  return out;
+  /** Edge-first shell: installable identity + offline worker, once per document. */
+  return edgeBoot(edgeHead(out));
 }
 
 export function seoHtml(path: string, shellHtml: string): string {
@@ -398,6 +498,9 @@ export const SITEMAP_ROUTES = [
   "/opportunity",
   "/arctic-economic-atlas",
   "/china-polar-silk-road",
+  "/funds",
+  "/conductor",
+  "/languages",
 ] as const;
 
 /**

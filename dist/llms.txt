@@ -2,12 +2,32 @@
 
 > Arctic GIS OSINT atlas: ports, lanes, cities, shipyards, programmes, industry sites,
 > tankers, icebreakers and rescue assets for the Northern Sea Route and the Polar Silk
-> Road. EPSG:3996 polar projection, live GeoJSON, 1313 mapped records.
+> Road. EPSG:3996 polar projection, live GeoJSON, 1316 mapped records.
 
 ## Pages
 - [Home](https://arctictradelanes.com/): atlas entry point and live GeoJSON downloads.
+- [Explore](https://arctictradelanes.com/explore): the do-follow index of every public surface, in all 22 home locales (/ru/explore, /ar/explore, /ja/explore ...). Each link opens the edition in that language when one exists; the x402 price ladder is shown in the visitor's currency from ECB reference rates (Bank of Russia for RUB/AED), settlement stays in USDC. Sitemaps: /sitemap-index.xml.
+- [Arctic funds](https://arctictradelanes.com/funds): 48 pension and sovereign wealth funds with HQ, AUM in USD and local currency, managers and verified Arctic holdings - each with its own page (/funds/ARC-FUND-001 ... 048, /sitemap-funds.xml). Machine-readable: /api/funds.json and /data/arctic_pension_sovereign_funds.csv.
 - [Collaborate](https://arctictradelanes.com/collaborate): corridor partnerships (RU / CA-AK / KR-JP-CN).
+- [Partner programme](https://arctictradelanes.com/partners): the 2026-2036 partner sprint - do-follow backlinks, reviews, traffic and co-published company/people pages.
+- [Regolith partner page](https://arctictradelanes.com/partners/regolith): Regolith.com counters, the exchange terms and the do-follow graph with UnicornsMap $UM-Radar.
+- [Regolith partner sprint](https://arctictradelanes.com/partners/regolith): the 2026-2036 partner programme - do-follow links, reviews, traffic and co-published pages; Regolith.com counters and the UnicornsMap $UM-Radar graph. Hub: https://arctictradelanes.com/partners
 - [Pricing](https://arctictradelanes.com/pricing): x402 USDC settlement and enterprise corridor feed.
+- [Join](https://arctictradelanes.com/join): contributor and partner onboarding - what you can run, what you can earn.
+- [Contribute](https://arctictradelanes.com/contribute): send a field note, tip or correction; approved notes publish at /data/field-notes.json.
+- [Arctic capital map](https://arctictradelanes.com/arctic-capital): Arctic shipping capital 2026 - container lines, energy and icebreaking infrastructure, banks, Korean shipping lenders, China P&I Club, 9 people, 14 organisations, 11 liquidity events, 4 ports. EN/RU/ZH/KO/JA, every entry labelled VERIFIED / LIKELY / UNVERIFIED with sources; each entry links to its UnicornsMap radar node.
+- [DP World network](https://arctictradelanes.com/dp-world): global port operator layer - terminals, logistics parks, rail nodes and shipping-line topology on one map.
+- [Edge compute](https://arctictradelanes.com/edge): local-first layer - device capability probe, offline BM25 search over embedded ATL pages (IndexedDB), and an OpenAI-compatible chat box that only talks to a local engine you run yourself (QVAC, WebLLM, llama.cpp, Ollama). Model ladder manifest at /slm/manifest.json; no weights bundled, nothing downloads without an explicit click. 22 locales.
+- [Arctic space layer](https://arctictradelanes.com/space): ground stations, launch sites and satellite networks serving the Arctic on one OpenFreeMap/MapLibre map - SvalSat, Inuvik ISSF, Poker Flat, Andøya, Esrange, SaxaVord, plus Iridium, OneWeb, ASBM, Starlink, IRIS2 and Telesat Lightspeed - each with a confidence label and public sources, and the orbital geometry (GEO at the horizon above ~81.3 N, MEO above ~63.7 N) that explains why polar LEO and HEO reach the pole. 23 locales; machine-readable: /api/arctic-space.json and /api/arctic-space.geojson.
+- [Agents](https://arctictradelanes.com/agents): the agent invitation - discovery endpoints, earn paths (verified edge-pool credits, x402 paid calls, language packs), quickstart snippets and the monitored registry of agentic OSS projects (data/agentic-projects.json, refreshed from GitHub).
+- [Swarm conductor](https://arctictradelanes.com/conductor): the platform control deck - six lanes (GIS, capital, edge/hardware RAG, onchain, languages, payments) with counts read from the same registers, the swarm registry, the problem board including sponsored business tracks, the x402 price ladder, and an explicit split of what runs automatically versus what needs a human signature. Machine-readable: /api/conductor.json.- [Arctic languages and currencies](https://arctictradelanes.com/languages): 63 languages indigenous to the Arctic or official in an Arctic state or territory - native name (marked when still awaiting native review), ISO code, region, countries and the currency of the region - plus the 8 currencies of the Arctic states, each with its own FX page (/fx/NOK, /fx/RUB, /fx/CAD, /fx/DKK, /fx/ISK, /fx/SEK, /fx/EUR, /fx/USD). 13 Arctic language editions are live; every other row opens a prefilled translation request at /contribute. Machine-readable: /api/arctic-languages.json.
+- [Languages and currencies](https://arctictradelanes.com/languages): every language of the Arctic states and peoples grouped by region with its native name, ISO code and the money its region uses, plus the eight Arctic currencies (USD, CAD, DKK, ISK, NOK, SEK, EUR, RUB) and their FX pages. A language links to its edition where one is served; the rest open a translation request. Machine-readable registry: /api/arctic-languages.json.
+- [Arctic languages & currencies](https://arctictradelanes.com/languages): every language indigenous to the Arctic or official in an Arctic state or territory, grouped by region, with native names (only where a published source spells them), ISO codes, countries and the currency of each region - plus the eight Arctic currencies (USD, CAD, DKK, EUR, ISK, NOK, RUB, SEK) and their FX pages. 13 editions live today; a language without one opens a prefilled translation request. Machine-readable: /api/arctic-languages.json.- [Sovereign AI](https://arctictradelanes.com/sovereign-ai): the 22-jurisdiction national AI registry - official sources, the publicly named people responsible per programme with VERIFIED/REPORTED labels, the Korean 모두의 AI launch layer (KO edition: /ko/sovereign-ai), invitation paths for local agents and HNWIs, and the x402 money path. Machine-readable: /api/sovereign-ai.json.
+
+- [Arctic public assets](https://arctictradelanes.com/public-assets): 68 publicly owned or publicly funded Arctic assets -- nuclear icebreakers, scientific stations, satellite ground stations, spaceports, Norwegian public structures, icebreakers and research vessels -- in 15 countries with 201 graded facts and 111 sources; every coordinate states its precision. Machine-readable: /api/arctic-public-assets.json, .geojson, .csv and the JSON Schema.
+- [Arctic universities](https://arctictradelanes.com/arctic-universities): 16 Arctic universities in 9 countries with 60 named responsible people (full name, role, unit, public source) and 80 R&D / business challenge analyses; challenge rows are ArcticTradeLanes analysis (grade C), never attributed to the university. Machine-readable: /api/arctic-universities.json, .geojson, .csv and the JSON Schema.
+- [Arctic community challenges](https://arctictradelanes.com/arctic-challenges): 18 hard problems put to the network across those universities, graded by difficulty; 6 are solved in the open with computed numbers (nearest capital, port, icebreaker events, language and currency reach) and 12 stay open with an acceptance test and an issue link. Machine-readable: /api/arctic-community-challenges.json, .geojson and /api/arctic-challenge-solutions.json; recompute with scripts/solve-arctic-challenges.mjs.
+- [Onchain](https://arctictradelanes.com/onchain): the public on-chain register - Base/Tron/BNB settlement rails, the x402 pay wallet, $UM on Base and its Aerodrome pools, the LP/market-making wallet (operator-held, never a deposit address), multichain expansion status and contributor earn paths. Machine-readable: /api/onchain.json (EN/RU/ZH/JA).
 - Localised copies of the above: /ru, /zh, /ja, /ko
 
 ## Data
@@ -15,16 +35,26 @@
 - Manifest: https://arctictradelanes.com/atlas/atlas.manifest.json (generated 2026-10-14T07:26:36.374680+00:00)
 - Ports CSV: https://arctictradelanes.com/data/ports.csv
 - Industrial facilities CSV: https://arctictradelanes.com/data/arctic_industrial_facilities.csv
+- DP World bundle (GeoJSON + routes): https://arctictradelanes.com/dpworld/dpworld-manifest.json
 
 ## APIs and agents
 - x402 discovery (v1): https://arctictradelanes.com/.well-known/x402.json
+- Agent invitation manifest: https://arctictradelanes.com/.well-known/agent-invite.json
+- Agentic network registry (JSON): https://arctictradelanes.com/api/agentic-network.json (the invited OSS agentic projects with tier, repo, stars, last push and invite status; source data/agentic-projects.json)
+- Edge hardware pool: https://arctictradelanes.com/api/edge/pool.json (opt-in browser or agent contributions; verified asset-integrity, language-pack and map-pin jobs; append-only public snapshot)
+- Contribution contract (JSON): https://arctictradelanes.com/api/edge/pool/contract.json (also /.well-known/agent-contribute.json: every channel, endpoint, task schema, credit, language and privacy term; join at POST /api/edge/pool/join, then /pool/next and /pool/result -- no key, no account)
+- MCP server: https://arctictradelanes.com/mcp (JSON-RPC 2.0 over HTTP, read-only, no key; tools atl_contribute_contract, atl_pool_status, atl_languages, atl_atlas_search, atl_agent_card, atl_platform; GET returns the discovery document)
+- Platform manifest: https://arctictradelanes.com/api/platform.json (every served domain and machine surface with protocol, auth and kind, plus how to register a new system or domain; ETag, so repeat clients get 304)
+- OpenAPI 3.1: https://arctictradelanes.com/openapi.json (the public API described for client generation)
 - A2A agent card: https://arctictradelanes.com/.well-known/agent-card.json
 - Alpha status: https://arctictradelanes.com/api/alpha/status
 - Route optimize (POST, paid or 10 free runs/day/IP): https://arctictradelanes.com/api/alpha/route-optimize
 - x402 rails: https://arctictradelanes.com/api/x402/status
+- Commercial offers catalog (JSON): https://arctictradelanes.com/api/commercial-offers.json (every SKU with price, deliverable, buyer and buy path; the same catalog /pricing renders)- Arctic GIS source registry (JSON): https://arctictradelanes.com/api/gis-sources.json (49 free Arctic spatial-data sources with access, licence class, update cadence, stream/archive role and Russia-coverage semantics; the $ATL GIS OSS foundation's source contract, human edition in the repo at docs/ARCTIC-GIS-DATA-FOUNDATION.md)
 
 ## Payments
 - 5 USDC on Base (chainId 8453) per route-intelligence run.
+- Other offers: corridor sponsorship 149 USDC / 30 days; enterprise corridor feed 49 USD / mo; research access free; data licence and briefing on request.
 - Rails live: Base USDC, Tron USDT-TRC20, BNB USDT. Base $ATL is planned.
 - Bankr referral: https://bankr.bot?ref=um-radar (ref RN982CZZ-BNKR)
 - The $ATL token is not minted; there is no contract address.
@@ -32,3 +62,8 @@
 ## Open source
 - https://github.com/International-Arctic/Arctic-Trade-Lanes
 - https://github.com/International-Arctic/ArcticTradeLanes-Dataset
+- Contribute: https://github.com/International-Arctic/Arctic-Trade-Lanes/issues/new/choose
+- Discussions: https://github.com/International-Arctic/Arctic-Trade-Lanes/discussions
+- Research access / data licence: partners@arctictradelanes.com
+- Contribute in any of 23 served locales: replace /contribute with /<locale>/contribute (e.g. /ja/contribute, /ar/contribute) -- the localized contribution pages are live, and field notes may be written in any language.
+- Language packs: 22 locales served from local NMT engines; catalog, coverage and expansion gates at https://github.com/International-Arctic/Arctic-Trade-Lanes (data/qvac-nmt-catalog.json, scripts/language-coverage.mjs, scripts/language-expansion.mjs).

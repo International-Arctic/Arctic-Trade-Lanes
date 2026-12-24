@@ -1,0 +1,40 @@
+{
+  "schema": "atl-population/2",
+  "basis": "Arctic Council / Arctic Human Development Report (AHDR) Arctic boundary. Region populations and areas are the AHDR-II baseline table (circa 2003, chapter 2) as republished by the Arctic Centre, so the rows sum to the same 4.058 million as the series. The Arctic Council's current Russian Arctic figure (2.5 million) is shown as a separate card. The 2010/2020 totals and the 2030 projection are AHDR-II; 2036 is an ATL linear extension of the 2020-2030 slope, labelled as a model, never a census. Each region carries its flag and the currency its residents use; currency_symbols holds the short symbol shown in the table.",
+  "currency_symbols": {
+    "RUB": "₽",
+    "USD": "$",
+    "NOK": "kr",
+    "ISK": "kr",
+    "SEK": "kr",
+    "EUR": "€",
+    "CAD": "CA$",
+    "DKK": "kr"
+  },
+  "regions": [
+    { "iso2": "RU", "flag": "🇷🇺", "currency": "RUB", "pop": 1982500, "area_km2": 4289000 },
+    { "iso2": "US", "flag": "🇺🇸", "currency": "USD", "pop": 648200, "area_km2": 1516000 },
+    { "iso2": "NO", "flag": "🇳🇴", "currency": "NOK", "pop": 462700, "area_km2": 107000 },
+    { "iso2": "IS", "flag": "🇮🇸", "currency": "ISK", "pop": 288500, "area_km2": 103000 },
+    { "iso2": "SE", "flag": "🇸🇪", "currency": "SEK", "pop": 253600, "area_km2": 99000 },
+    { "iso2": "FI", "flag": "🇫🇮", "currency": "EUR", "pop": 187800, "area_km2": 93000 },
+    { "iso2": "CA", "flag": "🇨🇦", "currency": "CAD", "pop": 130300, "area_km2": 4191000 },
+    { "iso2": "GL", "flag": "🇬🇱", "currency": "DKK", "pop": 56700, "area_km2": 2176000 },
+    { "iso2": "FO", "flag": "🇫🇴", "currency": "DKK", "pop": 47700, "area_km2": 1400 }
+  ],
+  "russia_today": 2500000,
+  "series": [
+    { "year": 2003, "people": 4058000, "kind": "reported" },
+    { "year": 2010, "people": 4000000, "kind": "reported" },
+    { "year": 2020, "people": 4127000, "kind": "reported" },
+    { "year": 2030, "people": 4197000, "kind": "projected" },
+    { "year": 2036, "people": 4239000, "kind": "model" }
+  ],
+  "sources": [
+    "https://www.svs.is/static/files/images/pdf_files/ahdr/English_version/AHDR_chp_2.pdf",
+    "https://library.arcticportal.org/2931/1/AHDR2.pdf",
+    "https://arctic-council.org/about/states/russian-federation",
+    "https://arcticcentre.org/en/arctic-region/indigenous-peoples",
+    "https://nordregio.org/publications/polar-peoples-in-the-future-projections-of-the-arctic-populations"
+  ]
+}

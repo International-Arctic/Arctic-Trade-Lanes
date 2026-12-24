@@ -715,6 +715,8 @@ def build_atlas(dataset_dir, out_dir):
         ("arctic_industrial_facilities.csv", "industry"),
         ("rail_corridors.csv", "rail"),
         ("arctic_rescue_centers.csv", "rescue"),
+        # 2026-12-16 capital layer: Arctic pension + sovereign wealth funds (public filings only)
+        ("arctic_pension_sovereign_funds.csv", "funds"),
     ]
     extra_id_drops = []
     program_name_coord_drops = []
@@ -750,6 +752,19 @@ def build_atlas(dataset_dir, out_dir):
                  "status": _r.get("status", ""), "url": _r.get("official_url", ""),
                  "sources": _r.get("sources", ""), "confidence": _r.get("confidence", ""),
                  "verified": _r.get("last_verified", "")}
+            if _layer == "funds":
+                _iprops.update({
+                    "AUM (USD bn)": _r.get("aum_usd_bn", ""),
+                    "AUM (local)": _r.get("aum_local", ""),
+                    "AUM as of": _r.get("aum_as_of", ""),
+                    "Assets": _r.get("key_benefits", ""),
+                    "Arctic assets": _r.get("arctic_assets", ""),
+                    "Arctic relevance": _r.get("arctic_relevance", ""),
+                    "Founded": _r.get("founded", ""),
+                    "Label": _r.get("label", ""),
+                    "Manager": _r.get("operator", ""),
+                    "Confidence": _r.get("confidence", ""),
+                })
             if _layer == "industry":
                 _ickey = (round(_lat, 7), round(_lon, 7))
                 if _ickey in _city_exact:
@@ -1475,7 +1490,7 @@ def build_atlas(dataset_dir, out_dir):
     # builder (e.g. shipbuilding_facilities cells mis-aligning latitude/longitude).
     counts = {l: sum(1 for f in features if f["properties"].get("layer") == l)
               for l in ("ports", "cities", "shipyards", "programs", "airports",
-                        "industry", "rail", "lanes", "tankers", "icebreakers", "rescue")}
+                        "industry", "rail", "lanes", "tankers", "icebreakers", "rescue", "funds")}
 
     # --- Manifest --------------------------------------------------------------
     proj = get_crs(3996)

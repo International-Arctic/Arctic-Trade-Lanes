@@ -1,0 +1,348 @@
+{
+  "type": "FeatureCollection",
+  "name": "arctic-community-challenges",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          18.9553,
+          69.6492
+        ]
+      },
+      "properties": {
+        "id": "ARC-CH-001",
+        "title": "Which capital can a Tromsø spin-out actually reach?",
+        "university": "ATL-UNI-UIT",
+        "university_name": "UiT The Arctic University of Norway",
+        "theme": "capital-access",
+        "difficulty": 3,
+        "status": "solved"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          40.5433,
+          64.5401
+        ]
+      },
+      "properties": {
+        "id": "ARC-CH-002",
+        "title": "Which Arctic port is the operational base for an NSR study from Arkhangelsk?",
+        "university": "ATL-UNI-NARFU",
+        "university_name": "Northern (Arctic) Federal University",
+        "theme": "shipping-safety",
+        "difficulty": 4,
+        "status": "solved"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -147.7164,
+          64.8378
+        ]
+      },
+      "properties": {
+        "id": "ARC-CH-003",
+        "title": "Which dated Arctic event is next for an Alaskan research group?",
+        "university": "ATL-UNI-UAF",
+        "university_name": "University of Alaska Fairbanks",
+        "theme": "geopolitical-access",
+        "difficulty": 3,
+        "status": "solved"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.772,
+          62.0079
+        ]
+      },
+      "properties": {
+        "id": "ARC-CH-004",
+        "title": "Is every language of an Arctic university country actually served?",
+        "university": "ATL-UNI-FAROE",
+        "university_name": "University of the Faroe Islands",
+        "theme": "language-reach",
+        "difficulty": 4,
+        "status": "solved"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -135.0568,
+          60.7212
+        ]
+      },
+      "properties": {
+        "id": "ARC-CH-005",
+        "title": "In which currency does a Whitehorse x402 payment display, and in which does it settle?",
+        "university": "ATL-UNI-YUKON",
+        "university_name": "Yukon University",
+        "theme": "industry-reach",
+        "difficulty": 3,
+        "status": "solved"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          22.1547,
+          65.5848
+        ]
+      },
+      "properties": {
+        "id": "ARC-CH-006",
+        "title": "Which Arctic university has the best commercialisation surface?",
+        "university": "ATL-UNI-LTU",
+        "university_name": "Luleå University of Technology",
+        "theme": "commercialisation",
+        "difficulty": 5,
+        "status": "solved"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -51.6941,
+          64.1814
+        ]
+      },
+      "properties": {
+        "id": "ARC-CH-007",
+        "title": "A Kalaallisut research corpus that Greenland owns",
+        "university": "ATL-UNI-ILISIMATUSARFIK",
+        "university_name": "Ilisimatusarfik, University of Greenland",
+        "theme": "language-reach",
+        "difficulty": 5,
+        "status": "open"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.0411,
+          69.0119
+        ]
+      },
+      "properties": {
+        "id": "ARC-CH-008",
+        "title": "Sámi language models governed by Sámi institutions",
+        "university": "ATL-UNI-SAMI",
+        "university_name": "Sámi University of Applied Sciences",
+        "theme": "indigenous-knowledge",
+        "difficulty": 5,
+        "status": "open"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -147.7164,
+          64.8378
+        ]
+      },
+      "properties": {
+        "id": "ARC-CH-009",
+        "title": "Price thaw subsidence before it happens",
+        "university": "ATL-UNI-UAF",
+        "university_name": "University of Alaska Fairbanks",
+        "theme": "permafrost",
+        "difficulty": 5,
+        "status": "open"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          22.1547,
+          65.5848
+        ]
+      },
+      "properties": {
+        "id": "ARC-CH-010",
+        "title": "Ice-class material fatigue under variable ice loading",
+        "university": "ATL-UNI-LTU",
+        "university_name": "Luleå University of Technology",
+        "theme": "cold-infrastructure",
+        "difficulty": 4,
+        "status": "open"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -21.9426,
+          64.1466
+        ]
+      },
+      "properties": {
+        "id": "ARC-CH-011",
+        "title": "Make the ice edge visible to a shipper in the hour it matters",
+        "university": "ATL-UNI-ICELAND",
+        "university_name": "University of Iceland",
+        "theme": "shipping-safety",
+        "difficulty": 4,
+        "status": "open"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -18.1002,
+          65.6835
+        ]
+      },
+      "properties": {
+        "id": "ARC-CH-012",
+        "title": "One data surface after an institute merger",
+        "university": "ATL-UNI-UNAK",
+        "university_name": "University of Akureyri",
+        "theme": "data-fragmentation",
+        "difficulty": 4,
+        "status": "open"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          24.9384,
+          60.1699
+        ]
+      },
+      "properties": {
+        "id": "ARC-CH-013",
+        "title": "A data trail for free, prior and informed consent",
+        "university": "ATL-UNI-HELSINKI",
+        "university_name": "University of Helsinki",
+        "theme": "indigenous-knowledge",
+        "difficulty": 4,
+        "status": "open"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.4651,
+          65.0121
+        ]
+      },
+      "properties": {
+        "id": "ARC-CH-014",
+        "title": "Bankable hydrogen needs a site register, not a slide",
+        "university": "ATL-UNI-OULU",
+        "university_name": "University of Oulu",
+        "theme": "energy-transition",
+        "difficulty": 4,
+        "status": "open"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -106.67,
+          52.1332
+        ]
+      },
+      "properties": {
+        "id": "ARC-CH-015",
+        "title": "Reuse expensive Arctic field data",
+        "university": "ATL-UNI-USASK",
+        "university_name": "University of Saskatchewan",
+        "theme": "observing",
+        "difficulty": 4,
+        "status": "open"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.4049,
+          67.2804
+        ]
+      },
+      "properties": {
+        "id": "ARC-CH-016",
+        "title": "Keep northern graduates in the North",
+        "university": "ATL-UNI-NORD",
+        "university_name": "Nord University",
+        "theme": "talent",
+        "difficulty": 3,
+        "status": "open"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.7294,
+          66.5039
+        ]
+      },
+      "properties": {
+        "id": "ARC-CH-017",
+        "title": "Shareable security research",
+        "university": "ATL-UNI-LAPLAND",
+        "university_name": "University of Lapland",
+        "theme": "defense-security",
+        "difficulty": 5,
+        "status": "open"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          20.263,
+          63.8258
+        ]
+      },
+      "properties": {
+        "id": "ARC-CH-018",
+        "title": "Link northern health registers without moving personal data",
+        "university": "ATL-UNI-UMEA",
+        "university_name": "Umeå University",
+        "theme": "arctic-health",
+        "difficulty": 4,
+        "status": "open"
+      }
+    }
+  ]
+}

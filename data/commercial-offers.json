@@ -1,0 +1,213 @@
+{
+  "schema": "atl-commercial-offers/1",
+  "domain": "arctictradelanes.com",
+  "updated": "2026-12-14",
+  "settlement": {
+    "asset": "USDC",
+    "network": "Base",
+    "chainId": 8453,
+    "payTo": "0x211D91beD006f7bB3Eaf97496260a8F905298Cea",
+    "rails": [
+      "Base USDC (primary)",
+      "Tron USDT-TRC20 (declared)",
+      "BNB USDT (declared)",
+      "Base $ATL (planned, not minted)"
+    ],
+    "bankr": {
+      "url": "https://bankr.bot?ref=um-radar",
+      "ref": "RN982CZZ-BNKR"
+    },
+    "discovery": "/.well-known/x402.json"
+  },
+  "contacts": {
+    "commercial": "enterprise@arctictradelanes.com",
+    "institutions": "partners@arctictradelanes.com",
+    "partnerships": "collaborate@arctictradelanes.com"
+  },
+  "ladder": {
+    "updated": "2026-12-16",
+    "single": "run-1",
+    "note": "One price list for the paid rail, the pay sheet and the machine catalog. Multi-run SKUs are prepaid passes: one verified Base settlement issues a signed pass that is redeemed run by run.",
+    "skus": [
+      {
+        "id": "run-1",
+        "name": "Route intel run",
+        "price": 5,
+        "currency": "USDC",
+        "unit": "run",
+        "runs": 1,
+        "days": 365,
+        "deliverable": "One route, port or programme answered from the atlas: NSR summer window, Korea Panstar waypoints and CNY/KRW/RUB FX, with a localised receipt.",
+        "badge": ""
+      },
+      {
+        "id": "run-5",
+        "name": "Route intel 5-pack",
+        "price": 20,
+        "currency": "USDC",
+        "unit": "pack",
+        "runs": 5,
+        "days": 365,
+        "deliverable": "Five route-intel runs on one pass: the same sourced answer per run, no new transaction between runs.",
+        "badge": "Save 20%"
+      },
+      {
+        "id": "run-25",
+        "name": "Route intel 25-pack",
+        "price": 75,
+        "currency": "USDC",
+        "unit": "pack",
+        "runs": 25,
+        "days": 365,
+        "deliverable": "Twenty-five route-intel runs for teams, freight desks and agents that query the atlas all season.",
+        "badge": "Save 40%"
+      },
+      {
+        "id": "season-pass",
+        "name": "NSR season pass",
+        "price": 60,
+        "currency": "USDC",
+        "unit": "season",
+        "runs": 20,
+        "days": 180,
+        "deliverable": "Twenty runs across the Northern Sea Route ice season (Jul-Oct window), for planners who re-query as conditions move.",
+        "badge": "Save 40%"
+      },
+      {
+        "id": "agent-meter",
+        "name": "Agent meter (30 days)",
+        "price": 99,
+        "currency": "USDC",
+        "unit": "30 days",
+        "runs": 100,
+        "days": 30,
+        "deliverable": "One hundred machine runs for one agent over 30 days: corridor answers, FX blocks and receipts for automated buyers.",
+        "badge": "Save 80%"
+      }
+    ]
+  },
+  "offers": [
+    {
+      "id": "atlas-access",
+      "name": "Atlas access",
+      "status": "free",
+      "price": 0,
+      "currency": "USD",
+      "unit": "ongoing",
+      "deliverable": "GeoJSON layers, manifest, ports and industrial-facilities CSV, and the polar map.",
+      "buyer": "anyone: analysts, researchers, developers, agencies",
+      "cta": {
+        "type": "link",
+        "label": "Download GeoJSON",
+        "href": "/atlas/atlas.geojson"
+      }
+    },
+    {
+      "id": "route-run",
+      "name": "Route intelligence run",
+      "status": "live",
+      "price": 5,
+      "currency": "USDC",
+      "unit": "run",
+      "deliverable": "One route, port or programme answered from the atlas: NSR season window, lane waypoints and CNY/KRW/RUB FX, with a localised receipt.",
+      "buyer": "shipping lines, freight forwarders, ports, insurers, funds, developers",
+      "freeTier": "10 runs/day/IP",
+      "cta": {
+        "type": "x402",
+        "label": "Pay 5 USDC",
+        "href": "/x402/pay"
+      },
+      "endpoint": "GET /api/x402/fulfill?slug={slug}",
+      "paymentHeader": "x402-payment: x402:0x211D91beD006f7bB3Eaf97496260a8F905298Cea:5",
+      "statusUrl": "/api/x402/status"
+    },
+    {
+      "id": "corridor-sponsor",
+      "name": "Corridor sponsorship",
+      "status": "open",
+      "price": 149,
+      "currency": "USDC",
+      "unit": "30 days",
+      "deliverable": "Your brand on one Arctic corridor layer for 30 days, with the sponsor credited on that corridor's page.",
+      "buyer": "ports, shipyards, terminal operators, insurers, banks, law firms, freight forwarders",
+      "cta": {
+        "type": "email",
+        "label": "Reserve a corridor",
+        "href": "mailto:collaborate@arctictradelanes.com?subject=Corridor%20sponsorship%20(149%20USDC%20%2F%2030d)&body=Corridor%3A%20%0ACompany%3A%20%0ALink%3A%20%0AStart%20date%3A%20"
+      }
+    },
+    {
+      "id": "enterprise-feed",
+      "name": "Enterprise corridor feed",
+      "status": "open",
+      "price": 49,
+      "currency": "USD",
+      "unit": "month",
+      "deliverable": "Atlas JSON and alerts by machine, season windows, custom CRS, white-label corridor pages and priority support.",
+      "buyer": "enterprises and agencies needing continuous coverage",
+      "cta": {
+        "type": "email",
+        "label": "Request terms",
+        "href": "mailto:enterprise@arctictradelanes.com?subject=Enterprise%20corridor%20feed%20(49%20USD%2Fmo)&body=Organisation%3A%20%0ACorridors%3A%20%0AFormat%3A%20%0AInvoice%20needed%3A%20yes%2Fno%0ASLA%20needed%3A%20yes%2Fno"
+      }
+    },
+    {
+      "id": "research-access",
+      "name": "Research access",
+      "status": "on-request",
+      "price": 0,
+      "currency": "USD",
+      "unit": "non-commercial",
+      "deliverable": "Atlas and API access for courses, theses and labs; no fee for non-commercial research and teaching.",
+      "buyer": "universities, research institutions, students",
+      "cta": {
+        "type": "email",
+        "label": "Ask for research access",
+        "href": "mailto:partners@arctictradelanes.com?subject=Research%20access&body=Organisation%3A%20%0ACorridors%20and%20years%3A%20%0AProjection%20or%20format%3A%20"
+      }
+    },
+    {
+      "id": "corridor-briefing",
+      "name": "Corridor briefing",
+      "status": "on-request",
+      "price": null,
+      "currency": "USD",
+      "unit": "engagement",
+      "deliverable": "A written briefing on the corridors, years and questions you name, from public records with the source stated per record.",
+      "buyer": "agencies, institutions, boards, media",
+      "cta": {
+        "type": "email",
+        "label": "Request a briefing",
+        "href": "mailto:partners@arctictradelanes.com?subject=Briefing%20request&body=Organisation%3A%20%0ACorridors%20and%20years%3A%20%0AQuestions%3A%20%0AInvoice%2C%20licence%20or%20SLA%3A%20"
+      },
+      "terms": "Price and scope agreed in writing per engagement."
+    },
+    {
+      "id": "data-licence",
+      "name": "Data licence / SLA",
+      "status": "on-request",
+      "price": null,
+      "currency": "USD",
+      "unit": "engagement",
+      "deliverable": "Bulk exports, custom CRS, archival snapshots and a named contact for agencies and enterprises.",
+      "buyer": "agencies, enterprises, data vendors",
+      "cta": {
+        "type": "link",
+        "label": "Partnership terms",
+        "href": "/collaborate"
+      },
+      "terms": "Code Apache-2.0; datasets CC-BY-4.0 / ODbL per package; commercial feed terms agreed in writing."
+    }
+  ],
+  "notes": [
+    "Every price here is the price published on the site; nothing is quoted privately lower or higher.",
+    "A well-formed x402-payment header unlocks the payload. Add ?tx=<Base transaction hash> and the Base receipt is checked for a USDC transfer of at least 5 USDC to the pay wallet before serving; without a hash the paid response is an alpha contract, not a cryptographic receipt.",
+    "The $ATL token is not minted; there is no contract address to buy.",
+    "Data is public records only, with the source stated per record."
+  ],
+  "sisterNetwork": {
+    "name": "UnicornsMap.com $UM-Radar",
+    "url": "https://unicornsmap.com",
+    "sharedRail": "The same x402 USDC rail and payTo wallet."
+  }
+}

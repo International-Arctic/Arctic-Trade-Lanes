@@ -1,0 +1,478 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://arctictradelanes.com/api/schemas/arctic-public-assets.schema.json",
+  "title": "ATL Arctic public assets register",
+  "description": "A sourced register of publicly owned or publicly funded Arctic assets: nuclear icebreakers and nuclear cargo ships, scientific stations, satellite ground stations, spaceports, Norwegian public structures, icebreakers, coast guard vessels and research vessels. Every fact carries a source index and an A/B/C grade.",
+  "type": "object",
+  "required": [
+    "schema",
+    "title",
+    "as_of",
+    "license",
+    "crs",
+    "counts",
+    "assets"
+  ],
+  "properties": {
+    "schema": {
+      "const": "atl-arctic-public-assets/1"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "as_of": {
+      "type": "string",
+      "format": "date"
+    },
+    "license": {
+      "type": "object",
+      "required": [
+        "data",
+        "attribution"
+      ],
+      "properties": {
+        "data": {
+          "type": "string",
+          "examples": [
+            "CC-BY-4.0"
+          ]
+        },
+        "attribution": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "crs": {
+      "type": "object",
+      "required": [
+        "display"
+      ],
+      "properties": {
+        "display": {
+          "const": "EPSG:4326"
+        },
+        "polar": {
+          "type": "string",
+          "examples": [
+            "EPSG:3996"
+          ]
+        }
+      }
+    },
+    "counts": {
+      "type": "object",
+      "required": [
+        "total",
+        "by_kind",
+        "by_country",
+        "by_status",
+        "by_band"
+      ],
+      "properties": {
+        "total": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "by_kind": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "by_country": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "by_status": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "by_band": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "facts": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sources": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "assets": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/asset"
+      }
+    }
+  },
+  "$defs": {
+    "iso2": {
+      "type": "string",
+      "pattern": "^[A-Z]{2}$"
+    },
+    "kind": {
+      "enum": [
+        "nuclear_icebreaker",
+        "nuclear_cargo_ship",
+        "research_station",
+        "satellite_ground_station",
+        "spaceport",
+        "public_structure",
+        "coast_guard_vessel",
+        "icebreaker",
+        "research_vessel"
+      ]
+    },
+    "status": {
+      "enum": [
+        "in_service",
+        "under_construction",
+        "launched",
+        "laid_up",
+        "museum",
+        "decommissioned",
+        "seasonal",
+        "planned"
+      ]
+    },
+    "ownership": {
+      "enum": [
+        "state",
+        "state_enterprise",
+        "university",
+        "research_institute",
+        "military",
+        "intergovernmental",
+        "community_corporation",
+        "mixed"
+      ]
+    },
+    "grade": {
+      "enum": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "publisher",
+        "url",
+        "retrieved",
+        "kind"
+      ],
+      "properties": {
+        "publisher": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "retrieved": {
+          "type": "string",
+          "format": "date"
+        },
+        "kind": {
+          "enum": [
+            "primary",
+            "encyclopedia",
+            "map",
+            "press",
+            "official",
+            "dataset",
+            "report"
+          ]
+        },
+        "license": {
+          "type": "string"
+        }
+      }
+    },
+    "fact": {
+      "type": "object",
+      "required": [
+        "k",
+        "v",
+        "grade",
+        "src"
+      ],
+      "properties": {
+        "k": {
+          "type": "string",
+          "minLength": 1
+        },
+        "v": {
+          "type": "string",
+          "minLength": 1
+        },
+        "grade": {
+          "$ref": "#/$defs/grade"
+        },
+        "src": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "location": {
+      "type": "object",
+      "required": [
+        "lat",
+        "lon",
+        "place",
+        "role",
+        "precision",
+        "precision_m",
+        "arctic_band"
+      ],
+      "properties": {
+        "lat": {
+          "type": "number",
+          "minimum": -90,
+          "maximum": 90
+        },
+        "lon": {
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180
+        },
+        "place": {
+          "type": "string",
+          "minLength": 1
+        },
+        "role": {
+          "enum": [
+            "site",
+            "homeport",
+            "builder",
+            "operator_hq",
+            "museum_berth",
+            "mothball"
+          ]
+        },
+        "precision": {
+          "enum": [
+            "site",
+            "facility",
+            "locality",
+            "port",
+            "region"
+          ]
+        },
+        "precision_m": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "arctic_band": {
+          "enum": [
+            "arctic",
+            "subarctic",
+            "gateway"
+          ]
+        }
+      }
+    },
+    "vessel": {
+      "type": "object",
+      "properties": {
+        "ice_class": {
+          "type": "string"
+        },
+        "length_m": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "beam_m": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "displacement_t": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "reactor": {
+          "type": "string"
+        },
+        "propulsion_mw": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "propulsion_kw": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "station": {
+      "type": "object",
+      "properties": {
+        "elevation_m": {
+          "type": "number"
+        },
+        "established": {
+          "type": "integer"
+        },
+        "winter_population": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "summer_population": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "structure": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string"
+        },
+        "architect": {
+          "type": "string"
+        },
+        "opened": {
+          "type": "integer"
+        }
+      }
+    },
+    "asset": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "name",
+        "country",
+        "iso2",
+        "operator",
+        "ownership",
+        "status",
+        "location",
+        "facts",
+        "sources",
+        "tags"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^ARC-PA-[A-Z0-9-]+$"
+        },
+        "kind": {
+          "$ref": "#/$defs/kind"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name_local": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "country": {
+          "type": "string",
+          "minLength": 1
+        },
+        "iso2": {
+          "$ref": "#/$defs/iso2"
+        },
+        "operator": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ownership": {
+          "$ref": "#/$defs/ownership"
+        },
+        "status": {
+          "$ref": "#/$defs/status"
+        },
+        "class": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "commissioned": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1500,
+          "maximum": 2100
+        },
+        "location": {
+          "$ref": "#/$defs/location"
+        },
+        "facts": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/fact"
+          }
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/source"
+          }
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "note": {
+          "type": "string"
+        },
+        "vessel": {
+          "$ref": "#/$defs/vessel"
+        },
+        "station": {
+          "$ref": "#/$defs/station"
+        },
+        "structure": {
+          "$ref": "#/$defs/structure"
+        }
+      }
+    }
+  }
+}

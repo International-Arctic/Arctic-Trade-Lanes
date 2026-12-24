@@ -1,0 +1,303 @@
+{
+  "meta": {
+    "pack": "Arctic commercial players + liquidity events, Q4 2026 / Q1 2027",
+    "author": "Aleksei Dolgikh (@alexdolbun)",
+    "generated": "2026-12-11",
+    "status": "PUBLISHED 2026-12-11 at ArcticTradeLanes.com/arctic-capital (en/ru/zh/ko/ja); X post HELD",
+    "properties": ["UnicornsMap.com $UM-Radar", "ArcticTradeLanes.com $ATL"],
+    "confidence_scale": "90-100 multi-source/official; 70-89 two sources; 40-69 single source; 0-39 speculative",
+    "labels": ["VERIFIED", "LIKELY", "SPECULATIVE", "UNVERIFIED"],
+    "currency_order_default": ["RUB", "KRW", "CNY", "EUR", "NOK", "USD", "USDC"],
+    "currency_order_note": "Local first per brief. NOK added for Norwegian pages. USD/USDC only for x402 settlement display.",
+    "browser_locales": {
+      "UM_available": ["en", "ru", "zh", "ko", "ja", "hi", "ar", "es", "pt", "id", "tr", "vi", "th", "it", "nl", "pl", "he", "kk", "de", "fr", "sv"],
+      "ATL_available": ["en", "ru", "zh", "ja", "ko", "el", "de", "nl", "fr", "es", "it", "pt", "tr", "ar", "hi", "vi", "id", "da", "fi", "sv", "nb", "is"],
+      "note": "Norwegian (nb/no) exists on ATL but NOT on UM. Do not fake a Norwegian UM page: either add 'no' to UM ALL_LANGS or keep Norwegian on ATL only."
+    }
+  },
+  "people": [
+    {
+      "slug": "li-xiaobin", "name": "Li Xiaobin", "native": {},
+      "um": "li-xiaobin",
+      "role": "Chief Operating Officer", "org": "Sea Legend Line", "country": "China",
+      "label": "VERIFIED", "confidence": 65,
+      "sources": ["https://www.aljazeera.com/news/2026/8/18/can-chinas-new-arctic-sea-route-to-europe-replace-middle-east-chokepoints"],
+      "notes": "COO title and Arctic-route comments per Al Jazeera (single source). Native-name characters are a best-effort mapping and must be checked against a company filing before publish."
+    },
+    {
+      "slug": "fang-yi", "name": "Fang Yi", "native": {},
+      "um": "fang-yi",
+      "role": "Chief Executive Officer", "org": "Sea Legend Line", "country": "China",
+      "label": "VERIFIED", "confidence": 65,
+      "sources": ["https://www.chinadaily.com.cn/a/202608/16/WS6a81cdf2a31073853ec538db.html"],
+      "notes": "CEO per China Daily. Native-name characters unconfirmed."
+    },
+    {
+      "slug": "ke-jin", "name": "Ke Jin", "native": {"zh": "克锦"},
+      "um": "ke-jin",
+      "role": "Company representative (title unverified)", "org": "NewNew Shipping Line", "country": "China",
+      "label": "LIKELY", "confidence": 50,
+      "sources": ["http://www.csoa.cn/doc/26180.jsp", "https://www.5688.cn/news/detail-39941.html"],
+      "notes": "Chinese trade media render the representative as 克锦 (also transcribed 金科). 'General Director' is NOT verified. Do not publish a title without a registry or company confirmation."
+    },
+    {
+      "slug": "kim-hyun-kyum", "name": "Kim Hyun-kyum", "native": {},
+      "um": "kim-hyun-kyum",
+      "role": "Chairman", "org": "PanStar Group", "country": "South Korea",
+      "label": "LIKELY", "confidence": 55,
+      "sources": ["https://www.youtube.com/watch?v=XN-xBiMLDQw"],
+      "notes": "NAME COLLISION: the same romanization, Kim Hyun-gyeom, belongs to a 2006-born figure skater. The PanStar Group chairman is the shipping executive in the YouTube interview (spelled Kim Hyun-kyum there); keep the two entities separate. Hangul and exact romanization need an official PanStar source before publish."
+    },
+    {
+      "slug": "leonid-mikhelson", "name": "Leonid Mikhelson", "native": {"ru": "Леонид Михельсон"},
+      "um": "leonid-mikhelson",
+      "role": "Chairman of the Management Board", "org": "Novatek", "country": "Russia",
+      "label": "VERIFIED", "confidence": 95,
+      "sources": ["https://www.novatek.ru", "https://nationalinterest.org/blog/energy-world/russian-lng-six-months-on-what-has-changed-and-what-europes-ban-will-cost"],
+      "notes": "Chairman per Novatek and press."
+    },
+    {
+      "slug": "alexei-likhachev", "name": "Alexei Likhachev", "native": {"ru": "Алексей Лихачёв"},
+      "um": "alexei-likhachev",
+      "role": "Director General (CEO)", "org": "Rosatom", "country": "Russia",
+      "label": "VERIFIED", "confidence": 95,
+      "sources": ["https://www.marinelink.com/news/seven-chinese-vessels-permitted-sail-541901"],
+      "notes": "Quoted as Rosatom head on the 2026 NSR permits."
+    },
+    {
+      "slug": "hwang-jong-woo", "name": "Hwang Jong-woo", "native": {},
+      "um": "hwang-jong-woo",
+      "role": "Minister of Oceans and Fisheries", "org": "Ministry of Oceans and Fisheries (Rep. of Korea)", "country": "South Korea",
+      "label": "VERIFIED", "confidence": 85,
+      "sources": ["https://en.portnews.ru/news/400716", "https://m.ajupress.com/view/20261208134158537"],
+      "notes": "Minister per PortNews and Aju Press."
+    },
+    {
+      "slug": "ahn-byung-gil", "name": "Ahn Byung-gil", "native": {},
+      "um": "ahn-byung-gil",
+      "role": "President", "org": "Korea Ocean Business Corporation (KOBC)", "country": "South Korea",
+      "label": "UNVERIFIED", "confidence": 25,
+      "sources": [],
+      "notes": "No public source located in this pass. Native-name characters unconfirmed. HOLD until kobc.or.kr or a Korean filing confirms."
+    },
+    {
+      "slug": "xu-lirong", "name": "Xu Lirong", "native": {"zh": "许立荣"},
+      "role": "Chairman", "org": "China P&I Club", "country": "China",
+      "label": "VERIFIED", "confidence": 75,
+      "sources": ["https://www.shanghai.gov.cn/nw15343/20261022/d38e1fd0a6914e16bfbafe75ae33102c.html"],
+      "notes": "Chairman title per the Shanghai municipal government's North Bund shipping-cluster article (Oct 2026). Any earlier COSCO Shipping role is not asserted here."
+    }
+  ],
+  "orgs": [
+    {
+      "slug": "sea-legend-line", "name": "Sea Legend Line", "type": "shipping operator",
+      "um": "sea-legend-line",
+      "country": "China / Singapore", "hq_city": "Ningbo-Zhoushan (operations China)",
+      "languages": ["zh", "en"], "currencies": ["CNY", "USD"],
+      "label": "VERIFIED", "confidence": 90,
+      "sources": ["https://www.chinadaily.com.cn/a/202608/16/WS6a81cdf2a31073853ec538db.html", "https://www.seatrade-maritime.com/containers/sea-legend-container-ship-reaches-uk-after-arctic-voyage"],
+      "notes": "Weekly China Arctic Express container service in 2026; 8 westbound sailings; ~14,000 TEU total. Company structure (China vs Singapore entity) not verified."
+    },
+    {
+      "slug": "newnew-shipping-line", "name": "NewNew Shipping Line", "legal_name": "Hainan Yangpu Newnew Shipping Co Ltd / 海南洋浦硕佳国际航运有限公司",
+      "um": "newnew-shipping-line",
+      "type": "shipping operator", "country": "China", "hq_city": "Yangpu, Hainan",
+      "languages": ["zh", "ru"], "currencies": ["CNY", "RUB"],
+      "label": "VERIFIED", "confidence": 85,
+      "sources": ["https://newnewship.com", "https://marinetraffic.live/en/blog/chinas-neue-reederei-dringt-mit-der-ersten-containerfahrt-in-murmansk-tiefer-in-die-arktis-vor"],
+      "notes": "Official site newnewship.com. First container shipment to Murmansk reported; Arc7 JV with Rosatom and port-investment talks are NOT verified in this pass."
+    },
+    {
+      "slug": "panstar-group", "name": "PanStar Group", "legal_name": "PanStar Group (Korean legal name unverified)",
+      "um": "panstar-group",
+      "type": "shipping operator", "country": "South Korea", "hq_city": "Busan / Seoul",
+      "languages": ["ko", "en"], "currencies": ["KRW", "USD"],
+      "label": "VERIFIED", "confidence": 85,
+      "sources": ["https://arcticportal.org/news-events/news/4221-navigating-koreas-arctic-sea-route-policy-origins-status-and-outlook", "https://en.portnews.ru/news/400716"],
+      "notes": "Operated the first Korean container round trip on the NSR (PanStar Acro, 2,758 TEU). HQ city needs registry check."
+    },
+    {
+      "slug": "novatek", "name": "Novatek", "legal_name": "PAO NOVATEK / ПАО «НОВАТЭК»",
+      "um": "novatek",
+      "type": "energy OpCo", "country": "Russia", "hq_city": "Moscow",
+      "languages": ["ru", "zh"], "currencies": ["RUB", "CNY", "EUR"],
+      "label": "VERIFIED", "confidence": 95,
+      "sources": ["https://www.novatek.ru", "https://pgjonline.com/news/2026/november/novatek-to-reroute-lng-to-china-new-buyers-as-eu-ban-on-russian-lng-starts-jan-1"],
+      "notes": "Yamal LNG operating; Arctic LNG 2 supplying China, its sole buyer, under sanctions; EU long-term-contract LNG ban from 1 Jan 2027."
+    },
+    {
+      "slug": "rosneft", "name": "Rosneft", "legal_name": "PAO Rosneft / ПАО «Роснефть»",
+      "um": "rosneft",
+      "type": "energy OpCo", "country": "Russia", "hq_city": "Moscow",
+      "languages": ["ru", "zh"], "currencies": ["RUB", "CNY"],
+      "label": "VERIFIED", "confidence": 95,
+      "sources": ["https://maritime-executive.com/article/oil-shipping-soars-on-russia-s-northern-sea-route", "https://tomorrowsaffairs.com/uk-sanctions-target-the-weakest-point-of-russias-arctic-oil-project"],
+      "notes": "Vostok Oil / Bukhta Sever first cargo 6 Sep 2026; first tanker at Sever Bay terminal early September."
+    },
+    {
+      "slug": "rosatom", "name": "Rosatom", "legal_name": "State Atomic Energy Corporation Rosatom / Госкорпорация «Росатом»",
+      "um": "rosatom",
+      "type": "state infrastructure operator", "country": "Russia", "hq_city": "Moscow",
+      "languages": ["ru", "en"], "currencies": ["RUB"],
+      "label": "VERIFIED", "confidence": 95,
+      "sources": ["https://www.rosatom.ru", "https://en.portnews.ru/news/400716"],
+      "notes": "NSR operator and icebreaker fleet owner via Atomflot."
+    },
+    {
+      "slug": "atomflot", "name": "Atomflot", "legal_name": "FSUE Atomflot / ФГУП «Атомфлот»",
+      "um": "atomflot",
+      "type": "icebreaker operator", "country": "Russia", "hq_city": "Murmansk",
+      "languages": ["ru", "en"], "currencies": ["RUB"],
+      "label": "VERIFIED", "confidence": 95,
+      "sources": ["https://www.rosatomflot.ru", "https://mlq.ai/news/russia-floats-out-leningrad-its-sixth-project-22220-nuclear-icebreaker"],
+      "notes": "Project 22220: Arktika, Sibir, Ural, Yakutiya in operation; Chukotka commissioning moved to 2027."
+    },
+    {
+      "slug": "korea-ocean-business-corporation", "name": "Korea Ocean Business Corporation", "legal_name": "한국해양진흥공사 (KOBC)",
+      "um": "korea-ocean-business-corporation",
+      "type": "policy financier", "country": "South Korea", "hq_city": "Busan",
+      "languages": ["ko", "en"], "currencies": ["KRW", "USD"],
+      "label": "VERIFIED", "confidence": 90,
+      "sources": ["https://www.kobc.or.kr", "https://www.hellenicshippingnews.com/kobc-and-kamco-to-set-up-50-billion-won-fund-for-korean-ship-financing"],
+      "notes": "Eligible operator of the new Arctic route support centre under the Dec 2026 law."
+    },
+    {
+      "slug": "kamco", "name": "Korea Asset Management Corporation", "legal_name": "한국자산관리공사 (KAMCO)",
+      "um": "kamco",
+      "type": "public asset manager", "country": "South Korea", "hq_city": "Busan",
+      "languages": ["ko", "en"], "currencies": ["KRW"],
+      "label": "VERIFIED", "confidence": 80,
+      "sources": ["https://pro.edgex.exchange/en-US/news/article/kobc-kamco-50-billion-won-ship-financing-fund"],
+      "notes": "Co-investor KRW 20bn in the 50bn vessel fund (KOBC 30bn)."
+    },
+    {
+      "slug": "vtb", "name": "VTB", "legal_name": "PAO VTB / ПАО «ВТБ»",
+      "um": "vtb",
+      "type": "bank", "country": "Russia", "hq_city": "Moscow / Saint Petersburg",
+      "languages": ["ru", "en"], "currencies": ["RUB"],
+      "label": "UNVERIFIED", "confidence": 25,
+      "sources": [],
+      "notes": "The >800bn RUB Arctic loan book figure is NOT verified in this pass. Do not publish the number until a VTB disclosure or credible report is attached."
+    },
+    {
+      "slug": "sber", "name": "Sber", "legal_name": "PAO Sberbank / ПАО «Сбербанк»",
+      "um": "sber",
+      "type": "bank", "country": "Russia", "hq_city": "Moscow",
+      "languages": ["ru", "en"], "currencies": ["RUB"],
+      "label": "LIKELY", "confidence": 45,
+      "sources": ["https://arctictradelanes.com/arctic-economic-atlas"],
+      "notes": "ATL atlas already carries a Sberbank financing partnership in the Eco Shipping Arc7 programme (ARC-PROG-719). Arctic book size not published here."
+    },
+    {
+      "slug": "gazprombank", "name": "Gazprombank", "legal_name": "«Газпромбанк» (АО)",
+      "um": "gazprombank",
+      "type": "bank", "country": "Russia", "hq_city": "Moscow",
+      "languages": ["ru", "en"], "currencies": ["RUB"],
+      "label": "UNVERIFIED", "confidence": 30,
+      "sources": [],
+      "notes": "Arctic financing role asserted in the brief; no specific public figure attached in this pass."
+    },
+    {
+      "slug": "sibirskiy-okean", "name": "Северный морской путь (@sibirskiyokean)",
+      "um": "sibirskiy-okean",
+      "type": "public monitor (Telegram)", "country": "Russia",
+      "languages": ["ru"], "currencies": [],
+      "label": "VERIFIED", "confidence": 90,
+      "sources": ["https://t.me/sibirskiyokean"],
+      "notes": "8,321 subscribers on 2026-12-11; ice overviews and NSR explainers. Not an institution - list as a source/monitor, not as a person or company."
+    },
+    {
+      "slug": "china-p-i-club", "name": "China P&I Club (中国船东互保协会)",
+      "type": "shipowners' mutual P&I insurer", "country": "China", "hq_city": "Hongkou, Shanghai (North Bund shipping cluster)",
+      "languages": ["zh", "en"], "currencies": ["CNY", "USD"],
+      "label": "VERIFIED", "confidence": 80,
+      "sources": ["https://www.shanghai.gov.cn/nw15343/20261022/d38e1fd0a6914e16bfbafe75ae33102c.html", "https://www.mot.gov.cn/xinwen/jiaotongyaowen/202610/t20261021_4226349.html", "https://www.mofcom.gov.cn/zwgk/zcfb/art/2026/art_f05c91916ac14a50ae6b8f626c2b126c.html"],
+      "notes": "Mutual P&I insurer in Shanghai's North Bund shipping cluster; over 104 million GT insured (North Bund Forum, Oct 2026). The seven-agency guidance (17 Sep 2026) supports raising its retained-risk limit and operating the Hong Kong Shipowners Mutual. Arctic-specific cover terms and premiums are not public."
+    }
+  ],
+  "liquidity_events": [
+    {
+      "slug": "nsr-2026-season-results", "name": "NSR 2026 summer-autumn season results",
+      "date": "2026-12-10", "label": "VERIFIED", "confidence": 95,
+      "figures": {"transit_voyages": 175, "vessels": 126, "transit_cargo_mt": 6.29, "yoy_voyages_pct": 70, "yoy_cargo_pct": 97, "total_cargo_mt_min": 41, "total_cargo_mt_expected": 44, "container_voyages": 31, "container_cargo_t": 629000, "container_teu": 53000},
+      "sources": ["https://turkmarinews.com/cargo-traffic-on-russias-northern-sea-route-rises-97-5293", "https://theloadstar.com/arctic-box-ship-transits-soar-as-asia-europe-sailings-expand", "https://gcaptain.com/arctic-transit-shipping-on-russias-northern-sea-route-doubles-as-container-shipping-expands"],
+      "notes": "CHNL analysis + Rosatom. One Rosatom-sourced article says 46 container transit voyages / >620,000 t while CHNL/Loadstar say 31 container voyages / ~53,000 TEU; publish the CHNL set and footnote the Rosatom count."
+    },
+    {
+      "slug": "sea-legend-arctic-express-2026", "name": "Sea Legend China Arctic Express 2026",
+      "date": "2026-08-15/2026-10", "label": "VERIFIED", "confidence": 95,
+      "figures": {"westbound_sailings": 8, "teu": 14000, "transit_days": 20},
+      "sources": ["https://container-mag.com/article/sea-legend-s-full-arctic-schedule-moved-14-000-teu-under-4-o-bhlp0fg9", "https://www.seatrade-maritime.com/containers/sea-legend-container-ship-reaches-uk-after-arctic-voyage"],
+      "notes": "8 westbound sailings carrying ~14,000 TEU (CHNL estimate). Return leg of Dubai Tower went via Suez."
+    },
+    {
+      "slug": "panstar-acro-arctic-roundtrip-2026", "name": "PanStar Acro first Korean Arctic container round trip",
+      "date": "2026-08-22/2026-10-11", "label": "VERIFIED", "confidence": 95,
+      "figures": {"teu_capacity": 2758, "outbound_teu": 737, "route": "Busan-Felixstowe-Rotterdam-Gdansk-Busan", "roundtrip_days": 50},
+      "sources": ["https://arcticportal.org/news-events/news/4221-navigating-koreas-arctic-sea-route-policy-origins-status-and-outlook", "https://dataportuaria.com/en/destacadas/south-korea-approves-decree-implementing-new-arctic-shipping-law-bd4d73"],
+      "notes": "Government demonstration voyage; pilot prize reported by Maritime Executive. Correction to the brief: calls were Felixstowe, Rotterdam and Gdansk, not Busan-Felixstowe-Busan direct."
+    },
+    {
+      "slug": "newnew-murmansk-first-container-2026", "name": "NewNew first container shipment to Murmansk",
+      "date": "2026", "label": "LIKELY", "confidence": 60,
+      "figures": {},
+      "sources": ["https://marinetraffic.live/en/blog/chinas-neue-reederei-dringt-mit-der-ersten-containerfahrt-in-murmansk-tiefer-in-die-arktis-vor"],
+      "notes": "Vessel name Xin Xin Hai 1 NOT verified in this pass; keep it out of published copy until confirmed."
+    },
+    {
+      "slug": "kobc-kamco-50bn-ship-fund-2026", "name": "KOBC-KAMCO KRW 50bn vessel fund",
+      "date": "2026", "label": "VERIFIED", "confidence": 85,
+      "figures": {"total_krw_bn": 50, "kobc_krw_bn": 30, "kamco_krw_bn": 20},
+      "sources": ["https://www.hellenicshippingnews.com/kobc-and-kamco-to-set-up-50-billion-won-fund-for-korean-ship-financing", "https://pro.edgex.exchange/en-US/news/article/kobc-kamco-50-billion-won-ship-financing-fund"],
+      "notes": "For vessels owned/acquired by Korean shipping companies rated BBB+ or lower, linked to the maritime-capital-region policy. New and used vessels eligible."
+    },
+    {
+      "slug": "korea-arctic-shipping-act-2026", "name": "Arctic Sea Route Promotion Act (Rep. of Korea)",
+      "date": "2026-12-17", "label": "VERIFIED", "confidence": 95,
+      "figures": {},
+      "sources": ["https://en.portnews.ru/news/400716", "https://m.ajupress.com/view/20261208134158537", "https://www.thearcticinstitute.org/navigating-koreas-arctic-sea-route-policy-origins-status-outlook"],
+      "notes": "Passed May 2026, promulgated 16 Jun 2026, effective 17 Dec 2026. PM-chaired committee; support centre eligible operators include KOBC; 2027 trial voyage planned."
+    },
+    {
+      "slug": "vostok-oil-first-cargo-2026", "name": "Vostok Oil first crude cargo from Bukhta Sever",
+      "date": "2026-09-06", "label": "VERIFIED", "confidence": 90,
+      "figures": {"nsr_oil_bbl_2026_m": 13.2},
+      "sources": ["https://maritime-executive.com/article/oil-shipping-soars-on-russia-s-northern-sea-route", "https://tomorrowsaffairs.com/uk-sanctions-target-the-weakest-point-of-russias-arctic-oil-project"],
+      "notes": "First cargo loaded 6 Sep 2026. A November cargo went to Asia via Suez rather than the NSR - keep both facts."
+    },
+    {
+      "slug": "novatek-eu-lng-ban-2027", "name": "EU Russian LNG long-term contract ban",
+      "date": "2027-01-01", "label": "VERIFIED", "confidence": 95,
+      "figures": {},
+      "sources": ["https://pgjonline.com/news/2026/november/novatek-to-reroute-lng-to-china-new-buyers-as-eu-ban-on-russian-lng-starts-jan-1", "https://www.bosphorusnews.com/article/novatek-turkey-lng-deal-eu-ban-2027"],
+      "notes": "EU Regulation 2026/261; Novatek redirecting volumes to China, Vietnam (0.5 Mt from 2027) and Turkey."
+    },
+    {
+      "slug": "chukotka-icebreaker-2027", "name": "Project 22220 Chukotka commissioning",
+      "date": "2027 (Jan-Feb per Likhachev)", "label": "VERIFIED", "confidence": 90,
+      "figures": {},
+      "sources": ["https://www.linkedin.com/posts/benseligman46_icebreaker-icebreaker-atomflot-activity-7535761986488258560-R2xq", "https://mlq.ai/news/russia-floats-out-leningrad-its-sixth-project-22220-nuclear-icebreaker"],
+      "notes": "Fifth 22220 vessel; Leningrad (sixth) floated out 5 Dec 2026, delivery Dec 2028."
+    },
+    {
+      "slug": "seaspan-rmb-pi-premium-2026", "name": "Seaspan pays P&I premium in RMB to China P&I Club",
+      "date": "2026-09", "label": "LIKELY", "confidence": 60,
+      "figures": {},
+      "sources": ["http://m.simic.net.cn/news-show.php?id=276502"],
+      "notes": "First overseas shipowner to pay P&I premiums in RMB (two 14,000 TEU newbuilds). RMB settlement covers premiums only, not claims, guarantees or reinsurance. Exact date not published."
+    },
+    {
+      "slug": "china-seven-agency-shipping-insurance-2026", "name": "Seven-agency guidance on shipping insurance",
+      "date": "2026-09-17", "label": "VERIFIED", "confidence": 90,
+      "figures": {},
+      "sources": ["https://www.mofcom.gov.cn/zfxxgk/gkml/art/2026/art_d5548beebccd44be95c67441303ccb59.html", "https://www.jiemian.com/article/15303814.html"],
+      "notes": "Financial regulators, transport, NDRC, finance, commerce, PBOC and SASAC: expand supply, raise large-risk capacity, optimise cover for ice-zone navigation; supports China P&I retaining more risk and operating a Hong Kong mutual."
+    }
+  ],
+  "ports": [
+    {"slug": "murmansk", "name": "Murmansk", "atl_id": "ARC-PORT-001", "lat": 68.98092, "lng": 33.063447, "country": "Russia", "currency": "RUB", "native": {"ru": "Мурманск", "zh": "摩尔曼斯克", "ko": "무르만스크", "no": "Murmansk"}},
+    {"slug": "arkhangelsk", "name": "Arkhangelsk", "atl_id": "ARC-PORT-002", "lat": 64.532587, "lng": 40.517167, "country": "Russia", "currency": "RUB", "native": {"ru": "Архангельск", "zh": "阿尔汉格尔斯克", "ko": "아르한겔스크", "no": "Arkhangelsk"}},
+    {"slug": "sabetta", "name": "Sabetta", "atl_id": "ARC-PORT-004", "lat": 71.28047, "lng": 72.061166, "country": "Russia", "currency": "RUB", "native": {"ru": "Сабетта", "zh": "萨贝塔", "ko": "사베타", "no": "Sabetta"}},
+    {"slug": "pevek", "name": "Pevek", "atl_id": "ARC-PORT-005", "lat": 69.705284, "lng": 170.255633, "country": "Russia", "currency": "RUB", "native": {"ru": "Певек", "zh": "佩韦克", "ko": "페벡", "no": "Pevek"}}
+  ]
+}

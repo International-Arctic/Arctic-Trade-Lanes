@@ -1,0 +1,31 @@
+name: Bug report
+description: A page, map, download or API is broken.
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: input
+    id: url
+    attributes:
+      label: URL
+      placeholder: https://arctictradelanes.com/...
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device / viewport
+      placeholder: e.g. iPhone 15 Safari 430px, or curl 8.7 Linux
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs actual
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Screenshot, console output or response headers

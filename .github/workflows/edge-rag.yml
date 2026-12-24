@@ -1,0 +1,46 @@
+# Edge RAG core: offline retrieval, device budgets and swarm sync.
+# Runs the zero-dependency edge suites over public/edge/edge-core.mjs and a
+# production build, so a broken edge module cannot merge.
+# Read-only, no secrets, no network.
+name: edge-rag
+on:
+  pull_request:
+    paths:
+      - "public/edge/**"
+      - "src/edge/**"
+      - "server.ts"
+      - "package.json"
+      - "bun.lock"
+      - ".bun-version"
+      - ".github/workflows/edge-rag.yml"
+  push:
+    branches: [main]
+    paths:
+      - "public/edge/**"
+      - "src/edge/**"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: edge-rag-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: ".bun-version"
+      - name: Restore bun install cache
+        uses: actions/cache@v6
+        with:
+          path: ~/.bun/install/cache
+          key: ${{ runner.os }}-bun-${{ hashFiles('bun.lock') }}
+          restore-keys: ${{ runner.os }}-bun-
+      - run: bun install --frozen-lockfile
+      - name: Edge RAG suites (core, hardware budgets, swarm sync, pool)
+        run: bun run test:edge
+      - name: Production build
+        run: bun build server.ts --target bun --outdir /tmp/edge-build

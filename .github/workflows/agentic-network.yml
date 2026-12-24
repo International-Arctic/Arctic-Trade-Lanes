@@ -1,0 +1,37 @@
+# Agentic network registry: validate the invitation registry and keep the
+# machine-readable manifest in sync with it.
+# Read-only, no secrets, no network, no third-party actions.
+name: agentic-network
+on:
+  pull_request:
+    paths:
+      - "data/agentic-projects.json"
+      - "scripts/agentic-monitor.mjs"
+      - "public/.well-known/agent-invite.json"
+      - ".github/workflows/agentic-network.yml"
+  push:
+    branches: [main]
+    paths:
+      - "data/agentic-projects.json"
+      - "scripts/agentic-monitor.mjs"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  registry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+      - name: Registry is valid
+        run: node scripts/agentic-monitor.mjs --check
+      - name: Manifest is in sync with the registry
+        run: |
+          node scripts/agentic-monitor.mjs --manifest
+          git diff --exit-code public/.well-known/agent-invite.json
+      - name: Summary
+        if: always()
+        run: node scripts/agentic-monitor.mjs --stats | tee -a "$GITHUB_STEP_SUMMARY"

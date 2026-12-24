@@ -69,6 +69,9 @@ const COMPRESSIBLE = new Set([
 
 const HASHED_ASSET = /assets\/[A-Za-z0-9_/.-]*-[A-Za-z0-9_]{8,}\.[a-z0-9]+$/i;
 const SYNC_EXT = new Set([".geojson", ".json", ".csv", ".xml", ".txt", ".md"]);
+// Edge shell files must revalidate: a cached service worker pins old code on
+// every client for the whole max-age window (observed: /sw.js HIT at 4h).
+const EDGE_REVALIDATE = new Set(["sw.js", "atl-edge.js", "dpworld-sw.js", "offline.html", "manifest.webmanifest"]);
 
 export function mimeFor(path: string): string {
   return MIME[extname(path).toLowerCase()] ?? "application/octet-stream";
@@ -79,6 +82,7 @@ function isCompressible(path: string): boolean {
 }
 
 function cacheControlFor(rel: string): string {
+  if (EDGE_REVALIDATE.has(rel.split("/").pop() || "")) return "no-cache";
   const ext = extname(rel).toLowerCase();
   if (HASHED_ASSET.test(rel)) return "public, max-age=31536000, immutable";
   if (SYNC_EXT.has(ext)) return "public, max-age=300, stale-while-revalidate=3600";
@@ -696,6 +700,36 @@ type CompressOptions = { threshold?: number; maxBytes?: number; quality?: number
 const COMPRESSIBLE_TYPE = /^(?:text\/|application\/(?:json|xml|javascript|x-ndjson|ld\+json)|image\/svg)/i;
 
 /**
+ * Bounded content-addressed cache of compressed bodies.
+ *
+ * Keyed by sha1 of the raw bytes, so the same document served twice (the
+ * people map, a locale page) pays brotli once instead of per request. Only
+ * compressed bytes are stored; the cap bounds it regardless of traffic.
+ */
+const ENCODE_CACHE_MAX_ENTRIES = 128;
+const ENCODE_CACHE_MAX_BYTES = 32 * 1024 * 1024;
+const encodeCache = new Map<string, { br?: Uint8Array; gz?: Uint8Array }>();
+let encodeCacheBytes = 0;
+
+function rememberEncoded(key: string, br: Uint8Array | undefined, gz: Uint8Array | undefined): void {
+  const prev = encodeCache.get(key);
+  if (prev) {
+    encodeCacheBytes -= (prev.br?.byteLength ?? 0) + (prev.gz?.byteLength ?? 0);
+    encodeCache.delete(key);
+  }
+  const next = { br: br ?? prev?.br, gz: gz ?? prev?.gz };
+  encodeCache.set(key, next);
+  encodeCacheBytes += (next.br?.byteLength ?? 0) + (next.gz?.byteLength ?? 0);
+  while (encodeCache.size > ENCODE_CACHE_MAX_ENTRIES || encodeCacheBytes > ENCODE_CACHE_MAX_BYTES) {
+    const oldest = encodeCache.keys().next();
+    if (oldest.done) break;
+    const victim = encodeCache.get(oldest.value);
+    encodeCache.delete(oldest.value);
+    encodeCacheBytes -= (victim?.br?.byteLength ?? 0) + (victim?.gz?.byteLength ?? 0);
+  }
+}
+
+/**
  * Drop-in replacement for `hono/compress`, which this Bun runtime cannot run:
  * it needs a global `CompressionStream` and throws `ReferenceError` on every
  * response it touches, turning each request that carries an `Accept-Encoding`
@@ -744,22 +778,27 @@ export function atlCompress(options: CompressOptions = {}) {
       let encoding: string | null = null;
       if (raw.byteLength >= threshold && raw.byteLength <= maxBytes) {
         try {
-          if (wantsBr) {
-            const packed = new Uint8Array(
+          // Dynamic pages memoise their HTML but were re-compressed on every
+          // request (~4 ms of brotli for the 400 KB people map). Encoded bodies
+          // are content-addressed, so a repeated document is compressed once.
+          const key = createHash("sha1").update(raw).digest("base64");
+          const hit = encodeCache.get(key);
+          let br = hit?.br;
+          let gz = hit?.gz;
+          if (wantsBr && !br) {
+            br = new Uint8Array(
               brotliCompressSync(raw, { params: { [zlib.BROTLI_PARAM_QUALITY]: quality } }),
             );
-            if (packed.byteLength < raw.byteLength) {
-              body = packed;
-              encoding = "br";
-            }
           }
-          if (!encoding && wantsGzip) {
-            const packed = new Uint8Array(gzipSync(raw));
-            if (packed.byteLength < raw.byteLength) {
-              body = packed;
-              encoding = "gzip";
-            }
+          if (wantsGzip && !gz) gz = new Uint8Array(gzipSync(raw));
+          if (wantsBr && br && br.byteLength < raw.byteLength) {
+            body = br;
+            encoding = "br";
+          } else if (wantsGzip && gz && gz.byteLength < raw.byteLength) {
+            body = gz;
+            encoding = "gzip";
           }
+          if (br || gz) rememberEncoded(key, br, gz);
         } catch {
           body = raw;
           encoding = null;

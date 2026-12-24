@@ -1,0 +1,9 @@
+{
+ "locale": "ja",
+ "dir": "ltr",
+ "settle_amount_value": "5.00 USDC",
+ "settle_network_value": "Base · chainId 8453",
+ "local_currency": "JPY",
+ "local_symbol": "¥",
+ "local_per_usd": 152
+}

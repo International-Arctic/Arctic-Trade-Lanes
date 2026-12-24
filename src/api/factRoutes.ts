@@ -40,6 +40,9 @@ type Entry = {
   etag: string;
   type: string;
   cache: string;
+  /** Relative path in ./factpages, so a client that accepts no compression can
+   *  still be served the identity body from disk instead of an empty 304. */
+  rel?: string;
 };
 
 type Stats = {
@@ -170,6 +173,7 @@ function entryFor(rel: string): Entry | null {
   try {
     const entry = compress(readFileSync(abs), typeFor(rel));
     entry.cache = cacheFor(rel);
+    entry.rel = rel;
     store(rel, entry);
     return entry;
   } catch {
@@ -211,7 +215,14 @@ function emit(entry: Entry, c: Context, status = 200): Response {
   }
 
   if (!body) {
-    return new Response(null, { status: 304, headers: { ...headers, ETag: entry.etag } });
+    try {
+      const raw = readFileSync(join(DIR, entry.rel ?? ""));
+      headers["Content-Length"] = String(raw.byteLength);
+      if (c.req.method === "HEAD") return new Response(null, { status, headers });
+      return new Response(raw, { status, headers });
+    } catch {
+      return new Response(null, { status: 304, headers: { ...headers, ETag: entry.etag } });
+    }
   }
 
   headers["Content-Length"] = String(body.byteLength);

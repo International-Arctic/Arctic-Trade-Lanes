@@ -1,0 +1,11 @@
+# GIS Quality Loop 2026-12-02 17:37 MSK
+- Drift/health 17:39 MSK: none. ATL / 1ab6062e, /api/health ok, 3996 debd9ce7, 4326 f91d7bd2, manifest 3515b3de (= 17:11 publish). UM index-DqH8Mttq.js, stats geoPinned 1169 / peopleOnMap 903, people.json 901.
+- Win: ARC-FAC-319 Stegra (H2 Green Steel) Boden green hydrogen / green iron / steel plant: 65.8096/21.7941 -> 65.8103835/21.7912123 (~158 m WNW).
+  - Old pin = unsourced OSM landuse=construction densify point (gis-densify-0938).
+  - Source: Umeå tingsrätt, Mark- och miljödomstolen, DELDOM 2022-07-01, mål nr M 3358-21 (H2GS AB, now Stegra), page 1: "Koordinater (SWEREF 99TM): N: 7315562 E: 810033 (stålverk); N: 7315783 E: 811508 (vätgastillverkning)" (PDF on naturvardsverket.se). EPSG:3006 -> 4326 via pyproj: steelworks 65.8103835/21.7912123 (pinned); hydrogen point 65.8109214/21.8237670 (~1.5 km E, same site, noted only). Site within Boden detaljplan KS 2020-119 (Boden Industrial Park, laga kraft 2023-02-17).
+  - city text + sources appended; last_verified 2026-12-02. (Sources text says "~17:55 MSK"; actual edit ~17:42 MSK.)
+- Gate: Zo atlas-proj/_sync_gen_1737.py (from _1711; PIDS/REV/tmp/docstring only; REV0 a5779bb, REV1 73b0729): PASS. 1317 feats, order same, geom_diffs [ARC-FAC-319], props city/sources/verified traced to 73b0729, port_geom [], lanes water_routed 25/25, land 3749.0, prog fan 20/20, ship fan 101/101. No HELD diffs.
+  - Published 17:43:07 MSK; 255 copies in 51 dirs. New live: 3996 0b40c51b, 4326 c8a5d142, manifest 2505a0e4.
+- Commits: Dataset 73b0729 (data) + 38fa956 (atlas sync, 15 files). ATL: 105 atlas copies + facilities mirrors (data/, dataset/, dist/data/) + this note.
+- Dead end: Stegra Boden AB visiting address Teknikvägen 3 (hitta.se) is a Sävast office ~6 km S, not the plant; registered address Kungsgatan 41 is central Boden.
+- Next: FAC-344 Barents Blue (arealplaner.no plan), FAC-367 Hotellneset (Sysselmesteren hearing map), FAC-318 sea-fibre landing, FAC-376/395 metadata notes. Tip: Swedish MMD permit judgments carry SWEREF 99 TM facility coordinates on page 1; worth checking for other Swedish FAC rows.

@@ -19,6 +19,7 @@ interface Data { um_banner: { href: string; copy: string }; fact_indexes: string
 
 const I18N: Record<string, Dict> = JSON.parse(readFileSync(new URL("./home-extras.i18n.json", import.meta.url), "utf8"));
 const DATA: Data = JSON.parse(readFileSync(new URL("./home-extras.data.json", import.meta.url), "utf8"));
+const REG = JSON.parse(readFileSync(new URL("./arctic-registry.json", import.meta.url), "utf8"));
 
 export const HOME_LOCALES = ["en", "ru", "zh", "ja", "ko", "el", "de", "nl", "fr", "es", "it", "pt", "tr", "ar", "hi", "vi", "id", "da", "fi", "sv", "nb", "is"] as const;
 const LOCALE_NAMES: Dict = { en: "English", ru: "Русский", zh: "中文", ja: "日本語", ko: "한국어", el: "Ελληνικά", de: "Deutsch", nl: "Nederlands", fr: "Français", es: "Español", it: "Italiano", pt: "Português", tr: "Türkçe", ar: "العربية", hi: "हिन्दी", vi: "Tiếng Việt", id: "Bahasa Indonesia", da: "Dansk", fi: "Suomi", sv: "Svenska", nb: "Norsk bokmål", is: "Íslenska" };
@@ -48,10 +49,11 @@ function atlasCountsLine(): string {
  * person's initials, ringed like a polar coordinate marker. Contains NO photo and
  * NO financial claim — initials + public role only.
  */
-function polarPin(name: string): string {
+function polarPin(name: string, slug?: string): string {
   const parts = String(name || "").replace(/[^\p{L} ]+/gu, " ").trim().split(/\s+/).filter(Boolean);
   const initials = (parts[0]?.[0] || "A") + (parts[parts.length - 1]?.[0] || "");
-  return `<span class="x-polar-pin" aria-hidden="true">${esc(initials.toUpperCase())}</span>`;
+  const inner = `<span class="x-polar-pin" aria-hidden="true">${esc(initials.toUpperCase())}</span>`;
+  return slug ? `<a class="x-polar-wrap" href="#atlx-people" data-atlx-pin="${esc(slug)}" title="${esc(name)}">${inner}</a>` : inner;
 }
 
 const tri = (v: Tri, lang: string) => (lang === "ru" && v.ru) || (lang === "zh" && v.zh) || v.en;
@@ -212,8 +214,29 @@ export function homeExtrasHtml(lang: string, now = Date.now()): string {
   const rtl = L === "ar";
   const msgAttrs = `data-ok="${esc(s.msg_ok)}" data-err="${esc(s.msg_err)}" data-rate="${esc(s.msg_rate)}"`;
 
-  const nav = [["atlx-star", s.nav_star], ["atlx-routes", s.nav_routes], ["atlx-corridor", s.nav_corridor], ["atlx-audiences", s.nav_audiences], ["atlx-vessels", s.nav_vessels], ["atlx-atlas", s.nav_atlas], ["atlx-funding", s.nav_funding], ["atlx-token", s.nav_token], ["atlx-events", s.nav_events], ["atlx-people", s.nav_people], ["atlx-contribute", s.nav_contrib], ["atlx-support", s.nav_support], ["atlx-diligence", s.nav_diligence || "Diligence"], ["atlx-population", s.pop_h ? "Population" : s.nav_audiences]]
+  const nav = [["atlx-star", s.nav_star], ["atlx-routes", s.nav_routes], ["atlx-corridor", s.nav_corridor], ["atlx-audiences", s.nav_audiences], ["atlx-vessels", s.nav_vessels], ["atlx-atlas", s.nav_atlas], ["atlx-funding", s.nav_funding], ["atlx-token", s.nav_token], ["atlx-events", s.nav_events], ["atlx-people", s.nav_people], ["atlx-contribute", s.nav_contrib], ["atlx-support", s.nav_support], ["atlx-registry", s.nav_registry || "Registry"], ["atlx-diligence", s.nav_diligence || "Diligence"], ["atlx-population", s.pop_h ? "Population" : s.nav_audiences]]
     .map(([id, label]) => `<li><a href="#${id}">${esc(label)}</a></li>`).join("");
+
+
+  // Registry section: funds/stocks/govbiz/locations — commercial spine (1,326 companies / 135 listed / 42 funds / 773 operators / 8 registers)
+  const tot = REG.totals || {};
+  const statsLine = `${esc(s.reg_stats || "")} · ${Number(tot.brands || 1326).toLocaleString(L)} / ${Number(tot.listed || 135)} / ${Number(tot.fund_rows || REG.funds.length)} / ${Number(tot.operators || 773)} / ${Number(tot.locations || 8)}`;
+  const fundCards = REG.funds.slice(0, 12).map((f: any) => `<div class="x-card" data-atlx-rpcard><h3>${esc(f.n)}</h3><p>${esc(f.t)} · ${esc(f.r)}</p><p><bdi>${esc(f.amt || "")}</bdi> · ${esc(f.ccy || "")}</p><p class="x-small">${esc(s.reg_deadline || "Deadline")}: ${esc(f.dl || "—")}</p><p><a href="${esc(f.u)}" rel="noopener" target="_blank">${esc(s.reg_cta2 || "View")} →</a></p></div>`).join("");
+  const stockCards = REG.stocks.slice(0, 12).map((x: any) => `<div class="x-card" data-atlx-rpcard><h3>${esc(x.n)}</h3><p>${esc(x.s || "")} · ${esc(x.c)}</p><p>${esc(x.x || "")}</p><p><a href="${esc(x.u)}" rel="noopener" target="_blank">${esc(s.reg_cta2 || "View")} →</a></p></div>`).join("");
+  const govCards = REG.govbiz.slice(0, 12).map((g: any) => `<div class="x-card" data-atlx-rpcard><h3>${esc(g.n)}</h3><p>${esc(g.c)} · ${esc(String(g.k))} ${esc(s.reg_programs || "programmes")}</p></div>`).join("");
+  const locRows = REG.locations.slice(0, 8).map((l: any) => `<li><a href="${esc(l.r)}" rel="noopener" target="_blank">${esc(l.n)} — ${esc(l.p)}</a></li>`).join("");
+  const registry = `<section id="atlx-registry" aria-labelledby="atlx-registry-h"><div class="x-wrap">
+<p class="x-badge">${esc(statsLine)}</p><p class="x-kick">${esc(s.nav_registry)}</p><h2 id="atlx-registry-h">${esc(s.reg_h)}</h2><p class="x-lede">${esc(s.reg_lede)}</p>
+<div class="x-card" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 14px"><label for="atlx-rp-q" style="flex:1;min-width:200px">${esc(s.reg_search_h || "Search registry")}<input id="atlx-rp-q" type="search" placeholder="${esc(s.reg_search_ph || "Try: Business Finland, NOK, Norway…")}" autocomplete="off" style="width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--x-line);background:#0a1626;color:var(--x-ink);font:inherit;margin-top:4px"></label><button type="button" id="atlx-rp-clear" style="padding:8px 14px;border-radius:8px;border:1px solid var(--x-line);background:var(--x-card);color:var(--x-ink)">${esc(s.reg_clear || "Clear")}</button><span id="atlx-rp-count" class="x-small" aria-live="polite"></span></div>
+<h3 class="x-sub">${esc(s.reg_funds_h)}</h3><div class="x-grid">${fundCards}</div>
+<h3 class="x-sub">${esc(s.reg_stocks_h)}</h3><div class="x-grid">${stockCards}</div>
+<h3 class="x-sub">${esc(s.reg_gov_h)}</h3><div class="x-grid">${govCards}</div>
+<h3 class="x-sub">${esc(s.reg_loc_h)}</h3><ul class="x-ev">${locRows}</ul>
+<p class="x-small">${esc(s.reg_src)}</p>
+<div class="x-cta" style="margin-top:12px"><a href="${p}/companies">${esc(s.reg_view_all)}</a><a href="${pre(L)}/x402/pay">${esc(s.reg_cta1 || s.reg_ev_h)}</a><a href="https://bankr.bot?ref=um-radar" rel="noopener" target="_blank">Bankr →</a></div>
+<div class="x-disc" role="note"><strong>${esc(s.reg_hnwi_h || "HNWI / UHNW Arctic desk")}</strong>${esc(s.reg_hnwi_p || "Polar-ring initials only — no faces, no invented wealth, no private-guest doxxing. Profiles link to UnicornsMap.com and /people.")}</div>
+</div></section>
+<script>(function(){var q=document.getElementById('atlx-rp-q'),c=document.getElementById('atlx-rp-count'),cl=document.getElementById('atlx-rp-clear'),sec=document.getElementById('atlx-registry');if(!q||!sec)return;var cards=Array.prototype.slice.call(sec.querySelectorAll('[data-atlx-rpcard]'));var total=cards.length;function upd(){var v=(q.value||'').trim().toLowerCase();var n=0;cards.forEach(function(el){var hit=!v||el.textContent.toLowerCase().indexOf(v)>-1;el.style.display=hit?'':'none';if(hit)n++});if(c)c.textContent=v?(''+n+' / '+total):''}q.addEventListener('input',upd);if(cl)cl.addEventListener('click',function(){q.value='';upd()})})();</script>`;
 
   const facts = DATA.fact_indexes.map((k) => `<a href="${p}/${k}">${esc(s[`fx_${k}`] || k)}</a>`).join("");
 
@@ -267,7 +290,7 @@ export function homeExtrasHtml(lang: string, now = Date.now()): string {
   const routes = `<section id="atlx-routes" aria-labelledby="atlx-routes-h"><div class="x-wrap">
 <p class="x-kick">${esc(s.nav_routes)}</p><h2 id="atlx-routes-h">${esc(s.routes_h)}</h2><p class="x-lede">${esc(s.routes_lede)}</p>
 <div class="x-grid">${[1,2,3,4,5,6].map((i) => `<div class="x-card"><h3>${esc(s[`route${i}_h`])}</h3><p>${esc(s[`route${i}_p`])}</p></div>`).join("")}</div>
-<div class="x-cta" style="margin-top:12px"><a href="${p}/arctic-economic-atlas">${esc(s.routes_cta)} →</a><a href="${p}/companies">${esc(s.routes_cta)} →</a><a href="${p}/programs">${esc(s.routes_cta)} →</a></div>
+<div class="x-cta" style="margin-top:12px"><a href="${p}/arctic-economic-atlas">${esc(s.routes_cta)} →</a><a href="${p}/companies">${esc(s.routes_cta2)} →</a><a href="${p}/programs">${esc(s.routes_cta3)} →</a></div>
 <p class="x-small">${esc(s.routes_total)}</p>
 </div></section>`;
 
@@ -329,9 +352,11 @@ ${rankTable(L)}
 <div class="x-card"><h3>${esc(s.dil_c3_h)}</h3><p>${esc(s.dil_c3_p)}</p></div>
 <div class="x-card"><h3>${esc(s.dil_c4_h)}</h3><p>${esc(s.dil_c4_p)}</p></div>
 </div>
-<div class="x-cta" style="margin-top:14px"><a href="${p}/arctic-economic-atlas">${esc(s.dil_cta1)} →</a><a href="${p}/pricing">${esc(s.dil_cta2)} →</a><a href="${p}/collaborate">${esc(s.dil_cta3)} →</a></div>
+<div class="x-cta" style="margin-top:14px"><a href="${p}/arctic-economic-atlas">${esc(s.dil_cta1)} →</a><a href="${p}/pricing">${esc(s.dil_cta2)} →</a><a href="${p}/collaborate">${esc(s.dil_cta3)} →</a><a href="https://unicornsmap.com/?utm_source=arctictradelanes&utm_medium=diligence" rel="noopener" target="_blank">${esc(s.um_cta)} ↗</a></div>
 <p class="x-small">${esc(s.dil_src)}</p>
 </div></section>`;
+
+  const umStrip = `<section id="atlx-um" aria-labelledby="atlx-um-h"><div class="x-wrap"><div class="x-card"><h2 id="atlx-um-h">${esc(s.um_h)}</h2><p class="x-lede" style="margin:0 0 12px">${esc(s.um_p)}</p><div class="x-cta"><a href="https://unicornsmap.com/?utm_source=arctictradelanes&utm_medium=umstrip" rel="noopener" target="_blank">${esc(s.um_cta)} ↗</a></div></div></div></section>`;
 
   const population = `<section id="atlx-population" aria-labelledby="atlx-population-h"><div class="x-wrap">
 <p class="x-kick">${esc(s.nav_audiences)}</p><h2 id="atlx-population-h">${esc(s.pop_h)}</h2><p class="x-lede">${esc(s.pop_lede)}</p>
@@ -364,8 +389,10 @@ ${past.length ? `<h3 class="x-sub">${esc(s.ev_past)}</h3><ul class="x-ev">${past
 
   // Neutral people section: name, public role, Arctic relevance, radar + ATL profile links. No CTA/ads/token here.
   const people = `<section id="atlx-people" class="x-ppl" aria-labelledby="atlx-people-h"><div class="x-wrap">
-<h2 id="atlx-people-h">${esc(s.ppl_h)}</h2><p class="x-lede">${esc(s.ppl_lede)}</p><p class="x-small">Map pins now use polar-ring initials, with a named source on every tier tag. No portrait imagery, no net-worth figures, no invented wealth.</p>
-<div class="x-grid">${DATA.people.map((x) => { const badge = x.tier === "UHNWI" ? `<span class="x-pin-hnwi">${esc(s.pin_uh || s.ppl_pin_hnwi)}</span>` : x.tier === "HNWI" ? `<span class="x-pin-hnwi">${esc(s.pin_hnwi || s.ppl_pin_uh)}</span>` : x.tier === "institution" ? `<span class="x-pin-inst">${esc(s.pin_inst)}</span>` : ""; const coord = x.coords ? `<span class="x-coord">${x.coords[0].toFixed(4)}° / ${x.coords[1].toFixed(4)}°</span>` : ""; const aff = x.affiliation ? `<p class="x-aff">${esc(tri(x.affiliation, L))}</p>` : ""; const src = x.source_url ? `<a href="${esc(x.source_url)}" rel="noopener" target="_blank">${esc(s.ppl_src)}</a>` : ""; const mapHref = x.coords ? `href="/#atlx-people" data-atlx-pin="${esc(x.slug)}"` : ""; return `<div class="x-card"><div class="x-pc-head">${polarPin(tri(x.name, L))}<div><h3><a href="${p}/people/${x.slug}">${esc(tri(x.name, L))}</a></h3><p class="x-role">${esc(tri(x.role, L))}</p></div></div>${badge ? `<p class="x-tier">${badge}</p>` : ""}${coord ? `<p class="x-coords"><a ${mapHref} title="${esc(s.pin_open || "Open on the polar map")}">◎ ${coord}</a></p>` : ""}${aff}<p>${esc(tri(x.rel, L))}</p><p class="x-small">${src ? `${esc(s.pin_verify || "Verified source")}: ${src} · ` : ""}<a href="${umRadarUrl(x.slug, L)}" rel="noopener" target="_blank">${esc(s.ppl_radar)} ↗</a></p></div>`; }).join("")}</div>
+<h2 id="atlx-people-h">${esc(s.ppl_h)}</h2><p class="x-lede">${esc(s.ppl_lede)}</p>${s.ppl_kind ? `<p class="x-lede" style="margin:-12px 0 20px">${esc(s.ppl_kind)}</p>` : ""}${s.ppl_pin_line ? `<p class="x-small">${esc(s.ppl_pin_line)}</p>` : ""}<p class="x-small">Map pins now use polar-ring initials, with a named source on every tier tag. No portrait imagery, no net-worth figures, no invented wealth.</p>
+<p class="x-small">Advisor desk: filter by region, program, or operator to surface diligence-ready counterparties — the same live-filter pattern that closes venture and pre-seed deals.</p>
+<div class="x-cta" style="margin:12px 0 8px"><a href="${p}/companies">${esc(s.reg_view_all || "Companies")}</a><a href="${pre(L)}/x402/pay">${esc(s.reg_ev_h || "x402 5 USDC")}</a></div>
+<div class="x-grid">${DATA.people.map((x) => { const badge = x.tier === "UHNWI" ? `<span class="x-pin-hnwi">${esc(s.pin_uh)}</span>` : x.tier === "HNWI" ? `<span class="x-pin-hnwi">${esc(s.pin_hnwi)}</span>` : x.tier === "institution" ? `<span class="x-pin-inst">${esc(s.pin_inst)}</span>` : ""; const coord = x.coords ? `<span class="x-coord">${x.coords[0].toFixed(4)}° / ${x.coords[1].toFixed(4)}°</span>` : ""; const aff = x.affiliation ? `<p class="x-aff">${esc(tri(x.affiliation, L))}</p>` : ""; const src = x.source_url ? `<a href="${esc(x.source_url)}" rel="noopener" target="_blank">${esc(x.public_source || s.ppl_src)}</a>` : (x.tier === "institution" ? `<span>${esc(s.pin_inst)}</span>` : ""); const mapHref = x.coords ? `href="/#atlx-people" data-atlx-pin="${esc(x.slug)}"` : ""; return `<div class="x-card"><div class="x-pc-head">${polarPin(tri(x.name, L), x.slug)}<div><h3><a class="x-name-link" href="${p}/people/${x.slug}">${esc(tri(x.name, L))}</a></h3><p class="x-role">${esc(tri(x.role, L))}</p></div></div>${badge ? `<p class="x-tier">${badge}</p>` : ""}${coord ? `<p class="x-coords"><a ${mapHref} title="${esc(s.pin_open || "Open on the polar map")}">◎ ${coord}</a></p>` : ""}${aff}<p>${esc(tri(x.rel, L))}</p><p class="x-small">${src ? `${esc(s.pin_verify || "Verified source")}: ${src} · ` : ""}<a href="${umRadarUrl(x.slug, L)}" rel="noopener" target="_blank">${esc(s.ppl_radar)} ↗</a></p></div>`; }).join("")}</div>
 <p class="x-small"><a href="${p}/people">${esc(s.pp_back)} →</a></p>
 </div></section>`;
   const contribute = `<section id="atlx-contribute" aria-labelledby="atlx-contribute-h"><div class="x-wrap">
@@ -416,8 +443,10 @@ ${rank}
 ${yacht}
 ${vessels}
 ${atlasSec}
+${registry}
 ${fundingSec}
 ${diligence}
+${umStrip}
 ${population}
 <div class="x-wrap">${adSlot("atl-ad-home-inc-3")}</div>
 ${token}

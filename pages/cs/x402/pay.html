@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!--ATL-SEO-->
+<style>
+:root{color-scheme:dark;--bg:#071018;--bg2:#0f2740;--ink:#e8eef4;--mut:#9fb3c8;--line:rgba(120,170,220,.22);--acc:#64b5f6;--ok:#81c784;--warn:#ffb74d}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans',sans-serif;background:linear-gradient(160deg,var(--bg) 0%,var(--bg2) 45%,var(--bg) 100%);color:var(--ink);min-height:100vh;line-height:1.6}
+a{color:var(--acc)}
+.wrap{max-width:820px;margin:0 auto;padding:28px 20px 64px}
+header.top{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:28px}
+.brand{font-weight:700;font-size:1.05rem;letter-spacing:.2px;color:var(--ink);text-decoration:none}
+nav{display:flex;gap:16px;font-size:.9rem;flex-wrap:wrap}
+h1{font-size:clamp(1.6rem,4vw,2.2rem);line-height:1.25;margin-bottom:12px;background:linear-gradient(90deg,#64b5f6,#81c784);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.lede{color:var(--mut);max-width:66ch;margin-bottom:26px}
+.card{background:rgba(12,28,44,.72);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:22px}
+.card h2{font-size:1.05rem;margin-bottom:14px;color:var(--ink)}
+dl.rows{display:grid;grid-template-columns:max-content 1fr;gap:10px 18px;font-size:.95rem}
+dl.rows dt{color:var(--mut)}dl.rows dd{font-weight:600;unicode-bidi:plaintext}
+.local{color:var(--mut);font-size:.9rem;margin-top:12px}
+.warn{margin-top:14px;padding:12px 14px;border-inline-start:3px solid var(--warn);background:rgba(255,183,77,.08);border-radius:8px;font-size:.88rem;color:#ffe0b2}
+.payto{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.82rem;word-break:break-all;color:var(--ink)}
+ol.steps{list-style:none;counter-reset:s}
+ol.steps li{padding:16px 0;border-top:1px solid var(--line);counter-increment:s;display:grid;grid-template-columns:2rem 1fr;gap:10px}
+ol.steps li:first-child{border-top:0;padding-top:0}
+ol.steps li::before{content:counter(s);color:var(--ok);font-weight:700;font-size:.95rem;line-height:1.6}
+ol.steps p{color:var(--mut);font-size:.92rem}
+ul.facts{list-style:none;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);display:grid;gap:8px;font-size:.92rem}
+ul.facts li{padding-inline-start:1.1rem;position:relative;color:var(--ink)}
+ul.facts li::before{content:"·";position:absolute;inset-inline-start:0;color:var(--acc);font-weight:700}
+pre{background:#040b12;border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font-size:.82rem;margin-top:12px;direction:ltr;text-align:left}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.86em;background:rgba(0,0,0,.35);padding:.1em .3em;border-radius:4px;unicode-bidi:isolate}
+.hint{color:var(--mut);font-size:.85rem;margin-top:8px}
+.foot{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);color:var(--mut);font-size:.82rem;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="/cs">ArcticTradeLanes.com</a>
+    <nav>
+      <a href="/cs/x402/pay" aria-current="page">x402</a>
+      <a href="/cs/collaborate">Spolupracovat</a>
+      <a href="/cs/pricing">Ceny</a>
+      <a href="/cs/arctic-economic-atlas">Atlas GeoJSON</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Zaplaťte 5.00 USDC přes x402</h1>
+    <p class="lede">Zaplaťte 5.00 USDC přes x402 v2. Pouze testnet — a žádné platební tlačítko: člověk tuto platbu nemůže dokončit ručně.</p>
+
+    <section class="card">
+      <h2>Co platíte</h2>
+      <dl class="rows">
+        <dt>Částka</dt><dd><bdi dir="ltr">5.00 USDC</bdi></dd>
+        <dt>Síť</dt><dd><bdi dir="ltr">Base Sepolia · eip155:84532</bdi></dd>
+        <dt>payTo</dt><dd><bdi class="payto" dir="ltr">0x211D91beD006f7bB3Eaf97496260a8F905298Cea</bdi></dd>
+      </dl>
+      <p class="local"><bdi>Objevování:</bdi> <a href="/.well-known/x402.json" dir="ltr">/.well-known/x402.json</a></p>
+    </section>
+
+    <section class="card" id="x402-notice">
+      <h2>Jak platba funguje</h2>
+      <ol class="steps">
+        <li><p><code>GET /api/x402/fulfill</code> vrátí <code>402</code> s výzvou <code>x402Version: 2</code>, která uvádí síť, aktivum, částku a příjemce.</p></li>
+        <li><p>Klient x402 tuto výzvu zaplatí a pošle požadavek znovu s hlavičkou <code>X-PAYMENT</code>.</p></li>
+        <li><p>Server platbu ověří, vypořádá ji a teprve pak vrátí data s hlavičkou <code>X-PAYMENT-RESPONSE</code>.</p></li>
+      </ol>
+      <ul class="facts">
+        <li>Pouze testnet: 5 USDC na Base Sepolia (eip155:84532). Není nabízen žádný mainnet, takže se nepřevádějí skutečné peníze.</li>
+        <li>Tron ani BNB nejsou nabízeny. $ATL není vydán, nemá adresu kontraktu a není na prodej.</li>
+      </ul>
+      <p class="warn">Člověk tuto platbu nemůže dokončit ručně: není zde karta, bankovní převod ani platební tlačítko. Nasměrujte na koncový bod klienta x402.</p>
+      <pre dir="ltr"><code>GET /api/x402/fulfill</code></pre>
+    </section>
+
+    <section class="card">
+      <h2>Kontakt</h2>
+      <p class="local">collaborate@arctictradelanes.com · partners@arctictradelanes.com</p>
+      <p style="margin-top:10px"><a href="/cs">Zpět na živou mapu</a></p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>ArcticTradeLanes.com · x402 v2 · USDC on Base Sepolia (testnet)</span>
+    <span>eip155:84532 · USDC · x402 v2</span>
+  </footer>
+</div>
+</body>
+</html>

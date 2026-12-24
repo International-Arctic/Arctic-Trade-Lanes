@@ -1,0 +1,395 @@
+{
+  "note": "Owner-tier faces are public UnicornsMap dossiers, cropped to 128px and served locally. Roles are public record; no net-worth figure is asserted. tier is the audience class, not a valuation.",
+  "owners": [
+    {
+      "slug": "sarah-sajwani",
+      "face": "/img/faces/sarah-sajwani.webp",
+      "tier": "UHNWI",
+      "place": "Dubai, AE",
+      "coords": [
+        25.1856,
+        55.2781
+      ],
+      "name": {
+        "en": "Sarah Sajwani",
+        "ru": "Сара Саджвани",
+        "zh": "萨拉·萨杰瓦尼"
+      },
+      "role": {
+        "en": "Propshop Real Estate · WDP Jets · Carael",
+        "ru": "Propshop Real Estate · WDP Jets · Carael",
+        "zh": "Propshop Real Estate · WDP Jets · Carael"
+      }
+    },
+    {
+      "slug": "ibrahim-ajami",
+      "face": "/img/faces/ibrahim-ajami.webp",
+      "tier": "HNWI",
+      "place": "Dubai / San Francisco",
+      "coords": [
+        25.2048,
+        55.2708
+      ],
+      "name": {
+        "en": "Ibrahim Ajami",
+        "ru": "Ибрагим Аджами",
+        "zh": "易卜拉欣·阿贾米"
+      },
+      "role": {
+        "en": "Head of Ventures, Mubadala Capital",
+        "ru": "Руководитель венчура, Mubadala Capital",
+        "zh": "Mubadala Capital 风险投资主管"
+      }
+    },
+    {
+      "slug": "ibrahim-al-malki",
+      "face": "/img/faces/ibrahim-al-malki.webp",
+      "tier": "HNWI",
+      "place": "Abu Dhabi, AE",
+      "coords": [
+        24.4539,
+        54.3773
+      ],
+      "name": {
+        "en": "Ibrahim Al Malki",
+        "ru": "Ибрагим Аль Малки",
+        "zh": "易卜拉欣·阿尔马尔基"
+      },
+      "role": {
+        "en": "Partner, NVO Capital · TealBond founder",
+        "ru": "Партнёр NVO Capital · основатель TealBond",
+        "zh": "NVO Capital 合伙人 · TealBond 创始人"
+      }
+    },
+    {
+      "slug": "max-mershiev",
+      "face": "/img/faces/max-mershiev.webp",
+      "tier": "HNWI",
+      "place": "Dubai, AE",
+      "coords": [
+        24.9857,
+        55.1568
+      ],
+      "name": {
+        "en": "Max Mershiev",
+        "ru": "Макс Мершиев",
+        "zh": "马克斯·梅尔希耶夫"
+      },
+      "role": {
+        "en": "Co-founder & CEO, Avare Biotech",
+        "ru": "Соучредитель и CEO Avare Biotech",
+        "zh": "Avare Biotech 联合创始人兼 CEO"
+      }
+    },
+    {
+      "slug": "michael-rashid",
+      "face": "/img/faces/michael-rashid.webp",
+      "tier": "HNWI",
+      "place": "Dubai, AE",
+      "coords": [
+        24.9901,
+        55.1621
+      ],
+      "name": {
+        "en": "Michael Rashid",
+        "ru": "Майкл Рашид",
+        "zh": "迈克尔·拉希德"
+      },
+      "role": {
+        "en": "CEO, Creators7 · founder, ZAT Solutions",
+        "ru": "CEO Creators7 · основатель ZAT Solutions",
+        "zh": "Creators7 CEO · ZAT Solutions 创始人"
+      }
+    },
+    {
+      "slug": "olga-nayda",
+      "face": "/img/faces/olga-nayda.webp",
+      "tier": "HNWI",
+      "place": "Dubai, AE",
+      "coords": [
+        25.0805,
+        55.1403
+      ],
+      "name": {
+        "en": "Olga Nayda",
+        "ru": "Ольга Найда",
+        "zh": "奥尔加·奈达"
+      },
+      "role": {
+        "en": "Avare Biotech · Gloc.al · ex-Admirals",
+        "ru": "Avare Biotech · Gloc.al · экс-Admirals",
+        "zh": "Avare Biotech · Gloc.al · 前 Admirals"
+      }
+    },
+    {
+      "slug": "alexdolbun",
+      "face": "/img/faces/alexdolbun.webp",
+      "tier": "HNWI",
+      "place": "Dmitrov, RU",
+      "coords": [
+        56.3444,
+        37.52
+      ],
+      "name": {
+        "en": "Aleksei Dolgikh",
+        "ru": "Алексей Долгих",
+        "zh": "阿列克谢·多尔吉赫"
+      },
+      "role": {
+        "en": "UnicornsMap.com · $UM-Radar · ArcticTradeLanes",
+        "ru": "UnicornsMap.com · $UM-Radar · ArcticTradeLanes",
+        "zh": "UnicornsMap.com · $UM-Radar · ArcticTradeLanes"
+      }
+    },
+    {
+      "slug": "jamil-shinawi",
+      "face": "/img/faces/jamil-shinawi.webp",
+      "tier": "HNWI",
+      "place": "Montréal (Mile-Ex) / Dubai",
+      "coords": [
+        45.5128,
+        -73.6031
+      ],
+      "name": {
+        "en": "Jamil Shinawi",
+        "ru": "Джамиль Шинави",
+        "zh": "贾米勒·希纳维"
+      },
+      "role": {
+        "en": "Co-Founder & CEO, AHOY · Founding partner, Actual VC · 24SIX9",
+        "ru": "Соучредитель и CEO AHOY · учредитель-партнёр Actual VC · 24SIX9",
+        "zh": "AHOY 联合创始人兼首席执行官 · Actual VC 创始合伙人 · 24SIX9"
+      }
+    },
+    {
+      "slug": "mohannad-el-barachi",
+      "face": "/img/faces/mohannad-el-barachi.webp",
+      "tier": "HNWI",
+      "place": "Montréal, CA",
+      "coords": [
+        45.5017,
+        -73.5673
+      ],
+      "name": {
+        "en": "Mohannad El-Barachi",
+        "ru": "Моханнад Эль-Барачи",
+        "zh": "莫罕纳德·巴拉奇"
+      },
+      "role": {
+        "en": "CEO, Wrk · named Chief Strategy Officer, AHOY",
+        "ru": "CEO Wrk · главный стратег AHOY",
+        "zh": "Wrk 一一 CEO · AHOY 首席战略官"
+      }
+    },
+    {
+      "slug": "khurram-pirov",
+      "face": "/img/faces/khurram-pirov.webp",
+      "tier": "HNWI",
+      "place": "Montréal, CA",
+      "coords": [
+        45.52,
+        -73.58
+      ],
+      "name": {
+        "en": "Khurram Pirov",
+        "ru": "Хуррам Пиров",
+        "zh": "胡拉姆·皮罗夫"
+      },
+      "role": {
+        "en": "Founder & CEO, XReady Lab",
+        "ru": "Основатель и CEO XReady Lab",
+        "zh": "XReady Lab 创始人兼 CEO"
+      }
+    },
+    {
+      "slug": "mashfique-chowdhury",
+      "face": "/img/faces/mashfique-chowdhury.webp",
+      "tier": "HNWI",
+      "place": "Montréal, CA",
+      "coords": [
+        45.49,
+        -73.59
+      ],
+      "name": {
+        "en": "Mashfique Chowdhury",
+        "ru": "Машфик Чоудхури",
+        "zh": "马什菲克·乔杜里"
+      },
+      "role": {
+        "en": "Founder, DriveArabia.com (exited to Dubizzle Group)",
+        "ru": "Основатель DriveArabia.com (вышел в Dubizzle Group)",
+        "zh": "DriveArabia.com 创始人"
+      }
+    }
+  ],
+  "gatherings": [
+    {
+      "d": "2026-11-11",
+      "e": "2026-11-13",
+      "n": "International Charter Expo 2026",
+      "v": "EXPO Greater Amsterdam",
+      "c": "Amsterdam, NL",
+      "coords": [
+        52.3405,
+        4.8905
+      ],
+      "kind": "Charter B2B",
+      "polar": false,
+      "u": "https://superyachtguide.com/events/international-charter-expo-2026"
+    },
+    {
+      "d": "2026-11-17",
+      "e": "2026-11-19",
+      "n": "METSTRADE 2026",
+      "v": "RAI Amsterdam",
+      "c": "Amsterdam, NL",
+      "coords": [
+        52.3412,
+        4.8882
+      ],
+      "kind": "Marine trade",
+      "polar": false,
+      "u": "https://www.metstrade.com/"
+    },
+    {
+      "d": "2026-12-04",
+      "e": "2026-12-09",
+      "n": "Antigua Charter Yacht Show",
+      "v": "Nelson's Dockyard, English Harbour",
+      "c": "Antigua & Barbuda",
+      "coords": [
+        17.0068,
+        -61.7639
+      ],
+      "kind": "Charter fleet",
+      "polar": false,
+      "u": "https://www.antiguayachtshow.com/"
+    },
+    {
+      "d": "2027-02-01",
+      "e": "2027-02-04",
+      "n": "Arctic Frontiers 2027",
+      "v": "Tromsø",
+      "c": "Norway",
+      "coords": [
+        69.6492,
+        18.9553
+      ],
+      "kind": "Polar policy",
+      "polar": true,
+      "u": "https://arcticfrontiers.com/"
+    },
+    {
+      "d": "2027-03-17",
+      "e": "2027-03-21",
+      "n": "St Barths Bucket Regatta",
+      "v": "Gustavia",
+      "c": "St Barthélemy",
+      "coords": [
+        17.8964,
+        -62.8508
+      ],
+      "kind": "Owner regatta",
+      "polar": false,
+      "u": "https://bucketregatta.com/future-bucket-dates"
+    },
+    {
+      "d": "2027-04-28",
+      "e": "2027-05-01",
+      "n": "Palma International Boat Show",
+      "v": "Marina Moll Vell, Superyacht Village",
+      "c": "Spain",
+      "coords": [
+        39.5678,
+        2.6405
+      ],
+      "kind": "Show + village",
+      "polar": false,
+      "u": "https://www.oceanindependence.com/events-and-yacht-shows/palma-international-boat-show"
+    },
+    {
+      "d": "2027-05-25",
+      "e": "2027-05-29",
+      "n": "YCCS Superyacht Regatta",
+      "v": "Porto Cervo",
+      "c": "Italy",
+      "coords": [
+        41.1339,
+        9.5353
+      ],
+      "kind": "Owner regatta",
+      "polar": false,
+      "u": "https://superyachtguide.com/events/cyclades-cup-2027"
+    },
+    {
+      "d": "2027-06-10",
+      "e": "2027-06-12",
+      "n": "Cyclades Cup",
+      "v": "Antiparos",
+      "c": "Greece",
+      "coords": [
+        36.9991,
+        25.057
+      ],
+      "kind": "Owner regatta",
+      "polar": false,
+      "u": "https://superyachtguide.com/events/cyclades-cup-2027"
+    },
+    {
+      "d": "2027-06-23",
+      "e": "2027-06-26",
+      "n": "Superyacht Cup Palma",
+      "v": "Palma",
+      "c": "Spain",
+      "coords": [
+        39.5678,
+        2.6405
+      ],
+      "kind": "Owner regatta",
+      "polar": false,
+      "u": "https://superyachtguide.com/events/superyacht-cup-palma"
+    },
+    {
+      "d": "2027-09-07",
+      "e": "2027-09-12",
+      "n": "Cannes Yachting Festival",
+      "v": "Vieux Port",
+      "c": "France",
+      "coords": [
+        43.5499,
+        7.0178
+      ],
+      "kind": "Show",
+      "polar": false,
+      "u": "https://getboat.com/boat-shows/metstrade"
+    },
+    {
+      "d": "2027-09-22",
+      "e": "2027-09-25",
+      "n": "Monaco Yacht Show",
+      "v": "Port Hercule",
+      "c": "Monaco",
+      "coords": [
+        43.7347,
+        7.4206
+      ],
+      "kind": "Owner benchmark",
+      "polar": false,
+      "u": "https://www.monacoyachtshow.com/"
+    },
+    {
+      "d": "2027-10-14",
+      "e": "2027-10-17",
+      "n": "Arctic Circle Assembly",
+      "v": "Harpa",
+      "c": "Reykjavík, IS",
+      "coords": [
+        64.1508,
+        -21.9325
+      ],
+      "kind": "Polar policy",
+      "polar": true,
+      "u": "https://www.arcticcircle.org/assemblies"
+    }
+  ]
+}

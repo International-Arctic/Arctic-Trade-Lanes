@@ -170,6 +170,10 @@ for (const o of located) {
 // ---------- page rendering ----------
 const CSS = `:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#07121f;color:#e6eef7}a{color:#7cc8ff}header,main,footer{max-width:960px;margin:0 auto;padding:12px 18px}header{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;border-bottom:1px solid #18324d}header .brand{font-weight:700;color:#e6eef7;text-decoration:none}nav.bc ol{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;font-size:14px}nav.bc li+li:before{content:"›";margin-right:6px;color:#6b8aa8}h1{font-size:clamp(22px,3.4vw,32px);line-height:1.25;margin:18px 0 8px}h2{font-size:19px;margin:26px 0 8px;color:#bfe3ff}.intro{color:#c9d8e6}.btn{display:inline-block;padding:9px 14px;border-radius:8px;background:#0f6fb5;color:#fff;text-decoration:none;font-weight:600}.btn.alt{background:#173550}dl{display:grid;grid-template-columns:minmax(140px,32%) 1fr;gap:6px 16px;margin:0}dt{color:#8fb0cc}dd{margin:0;overflow-wrap:anywhere}ul.list{columns:2 260px;padding-left:18px}ul.list li{break-inside:avoid;margin:2px 0}.muted{color:#8fa6bb;font-size:14px}.layer-tag{font-size:12px;color:#8fb0cc;margin-left:6px}footer{border-top:1px solid #18324d;margin-top:28px;font-size:13px;color:#8fa6bb}footer .langs a{margin-right:8px;display:inline-block}`;
 
+// Edge-first shell (2026-12-08): same identity the SSR pages get from src/components/edgeApp.ts.
+const EDGE_HEAD = '<meta name="theme-color" content="#0b1220"><meta name="color-scheme" content="dark"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icons/icon-192.png" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Arctic Trade Lanes">';
+const EDGE_BOOT = '<script src="/atl-edge.js" defer></script>';
+
 function alternates(pathFor) {
   const tags = LANGS.map((l) => `<link rel="alternate" hreflang="${hl(l)}" href="${ORIGIN}${pathFor(l)}">`);
   tags.push(`<link rel="alternate" hreflang="x-default" href="${ORIGIN}${pathFor('en')}">`);
@@ -183,10 +187,10 @@ function shell({ lang, title, desc, canonicalPath, pathFor, robots, ld, body }) 
     + `<title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><meta name="robots" content="${robots}">`
     + `<link rel="canonical" href="${ORIGIN}${canonicalPath}">${alternates(pathFor)}`
     + `<meta property="og:type" content="website"><meta property="og:site_name" content="ArcticTradeLanes"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${ORIGIN}${canonicalPath}"><meta property="og:locale" content="${hl(lang).replace('-', '_')}">`
-    + `<link rel="icon" href="/favicon.svg" type="image/svg+xml"><style>${CSS}</style>`
+    + `<link rel="icon" href="/favicon.svg" type="image/svg+xml">${EDGE_HEAD}<style>${CSS}</style>`
     + `<script type="application/ld+json">${ldjson(ld)}</script></head><body>`
     + body
-    + `<footer><p class="langs" aria-label="${esc(T(lang, 'languages'))}">${esc(T(lang, 'languages'))}: ${langLinks(pathFor, lang)}</p><p>© ArcticTradeLanes.com · <a href="${homeUrl(lang)}">${esc(T(lang, 'site'))}</a> · <a href="https://github.com/International-Arctic/ArcticTradeLanes-Dataset" rel="noopener">${esc(T(lang, 'source_repo'))}</a></p></footer></body></html>\n`;
+    + `<footer><p class="langs" aria-label="${esc(T(lang, 'languages'))}">${esc(T(lang, 'languages'))}: ${langLinks(pathFor, lang)}</p><p>© ArcticTradeLanes.com · <a href="${homeUrl(lang)}">${esc(T(lang, 'site'))}</a> · <a href="https://github.com/International-Arctic/ArcticTradeLanes-Dataset" rel="noopener">${esc(T(lang, 'source_repo'))}</a></p></footer>${EDGE_BOOT}</body></html>\n`;
 }
 function bbox(layer) {
   const pts = objs.filter((o) => o.layer === layer && o.pt).map((o) => o.pt);
@@ -296,7 +300,7 @@ function renderIndex(lang, layer, members) {
 }
 function render404(lang) {
   const body = `<header><a class="brand" href="${homeUrl(lang)}">ArcticTradeLanes</a></header><main><h1>${esc(T(lang, 'not_found_title'))}</h1><p class="intro">${esc(T(lang, 'not_found_text'))}</p><ul>${LAYERS.filter((l, i, a) => a.findIndex((x) => INDEX[x] === INDEX[l]) === i).map((l) => `<li><a href="${indexPath(lang, l)}">${esc(T(lang, `layers.${l}`))}</a></li>`).join('')}</ul><p><a class="btn" href="${homeUrl(lang)}">${esc(T(lang, 'back_atlas'))}</a></p></main>`;
-  return `<!doctype html><html lang="${hl(lang)}"${RTL.has(lang) ? ' dir="rtl"' : ''}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(T(lang, 'not_found_title'))} · ArcticTradeLanes</title><meta name="robots" content="noindex,follow"><style>${CSS}</style></head><body>${body}</body></html>\n`;
+  return `<!doctype html><html lang="${hl(lang)}"${RTL.has(lang) ? ' dir="rtl"' : ''}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(T(lang, 'not_found_title'))} · ArcticTradeLanes</title><meta name="robots" content="noindex,follow">${EDGE_HEAD}<style>${CSS}</style></head><body>${body}${EDGE_BOOT}</body></html>\n`;
 }
 
 // ---------- write ----------

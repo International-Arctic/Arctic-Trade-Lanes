@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="nn">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!--ATL-SEO-->
+<style>
+:root{color-scheme:dark;--bg:#071018;--bg2:#0f2740;--ink:#e8eef4;--mut:#9fb3c8;--line:rgba(120,170,220,.22);--acc:#64b5f6;--ok:#81c784;--warn:#ffb74d}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans',sans-serif;background:linear-gradient(160deg,var(--bg) 0%,var(--bg2) 45%,var(--bg) 100%);color:var(--ink);min-height:100vh;line-height:1.6}
+a{color:var(--acc)}
+.wrap{max-width:820px;margin:0 auto;padding:28px 20px 64px}
+header.top{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:28px}
+.brand{font-weight:700;font-size:1.05rem;letter-spacing:.2px;color:var(--ink);text-decoration:none}
+nav{display:flex;gap:16px;font-size:.9rem;flex-wrap:wrap}
+h1{font-size:clamp(1.6rem,4vw,2.2rem);line-height:1.25;margin-bottom:12px;background:linear-gradient(90deg,#64b5f6,#81c784);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.lede{color:var(--mut);max-width:66ch;margin-bottom:26px}
+.card{background:rgba(12,28,44,.72);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:22px}
+.card h2{font-size:1.05rem;margin-bottom:14px;color:var(--ink)}
+dl.rows{display:grid;grid-template-columns:max-content 1fr;gap:10px 18px;font-size:.95rem}
+dl.rows dt{color:var(--mut)}dl.rows dd{font-weight:600;unicode-bidi:plaintext}
+.local{color:var(--mut);font-size:.9rem;margin-top:12px}
+.warn{margin-top:14px;padding:12px 14px;border-inline-start:3px solid var(--warn);background:rgba(255,183,77,.08);border-radius:8px;font-size:.88rem;color:#ffe0b2}
+.payto{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.82rem;word-break:break-all;color:var(--ink)}
+ol.steps{list-style:none;counter-reset:s}
+ol.steps li{padding:16px 0;border-top:1px solid var(--line);counter-increment:s;display:grid;grid-template-columns:2rem 1fr;gap:10px}
+ol.steps li:first-child{border-top:0;padding-top:0}
+ol.steps li::before{content:counter(s);color:var(--ok);font-weight:700;font-size:.95rem;line-height:1.6}
+ol.steps p{color:var(--mut);font-size:.92rem}
+ul.facts{list-style:none;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);display:grid;gap:8px;font-size:.92rem}
+ul.facts li{padding-inline-start:1.1rem;position:relative;color:var(--ink)}
+ul.facts li::before{content:"·";position:absolute;inset-inline-start:0;color:var(--acc);font-weight:700}
+pre{background:#040b12;border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font-size:.82rem;margin-top:12px;direction:ltr;text-align:left}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.86em;background:rgba(0,0,0,.35);padding:.1em .3em;border-radius:4px;unicode-bidi:isolate}
+.hint{color:var(--mut);font-size:.85rem;margin-top:8px}
+.foot{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);color:var(--mut);font-size:.82rem;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="/nn">ArcticTradeLanes.com</a>
+    <nav>
+      <a href="/nn/x402/pay" aria-current="page">x402</a>
+      <a href="/nn/collaborate">Samarbeid</a>
+      <a href="/nn/pricing">Prising</a>
+      <a href="/nn/arctic-economic-atlas">Atlas GeoJSON</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Betal 5.00 USDC over x402</h1>
+    <p class="lede">Betal 5.00 USDC over x402 v2. Berre testnett — og ingen betalingsknapp: eit menneske kan ikkje fullføre denne betalinga for hand.</p>
+
+    <section class="card">
+      <h2>Kva du betaler for</h2>
+      <dl class="rows">
+        <dt>Beløp</dt><dd><bdi dir="ltr">5.00 USDC</bdi></dd>
+        <dt>Nett</dt><dd><bdi dir="ltr">Base Sepolia · eip155:84532</bdi></dd>
+        <dt>payTo</dt><dd><bdi class="payto" dir="ltr">0x211D91beD006f7bB3Eaf97496260a8F905298Cea</bdi></dd>
+      </dl>
+      <p class="local"><bdi>Oppdaging:</bdi> <a href="/.well-known/x402.json" dir="ltr">/.well-known/x402.json</a></p>
+    </section>
+
+    <section class="card" id="x402-notice">
+      <h2>Korleis betalinga fungerer</h2>
+      <ol class="steps">
+        <li><p><code>GET /api/x402/fulfill</code> svarar med <code>402</code> og ei <code>x402Version: 2</code>-utfordring som nemner nettverket, aktivumet, beløpet og mottakaren.</p></li>
+        <li><p>Ein x402-klient betalar utfordringa og sender førespurnaden på nytt med ein <code>X-PAYMENT</code>-header.</p></li>
+        <li><p>Tenaren stadfester betalinga, gjer opp, og returnerer først då dataa med ein <code>X-PAYMENT-RESPONSE</code>-header.</p></li>
+      </ol>
+      <ul class="facts">
+        <li>Berre testnett: 5 USDC på Base Sepolia (eip155:84532). Ingen mainnet blir tilbode, så ingen verkelege pengar blir overførte.</li>
+        <li>Tron og BNB blir ikkje tilbodne. $ATL er ikkje prega, har ingen kontraktadresse og er ikkje til sals.</li>
+      </ul>
+      <p class="warn">Eit menneske kan ikkje fullføre denne betalinga for hand: det finst ikkje kort, bankoverføring eller betalingsknapp. Peik ein x402-klient mot endepunktet.</p>
+      <pre dir="ltr"><code>GET /api/x402/fulfill</code></pre>
+    </section>
+
+    <section class="card">
+      <h2>Kontakt</h2>
+      <p class="local">collaborate@arctictradelanes.com · partners@arctictradelanes.com</p>
+      <p style="margin-top:10px"><a href="/nn">Tilbake til det levande kartet</a></p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>ArcticTradeLanes.com · x402 v2 · USDC on Base Sepolia (testnet)</span>
+    <span>eip155:84532 · USDC · x402 v2</span>
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Arctic corridor intelligence site
+    url: https://arctictradelanes.com
+    about: Map, atlas downloads, pricing and x402 payment rails.
+  - name: Partnership desk (institutions, universities, enterprises)
+    url: mailto:partners@arctictradelanes.com
+    about: Data licences, corridor sponsorship, research access.
+  - name: GitHub Discussions
+    url: https://github.com/International-Arctic/Arctic-Trade-Lanes/discussions
+    about: Technical questions, source debates, show-and-tell.

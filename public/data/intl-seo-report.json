@@ -1,0 +1,199 @@
+{
+  "generatedAt": "2026-12-14T10:11:34.941Z",
+  "strict": false,
+  "domains": [
+    {
+      "name": "arctictradelanes.com",
+      "summary": {
+        "PASS": 28,
+        "WARN": 1,
+        "FAIL": 0
+      },
+      "findings": [
+        "WARN [discovery] no RSS/Atom feed discovered (aggregators and agents cannot resyndicate)"
+      ]
+    }
+  ],
+  "results": [
+    {
+      "domain": "arctictradelanes.com",
+      "check": "robots",
+      "level": "PASS",
+      "message": "root allowed for 15 crawlers"
+    },
+    {
+      "domain": "arctictradelanes.com",
+      "check": "robots",
+      "level": "PASS",
+      "message": "no render-critical asset paths blocked"
+    },
+    {
+      "domain": "arctictradelanes.com",
+      "check": "robots",
+      "level": "PASS",
+      "message": "advertises https://arctictradelanes.com/sitemap.xml https://arctictradelanes.com/sitemap-people.xml https://arctictradelanes.com/sitemap-index.xml"
+    },
+    {
+      "domain": "arctictradelanes.com",
+      "check": "robots",
+      "level": "PASS",
+      "message": "all 6 advertised sitemaps resolve"
+    },
+    {
+      "domain": "arctictradelanes.com",
+      "check": "locale-home",
+      "level": "PASS",
+      "message": "no duplicate trailing-slash canonicals"
+    },
+    {
+      "domain": "arctictradelanes.com",
+      "check": "locale-home",
+      "level": "PASS",
+      "message": "JSON-LD on every locale home"
+    },
+    {
+      "domain": "arctictradelanes.com",
+      "check": "locale-home",
+      "level": "PASS",
+      "message": "every locale home links a sibling locale"
+    },
+    {
+      "domain": "arctictradelanes.com",
+      "check": "locale-home",
+      "level": "PASS",
+      "message": "every locale home is served at its own path"
+    },
+    {
+      "domain": "arctictradelanes.com",
+      "check": "locale-home",
+      "level": "PASS",
+      "message": "JSON-LD parses on every locale home"
+    },
+    {
+      "domain": "arctictradelanes.com",
+      "check": "locale-home",
+      "level": "PASS",
+      "message": "no two locale homes serve identical body text"
+    },
+    {
+      "domain": "arctictradelanes.com",
+      "check": "hreflang",
+      "level": "PASS",
+      "message": "x-default https://arctictradelanes.com/ resolves 200"
+    },
+    {
+      "domain": "arctictradelanes.com",
+      "check": "hreflang",
+      "level": "PASS",
+      "message": "24 alternates reciprocal, x-default present"
+    },
+    {
+      "domain": "arctictradelanes.com",
+      "check": "engine:Baiduspider",
+      "level": "PASS",
+      "message": "/zh lang=\"zh\" cjk=5058"
+    },
+    {
+      "domain": "arctictradelanes.com",
+      "check": "engine:YandexBot",
+      "level": "PASS",
+      "message": "/ru lang=\"ru\" cyrillic=11037"
+    },
+    {
+      "domain": "arctictradelanes.com",
+      "check": "engine:Googlebot",
+      "level": "PASS",
+      "message": "/ja lang=\"ja\" cjk=1637 kana=3085"
+    },
+    {
+      "domain": "arctictradelanes.com",
+      "check": "engine:Yeti",
+      "level": "PASS",
+      "message": "/ko lang=\"ko\" hangul=3807"
+    },
+    {
+      "domain": "arctictradelanes.com",
+      "check": "engine:SeznamBot",
+      "level": "PASS",
+      "message": "/el lang=\"el\" greek=10115"
+    },
+    {
+      "domain": "arctictradelanes.com",
+      "check": "engine:Googlebot",
+      "level": "PASS",
+      "message": "/ar lang=\"ar\" arabic=8122"
+    },
+    {
+      "domain": "arctictradelanes.com",
+      "check": "json-ld",
+      "level": "PASS",
+      "message": "3/3 blocks parse"
+    },
+    {
+      "domain": "arctictradelanes.com",
+      "check": "redirects",
+      "level": "PASS",
+      "message": "http://arctictradelanes.com/ -> https://arctictradelanes.com/ 301"
+    },
+    {
+      "domain": "arctictradelanes.com",
+      "check": "redirects",
+      "level": "PASS",
+      "message": "https://www.arctictradelanes.com/ -> https://arctictradelanes.com/ 301"
+    },
+    {
+      "domain": "arctictradelanes.com",
+      "check": "compression",
+      "level": "PASS",
+      "message": "homepage served br"
+    },
+    {
+      "domain": "arctictradelanes.com",
+      "check": "soft-404",
+      "level": "PASS",
+      "message": "unknown path answers 404"
+    },
+    {
+      "domain": "arctictradelanes.com",
+      "check": "social-meta",
+      "level": "PASS",
+      "message": "og:title/description/image + twitter:card present"
+    },
+    {
+      "domain": "arctictradelanes.com",
+      "check": "social-meta",
+      "level": "PASS",
+      "message": "og:locale en_US"
+    },
+    {
+      "domain": "arctictradelanes.com",
+      "check": "social-meta",
+      "level": "PASS",
+      "message": "og:url matches canonical"
+    },
+    {
+      "domain": "arctictradelanes.com",
+      "check": "social-meta",
+      "level": "PASS",
+      "message": "og:image 200 image/jpeg"
+    },
+    {
+      "domain": "arctictradelanes.com",
+      "check": "discovery",
+      "level": "PASS",
+      "message": "llms.txt + agent-invite + x402 manifests present"
+    },
+    {
+      "domain": "arctictradelanes.com",
+      "check": "discovery",
+      "level": "WARN",
+      "message": "no RSS/Atom feed discovered (aggregators and agents cannot resyndicate)"
+    },
+    {
+      "domain": "arctictradelanes.com",
+      "check": "duration",
+      "level": "INFO",
+      "message": "64.2s"
+    }
+  ]
+}

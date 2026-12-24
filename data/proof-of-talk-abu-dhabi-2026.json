@@ -1,0 +1,136 @@
+{
+ "contract": "atl-proof-of-talk-abudhabi-2026-v1",
+ "generated": "2026-12-05T05:27:17Z",
+ "source_of_truth": "unicornsmap-com/src/data/proof-of-talk-abu-dhabi-2026.nodes.json",
+ "event": {
+  "slug": "proof-of-talk-abu-dhabi-2026",
+  "name": "Proof of Talk Abu Dhabi 2026",
+  "theme": "Geoeconomics of the Digital World Order",
+  "date": "2026-12-03/2026-12-04",
+  "dateLabel": "3–4 December 2026",
+  "venue": "Louvre Abu Dhabi, Saadiyat Cultural District",
+  "city": "Abu Dhabi",
+  "iso2": "AE",
+  "lat": 24.53366,
+  "lng": 54.39849,
+  "organizer": "X Ventures",
+  "presenting_partner": "Bybit — presents the Proof Stage",
+  "attendance_cap": 2000,
+  "senior_decision_makers": "79% (organiser figure; some partner listings cite 85%)",
+  "speakers_ceo_founder": "95%",
+  "currencies": [
+   "AED",
+   "EUR",
+   "SAR",
+   "USD",
+   "GBP"
+  ],
+  "site": "https://proofoftalk.io/abu-dhabi/",
+  "umPage": "https://unicornsmap.com/radar/proof-of-talk-abu-dhabi-2026",
+  "panelSource": "https://x.com/proofoftalk/status/2128761609741078833"
+ },
+ "counts": {
+  "people": 3,
+  "orgs": 4
+ },
+ "people": [
+  {
+   "slug": "adel-hamaizia",
+   "name": "Adel Hamaizia",
+   "role": "Managing Director of Highbridge Advisory; moderated the Gulf geoeconomics panel",
+   "org": "Highbridge Advisory",
+   "city": "London, United Kingdom",
+   "iso2": "GB",
+   "lat": 51.5138,
+   "lng": -0.0987,
+   "precision": "city-centroid",
+   "handle": "",
+   "dossier": "https://unicornsmap.com/person/adel-hamaizia",
+   "face": "https://unicornsmap.com/images/events/proof-of-talk-abu-dhabi-2026/portraits/adel-hamaizia.jpg",
+   "confidence": 93,
+   "label": "HIGH",
+   "ar_name": "المدير التنفيذي لشركة هايبردج للاستشارات، وأدار جلسة الجيوسياسة الاقتصادية الخليجية"
+  },
+  {
+   "slug": "bilal-baloch",
+   "name": "Bilal Baloch",
+   "role": "Partner at Shorooq Partners, leading the firm's global AI investment strategy",
+   "org": "Shorooq Partners",
+   "city": "Abu Dhabi, United Arab Emirates",
+   "iso2": "AE",
+   "lat": 24.4993,
+   "lng": 54.3868,
+   "precision": "city-centroid",
+   "handle": "bilalabaloch",
+   "dossier": "https://unicornsmap.com/person/bilal-baloch",
+   "face": "https://unicornsmap.com/images/events/proof-of-talk-abu-dhabi-2026/portraits/bilal-baloch.jpg",
+   "confidence": 92,
+   "label": "HIGH",
+   "ar_name": "شريك في شركة شروق بارتنرز، يقود استراتيجية الاستثمار العالمية في الذكاء الاصطناعي"
+  },
+  {
+   "slug": "talal-al-kaissi",
+   "name": "Talal M. Al Kaissi",
+   "role": "Interim CEO of Core42, the sovereign-AI infrastructure arm of G42",
+   "org": "Core42",
+   "city": "Abu Dhabi, United Arab Emirates",
+   "iso2": "AE",
+   "lat": 24.4539,
+   "lng": 54.3773,
+   "precision": "city-centroid",
+   "handle": "TalalAlKaissi",
+   "dossier": "https://unicornsmap.com/person/talal-al-kaissi",
+   "face": "https://unicornsmap.com/images/events/proof-of-talk-abu-dhabi-2026/portraits/talal-al-kaissi.jpg",
+   "confidence": 95,
+   "label": "HIGH",
+   "ar_name": "الرئيس التنفيذي بالإنابة لشركة Core42، ذراع البنية التحتية للذكاء الاصطناعي السيادي في مجموعة G42"
+  }
+ ],
+ "orgs": [
+  {
+   "slug": "core42",
+   "name": "Core42",
+   "title": "Core42 — G42's sovereign cloud and AI-compute subsidiary (Abu Dhabi)",
+   "desc": "Core42 is the sovereign cloud and AI-infrastructure company inside G42, the Abu Dhabi AI holding. It brings together G42's cloud, data-centre and AI-engineering businesses into a single national-champion vehicle for regulated and government workloads: sovereign public cloud, sovereign private cloud, GPU/HPC platforms and the AI-software layer on top. Hardware relationships span NVIDIA, AMD, Cerebras and Qualcomm; the group-level anchor is the April 2024 G42–Microsoft partnership, under which Microsoft invested USD 1.5bn in G42 and the two committed to a USD 1bn developer fund and to bringing Microsoft Azure services into the UAE sovereign stack. Talal M. Al Kaissi became Interim CEO in December 2025 after Kiril Evtimov stepped down at year-end. Commercial read: Core42 is the counterparty any AI company needs when a UAE government or regulated customer requires data residency, and it is the reason the emirate can pitch compute cost — land and power — as its structural advantage in the digital world order.",
+   "city": "Abu Dhabi, United Arab Emirates",
+   "lat": 24.4539,
+   "lng": 54.3773,
+   "dossier": "https://unicornsmap.com/company/core42",
+   "confidence": 92
+  },
+  {
+   "slug": "g42",
+   "name": "G42",
+   "title": "G42 — Abu Dhabi AI holding: Core42, Presight and the sovereign compute stack",
+   "desc": "G42 is the Abu Dhabi AI and cloud holding at the centre of the emirate's technology strategy, chaired by Sheikh Tahnoun bin Zayed Al Nahyan. Its operating companies cover the whole stack: Core42 for sovereign cloud and AI compute, Presight for AI-powered analytics, and a portfolio spanning healthcare, geospatial intelligence and data platforms. The group's international anchor is Microsoft's April 2024 USD 1.5bn equity investment, paired with a USD 1bn developer fund and an agreement to bring Microsoft services into the UAE sovereign stack after a US–UAE security assurance arrangement. G42 companies are the vehicles through which UAE sovereign compute is sold, and through which foreign AI firms get a compliant regional footprint. Currency note: contracts are typically USD-denominated while domestic operating spend is AED.",
+   "city": "Abu Dhabi, United Arab Emirates",
+   "lat": 24.4539,
+   "lng": 54.3773,
+   "dossier": "https://unicornsmap.com/company/g42",
+   "confidence": 90
+  },
+  {
+   "slug": "highbridge-advisory",
+   "name": "Highbridge Advisory",
+   "title": "Highbridge Advisory — London strategic boutique for the Middle East, Balkans and Africa",
+   "desc": "Highbridge Advisory is a London-based strategic boutique advisory built around what it calls 'information advantage'. Practically that means political-risk assessment, due diligence and corporate investigation, policy development and implementation, and market-entry support for companies and governments working across the Middle East, the Balkans and Africa (MEBA). It also supports capital-raising and connects strategic investors to growth opportunities — the part of the practice most relevant to a digital-assets or AI-infrastructure mandate. The firm is small and partner-led; its public footprint runs through Adel Hamaizia, its managing director, who is concurrently a fellow at Harvard Kennedy School's Belfer Center and a senior advisor at the Milken Institute. Read: this is the kind of shop a Gulf sovereign fund or a Western bank retains before it commits capital in a jurisdiction it does not fully read.",
+   "city": "London, United Kingdom",
+   "lat": 51.5138,
+   "lng": -0.0987,
+   "dossier": "https://unicornsmap.com/company/highbridge-advisory",
+   "confidence": 87
+  },
+  {
+   "slug": "shorooq-partners",
+   "name": "Shorooq Partners",
+   "title": "Shorooq Partners — Abu Dhabi multi-strategy alternative manager (venture, private credit, AI)",
+   "desc": "Shorooq Partners is an Abu Dhabi-based alternative-investment manager founded in 2017, running venture capital, private credit and AI-focused vehicles under ADGM regulation. The firm's own materials describe assets under management growing from USD 2m at founding to a scale now reported between USD 500m and about USD 1bn depending on the source and date, and it is consistently described as one of the most active early-stage investors in MENA fintech. Portfolio names include Tamara, Pure Harvest Smart Farms, Nymcard, Sarwa, Lean Technologies, TruKKer, Mozn and Lendo. Its AI franchise is a USD 100m global AI fund co-led with Presight, a G42 company — the same group that owns Core42 — which is why a Shorooq partner and a Core42 CEO sharing a stage is a structural pairing rather than a coincidence. Bilal Baloch leads global AI investment and value creation. Currency note: cheques are written in USD, but the domestic opportunity set is AED-denominated.",
+   "city": "Abu Dhabi, United Arab Emirates",
+   "lat": 24.4993,
+   "lng": 54.3868,
+   "dossier": "https://unicornsmap.com/company/shorooq-partners",
+   "confidence": 85
+  }
+ ],
+ "personClass": "uae_ai_infra"
+}

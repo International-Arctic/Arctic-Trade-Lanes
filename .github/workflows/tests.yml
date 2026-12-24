@@ -1,0 +1,51 @@
+# Full Bun test suite + production build for the whole server.
+# The edge-rag workflow only guards public/edge and src/edge; this one covers
+# every src/** suite (api, space, x402, home) and the server entrypoint.
+# Read-only, no secrets, no network beyond the package registry.
+name: tests
+on:
+  pull_request:
+    paths:
+      - "src/**"
+      - "server.ts"
+      - "public/edge/**"
+      - "public/atl-fx.js"
+      - "public/og/**"
+      - "scripts/**"
+      - "package.json"
+      - "bun.lock"
+      - ".bun-version"
+      - ".github/workflows/tests.yml"
+  push:
+    branches: [main]
+    paths:
+      - "src/**"
+      - "server.ts"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: ".bun-version"
+      - name: Restore bun install cache
+        uses: actions/cache@v6
+        with:
+          path: ~/.bun/install/cache
+          key: ${{ runner.os }}-bun-${{ hashFiles('bun.lock') }}
+          restore-keys: ${{ runner.os }}-bun-
+      - run: bun install --frozen-lockfile
+      - name: Full test suite
+        run: bun test
+      - name: Multicurrency + social-card rails
+        run: bun run qa:fx && bun run qa:ogp
+      - name: Production build
+        run: bun build server.ts --target bun --outdir /tmp/atl-build

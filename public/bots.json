@@ -1,0 +1,30 @@
+{
+  "operator": "Aleksei Dolgikh (alexdolbun) — ArcticTradeLanes.com / UnicornsMap.com",
+  "contact": "ops@unicornsmap.com",
+  "updated": "2026-12-07",
+  "directory": "https://radar.cloudflare.com/bots/directory",
+  "keys_directory": "https://arctictradelanes.com/.well-known/http-message-signatures-directory",
+  "keys_directory_alt": "https://unicornsmap.com/.well-known/http-message-signatures-directory",
+  "bots": [
+    {
+      "agent_id": "um-atl-bot-2026-12",
+      "name": "ATLScoutBot",
+      "user_agent": "ATLScoutBot/1.0 (+https://arctictradelanes.com/bots.json)",
+      "category": "AI Crawler",
+      "purpose": "Reads publicly served pages, sitemaps, llms.txt and machine-readable feeds to index Arctic business, trade and GIS OSINT for ArcticTradeLanes.com and $UM-Radar. Never bypasses robots.txt, authentication or rate limits.",
+      "respects_robots_txt": true,
+      "documentation": "https://arctictradelanes.com/bots.json",
+      "signature_agent": true
+    },
+    {
+      "agent_id": "um-atl-bot-2026-12",
+      "name": "UMRadarBot",
+      "user_agent": "UMRadarBot/1.0 (+https://unicornsmap.com/bots.json)",
+      "category": "AI Crawler",
+      "purpose": "Indexes public OSINT sources, well-known manifests and x402 discovery documents for the UnicornsMap.com $UM-Radar GIS index.",
+      "respects_robots_txt": true,
+      "documentation": "https://unicornsmap.com/bots.json",
+      "signature_agent": true
+    }
+  ]
+}

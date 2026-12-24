@@ -1,0 +1,54 @@
+name: Fund data or Arctic asset pin
+description: Add or correct a fund row on /funds, or an Arctic asset pin in the asset registry.
+title: "[funds] "
+labels: ["data"]
+body:
+  - type: input
+    id: fund
+    attributes:
+      label: Fund or asset
+      description: The fund name (or ARC-FUND id) and, for an asset pin, the asset name.
+      placeholder: ARC-FUND-047 · Silk Road Fund · Yamal LNG
+    validations:
+      required: true
+  - type: dropdown
+    id: surface
+    attributes:
+      label: What changes
+      options:
+        - Fund row (dataset/arctic_pension_sovereign_funds.csv)
+        - Arctic asset pin (data/fund-arctic-assets.json)
+        - Both
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: Current value and proposed value
+      description: Quote the current field, then the value you propose.
+    validations:
+      required: true
+  - type: input
+    id: source1
+    attributes:
+      label: Primary source
+      description: Official filing, annual report, project shareholder list or fund disclosure URL.
+    validations:
+      required: true
+  - type: input
+    id: source2
+    attributes:
+      label: Second source
+      description: Independent URL confirming it (two sources are required for a published row).
+  - type: input
+    id: atlas
+    attributes:
+      label: Atlas record (for a pin)
+      description: The atlas id the pin should anchor to, e.g. ARC-PORT-137.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I ran `bun qa:funds` (or I am unable to run it and say why above).
+        - label: The evidence is public and quotable; no private individual data.
